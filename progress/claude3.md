@@ -1,6 +1,12 @@
 # claude3
 Doing now: nothing (UI, icons, menu, transitions, footsteps and fire lighting are usually mine)
 
+## 2026-12-26 No spins in rewards
+- Done: Lucky Spin is off, so daily rewards give coins instead (day 3 = 300, day 6 = 800) and levels give no spin.
+- Changed: src/ReplicatedStorage/Menu/MenuData, README_FOR_CLAUDE point 35. MenuServer exported as it is in Studio (shared XP by others)
+- Studio: yes
+- Not tested / next: look at the REWARDS page in Play. The new coins (1100 per 7 days) are not counted in the economy simulation (point 36).
+
 ## 2026-12-26 Skin shop (Robux)
 - Done: skins for shovels, pickaxes and workers in 6 styles, plus 3 teaser styles (coming soon). SKIN SHOP opens only by clicking OPEN SHOP at the SHOP stall in the lobby. MY SKINS (button on the screen, key J) equips owned skins. Skins change only the look. Rules are in README_FOR_CLAUDE point 39.
 - Changed: src/ReplicatedStorage/Skiny, Menu/SkinyStranka, Stavar/Oblek, src/ServerScriptService (SkinyServer, StavarServer, README_FOR_CLAUDE), SkinyClient, MenuClient, PrechodClient/Placnuti

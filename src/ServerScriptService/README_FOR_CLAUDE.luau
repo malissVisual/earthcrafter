@@ -129,7 +129,7 @@
 	   tutorial is done ("tutorial" in the attribute Umi, saved by StromServer; Stavby.tutorialDone). TutorialClient asks a new player (start or skip), TutorialServer
 	   puts them on a free circle, then the client creates a normal room for 1, so KopaniServer knows nothing about it. TutorialStart (local attribute) keeps VyberClient quiet.
 	   The lesson card is at the top, HudClient still tells what to do now. In the tutorial HudClient sends the player to sell the dirt after digging.
-	35. LUCKY SPIN is switched off for now (owner's wish): MenuData.SPIN_ON = false. The game is called EarthCrafter.
+	35. LUCKY SPIN is switched off for now (owner's wish): MenuData.SPIN_ON = false. Daily and level rewards give no spins. The game is called EarthCrafter.
 	39. Skin shop (Robux, by Claude 3): ReplicatedStorage.Skiny = colours, prices, game pass ids (PASSES) and dress(); Menu.SkinyStranka = two pages: SKIN SHOP (opens only by clicking OPEN SHOP at the SHOP stall in the lobby, owner's wish) and MY SKINS (button on the screen, key J, equips owned skins); Skiny.SOON = teaser skins marked COMING SOON; SkinyServer = ownership, equipping, saving (Skiny_v1); SkinyClient = first person view. Skins only change looks. The 18 passes exist but are off sale: the shop shows COMING SOON until the sale is switched on. Worker skins go through Oblek.wear(character, index, skin).
 	36. ECONOMY (owner's wish): every build has a price AND a level (ECONOMY in Stavby, checked by StromServer, shown by VyberClient). Money is tight on purpose:
 	   work + finish reward (SilyServer, full to everybody who worked) + level cash is just enough for the next build when playing alone, crews have more money but are
