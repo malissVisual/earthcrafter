@@ -43,8 +43,8 @@
 	11. The bag is just a bag (attribute Dirt): it fills up and must be emptied at the Dirt Machine. Ores exist only as
 	   prettier, more valuable rocks (ReplicatedStorage.Mineraly). They are NOT counted or shown to the player.
 	   The bag is not visible on the character (owner's wish), only the bar shows it.
-	12. Placing: one click = the one part the player looks at. HOLDING the button after the first part keeps placing what is in the hands, the nearest next
-	   part in reach (owner's wish, flow and nextPart in KopaniClient). Piles hold the exact amount
+	12. Placing: one click = the one part the player looks at. HOLDING the button after the first part places every outline the player sweeps the
+	   crosshair over, never anything else (owner's wish: no autopilot, holding in KopaniClient). Piles hold the exact amount
 	   needed; what is carried or lies on the ground is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
 	13. Owner's wish: Keep white guidance text with a soft stroke and smooth fades. The task card is the exception.
