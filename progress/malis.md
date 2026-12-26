@@ -1,6 +1,12 @@
 # malis
 Doing now: nothing
 
+## 2026-12-26 Builds are unlocked with money, bag not visible
+- Done: the first three builds are free, the others are bought in the picker ($500 to $60,000, table PRICES in Stavby). Bought builds are saved in Strom_v1 with the money. Only the host needs to own the build. The dirt bag still works but is no longer drawn on the character.
+- Changed: Stavby, StromServer, KopaniServer, VyberClient, KopaniClient, README_FOR_CLAUDE
+- Studio: yes
+- Not tested / next: buying in a running game (the owner was playing), phone and tablet.
+
 ## 2026-12-26 Timber UI from Codex in Studio
 - Done: merged codex/hud-and-rooms and claude3/transitions-fire, wrote VyberClient, MenuClient, HudClient and README_FOR_CLAUDE to Studio. Lucky Spin switch (MenuData.SPIN_ON, off for now) was made by somebody else in Studio; it is kept and exported here.
 - Changed: MenuClient (merge), MenuData, MenuServer (export only)

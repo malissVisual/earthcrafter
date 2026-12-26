@@ -2109,7 +2109,7 @@ roomEvent.OnServerEvent:Connect(function(player: Player, action: any, id: any, m
 	end
 	local state = room.state
 	if action == "create" and (state == "Setup" or state == "Open" or state == "Queued") then
-		if typeof(id) == "string" and Stavby.LIST[id] and typeof(max) == "number" and max % 1 == 0 then
+		if typeof(id) == "string" and Stavby.LIST[id] and Stavby.isUnlocked(player, id) and typeof(max) == "number" and max % 1 == 0 then
 			room.build = id
 			room.max = math.clamp(max, math.min(#room.members, ROOM_MAX), ROOM_MAX)
 			setRoom(room, "Open")
@@ -2255,47 +2255,11 @@ local machinePad = machine:WaitForChild("Plosina")
 local moneyRest: { [Player]: number } = {}
 local bagValue: { [Player]: number } = {} -- cena toho, co hráč nese (kámen je dražší než hlína)
 
-local function bagPart(name: string, size: Vector3, offset: CFrame, color: Color3, material: Enum.Material, torso: BasePart, parent: Instance): BasePart
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Size = size
-	part.Color = color
-	part.Material = material
-	part.CanCollide, part.CanQuery, part.CanTouch, part.Massless = false, false, false, true
-	part.CFrame = torso.CFrame * offset
-	local weld = Instance.new("Weld")
-	weld.Part0, weld.Part1, weld.C0 = torso, part, offset
-	weld.Parent = part
-	part.Parent = parent
-	return part
-end
-
-local function giveBag(character: Model)
-	local torso = character:FindFirstChild("UpperTorso")
-	if not torso or character:FindFirstChild("Batoh") then
-		return
-	end
-	local bag = Instance.new("Model")
-	bag.Name = "Batoh"
-	local canvas, strap = Color3.fromRGB(126, 92, 58), Color3.fromRGB(222, 84, 44)
-	bagPart("Vak", Vector3.new(1.5, 1.6, 0.8), CFrame.new(0, 0, 0.95), canvas, Enum.Material.Fabric, torso, bag)
-	bagPart("Kapsa", Vector3.new(1, 0.7, 0.25), CFrame.new(0, -0.35, 1.45), strap, Enum.Material.Fabric, torso, bag)
-	bagPart("Hlina", Vector3.new(1.3, 0.1, 0.65), CFrame.new(0, 0.8, 0.95), DEEP_COLOR, Enum.Material.Sand, torso, bag)
-	bag.Parent = character
-end
-
--- "Dirt" = kolik kostek je v batohu. Co přesně v něm je, se hráči neukazuje, rudy jsou jen dražší.
+-- "Dirt" = kolik kostek je v batohu (na hráči vidět není, přání majitele). Co přesně v něm je, se hráči neukazuje, rudy jsou jen dražší.
 local function setDirt(player: Player, amount: number)
 	player:SetAttribute("Dirt", amount)
 	if amount <= 0 then
 		bagValue[player] = 0
-	end
-	local bag = player.Character and player.Character:FindFirstChild("Batoh")
-	local dirt = bag and bag:FindFirstChild("Hlina")
-	if dirt then
-		local height = 0.1 + 0.8 * math.clamp(amount / Vylepseni.value(player, "batoh"), 0, 1)
-		dirt.Size = Vector3.new(1.3, height, 0.65)
-		dirt.Weld.C0 = CFrame.new(0, 0.75 + height / 2, 0.95)
 	end
 end
 
@@ -2574,7 +2538,6 @@ local function onCharacterAdded(player: Player, character: Model)
 	end
 	task.wait(0.1)
 	-- SpawnLocation leží v lobby. Kdo umře během stavby, jde rovnou na staveniště. Kdo se připojí, čeká v lobby.
-	giveBag(character)
 	setDirt(player, player:GetAttribute("Dirt") or 0)
 	if player.Character == character and site:GetAttribute("Phase") ~= "Choose" and not leftShow[player] and not player:GetAttribute("NaZakladne") then
 		teleport(player, sitePlace())

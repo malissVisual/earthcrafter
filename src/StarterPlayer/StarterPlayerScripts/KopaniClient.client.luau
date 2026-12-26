@@ -695,7 +695,6 @@ RunService:BindToRenderStep("PohledRuce", Enum.RenderPriority.Camera.Value + 1, 
 	end
 	hideLocally(shovel)
 	hideLocally(character and character:FindFirstChild("Naklad"))
-	hideLocally(character and character:FindFirstChild("Batoh"))
 	hideLocally(character and character:FindFirstChild("Naradi"))
 	local camera = workspace.CurrentCamera
 	local sway = moveView(delta, character, camera)

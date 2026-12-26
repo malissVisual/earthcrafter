@@ -1,7 +1,8 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Strom vylepšení na serveru: nákup uzlů a ukládání peněz, uzlů a naučených věcí (atribut Umi).
 -- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
--- Uložená data: { v, money, nodes = { id }, free = { id }, umi, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+-- Stavby odemčené za peníze jsou v atributu Stavby.
+-- Uložená data: { v, money, nodes = { id }, free = { id }, umi, kolecko, stavby = { id }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -11,6 +12,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local StromData = require(ReplicatedStorage:WaitForChild("StromData"))
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
+local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
 local KopaniApi = require(ServerScriptService:WaitForChild("KopaniApi"))
 local buyEvent = ReplicatedStorage:WaitForChild("BuyEvent")
 local powerEvent = ReplicatedStorage:WaitForChild("PowerEvent")
@@ -26,7 +28,7 @@ local BUY_COOLDOWN = 0.08
 local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 
 -- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
-type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, cart: boolean, saveAt: number, busy: boolean, left: boolean }
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, cart: boolean, stavby: { string }, saveAt: number, busy: boolean, left: boolean }
 local states: { [Player]: State } = {}
 local lastBuy: { [Player]: number } = {}
 local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
@@ -104,6 +106,7 @@ local function save(player: Player, state: State, release: boolean): boolean
 				data.free = StromData.toList(state.free)
 				data.umi = state.umi
 				data.kolecko = state.cart or nil
+				data.stavby = state.stavby
 				data.lock = if release then nil else { server = SERVER, time = os.time() }
 				return data, { player.UserId }
 			end)
@@ -163,7 +166,7 @@ local function onPlayerAdded(player: Player)
 	if states[player] then
 		return
 	end
-	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", cart = false, saveAt = math.huge, busy = false, left = false }
+	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", cart = false, stavby = {}, saveAt = math.huge, busy = false, left = false }
 	states[player] = state
 	setStatus(player, state, "loading")
 	publish(player, state)
@@ -207,6 +210,12 @@ local function onPlayerAdded(player: Player)
 		money.Value += math.max(0, math.floor(tonumber(data.money) or 0)) -- k tomu, co si stihl vydělat
 		state.cart = data.kolecko == true
 		player:SetAttribute("MaKolecko", state.cart or nil)
+		for _, id in if typeof(data.stavby) == "table" then data.stavby else {} do
+			if typeof(id) == "string" then
+				table.insert(state.stavby, id)
+			end
+		end
+		player:SetAttribute("Stavby", table.concat(state.stavby, ","))
 		player:SetAttribute("Umi", joinLearned(tostring(data.umi or ""), player:GetAttribute("Umi") or ""))
 	end
 	state.money, state.umi = money.Value, player:GetAttribute("Umi") or ""
@@ -296,6 +305,21 @@ task.spawn(function()
 			KopaniApi.giveCart(player)
 		end
 	end)
+end)
+
+-- Stavby se odemykají za peníze v okně s výběrem (VyberClient). Peníze i stavba se ukládají najednou.
+ReplicatedStorage:WaitForChild("RoomEvent").OnServerEvent:Connect(function(player: Player, action: any, id: any)
+	local def = if action == "buy" and typeof(id) == "string" then Stavby.LIST[id] else nil
+	local state = states[player]
+	local stats = player:FindFirstChild("leaderstats")
+	local money = stats and stats:FindFirstChild("Money") :: IntValue?
+	if not def or not state or state.status == "loading" or not money or Stavby.isUnlocked(player, id) or money.Value < def.price then
+		return
+	end
+	money.Value -= def.price
+	table.insert(state.stavby, id)
+	player:SetAttribute("Stavby", table.concat(state.stavby, ","))
+	state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
 end)
 
 Players.PlayerAdded:Connect(onPlayerAdded)
