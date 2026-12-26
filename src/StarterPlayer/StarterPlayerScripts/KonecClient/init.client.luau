@@ -261,7 +261,7 @@ local leaveWindow = Instance.new("Frame")
 leaveWindow.Name = "OknoOdejit"
 leaveWindow.AnchorPoint = Vector2.new(0.5, 0.5)
 leaveWindow.Size = UDim2.fromOffset(440, 200)
-leaveWindow.BackgroundColor3, leaveWindow.BackgroundTransparency = Color3.fromRGB(24, 17, 13), 0.35
+leaveWindow.BackgroundColor3, leaveWindow.BackgroundTransparency = Color3.fromRGB(22, 28, 29), 0.04
 leaveWindow.Visible = false
 leaveWindow.Parent = gui
 style(leaveWindow, 18, 1.5)
@@ -413,6 +413,10 @@ while true do
 		setLeaving(false)
 	end
 	leaveButton.Visible = canLeave() and not leaveWindow.Visible
+	-- Leave je pod úkolem, na mobilu až pod penězi.
+	local menu, hud = player.PlayerGui:FindFirstChild("MenuHud"), player.PlayerGui:FindFirstChild("CistyHud")
+	local below = menu and menu:GetAttribute("PodPenezi") or 10 + 78 * (hud and hud:GetAttribute("Meritko") or 1)
+	leaveButton.Position = UDim2.fromOffset(18, below + 8)
 	leaveButton.Text = if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then "H  Leave" else "Leave"
 	task.wait(0.1)
 end

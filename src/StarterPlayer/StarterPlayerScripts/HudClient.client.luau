@@ -431,7 +431,7 @@ local function findGoal(phase: string?, from: Vector3): Goal
 		if not spot or player:GetAttribute("InRoom") or player:GetAttribute("StartAt") or player:GetAttribute("NaZakladne") then
 			return { name = "", text = "" } -- na políčku všechno ukazuje VyberClient
 		end
-		return { at = spot + Vector3.new(0, 5, 0), name = "Start here", text = "Step into a circle to start a build" }
+		return { at = spot + Vector3.new(0, 1, 0), name = "Start here", text = "Step into a circle to start a build" }
 	end
 	local ladder = ladderGoal(phase, from, press)
 	if ladder then
@@ -559,9 +559,12 @@ local function refresh()
 			wantShown[held] = false -- nejdřív zmizí stará věc
 		end
 	end
-	held.Position = if touch then UDim2.new(1, -20, 1, -190) else UDim2.new(1, -20, 1, -18)
 
 	local size = gui.AbsoluteSize
+	-- Na tabletu je skok od Robloxu větší a výš (kratší strana přes 500 bodů).
+	local bottom = if not touch then 18 elseif math.min(size.X, size.Y) > 500 then 225 else 134
+	held.Position = UDim2.new(1, -20, 1, -bottom)
+	gui:SetAttribute("Dole", bottom) -- čte BatohClient
 	local sizes = MenuData.SETTINGS.velikost
 	local wanted = sizes.values[player:GetAttribute("Nast_velikost") or sizes.default]
 	local zoom = math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted
@@ -571,14 +574,16 @@ local function refresh()
 	end
 	-- Na PC necháme místo pro peníze vlevo a předmět vpravo.
 	-- Na telefonu je předmět výš, dole jsou dotykové ovladače.
-	local margin = if touch then math.min(134, size.X * 0.21) else 32 + 320 * zoom
+	-- Na výšku je rada nad tlačítkem PLACE i nad batohem, na šířku mezi páčkou a tlačítkem.
+	local portrait = touch and size.Y > size.X
+	local margin = if portrait then 16 elseif touch then 230 else 32 + 320 * zoom
 	local available = size.X - 2 * margin
 	local stacked = not touch and available < 300 * zoom
 	if stacked then
 		available = size.X - 32
 	end
 	hint.Size = UDim2.fromOffset(math.clamp(available / zoom, 1, 620), 60)
-	hint.Position = UDim2.new(0.5, 0, 1, if stacked then -32 - 150 * zoom else -24)
+	hint.Position = UDim2.new(0.5, 0, 1, if portrait then -150 - 150 * zoom elseif stacked then -32 - 150 * zoom else -24)
 	gui:SetAttribute("Meritko", zoom) -- čte BatohClient
 end
 
@@ -713,6 +718,16 @@ RunService.PreRender:Connect(function(delta)
 		end
 		local bob = if over > 1 then 0 else math.sin(os.clock() * 3.5) * 4
 		local target = UDim2.fromOffset(size.X / 2 + x - offset.X, math.min(size.Y / 2 + y - offset.Y - 30, size.Y - offset.Y - math.min(150, size.Y * 0.34)) + bob)
+		if UserInputService.PreferredInput == Enum.PreferredInput.Touch then -- nahoře jsou ikonky menu a peníze
+			local wide, high, tablet = gui.AbsoluteSize.X, gui.AbsoluteSize.Y, math.min(size.X, size.Y) > 500
+			local zoom, bottom = gui:GetAttribute("Meritko") or 1, gui:GetAttribute("Dole") or 134
+			local across = target.X.Offset
+			if over > 1 and target.Y.Offset > high - bottom - 160 * zoom then
+				across = math.min(across, wide - 60 - 250 * zoom) -- vpravo je batoh a věc v ruce
+			end
+			local lowest = if across > wide - (if tablet then 332 else 262) then high - (if tablet then 220 else 170) else math.huge -- vpravo dole je tlačítko PLACE
+			target = UDim2.fromOffset(across, math.min(math.max(target.Y.Offset, if size.Y > size.X then 190 else 124), lowest))
+		end
 		marker.Position = if marker.GroupTransparency > 0.95 then target else marker.Position:Lerp(target, math.min(1, delta * 25))
 		arrow.Rotation = angle
 	end

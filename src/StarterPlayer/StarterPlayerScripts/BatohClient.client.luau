@@ -440,7 +440,7 @@ RunService.PreRender:Connect(function(delta)
 	-- vpravo dole, hned nad nástrojem v ruce (skupina Drzim v HudClient)
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 	card.AnchorPoint = Vector2.new(1, 1)
-	card.Position = UDim2.new(1, -4, 1, (if touch then -190 else -18) - 90 * zoom)
+	card.Position = UDim2.new(1, -4, 1, -(hud and hud:GetAttribute("Dole") or 18) - (if touch then 78 else 90) * zoom)
 	amountText.Text = if full then "BAG FULL!" else `{dirt} / {size}`
 	fillColor.Color = if full then FULL_COLOR else DIRT_COLOR
 	fill.Size = UDim2.fromScale(math.clamp(shown, 0, 1), 1)

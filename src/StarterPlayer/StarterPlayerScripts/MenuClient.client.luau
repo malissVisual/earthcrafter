@@ -1286,14 +1286,15 @@ local function refresh()
 	local loaded = player:GetAttribute("MenuNacteno") == true
 
 	local away = player:GetAttribute("NaZakladne") == true -- na základně sloupce odsouvá ZakladnaClient
-	sides.right.Visible = not window.Visible
+	local picking = player:GetAttribute("VyberOtevren") == true -- okno s výběrem stavby (VyberClient)
+	sides.right.Visible = not window.Visible and not picking
 	if away or phase ~= lastPhase then
 		cursorFree = false
 	end
 	lastPhase = phase
 	cursorButton.Visible = cursorFree
 	cursorHint.Visible = false -- majitel nápovědu ke kurzoru nechce vidět
-	moneyButton.Visible = not window.Visible
+	moneyButton.Visible = not window.Visible and not picking
 	moneyText.Text = tostring(have)
 	windowMoney.Text = tostring(have)
 	for _, chip in keyChips do
@@ -1314,6 +1315,7 @@ local function refresh()
 	-- XP je nad penězi, na mobilu vedle nich.
 	local zoom = moneyScale.Scale
 	xpButton.Visible = moneyButton.Visible and loaded
+	gui:SetAttribute("PodPenezi", if touch then moneyButton.Position.Y.Offset + 70 * zoom else nil) -- čte KonecClient
 	xpScale.Scale = zoom
 	xpButton.AnchorPoint = moneyButton.AnchorPoint
 	xpButton.Position = moneyButton.Position + (if touch then UDim2.fromOffset(232 * zoom, 10 * zoom) else UDim2.fromOffset(0, -66 * zoom))
