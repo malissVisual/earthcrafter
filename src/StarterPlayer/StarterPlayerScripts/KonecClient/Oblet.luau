@@ -100,7 +100,7 @@ function Oblet.start(site: Instance, lines: { string })
 	local t, titleEnd, back = 0, TITLE_TIME, nil :: number?
 	local last = from
 	local shown: { [BasePart]: number } = {} -- moje postava, v první osobě schovaná
-	local show = if calm then nil else Dron.hideOthers(playerGui, { Oblet = true, KonecHud = true, Prechod = true })
+	local show = if calm then nil else Dron.hideOthers(playerGui, { Oblet = true, KonecHud = true, TutorialHud = true, Prechod = true })
 	local alive = true
 	local link: RBXScriptConnection? = nil
 

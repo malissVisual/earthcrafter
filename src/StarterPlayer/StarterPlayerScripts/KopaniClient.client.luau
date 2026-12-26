@@ -783,7 +783,7 @@ local function markCells(center: Vector3?, isRock: boolean, normal: Vector3?)
 	if not center or not normal then
 		return
 	end
-	local radius = Vylepseni.value(player, if isRock then "skala" else "lopata")
+	local radius = Vylepseni.digRadius(player, isRock)
 	glowRock, markRadius = isRock, radius
 	local up = if math.abs(normal.Y) > 0.9 then Vector3.xAxis else Vector3.yAxis
 	glowGoal = CFrame.lookAlong(center + normal * 4.5, -normal, up)
@@ -948,12 +948,14 @@ local function showLadder(spot: any, fits: boolean)
 		end
 		return
 	end
-	local fresh = Stavby.ladder(spot, site:GetAttribute("Jama"))
-	local goal, height = fresh:GetPivot(), (fresh.PrimaryPart :: BasePart).Size.Y
+	-- Stejný výpočet jako ve Stavby.ladder. Nový žebřík se staví, jen když se změní výška.
+	local height = math.ceil((spot.bottom - spot.top + 1.5) / 2) * 2
+	local goal = site:GetAttribute("Jama") * CFrame.lookAlong(Vector3.new(spot.x, height / 2 - spot.bottom, spot.z), spot.out)
 	if not ladderGhost or ladderHeight ~= height then
 		if ladderGhost then
 			ladderGhost:Destroy()
 		end
+		local fresh = Stavby.ladder(spot, site:GetAttribute("Jama"))
 		ladderGhost, ladderHeight = fresh, height
 		local truss = fresh.PrimaryPart :: BasePart
 		truss.CanCollide, truss.CanQuery, truss.CanTouch = false, false, false
@@ -966,7 +968,6 @@ local function showLadder(spot: any, fits: boolean)
 		fresh.Name = "NahledZebriku"
 		fresh.Parent = workspace
 	else
-		fresh:Destroy()
 		local now = ladderGhost:GetPivot()
 		ladderGhost:PivotTo(if (now.Position - goal.Position).Magnitude > 8 then goal else now:Lerp(goal, 0.3))
 	end
@@ -1231,6 +1232,9 @@ RunService.Heartbeat:Connect(function()
 			swing(shovel)
 			if result and digCenter then
 				digEffect(result.Position + result.Normal * 0.2, isRock, result.Instance.Color)
+				if player:GetAttribute("BuffSilny") then
+					digEffect(result.Position + result.Normal * 0.5, isRock, result.Instance.Color)
+				end
 				-- BatohClient podle toho pozná, že kostky letí do mého batohu.
 				player:SetAttribute("DigAt", digCenter)
 				player:SetAttribute("DigTime", os.clock())
@@ -1340,7 +1344,7 @@ RunService.Heartbeat:Connect(function()
 		if clicked and target and os.clock() >= nextAction then
 			clickedAt = nil
 			local pause = (PLACE_SLOWER[carry] or PLACE_INTERVAL) / Vylepseni.placeSpeed(player)
-			nextAction = os.clock() + (if holding then math.max(pause, HOLD_INTERVAL) else pause)
+			nextAction = os.clock() + (if holding then math.max(pause, HOLD_INTERVAL / (0.65 + 0.35 * Vylepseni.placeSpeed(player))) else pause)
 			workAt, workKind = os.clock(), carry
 			sent[target] = os.clock()
 			holding = true

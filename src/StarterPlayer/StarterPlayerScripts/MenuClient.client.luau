@@ -699,7 +699,7 @@ local levelTrack = box(levelBox, UDim2.fromOffset(80, 10), UDim2.fromOffset(438,
 local levelFill = box(levelTrack, UDim2.new(), UDim2.fromScale(0, 1), BLUE, 0, 14)
 local levelText = label(levelTrack, UDim2.new(), UDim2.fromScale(1, 1), 18, WHITE, "", 2)
 levelText.ZIndex = 2
-label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place a piece +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish} XP`)
+label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place {Vylepseni.PIECE_PARTS} parts +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish} XP`)
 local levelList = Instance.new("ScrollingFrame")
 levelList.Position = UDim2.fromOffset(0, 82)
 levelList.Size = UDim2.fromOffset(536, 278)
@@ -711,7 +711,7 @@ levelList.BorderSizePixel = 0
 levelList.Parent = pages.Urovne
 
 local function rewardText(reward): string
-	return `+{reward.money} coins  ·  +{StromData.POINTS_PER_LEVEL} point` .. (if reward.spins > 0 then `  ·  +{reward.spins} spin` else "")
+	return `+${reward.money}  ·  +{StromData.POINTS_PER_LEVEL} skill point` .. (if reward.spins > 0 then `  ·  +{reward.spins} spin` else "")
 end
 -- Co se na levelu odemkne: lopata a nová řada ve stromu vylepšení.
 local function unlockText(level: number, reward): string?
@@ -774,10 +774,14 @@ local function showBanners()
 	end
 	banner.Visible = true
 	while #bannerQueue > 0 do
+		while playerGui:FindFirstChild("Oblet") do -- při závěrečném letu by ho nikdo neviděl
+			bannerScale.Scale = 0.01
+			task.wait(0.2)
+		end
 		local level = table.remove(bannerQueue, 1) :: number
 		local reward = MenuData.levelReward(level)
 		bannerLevel.Text = tostring(level)
-		bannerUnlock.Text = unlockText(level, reward) or "You got a reward"
+		bannerUnlock.Text = unlockText(level, reward) or "Spend it in the UPGRADE TREE"
 		bannerReward.Text = rewardText(reward)
 		playSound("level")
 		bannerScale.Scale = 0.4
@@ -1381,6 +1385,7 @@ local function refresh()
 		canBuy = canBuy or (node.price <= points and node.level <= (player:GetAttribute("Uroven") or 1) and StromData.isOpen(owned, node))
 	end
 	badges.Obchod.Visible = canBuy
+	gui:SetAttribute("JdeKoupit", canBuy) -- HudClient podle toho v lobby připomene body
 
 	-- nastavení
 	for _, draw in settingRows do

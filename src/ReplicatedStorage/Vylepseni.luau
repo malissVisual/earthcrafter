@@ -13,6 +13,7 @@ Vylepseni.PIECE_PARTS = 5
 Vylepseni.ROCK_VALUE = 4 -- kámen má cenu tolika kostek hlíny
 
 local MAX_WALK = 55 -- rychleji by hráč prolétával zdmi
+local BIG_DIG, MAX_RADIUS = 1.3, 4.6 -- velké kopnutí (uzel Power Dig) má o tolik větší poloměr, objem je dvojnásobný
 
 -- Hlavní vlastnosti pro ikonku obchodu v menu. prices = ceny všech uzlů, které vlastnost zlepšují.
 Vylepseni.ORDER = { "lopata", "ruce", "boty" }
@@ -79,15 +80,26 @@ function Vylepseni.nextPrice(player: Player, id: string): number?
 end
 
 function Vylepseni.workSpeed(player: Player): number
-	return Vylepseni.value(player, "rychlost")
+	return Vylepseni.value(player, "rychlost") * (player:GetAttribute("BuffPrace") or 1) -- série a parta, viz modul Buffy
+end
+
+-- Poloměr a síla příštího kopnutí. Klient podle toho kreslí označení, takže velké kopnutí je vidět dopředu.
+function Vylepseni.digRadius(player: Player, isRock: boolean): number
+	local radius = Vylepseni.value(player, if isRock then "skala" else "lopata")
+	return math.min(if player:GetAttribute("BuffSilny") then radius * BIG_DIG else radius, MAX_RADIUS)
+end
+
+function Vylepseni.digPower(player: Player): number
+	return Vylepseni.value(player, "uder") + (if player:GetAttribute("BuffSilny") then 1 else 0)
 end
 
 function Vylepseni.placeSpeed(player: Player): number
-	return Vylepseni.value(player, "pokladani")
+	return Vylepseni.value(player, "pokladani") * (player:GetAttribute("BuffKlad") or 1)
 end
 
 function Vylepseni.walkSpeed(player: Player): number
-	return math.min(Vylepseni.value(player, "boty"), MAX_WALK)
+	local loaded = if player:GetAttribute("Carry") then 1 + Vylepseni.value(player, "nesu") else 1
+	return math.min(Vylepseni.value(player, "boty") * loaded * (player:GetAttribute("BuffBeh") or 1), MAX_WALK)
 end
 
 return Vylepseni

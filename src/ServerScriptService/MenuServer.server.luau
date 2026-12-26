@@ -234,7 +234,7 @@ function actions.daily(player, session)
 		addMoney(player, reward.money)
 	end
 	data.spins += reward.spins or 0
-	return { ok = true, text = if reward.money then `+{reward.money} coins!` else `+{reward.spins} spin!` }
+	return { ok = true, text = if reward.money then `+${reward.money}!` else `+{reward.spins} spin!` }
 end
 
 function actions.setting(_, session, value)

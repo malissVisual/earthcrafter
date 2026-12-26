@@ -185,8 +185,8 @@ function Vzhled.create(gui: ScreenGui)
 	local titles: { { id: string, text: TextLabel, outline: UIStroke, icon: ImageLabel? } } = {}
 	for _, id in StromData.BRANCH_ORDER do
 		local branch = StromData.BRANCHES[id]
-		local distance = 8.7 * StromData.UNIT
-		local direction = math.rad(branch.angle - 12) -- vedle velkého uzlu na konci větve
+		local distance = 10.8 * StromData.UNIT
+		local direction = math.rad(branch.angle + 12) -- až za velkým uzlem na konci větve
 		local text = new("TextLabel", {
 			Name = "Jmeno_" .. id,
 			AnchorPoint = Vector2.new(0.5, 0.5),

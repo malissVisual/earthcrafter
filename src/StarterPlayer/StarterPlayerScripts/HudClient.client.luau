@@ -312,7 +312,7 @@ local function below(at: Vector3, from: Vector3): { Vector3 }
 	return list
 end
 
-local function buildGoal(from: Vector3, press: string, drop: string): Goal
+local function buildGoal(from: Vector3, press: string, hold: string, drop: string): Goal
 	local carry: string? = player:GetAttribute("Carry")
 	if carry then
 		local list = {}
@@ -324,6 +324,9 @@ local function buildGoal(from: Vector3, press: string, drop: string): Goal
 				end
 			end
 			local item = nearest(from, list)
+			if not item then
+				return { name = "", text = `The workbenches are full. {drop} to put the {materialName(carry)} down` }
+			end
 			return { at = item and item.at, name = "Workbench", text = `Look at the workbench and {press} to put the {materialName(carry)} on it`, cell = item and item.what, walk = item and inFront(item.at) }
 		end
 		for _, ghost in ghosts:GetChildren() do
@@ -372,7 +375,7 @@ local function buildGoal(from: Vector3, press: string, drop: string): Goal
 	end
 	local item = nearest(from, list)
 	if item then
-		local text = if Stavby.MATERIALS[item.id].makes then `Look at the workbench and {press} to work the {materialName(item.id)}` else `Look at the workbench and {press} to take the {materialName(item.id)}`
+		local text = if Stavby.MATERIALS[item.id].makes then `Look at the workbench and {hold} to work the {materialName(item.id)}` else `Look at the workbench and {press} to take the {materialName(item.id)}`
 		return { at = item.at, name = "Workbench", text = text, cell = item.what, walk = inFront(item.at) }
 	end
 	for _, pile in depot:GetChildren() do
@@ -392,7 +395,7 @@ local function buildGoal(from: Vector3, press: string, drop: string): Goal
 		return { at = item.at, name = materialName(item.id), text = `Look at the {materialName(item.id)} on the ground and {press} to pick it up`, cell = item.what, walk = { item.at - Vector3.new(0, 2, 0) } }
 	elseif item then
 		local name = materialName(Stavby.rawOf(item.id))
-		return { at = item.at, name = name, text = `Look at the pile and {press} to take {name}`, cell = item.what, walk = inFront(item.at) }
+		return { at = item.at, name = name, text = if Stavby.rawOf(item.id) ~= item.id then `Take {name} from the pile, a workbench turns them into {materialName(item.id)}` else `Look at the pile and {press} to take {name}`, cell = item.what, walk = inFront(item.at) }
 	end
 	return { name = "", text = if #ghosts:GetChildren() > 0 then "Your friends carry the rest, give them a hand" else "" }
 end
@@ -443,27 +446,39 @@ end
 
 local function findGoal(phase: string?, from: Vector3): Goal
 	local input = UserInputService.PreferredInput
-	local press = if input == Enum.PreferredInput.Touch then "tap the button" elseif input == Enum.PreferredInput.Gamepad then "R2" else "click"
+	local press = if input == Enum.PreferredInput.Touch then "tap the button" elseif input == Enum.PreferredInput.Gamepad then "press R2" else "click"
+	local hold = if input == Enum.PreferredInput.Touch then "hold the button" elseif input == Enum.PreferredInput.Gamepad then "hold R2" else "hold the left mouse button"
 	if player:GetAttribute("VLobby") or phase == "Choose" then
+		local tutorial = playerGui:FindFirstChild("TutorialHud")
+		local welcome = tutorial and tutorial:FindFirstChild("Okno")
+		if welcome and (welcome :: GuiObject).Visible then
+			return { name = "", text = "" } -- napřed ať si hráč vybere v uvítacím okně
+		end
 		local spot = nearestRoom(from)
 		if not spot or player:GetAttribute("InRoom") or player:GetAttribute("StartAt") or player:GetAttribute("NaZakladne") then
 			return { name = "", text = "" } -- na políčku všechno ukazuje VyberClient
 		end
-		return { at = spot + Vector3.new(0, 1, 0), name = "Start here", text = "Step into a circle to start a build" }
+		local menu, points = playerGui:FindFirstChild("MenuHud"), player:GetAttribute("Pointy") or 0
+		local text = "Step into a circle to start a build"
+		if menu and menu:GetAttribute("JdeKoupit") then
+			local open = if press == "click" then "Press B" else "Open the UPGRADE TREE"
+			text = `You have {points} skill {if points == 1 then "point" else "points"}. {open} to upgrade, then step into a circle`
+		end
+		return { at = spot + Vector3.new(0, 1, 0), name = "Start here", text = text }
 	end
 	local ladder = ladderGoal(phase, from, press)
 	if ladder then
 		return ladder
 	end
 	if phase == "Dig" then
-		return digGoal(from, if press == "tap the button" then "Hold the button" else `Hold {press}`)
+		return digGoal(from, "H" .. hold:sub(2))
 	elseif phase == "Build" then
 		-- V tutoriálu se hráč po kopání naučí prodat hlínu, i když batoh ještě není plný.
 		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
 		if def and def.tutorial and (site:GetAttribute("Step") or 1) > 1 and (player:GetAttribute("Dirt") or 0) > 0 and not player:GetAttribute("Carry") then
 			return { at = machinePad.Position + Vector3.new(0, 5, 0), name = "Dirt Machine", text = "Stand by the Dirt Machine to sell your dirt", walk = { machinePad.Position + Vector3.new(0, 1, 0) } }
 		end
-		return buildGoal(from, press, if input == Enum.PreferredInput.Touch then "Tap the item" elseif input == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Right-click")
+		return buildGoal(from, press, hold, if input == Enum.PreferredInput.Touch then "Tap the item" elseif input == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Right-click")
 	elseif phase == "Water" then
 		if player:GetAttribute("Voda") then
 			return { at = (site:GetAttribute("Jama") :: CFrame):PointToWorldSpace(Stavby.poolSpot(site:GetAttribute("Building"))), name = "Pool", text = `Look at the pool and {press} to pour` }

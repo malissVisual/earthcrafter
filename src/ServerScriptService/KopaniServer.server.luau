@@ -11,6 +11,7 @@ local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local KopaniApi = require(game:GetService("ServerScriptService"):WaitForChild("KopaniApi"))
 local Klikani = require(game:GetService("ServerScriptService"):WaitForChild("Klikani"))
+KopaniApi.Buffy = require(game:GetService("ServerScriptService"):WaitForChild("Buffy")) -- posily ze stromu, bez vlastního local
 
 local WIDTH, LENGTH, DEPTH = Stavby.WIDTH, Stavby.LENGTH, Stavby.DEPTH
 
@@ -934,9 +935,13 @@ function Zem.put(player: Player)
 	local way = root.CFrame.LookVector * Vector3.new(1, 0, 1)
 	way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis
 	local ground = nil
-	for _, far in { 3.2, 0 } do -- před sebe, a když je tam zeď, pod sebe
-		if not ground and (far == 0 or not Zem.ray(root.Position, way * (far + 1))) then
-			ground = Zem.ray(root.Position + way * far, Vector3.new(0, -60, 0))
+	for _, far in { 3.2, 0, -3.2, -6 } do -- před sebe, a když je tam zeď, pod sebe nebo za sebe
+		if not ground and (far == 0 or not Zem.ray(root.Position, way * (far + math.sign(far)))) then
+			local hit = Zem.ray(root.Position + way * far, Vector3.new(0, -60, 0))
+			-- Na cizí hromadě nebo na stole by věc nešla sebrat, klik by vzal hromadu.
+			if hit and not hit.Instance:IsDescendantOf(depotFolder) and not hit.Instance:IsDescendantOf(workspace.PracovniStoly) then
+				ground = hit
+			end
 		end
 	end
 	if not ground then
@@ -987,6 +992,8 @@ function Zem.tend()
 		local ground = Zem.ray(root.Position + Vector3.new(0, if buried then 4 else 0, 0), Vector3.new(0, -60, 0))
 		if not ground or (drop.material ~= "zebrik" and (leftOf[Stavby.madeOf(drop.material)] or 0) <= 0) then
 			Zem.remove(root)
+		elseif buried and ground.Position.Y > pitFrame.Y + 5 then
+			Zem.remove(root) -- vylezlo by to na střechu, kam nikdo nedosáhne, radši zpátky na hromadu
 		elseif math.abs(ground.Position.Y - drop.at.Position.Y) > 0.3 then
 			drop.at += Vector3.new(0, ground.Position.Y - drop.at.Position.Y, 0)
 			drop.model:PivotTo(drop.at * CFrame.new(0, root.Size.Y / 2, 0))
@@ -1562,7 +1569,7 @@ task.spawn(function()
 				local at = root and pitFrame:PointToObjectSpace(root.Position)
 				-- při kopání si hráč vykope cestu sám, jen s plným batohem ne
 				local helpless = phase == "Build" or (player:GetAttribute("Dirt") or 0) >= Vylepseni.value(player, "batoh")
-				if at and helpless and at.Y < -1.5 and not player:GetAttribute("Carry") then
+				if at and helpless and at.Y < -1.5 and player:GetAttribute("Carry") ~= "zebrik" then
 					local x, z = math.floor(at.X + WIDTH / 2), math.floor(at.Z + LENGTH / 2)
 					if x >= 0 and z >= 0 and x < WIDTH and z < LENGTH and not canGetOut(x, z) then
 						isStuck[player] = true
@@ -1644,10 +1651,12 @@ waterEvent.OnServerEvent:Connect(function(player: Player, point: any)
 		return
 	elseif not overPool(site:GetAttribute("Building"), point) then
 		return
+	elseif (site:GetAttribute("BucketsLeft") or 1) <= 0 then
+		return -- bazén je plný, hladina už jen dotéká
 	end
 	player:SetAttribute("Voda", nil)
 	poured += Vylepseni.value(player, "kbelik") -- větší kbelík platí za víc
-	addStat(player, "Money", Vylepseni.PIECE_MONEY)
+	addStat(player, "Money", Vylepseni.PIECE_MONEY * Vylepseni.value(player, "kbelik")) -- větší kbelík nesmí vydělat míň
 	waterEvent:FireAllClients(player, "pour", point)
 end)
 
@@ -1974,7 +1983,7 @@ local function waitForCrew(): string
 		local giveUp = os.clock() + 15
 		repeat
 			task.wait(0.1)
-		until arrival or os.clock() > giveUp
+		until arrival or (os.clock() > giveUp and #Players:GetPlayers() > 0) -- s pomalým mobilem se dá dorazit i později
 		local group = arrival
 		if group and group.untilTime ~= 0 then
 			repeat
@@ -2088,7 +2097,7 @@ local bagValue: { [Player]: number } = {} -- cena toho, co hráč nese (kámen j
 -- Peníze chodí po troškách za každou práci (kopnutí, dílek, úder na stole). Ukazuje je MinceClient.
 -- Zlomky mincí se neztratí, přičtou se k další výplatě.
 local function pay(player: Player, exact: number)
-	local money = exact + (moneyRest[player] or 0)
+	local money = exact * KopaniApi.Buffy.coins(player) + (moneyRest[player] or 0)
 	moneyRest[player] = money % 1
 	if money >= 1 then
 		addStat(player, "Money", math.floor(money))
@@ -2113,7 +2122,7 @@ local function sellDirt(player: Player, amount: number)
 	local paid = if amount == dirt then value else value * amount / dirt
 	bagValue[player] = value - paid
 	setDirt(player, dirt - amount)
-	pay(player, paid * Vylepseni.CELL_MONEY * (1 - Vylepseni.DIG_SHARE) * Vylepseni.value(player, "cena"))
+	pay(player, paid * Vylepseni.CELL_MONEY * (1 - Vylepseni.DIG_SHARE + KopaniApi.Buffy.fullLoad(player, dirt)) * Vylepseni.value(player, "cena"))
 end
 
 local digRest: { [Player]: number } = {}
@@ -2136,7 +2145,7 @@ local function creditDig(player: Player, count: number, value: number, found: { 
 	end
 	bagValue[player] = (bagValue[player] or 0) + value
 	pay(player, value * Vylepseni.CELL_MONEY * Vylepseni.DIG_SHARE * Vylepseni.value(player, "cena"))
-	setDirt(player, math.min((player:GetAttribute("Dirt") or 0) + count, Vylepseni.value(player, "batoh")))
+	setDirt(player, math.min((player:GetAttribute("Dirt") or 0) + KopaniApi.Buffy.pack(player, count), Vylepseni.value(player, "batoh")))
 	site:SetAttribute("Progress", math.clamp(1 - remaining / math.max(total, 1), 0, 1))
 end
 
@@ -2150,8 +2159,8 @@ task.spawn(function()
 			if
 				position
 				and (player:GetAttribute("Dirt") or 0) > 0
-				and math.abs(position.X) <= machinePad.Size.X / 2 + 1
-				and math.abs(position.Z) <= machinePad.Size.Z / 2 + 1
+				and math.abs(position.X) <= machinePad.Size.X / 2 + 1 + Vylepseni.value(player, "hadice")
+				and math.abs(position.Z) <= machinePad.Size.Z / 2 + 1 + Vylepseni.value(player, "hadice")
 				and math.abs(position.Y) < 8
 			then
 				selling = true
@@ -2192,8 +2201,9 @@ end
 
 -- Vrátí postavu, když je hráč naživu a neklikne moc rychle.
 local function readyRoot(player: Player): BasePart?
-	local now = os.clock()
-	if now - (lastAction[player] or 0) < ACTION_COOLDOWN / Vylepseni.workSpeed(player) then
+	-- lastAction = kdy je hráč zase na řadě. Jeden úder smí přijít dřív (kolísání sítě), v průměru se tempo překročit nedá.
+	local now, pause = os.clock(), ACTION_COOLDOWN * 1.2 / Vylepseni.workSpeed(player)
+	if (lastAction[player] or 0) - now > pause then
 		return nil
 	end
 	local character = player.Character
@@ -2202,7 +2212,7 @@ local function readyRoot(player: Player): BasePart?
 	if not root or not humanoid or humanoid.Health <= 0 then
 		return nil
 	end
-	lastAction[player] = now
+	lastAction[player] = math.max(lastAction[player] or 0, now) + pause
 	return root :: BasePart
 end
 
@@ -2222,9 +2232,9 @@ digEvent.OnServerEvent:Connect(function(player: Player, position: any)
 	if not root or not tool or (root.Position - position).Magnitude > MAX_REACH then
 		return
 	end
-	local radius = Vylepseni.value(player, if held == "krumpac" then "skala" else "lopata")
-	local count, value, _, found = carve(position, radius, held == "krumpac", Vylepseni.value(player, "uder"))
+	local count, value, _, found = carve(position, Vylepseni.digRadius(player, held == "krumpac"), held == "krumpac", Vylepseni.digPower(player))
 	creditDig(player, count, value, found)
+	KopaniApi.Buffy.dug(player, count)
 end)
 
 workEvent.OnServerEvent:Connect(function(player: Player, index: any)
@@ -2239,8 +2249,8 @@ workEvent.OnServerEvent:Connect(function(player: Player, index: any)
 	if not root or (root.Position - bench.top.Position).Magnitude > WORK_REACH then
 		return
 	end
-	local power = Vylepseni.value(player, "stul")
-	pay(player, Vylepseni.WORK_MONEY * math.clamp(hitsNeeded(bench) - bench.hits, 0, power)) -- silnější úder zaplatí za víc
+	local power = Vylepseni.value(player, "stul") * KopaniApi.Buffy.bench(player, index)
+	pay(player, Vylepseni.WORK_MONEY * Vylepseni.value(player, "remeslo") * math.clamp(hitsNeeded(bench) - bench.hits, 0, power)) -- silnější úder zaplatí za víc
 	bench.hits += power
 	if bench.hits >= hitsNeeded(bench) then
 		bench.material, bench.hits = def.makes, 0
@@ -2301,6 +2311,7 @@ local function putPiece(player: Player, id: number, piece: ActivePiece)
 	pay(player, Vylepseni.PIECE_MONEY / Vylepseni.PIECE_PARTS * Vylepseni.value(player, "dilek"))
 	local count = player:GetAttribute("CarryCount") - 1
 	setCarry(player, piece.material, if countActive(piece.material) > 0 then count else 0)
+	KopaniApi.Buffy.placed(player)
 end
 
 placeEvent.OnServerEvent:Connect(function(player: Player, id: any)

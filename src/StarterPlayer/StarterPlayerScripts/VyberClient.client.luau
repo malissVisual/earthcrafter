@@ -642,7 +642,11 @@ while true do
 	local now = read()
 	if now.room ~= lastRoom or now.state ~= lastState then
 		if now.room ~= lastRoom then
-			picked = nil
+			-- Rovnou je vybraná poslední koupená stavba a sólo hra, když tu nikdo jiný není. Pak stačí jeden klik.
+			local bought = string.split(player:GetAttribute("Stavby") or "", ",")
+			local last = bought[#bought]
+			picked = if Stavby.LIST[last] and not Stavby.LIST[last].tutorial then last else Stavby.ORDER[1]
+			amount = if #Players:GetPlayers() == 1 then 1 else 4
 		end
 		lastRoom, lastState, dismissed = now.room, now.state, false
 	end
