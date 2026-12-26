@@ -161,6 +161,8 @@ local function refresh()
 	local phase = site:GetAttribute("Phase")
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 	touchButton.Visible = touch and not player:GetAttribute("VLobby") and (phase == "Dig" or phase == "Build" or phase == "Water")
+	-- Na tabletu je skok od Robloxu větší, tlačítko je vedle něj.
+	touchButton.Position = if math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) > 500 then UDim2.new(1, -190, 1, -90) else UDim2.new(1, -130, 1, -40)
 	touchButton.Text = if phase == "Dig" then "DIG" elseif phase == "Water" then "POUR" elseif atBench then "WORK" else "PLACE"
 
 	local pushing = player:GetAttribute("Pushing")
