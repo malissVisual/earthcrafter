@@ -1,6 +1,15 @@
 # malis
 Doing now: nothing
 
+## 2026-12-26 Big upgrade tree with buffs you can feel, clearer start and end of a round
+- Done: the tree has 62 upgrades in 5 branches with side paths. New invisible buffs: digging or placing without a break gets faster, every 8th dig is a double bite, a short run after emptying the bag or finishing a step, a bonus for working next to a friend, a coin streak and more. The new module Buffy decides on the server, BuffyClient shows a tiny white text. All old node ids are kept. The full tree costs 75 points, a level 50 player has 50.
+- Done: placing upgrades now also work while holding the button. The bigger bucket no longer halves the pay for water.
+- Done: the end of a round shows earned money, XP and level and the next build to save for. The lobby hint mentions unspent skill points. The picker has a build selected already. Hints say "hold" where holding works.
+- Fixed: material put down on another pile could never be picked up again and the build could not be finished. Also: a late crew stuck on its private server, a player with material stuck in a deep pit, drops climbing onto roofs, endless pay for buckets in a full pool, loaded savings shown as "+$", a ladder preview rebuilt every frame.
+- Changed: StromData, StromVzhled, Vylepseni, Buffy (new), BuffyClient (new), KopaniServer, KopaniClient, BehClient, BatohClient, MinceClient, HudClient, KonecClient + Oblet, MenuClient, MenuServer, VyberClient, StavbyPlany, README_FOR_CLAUDE. After a change of the tree run `node docs/tree-check/overlap_check.js`.
+- Studio: yes. In Studio TutorialClient (not in this repo) got new texts too, and MenuClient shows finish XP by stars there.
+- Checked in Edit only: every script compiles, the buff counting was run with a test player. Not played yet: feel, phone and tablet, two or more players. Coin buffs raise the pay a little, the prices were not recounted.
+
 ## 2026-12-26 Quicker start of the upgrade tree
 - Done: a new player has one point at once, the first six levels need much less XP (level 2 after 60 XP instead of 300), the next nodes open at level 3, 5, 8 and 12 (was 5, 10, 15, 20). The first nodes are stronger, the last ones weaker, a full tree gives the same totals as before. Locked nodes are hidden, the tree grows as the player buys.
 - Done: test as a new player in Studio, ServerStorage attribute NovyHrac = your UserId. Nothing is loaded or saved then.

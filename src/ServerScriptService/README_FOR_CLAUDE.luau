@@ -66,7 +66,7 @@
 	15. The jungle base (MY BASE), ask the owner before editing. ReplicatedStorage.Zakladna (kit Dily, plans in Plany), Workspace.Ostrov,
 	   scripts Zakladna* on server and client. Players there have the attribute NaZakladne = true, and the round game must
 	   leave them alone (use inRound() in KopaniServer instead of Players:GetPlayers()).
-	16. Upgrade tree (key B) is SMALL on purpose: only useful upgrades, no special powers (dynamite, drones, magnets... were
+	16. Upgrade tree (key B): 62 upgrades. Only useful things a player feels while working, no special powers (dynamite, drones, magnets... were
 	   removed, the owner does not want them). StromData (nodes, prices), StromServer (buying; saves money, nodes and hints
 	   in "Strom_v1"), StromClient, SilyServer / SilyClient (only the FINISH BONUS). Node ids are saved, do not rename them.
 	   Icons come from ReplicatedStorage.Ikony (our own Blender icons), no emoji or store images.
@@ -74,7 +74,9 @@
 	   space free. The money display uses the same wood tones as the task. XP gains appear below XP on touch and above XP on desktop. Holding Left Ctrl frees the mouse during the round (no hint on screen, owner's wish). XP and levels: MenuData + MenuServer (attributes Uroven, XP).
 	18. Owner's wish: EVERYTHING in the tree is paid with level points (1 per level, node.price), not coins. StromServer publishes them as
 	   the attribute Pointy; they are not saved, they are counted from the level + points won in the spin (attribute BodyNavic, saved by MenuServer). Nodes bought earlier for coins are in data.free and cost
-	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (LEVELS in StromData).
+	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (level of each node in StromData). All of them cost 75 points, a level 50 player has 50, so everybody has to choose.
+	   INVISIBLE BUFFS (owner's wish: no object, no button, you just feel it): module ServerScriptService.Buffy decides, writes the player attributes Buff*,
+	   Vylepseni turns them into speeds for server and client, BuffyClient shows the tiny white text. Positions in the tree: run overlap_check.js after a change.
 	   The start is quick on purpose (owner was bored): one free point (START_POINTS), fast first levels (FIRST_LEVELS in MenuData), strong first nodes. Locked nodes are hidden, the tree grows as the player buys.
 	   To test as a new player in Studio: ServerStorage attribute NovyHrac = your UserId. Nothing is loaded or saved then, delete the attribute to get your progress back. The SHOP icon is now UPGRADE TREE.
 	   GEAR page is gone (owner's wish), shovels come only from levels (not from the spin) and equip themselves. The XP bar and the bag bar are THICK on purpose,

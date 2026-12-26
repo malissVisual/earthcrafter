@@ -55,7 +55,7 @@ local function pop(gain: number)
 	text.Position = UDim2.new(0.5, 34 + math.random(-6, 14), 0.5, -14)
 	text.Size = UDim2.fromOffset(160, 36)
 	text.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
-	text.TextSize = 26 + math.min(gain, 60) / 6
+	text.TextSize = 26 + math.min(gain, 60) / 6 + 40 * ((player:GetAttribute("BuffMince") or 1) - 1)
 	text.TextColor3, text.TextXAlignment = GOLD, Enum.TextXAlignment.Left
 	text.Text = `+${gain}`
 	local stroke = Instance.new("UIStroke")
@@ -88,12 +88,20 @@ end
 
 local money = player:WaitForChild("leaderstats"):WaitForChild("Money") :: IntValue
 local last = money.Value
+local ready = false -- načtené úspory se jako výdělek neukazují
+task.spawn(function()
+	repeat
+		task.wait(0.2)
+	until player:GetAttribute("StromStav") == "ok" or player:GetAttribute("StromStav") == "offline"
+	task.wait(0.5)
+	ready = true
+end)
 money.Changed:Connect(function(value)
 	local gain = value - last
 	last = value
 	local phase = site:GetAttribute("Phase")
 	local working = phase == "Dig" or phase == "Build" or phase == "Water"
-	if gain > 0 and working and not player:GetAttribute("VLobby") and not player:GetAttribute("NaZakladne") then
+	if ready and gain > 0 and working and not player:GetAttribute("VLobby") and not player:GetAttribute("NaZakladne") then
 		pop(gain)
 	end
 end)

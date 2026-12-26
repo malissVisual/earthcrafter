@@ -348,7 +348,7 @@ function Plany.build(id: string)
 				part.CFrame = CFrame.new(dig[1] + (i + 0.5) * size.X, 0.04 - size.Y / 2, dig[2] + (k + 0.5) * size.Z)
 				part.Color = (if turf then Color3.fromRGB(98, 150, 66) else Color3.fromRGB(150, 146, 140)):Lerp(Color3.new(1, 1, 1), ((i + k) % 2) * 0.05)
 				part.Material = if turf then Enum.Material.Grass else Enum.Material.Slate
-				put("Foundation", data.slab, part)
+				put(if turf then "Fill the Pit with Firm Turf" else "Stone Foundation", data.slab, part)
 			end
 		end
 	end

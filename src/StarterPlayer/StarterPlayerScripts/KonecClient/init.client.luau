@@ -12,6 +12,7 @@ local site = workspace:WaitForChild("Site")
 local endVoteEvent = ReplicatedStorage:WaitForChild("EndVoteEvent")
 local Oblet = require(script:WaitForChild("Oblet")) :: any
 local Stavby = require(ReplicatedStorage:WaitForChild("Stavby")) :: any
+local MenuData = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("MenuData")) :: any
 local toggleAction = ReplicatedStorage:WaitForChild("Inputs"):WaitForChild("PlayContext"):WaitForChild("Hlasovat")
 
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold)
@@ -119,7 +120,7 @@ window.Visible = false
 shade(window, 0.78)
 local scale = Instance.new("UIScale")
 scale.Parent = window
-words(window, UDim2.fromOffset(24, 10), UDim2.new(1, -110, 0, 36), WHITE, "WHAT'S NEXT?", 3, true)
+local heading = words(window, UDim2.fromOffset(24, 10), UDim2.new(1, -110, 0, 36), WHITE, "WHAT'S NEXT?", 3, true)
 local closeButton = plate(window, "TextButton", UDim2.new(1, -54, 0, 9), UDim2.fromOffset(42, 38), Color3.fromRGB(214, 66, 58), 10, 3)
 closeButton.FontFace, closeButton.TextSize, closeButton.TextColor3, closeButton.Text = HEAVY, 22, WHITE, "X"
 closeButton.Modal = true -- uvolní myš zamčenou pohledem z první osoby
@@ -150,9 +151,9 @@ for index, id in { "again", "lobby" } do
 	picture.ScaleType = Enum.ScaleType.Fit
 	picture.Image = (if id == "again" then Obrazky.stavet else Obrazky.hotovo) or ""
 	picture.Parent = new
-	words(new, UDim2.fromOffset(84, 14), UDim2.new(1, -96, 0, 32), WHITE, if id == "again" then "PLAY AGAIN" else "BACK TO LOBBY", 1, true)
+	local title = words(new, UDim2.fromOffset(84, 14), UDim2.new(1, -96, 0, 32), WHITE, if id == "again" then "PLAY AGAIN" else "BACK TO LOBBY", 1, true)
 	local info = words(new, UDim2.fromOffset(84, 52), UDim2.new(1, -96, 0, 21), WHITE, "", 0, true)
-	choices[id] = { button = new, info = info, stroke = new:FindFirstChildOfClass("UIStroke") }
+	choices[id] = { button = new, title = title, info = info, stroke = new:FindFirstChildOfClass("UIStroke") }
 end
 -- ubývající čas hlasování
 local timeBar = plate(board, "Frame", UDim2.new(0, 18, 1, -32), UDim2.new(1, -36, 0, 20), INK, 10, 0)
@@ -324,8 +325,45 @@ local function stat(who: Player, name: string): number
 	local value = stats and stats:FindFirstChild(name)
 	return if value and value:IsA("ValueBase") then (value :: any).Value else 0
 end
+-- Moje peníze a XP na začátku kola, ať je na konci vidět, co hráč vydělal.
+local startMoney, startXp = 0, 0
+local function xpNow(): number
+	return MenuData.xpTotal(player:GetAttribute("Uroven") or 1, player:GetAttribute("XP") or 0)
+end
+local function markMoney()
+	if site:GetAttribute("Phase") ~= "Show" then
+		startMoney, startXp = stat(player, "Money"), xpNow()
+	end
+end
+for _, name in { "StromStav", "MenuNacteno" } do -- uložené peníze a XP se můžou načíst až po začátku kola
+	player:GetAttributeChangedSignal(name):Connect(markMoney)
+end
+
+local function dollars(value: number): string
+	local digits = tostring(math.floor(value)):reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	return "$" .. (digits:gsub("^,", ""))
+end
+-- Na co hráč teď šetří: nejlevnější stavba, kterou ještě nemá.
+local function nextBuild(): string
+	local best: any = nil
+	for _, id in Stavby.ORDER do
+		if not Stavby.isUnlocked(player, id) and (not best or Stavby.LIST[id].price < best.price) then
+			best = Stavby.LIST[id]
+		end
+	end
+	if not best then
+		return "WHAT'S NEXT?"
+	end
+	local money, name = stat(player, "Money"), string.upper(best.name)
+	if (player:GetAttribute("Uroven") or 1) < (best.level or 1) then
+		return `NEXT: {name}  AT LEVEL {best.level}`
+	end
+	return if money >= best.price then `YOU CAN BUY: {name}` else `NEXT: {name}  {dollars(money)} / {dollars(best.price)}`
+end
+
 local function startRound()
 	table.clear(startStats)
+	markMoney()
 	for _, who in Players:GetPlayers() do
 		startStats[who] = { Dug = stat(who, "Dug"), Built = stat(who, "Built") }
 	end
@@ -366,10 +404,17 @@ local function onPhase()
 		end
 		local building = Stavby.LIST[site:GetAttribute("Building") or ""]
 		local lines = { if building then string.upper(building.name) else "" }
-		for _, value in { best("BEST DIGGER", "Dug") or "", best("BEST BUILDER", "Built") or "" } do
-			if value ~= "" then
-				table.insert(lines, value)
+		table.insert(lines, `+{dollars(math.max(0, stat(player, "Money") - startMoney))}   •   +{math.max(0, xpNow() - startXp)} XP   •   LEVEL {player:GetAttribute("Uroven") or 1}`)
+		-- Nejlepší kopáč a stavitel dává smysl, jen když nás bylo víc.
+		local crew = 0
+		for who, from in startStats do
+			if stat(who, "Dug") > from.Dug or stat(who, "Built") > from.Built then
+				crew += 1
 			end
+		end
+		local digger, builder = best("BEST DIGGER", "Dug"), best("BEST BUILDER", "Built")
+		if crew > 1 and digger and builder then
+			table.insert(lines, digger .. "   •   " .. builder)
 		end
 		local ok, made = pcall(Oblet.start, site, lines)
 		if ok then
@@ -396,16 +441,24 @@ while true do
 			local endsAt = site:GetAttribute("EndsAt")
 		local left = if endsAt then math.max(0, math.ceil(endsAt - workspace:GetServerTimeNow())) else 0
 		longest = math.max(longest, left)
-		timeText.Text = `Vote ends in {left}s`
+		local needed = site:GetAttribute("EndVotes_needed") or 1
+		local waiting = if needed > 1 then `Vote ends in {left}s` else `Back to the lobby in {left}s`
+		timeText.Text = waiting
+		heading.Text = nextBuild()
 		timeFill.Size = UDim2.fromScale(math.clamp(left / longest, 0.03, 1), 1)
-		local votes = `{site:GetAttribute("EndVotes_again") or 0}/{site:GetAttribute("EndVotes_needed") or 1} votes`
-		choices.again.info.Text = if myChoice == "again" then `Voted!  {votes}` else `New build  {votes}`
+		local votes = `{site:GetAttribute("EndVotes_again") or 0}/{needed} votes`
+		-- Po tutoriálu se jde rovnou vybírat do lobby, tam stačí jedno tlačítko.
+		local built = Stavby.LIST[site:GetAttribute("Building") or ""]
+		local lesson = built ~= nil and built.tutorial == true
+		choices.lobby.button.Visible = not lesson
+		choices.again.title.Text = if lesson then "PICK A BUILD" else "PLAY AGAIN"
+		choices.again.info.Text = if lesson then "In the lobby" elseif needed == 1 then "Pick your next build" elseif myChoice == "again" then `Voted!  {votes}` else `New build  {votes}`
 		choices.lobby.info.Text = "Leave right now"
 		choices.again.stroke.Thickness = if myChoice == "again" then 3 else 1
 		choices.again.stroke.Color = if myChoice == "again" then Color3.fromRGB(255, 206, 84) else INK
 		local input = UserInputService.PreferredInput
 		openKeyText.Text = if input == Enum.PreferredInput.Touch then "!" elseif input == Enum.PreferredInput.Gamepad then "UP" else "V"
-		openTime.Text = `Vote ends in {left}s`
+		openTime.Text = waiting
 		scale.Scale = math.min(1, gui.AbsoluteSize.X / 700, gui.AbsoluteSize.Y / 420)
 	end
 	openButton.Visible = canOpen and not isOpen

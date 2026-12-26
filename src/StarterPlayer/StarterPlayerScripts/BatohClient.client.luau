@@ -145,7 +145,7 @@ cells.ChildRemoved:Connect(function(cell)
 		end
 		if mine then
 			soundIndex = soundIndex % #digSounds + 1
-			play(digSounds[soundIndex], if hasRock then 0.4 else 0.55, if hasRock then 1.35 else 0.92 + math.random() * 0.2)
+			play(digSounds[soundIndex], if hasRock then 0.4 else 0.55, (if hasRock then 1.35 else 0.92 + math.random() * 0.2) * (0.4 + 0.6 * (player:GetAttribute("BuffPrace") or 1)))
 			if hasRock then
 				play(stoneSound, 0.5, 1.7 + math.random() * 0.25)
 			end
@@ -287,7 +287,7 @@ for _, name in { "Building", "Marks" } do
 			if os.clock() - lastClick > 0.05 then
 				lastClick = os.clock()
 				placeIndex = placeIndex % #placeSounds + 1
-				play(placeSounds[placeIndex], 0.45, 0.85 + math.random() * 0.3)
+				play(placeSounds[placeIndex], 0.45, (0.85 + math.random() * 0.3) * (0.4 + 0.6 * (player:GetAttribute("BuffKlad") or 1)))
 			end
 			return
 		end
@@ -302,7 +302,7 @@ for _, name in { "Building", "Marks" } do
 		if os.clock() - lastClick > 0.05 then
 			lastClick = os.clock()
 			placeIndex = placeIndex % #placeSounds + 1
-			play(placeSounds[placeIndex], 0.45, 0.85 + math.random() * 0.3)
+			play(placeSounds[placeIndex], 0.45, (0.85 + math.random() * 0.3) * (0.4 + 0.6 * (player:GetAttribute("BuffKlad") or 1)))
 		end
 	end)
 end
@@ -433,7 +433,7 @@ RunService.PreRender:Connect(function(delta)
 	local full = dirt >= size
 	shown += (dirt / size - shown) * math.min(1, delta * 12)
 	showEdges(full and site:GetAttribute("Phase") == "Dig", delta)
-	card.Visible = (site:GetAttribute("Phase") == "Dig" and not player:GetAttribute("VLobby")) or dirt > 0
+	card.Visible = (site:GetAttribute("Phase") == "Dig" and not player:GetAttribute("VLobby")) or (dirt > 0 and site:GetAttribute("Building") == "campfire") -- v tutoriálu se učí batoh vyprázdnit, jinde se zbytek prodá sám
 	local hud = player.PlayerGui:FindFirstChild("CistyHud")
 	local zoom = hud and hud:GetAttribute("Meritko") or 1
 	cardScale.Scale = zoom
