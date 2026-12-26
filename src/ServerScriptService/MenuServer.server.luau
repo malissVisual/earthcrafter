@@ -182,6 +182,9 @@ end
 local actions: { [string]: (Player, Session, any) -> { [string]: any } } = {}
 
 function actions.spin(player, session)
+	if not MenuData.SPIN_ON then
+		return { ok = false, text = "Lucky Spin is closed right now" }
+	end
 	local data = session.data
 	if os.clock() < session.busyUntil then
 		return { ok = false, text = "Still spinning" }
