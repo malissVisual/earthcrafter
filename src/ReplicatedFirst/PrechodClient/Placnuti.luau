@@ -13,7 +13,7 @@ local LOBBY_X = 290 -- stejná hranice jako v KopaniClient
 local rgb = Color3.fromRGB
 
 local Placnuti = {}
-Placnuti.HIT, Placnuti.MIN, Placnuti.OUT = HIT, 1.95, OUT
+Placnuti.HIT, Placnuti.MIN, Placnuti.OUT = HIT, 2.2, OUT
 
 -- { část, rodič, kloub }
 local CHAIN = { { "UpperTorso", "LowerTorso", "Waist" }, { "Head", "UpperTorso", "Neck" } }
