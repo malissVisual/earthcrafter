@@ -789,12 +789,18 @@ local function pileStock(material: string): number
 	return math.max(0, (leftOf[material] or 0) - inUse(material))
 end
 
+-- Kolik si toho ještě někdo může vzít: jen co jde hned položit a co na to samé už nenese nebo neopracovává někdo jiný.
+-- Dva hráči tak nikdy nepřipraví stejný dílek dvakrát.
+local function pileFree(material: string): number
+	return math.clamp(countActive(material) - inUse(material), 0, leftOf[material] or 0)
+end
+
 local function showStock(material: string)
 	local pile = pileOf[material]
 	if not pile then
 		return
 	end
-	local needed = if pileStock(material) > 0 then countActive(material) else 0
+	local needed = pileFree(material)
 	local items = pile.Items:GetChildren()
 	local shown = math.ceil(#items * pileStock(material) / startOf[material])
 	for _, item in items do
@@ -1095,8 +1101,7 @@ local function useBench(player: Player, bench: Bench)
 		setCarry(player, carry, has - amount)
 	elseif onBench and not Stavby.MATERIALS[onBench].makes and (not carry or carry == onBench) then
 		-- vzít hotový materiál
-		local room = math.min(capacity(player, "ruce", onBench), countActive(onBench))
-		local amount = math.min(room - has, bench.count)
+		local amount = math.min(capacity(player, "ruce", onBench) - has, bench.count)
 		if amount <= 0 then
 			return
 		end
@@ -1286,7 +1291,7 @@ local function makePile(material: string, offset: number, side: number)
 			return
 		end
 		local has = if player:GetAttribute("Carry") == raw then player:GetAttribute("CarryCount") or 0 else 0
-		local amount = math.min(math.min(capacity(player, "ruce", material), countActive(material)) - has, pileStock(material))
+		local amount = math.min(capacity(player, "ruce", material) - has, pileFree(material))
 		if amount > 0 then
 			if has == 0 then
 				Zem.put(player) -- jiný materiál, který nesl, položí na zem
@@ -1336,7 +1341,7 @@ local function releaseIdle()
 	for _, player in Players:GetPlayers() do
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		local carry = player:GetAttribute("Carry")
-		local blocks = carry ~= nil and carry ~= "zebrik" and pileStock(Stavby.madeOf(carry)) == 0
+		local blocks = carry ~= nil and carry ~= "zebrik" and pileFree(Stavby.madeOf(carry)) == 0
 		local state = idleSince[player]
 		if not root or not blocks then
 			idleSince[player] = nil

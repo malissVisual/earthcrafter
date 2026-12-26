@@ -356,10 +356,17 @@ local function buildGoal(from: Vector3, press: string, drop: string): Goal
 	end
 
 	-- Prázdné ruce: nejdřív rozdělaná práce na stole, pak hromada.
+	-- Počítá se jen to, co jde teď položit. Prkno, které čeká na kládu pod sebou, by hráče jen zdrželo.
+	local needed = {}
+	for _, ghost in ghosts:GetChildren() do
+		if ghost:FindFirstChildWhichIsA("BasePart") then
+			needed[ghost:GetAttribute("Material") or ""] = true
+		end
+	end
 	local list = {}
 	for _, bench in benches:GetChildren() do
 		local on = bench:GetAttribute("Material")
-		if on then
+		if on and needed[Stavby.madeOf(on)] then
 			table.insert(list, { at = bench:GetPivot().Position + Vector3.new(0, 7.5, 0), id = on, what = bench })
 		end
 	end
@@ -374,10 +381,6 @@ local function buildGoal(from: Vector3, press: string, drop: string): Goal
 		end
 	end
 	-- Co leží na zemi a dá se teď položit na stavbu.
-	local needed = {}
-	for _, ghost in ghosts:GetChildren() do
-		needed[ghost:GetAttribute("Material") or ""] = true
-	end
 	local ground = site:FindFirstChild("Odlozeno")
 	for _, thing in if ground then ground:GetChildren() else {} do
 		if thing.Name ~= "zebrik" and needed[Stavby.madeOf(thing.Name)] then
