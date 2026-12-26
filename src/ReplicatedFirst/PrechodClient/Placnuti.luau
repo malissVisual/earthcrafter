@@ -1,17 +1,19 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
--- Když začíná kolo ve dvou a víc: hráči se v oblečení stavařů rozběhnou proti sobě a plácnou si. Pak se scéna rozplyne do hry.
--- Je to jen obrázek na mojí obrazovce (ViewportFrame s kopiemi postav), skutečných postav se nedotýká.
+-- Když začíná kolo ve dvou a víc: stavaři se na náměstíčku v lobby rozběhnou proti sobě, vyskočí a plácnou si.
+-- Kopie postav stojí ve skutečném světě, ale jen u mě na obrazovce, a dívá se na ně vlastní kamera.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
-local HIT = 0.95 -- kdy si plácnou
-local OUT = 0.4 -- jak dlouho se scéna rozplývá
-local FOV = 42
+local HIT = 1.05 -- kdy si plácnou
+local OUT = 0.22 -- jak dlouho se scéna na konci stmívá
+local STAGE = CFrame.new(579, 0.32, 13.5) -- dřevěné pódium v lobby, kamera kouká na Shop, hospodu a horu
+local LOBBY_X = 290 -- stejná hranice jako v KopaniClient
 local rgb = Color3.fromRGB
 
 local Placnuti = {}
-Placnuti.HIT, Placnuti.MIN, Placnuti.OUT = HIT, 2, OUT
+Placnuti.HIT, Placnuti.MIN, Placnuti.OUT = HIT, 1.95, OUT
 
 -- { část, rodič, kloub }
 local CHAIN = { { "UpperTorso", "LowerTorso", "Waist" }, { "Head", "UpperTorso", "Neck" } }
@@ -25,37 +27,60 @@ for _, side in { "Left", "Right" } do
 	end
 end
 
-type Pose = { arm: number, elbow: number, other: number, otherElbow: number, legA: number, legB: number, bend: number, lean: number }
--- arm = ruka, kterou se plácá, other = druhá, legA/legB = nohy, bend = pokrčení, lean = předklon. Všechno ve stupních.
+type Pose = { [string]: number }
+-- arm = ruka, kterou se plácá, other = druhá. A = noha na straně plácající ruky, B = druhá. lean = předklon, twist = natočení trupu,
+-- head = sklon hlavy. Všechno ve stupních. Číslo na konci = jak se k póze dojde (1 = plynule, víc = zrychlí do ní).
+local function pose(arm: number, elbow: number, other: number, otherElbow: number, hipA: number, kneeA: number, hipB: number, kneeB: number, lean: number, twist: number, head: number): Pose
+	return { arm = arm, elbow = elbow, other = other, otherElbow = otherElbow, hipA = hipA, kneeA = kneeA, hipB = hipB, kneeB = kneeB, lean = lean, twist = twist, head = head }
+end
+local RUN_END = 0.62
 local POSES: { { any } } = {
-	{ 0.55, { arm = -20, elbow = 70, other = 30, otherElbow = 70, legA = 25, legB = -20, bend = 15, lean = 10 } },
-	{ 0.72, { arm = -55, elbow = 45, other = 35, otherElbow = 60, legA = 12, legB = -10, bend = 38, lean = 14 } },
-	{ HIT, { arm = 142, elbow = 8, other = -35, otherElbow = 35, legA = 18, legB = -28, bend = 6, lean = 4 } },
-	{ 1.12, { arm = 146, elbow = 12, other = -30, otherElbow = 40, legA = 14, legB = -20, bend = 12, lean = 2 } },
-	{ 1.45, { arm = 150, elbow = 62, other = 20, otherElbow = 80, legA = 6, legB = -6, bend = 10, lean = -4 } },
+	{ RUN_END, pose(-30, 80, 45, 80, 42, -34, -28, -44, 12, -10, 4), 1 },
+	{ 0.82, pose(-72, 48, 48, 62, 56, -92, 34, -84, 22, -20, 14), 1 }, -- přikrčení před skokem
+	{ HIT, pose(150, 5, -48, 28, 8, -22, -26, -54, -5, 14, -14), 2 }, -- plácnutí ve výskoku
+	{ HIT + 0.09, pose(158, 8, -44, 34, 4, -26, -22, -58, -7, 17, -14), 1 }, -- na okamžik zůstanou viset
+	{ HIT + 0.32, pose(96, 48, -8, 52, 42, -70, 32, -66, 15, 4, 2), 1 }, -- dopad
+	{ HIT + 0.55, pose(166, 70, 28, 96, 6, -8, -8, -8, -8, 0, -10), 1 }, -- pěst nahoru
+	{ HIT + 0.72, pose(118, 118, 18, 104, 16, -30, 6, -26, 5, 0, 2), 1 }, -- a trhnutí dolů
+	{ HIT + 0.95, pose(150, 78, 22, 92, 6, -10, -6, -8, -4, 0, -6), 1 },
 }
 
-local function blend(a: any, b: any, k: number): Pose
+local function blend(a: Pose, b: Pose, k: number): Pose
 	local result = {}
 	for key, value in a do
 		result[key] = value + (b[key] - value) * k
 	end
-	return result :: any
+	return result
+end
+
+local function running(t: number): Pose
+	local p = t * 17
+	local swing, forward = math.sin(p), math.cos(p)
+	-- koleno se ohýbá jen u nohy, která jde dopředu
+	return pose(-swing * 58, 84, swing * 58, 84, swing * 46 + 8, -14 - 78 * math.max(0, forward), -swing * 46 + 8, -14 - 78 * math.max(0, -forward), 15, -swing * 11, 8)
 end
 
 local function poseAt(t: number): Pose
-	if t < POSES[1][1] then
-		local swing = math.sin(t * 17)
-		local run = { arm = swing * 55, elbow = 75, other = -swing * 55, otherElbow = 75, legA = -swing * 48, legB = swing * 48, bend = 22, lean = 14 }
-		return blend(run, POSES[1][2], math.clamp((t - 0.42) / 0.13, 0, 1))
+	if t < RUN_END then
+		return blend(running(t), POSES[1][2], math.clamp((t - RUN_END + 0.14) / 0.14, 0, 1))
 	end
 	for i = 2, #POSES do
 		if t < POSES[i][1] then
 			local k = (t - POSES[i - 1][1]) / (POSES[i][1] - POSES[i - 1][1])
-			return blend(POSES[i - 1][2], POSES[i][2], k * k * (3 - 2 * k))
+			k = if POSES[i][3] > 1 then k ^ POSES[i][3] else k * k * (3 - 2 * k)
+			return blend(POSES[i - 1][2], POSES[i][2], k)
 		end
 	end
-	return blend(POSES[#POSES][2], POSES[#POSES][2], 0)
+	-- čekání: dýchají a pohupují se, nikdy neztuhnou
+	local final = table.clone(POSES[#POSES][2])
+	local breath = math.sin((t - POSES[#POSES][1]) * 5)
+	final.arm += breath * 8
+	final.lean += breath * 2
+	final.kneeA -= 6 + breath * 6
+	final.kneeB -= 6 + breath * 6
+	final.hipA += 3 + breath * 3
+	final.hipB += 3 + breath * 3
+	return final
 end
 
 -- Kopie postavy v oblečení stavaře, kterou lze celou ohýbat přes klouby.
@@ -119,6 +144,7 @@ local function newWorker(player: Player, world: Instance): any
 	for _, item in model:GetDescendants() do
 		if item:IsA("BasePart") then
 			item.Anchored, item.LocalTransparencyModifier = true, 0
+			item.CanCollide, item.CanQuery, item.CanTouch = false, false, false
 		elseif item:IsA("JointInstance") or item:IsA("Constraint") or item:IsA("LuaSourceContainer") then
 			item:Destroy()
 		end
@@ -128,16 +154,19 @@ local function newWorker(player: Player, world: Instance): any
 end
 
 -- Postaví postavu: place = kde stojí (na zemi) a kam kouká, hand = kterou rukou plácá ("Left" / "Right"), lift = výška skoku.
-local function setPose(worker: any, place: CFrame, pose: Pose, hand: string, lift: number, both: boolean?)
+local function setPose(worker: any, place: CFrame, now: Pose, hand: string, lift: number, both: boolean?)
 	local rad = math.rad
 	local other = if hand == "Left" then "Right" else "Left"
+	local side = if hand == "Left" then -1 else 1
 	local turns = {
-		Waist = CFrame.Angles(rad(-pose.lean), 0, 0), Neck = CFrame.Angles(rad(pose.lean * 0.7), 0, 0),
-		[hand .. "Shoulder"] = CFrame.Angles(rad(pose.arm), 0, 0), [hand .. "Elbow"] = CFrame.Angles(rad(pose.elbow), 0, 0),
-		[other .. "Shoulder"] = CFrame.Angles(rad(if both then pose.arm else pose.other), 0, 0),
-		[other .. "Elbow"] = CFrame.Angles(rad(if both then pose.elbow else pose.otherElbow), 0, 0),
-		[hand .. "Hip"] = CFrame.Angles(rad(pose.legA + pose.bend), 0, 0), [hand .. "Knee"] = CFrame.Angles(rad(-pose.bend * 2), 0, 0),
-		[other .. "Hip"] = CFrame.Angles(rad(pose.legB + pose.bend), 0, 0), [other .. "Knee"] = CFrame.Angles(rad(-pose.bend * 2), 0, 0),
+		Waist = CFrame.Angles(rad(-now.lean), rad(now.twist * side), 0), Neck = CFrame.Angles(rad(-now.head), rad(-now.twist * side * 0.8), 0),
+		[hand .. "Shoulder"] = CFrame.Angles(rad(now.arm), 0, 0), [hand .. "Elbow"] = CFrame.Angles(rad(now.elbow), 0, 0),
+		[other .. "Shoulder"] = CFrame.Angles(rad(if both then now.arm else now.other), 0, rad(-side * 6)),
+		[other .. "Elbow"] = CFrame.Angles(rad(if both then now.elbow else now.otherElbow), 0, 0),
+		[hand .. "Hip"] = CFrame.Angles(rad(now.hipA), 0, 0), [hand .. "Knee"] = CFrame.Angles(rad(now.kneeA), 0, 0),
+		[other .. "Hip"] = CFrame.Angles(rad(now.hipB), 0, 0), [other .. "Knee"] = CFrame.Angles(rad(now.kneeB), 0, 0),
+		[hand .. "Ankle"] = CFrame.Angles(rad(math.clamp(-(now.hipA + now.kneeA) * 0.6, -25, 30)), 0, 0),
+		[other .. "Ankle"] = CFrame.Angles(rad(math.clamp(-(now.hipB + now.kneeB) * 0.6, -25, 30)), 0, 0),
 	}
 	local frames = { [worker.parts.LowerTorso] = place }
 	for _, joint in worker.joints do
@@ -157,88 +186,20 @@ local function setPose(worker: any, place: CFrame, pose: Pose, hand: string, lif
 	end
 end
 
-local function buildStage(make: any, world: Instance)
-	local function block(size: Vector3, frame: CFrame, color: Color3, material: Enum.Material, shape: Enum.PartType?)
-		return make("Part", world, { Anchored = true, Size = size, CFrame = frame, Color = color, Material = material, Shape = shape or Enum.PartType.Block })
-	end
-	local wood, dirt = rgb(166, 112, 66), rgb(140, 98, 62)
-	block(Vector3.new(160, 2, 90), CFrame.new(0, -1, -20), rgb(104, 150, 62), Enum.Material.Grass)
-	block(Vector3.new(34, 0.2, 14), CFrame.new(0, 0, 0), dirt, Enum.Material.Ground)
-	for i, heap in { { -13, -9, 9 }, { -8, -11, 6 }, { 14, -12, 8 } } do
-		block(Vector3.new(heap[3], heap[3] * 0.8, heap[3]), CFrame.new(heap[1], -0.6, heap[2]) * CFrame.Angles(0, i, 0), dirt, Enum.Material.Ground, Enum.PartType.Ball)
-	end
-	-- lešení
-	for x = 0, 2 do
-		for z = 0, 1 do
-			block(Vector3.new(0.3, 11, 0.3), CFrame.new(3 + x * 4.5, 5.5, -8 - z * 3), rgb(150, 154, 160), Enum.Material.Metal)
-		end
-	end
-	for level = 1, 2 do
-		block(Vector3.new(10, 0.3, 3.4), CFrame.new(7.5, level * 4.2, -9.5), wood, Enum.Material.WoodPlanks)
-		block(Vector3.new(9.6, 0.25, 0.25), CFrame.new(7.5, level * 4.2 + 1.6, -7.9), rgb(255, 196, 40), Enum.Material.Metal)
-	end
-	-- prkna a cihly
-	for i = 0, 3 do
-		block(Vector3.new(6, 0.35, 1.6), CFrame.new(-7, 0.3 + i * 0.4, -5) * CFrame.Angles(0, 0.15 * (i % 2), 0), wood, Enum.Material.WoodPlanks)
-	end
-	for row = 0, 2 do
-		for i = 0, 3 - row do
-			block(Vector3.new(1, 0.55, 0.7), CFrame.new(5.2 + i * 1.08 + row * 0.5, 0.35 + row * 0.6, -4.4), rgb(186, 84, 58), Enum.Material.Brick)
-		end
-	end
-	for i = 0, 16 do
-		block(Vector3.new(0.4, 2.6, 0.4), CFrame.new(-32 + i * 4, 1.3, -15), wood, Enum.Material.Wood)
-	end
-	for _, y in { 1.1, 2 } do
-		block(Vector3.new(66, 0.35, 0.2), CFrame.new(0, y, -14.8), wood, Enum.Material.Wood)
-	end
-	-- stromy od staveniště (v lobby jsou uložené po celých lesících)
-	local woods = workspace:FindFirstChild("Les")
-	local kinds: { [string]: number } = {}
-	local trees = {}
-	for _, tree in if woods then woods:GetChildren() else {} do
-		local kind = tree.Name
-		if (kind == "briza" or kind == "lipa" or kind == "dub" or kind == "smrk_stihly") and (kinds[kind] or 0) < 3 then
-			kinds[kind] = (kinds[kind] or 0) + 1
-			table.insert(trees, tree)
-		end
-	end
-	table.sort(trees, function(a, b)
-		return a:GetPivot().Position.X < b:GetPivot().Position.X
-	end)
-	local put = 0
-	for i = 1, #trees do
-		local tree = trees[i]:Clone()
-		if tree and tree:IsA("Model") and put < 10 then
-			local _, size = tree:GetBoundingBox()
-			tree:ScaleTo(tree:GetScale() * (13 + put % 3 * 3) / math.max(size.Y, 1))
-			local low = math.huge -- spodek kmene, ať stromy nevisí ve vzduchu
-			for _, part in tree:GetDescendants() do
-				if part:IsA("BasePart") then
-					low = math.min(low, part.Position.Y - part.ExtentsSize.Y / 2)
-				end
-			end
-			local frame = tree:GetBoundingBox()
-			local move = Vector3.new(-30 + put * 7.5 - frame.Position.X, -0.3 - low, -22 - put % 2 * 5 - frame.Position.Z)
-			tree:PivotTo(tree:GetPivot() + move)
-			tree.Parent = world
-			put += 1
-		elseif tree then
-			tree:Destroy()
-		end
-	end
+local function emitter(make: any, parent: Instance, texture: string, props: { [string]: any }): ParticleEmitter
+	props.Texture = `rbxasset://textures/particles/{texture}_main.dds`
+	props.Enabled = false
+	return make("ParticleEmitter", parent, props)
+end
+local function fadeOut(size: number): NumberSequence
+	return NumberSequence.new({ NumberSequenceKeypoint.new(0, size), NumberSequenceKeypoint.new(0.6, size * 0.7), NumberSequenceKeypoint.new(1, 0) })
 end
 
 -- people = hráči, první jsem já. Vrací nil, když aspoň dvě postavy nejdou zkopírovat.
 function Placnuti.new(make: any, gui: Instance, people: { Player })
-	local cover = make("CanvasGroup", gui, { Name = "Placnuti", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 3 })
-	-- přechod oblohy je na vlastní desce, na CanvasGroup by obarvil celou scénu
-	local sky = make("Frame", cover, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1) })
-	make("UIGradient", sky, { Rotation = 90, Color = ColorSequence.new(rgb(92, 172, 240), rgb(255, 232, 190)) })
-	local view = make("ViewportFrame", cover, {
-		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Ambient = rgb(176, 170, 168), LightColor = rgb(255, 238, 208), LightDirection = Vector3.new(-0.4, -1, -0.7),
-	})
-	local world = make("WorldModel", view, {})
+	local Dron = require(script.Parent:WaitForChild("Dron")) :: any
+	local world = Instance.new("Folder")
+	world.Name = "Placnuti"
 	local workers = {}
 	for _, player in people do
 		if #workers < 4 then
@@ -251,28 +212,51 @@ function Placnuti.new(make: any, gui: Instance, people: { Player })
 		end
 	end
 	if #workers < 2 then
-		cover:Destroy()
+		world:Destroy()
 		return nil
 	end
-	buildStage(make, world)
-	local camera = make("Camera", view, { FieldOfView = FOV })
-	view.CurrentCamera = camera
 
 	-- Kde musí stát, aby se dlaně potkaly: změří se v okamžiku plácnutí, takže to sedí každé postavě.
 	local HANDS = { "Left", "Right" } -- ruka dál od kamery, ať jsou vidět obličeje
-	local TURN = { CFrame.Angles(0, math.rad(-122), 0), CFrame.Angles(0, math.rad(122), 0) }
+	local function facing(i: number, degrees: number): CFrame
+		return CFrame.Angles(0, math.rad(if i == 1 then -degrees else degrees), 0)
+	end
 	local reach, tall = {}, 0
 	for i = 1, 2 do
-		setPose(workers[i], TURN[i], poseAt(HIT), HANDS[i], 0)
+		setPose(workers[i], facing(i, 116), poseAt(HIT), HANDS[i], 0)
 		reach[i] = workers[i].parts[HANDS[i] .. "Hand"].Position
 		tall = math.max(tall, reach[i].Y)
 	end
-	local point = Vector3.new(0, tall + 0.7, 0.8)
+	local point = Vector3.new(0, tall + 1.15, 0.6)
 
-	local burst = make("Frame", cover, { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.5, 0.5), SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundTransparency = 1 })
+	-- jiskry, konfety a záblesk v místě plácnutí, prach u nohou
+	local spot = make("Part", world, { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1, Size = Vector3.one * 0.2, CFrame = STAGE * CFrame.new(point) })
+	local stars = emitter(make, spot, "sparkles", {
+		Color = ColorSequence.new(rgb(255, 244, 190), rgb(255, 170, 40)), LightEmission = 1, LightInfluence = 0, Size = fadeOut(0.55), Lifetime = NumberRange.new(0.35, 0.8),
+		Speed = NumberRange.new(9, 22), SpreadAngle = Vector2.new(180, 180), Drag = 4, Acceleration = Vector3.new(0, -10, 0),
+	})
+	local confetti = {}
+	for _, color in { rgb(255, 92, 76), rgb(255, 206, 60), rgb(96, 206, 96), rgb(84, 170, 255) } do
+		table.insert(confetti, emitter(make, spot, "sparkles", {
+			Color = ColorSequence.new(color), LightEmission = 0.2, LightInfluence = 0, Brightness = 2, Size = fadeOut(0.34), Lifetime = NumberRange.new(0.9, 1.7),
+			Speed = NumberRange.new(8, 17), SpreadAngle = Vector2.new(70, 70), Drag = 2.2, Acceleration = Vector3.new(0, -13, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-300, 300),
+		}))
+	end
+	local flash = make("PointLight", spot, { Color = rgb(255, 226, 150), Range = 18, Brightness = 0 })
+	local dust = {}
+	for i = 1, 2 do
+		local ground = make("Part", world, { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1, Size = Vector3.one * 0.2 })
+		dust[i] = { part = ground, puff = emitter(make, ground, "smoke", {
+			Color = ColorSequence.new(rgb(214, 188, 150)), Size = NumberSequence.new(0.5, 1.7), Transparency = NumberSequence.new(0.55, 1), Lifetime = NumberRange.new(0.35, 0.7),
+			Speed = NumberRange.new(1.5, 4), SpreadAngle = Vector2.new(80, 80), Drag = 3, Rotation = NumberRange.new(0, 360),
+		}) }
+	end
+
+	local cover = make("Frame", gui, { Name = "Placnuti", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 3 })
+	local burst = make("Frame", cover, { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.62, 0.62), SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundTransparency = 1 })
 	local rays = {}
-	for i = 1, 12 do
-		rays[i] = make("Frame", burst, { AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = if i % 2 == 0 then rgb(255, 214, 70) else rgb(255, 250, 235), Rotation = i * 30 })
+	for i = 1, 14 do
+		rays[i] = make("Frame", burst, { AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = if i % 2 == 0 then rgb(255, 214, 70) else rgb(255, 250, 235), Rotation = i * 360 / 14 })
 		make("UICorner", rays[i], { CornerRadius = UDim.new(1, 0) })
 	end
 	local text = make("TextLabel", cover, {
@@ -281,54 +265,154 @@ function Placnuti.new(make: any, gui: Instance, people: { Player })
 	})
 	make("UIStroke", text, { Thickness = 5, Color = rgb(44, 30, 24) })
 	local textScale = make("UIScale", text, { Scale = 0 })
+	local shade = make("Frame", cover, { Size = UDim2.fromScale(1, 1), BackgroundColor3 = rgb(24, 18, 16), BackgroundTransparency = 1, ZIndex = 5 })
+
+	-- kamera a schovaný zbytek hry
+	local me = Players.LocalPlayer
+	local camera = workspace.CurrentCamera
+	local view, fov = camera.CFrame, 50
+	local lobbyFov = camera.FieldOfView
+	local show: (() -> ())? = nil
+	local signs: { BillboardGui } = {}
+	local filming = false
+	local function hidePeople(hidden: boolean)
+		for _, player in Players:GetPlayers() do
+			for _, item in if player.Character then player.Character:GetDescendants() else {} do
+				if item:IsA("BasePart") or item:IsA("Decal") then
+					item.LocalTransparencyModifier = if hidden then 1 else 0
+				end
+			end
+		end
+	end
+	local function film()
+		filming = true
+		world.Parent = workspace
+		show = Dron.hideOthers(gui.Parent, { [gui.Name] = true })
+		local rooms = workspace:FindFirstChild("Mistnosti")
+		for _, item in if rooms then rooms:GetDescendants() else {} do
+			if item:IsA("BillboardGui") and item.Enabled then
+				item.Enabled = false
+				table.insert(signs, item)
+			end
+		end
+		RunService:BindToRenderStep("PlacnutiKamera", Enum.RenderPriority.Last.Value, function()
+			camera.CameraType = Enum.CameraType.Scriptable
+			camera.CFrame, camera.FieldOfView = view, fov
+			Dron.hideHands(true)
+			hidePeople(true)
+		end)
+	end
+	local function stopFilm()
+		if not filming then
+			return
+		end
+		filming = false
+		RunService:UnbindFromRenderStep("PlacnutiKamera")
+		Dron.hideHands(false)
+		hidePeople(false)
+		for _, item in signs do
+			item.Enabled = true
+		end
+		local character = me.Character
+		camera.FieldOfView = if character and character:GetPivot().Position.X > LOBBY_X then lobbyFov else me:GetAttribute("Fov") or 85
+		camera.CameraType = Enum.CameraType.Custom
+		if show then
+			show()
+		end
+	end
 
 	local self = {}
-	-- t = čas scény, out = 0..1 jak moc už se rozplynula
+	local steps, jumped, landed, hit = 0, false, false, false
+	-- t = čas scény, out = 0..1 jak moc už se setměla
 	function self.update(t: number, out: number)
 		cover.Visible = true
-		cover.GroupTransparency = 1 - math.clamp(t / 0.22, 0, 1) * (1 - out)
+		-- krátké setmění na začátku, pod ním se přepne kamera
+		shade.BackgroundTransparency = 1 - math.max(out, if t < 0.12 then t / 0.12 else 1 - math.clamp((t - 0.14) / 0.2, 0, 1))
+		if not filming and t >= 0.12 then
+			film()
+		end
 		local after = t - HIT
+		local high = { point.Y - reach[1].Y, point.Y - reach[2].Y }
 		for i = 1, 2 do
 			local side = if i == 1 then -1 else 1
-			local target = Vector3.new(side * 0.1, 0, point.Z) - Vector3.new(reach[i].X, 0, reach[i].Z)
-			local far = 7.5 * (1 - math.clamp(t / 0.78, 0, 1)) ^ 1.3
-			if after > 0.2 then
-				far = 0.35 * math.clamp((after - 0.2) / 0.3, 0, 1)
+			local target = Vector3.new(side * 0.08, 0, point.Z) - Vector3.new(reach[i].X, 0, reach[i].Z)
+			local far = 8.5 * (1 - math.clamp((t - 0.1) / 0.78, 0, 1)) ^ 1.2
+			local settle = math.clamp((after - 0.16) / 0.4, 0, 1)
+			settle = settle * settle * (3 - 2 * settle)
+			far += settle * 0.7
+			local lift = 0
+			if t < RUN_END then
+				lift = math.abs(math.cos(t * 17)) * 0.28 * (1 - math.clamp((t - RUN_END + 0.14) / 0.14, 0, 1))
+			elseif t >= 0.84 and t < HIT then
+				lift = high[i] * math.sin((t - 0.84) / (HIT - 0.84) * math.pi / 2)
+			elseif t >= HIT then
+				lift = high[i] * math.max(0, 1 - (math.max(0, after - 0.07) / 0.21) ^ 2)
 			end
-			local high = point.Y - reach[i].Y
-			local lift = if t < 0.72 then 0 elseif t < HIT then high * math.sin((t - 0.72) / (HIT - 0.72) * math.pi / 2) else high * math.max(0, 1 - (math.max(0, after - 0.06) / 0.24) ^ 2)
-			setPose(workers[i], CFrame.new(target + Vector3.new(side * far, 0, 0)) * TURN[i], poseAt(t), HANDS[i], lift)
+			-- po plácnutí se natočí víc ke kameře
+			local place = STAGE * CFrame.new(target + Vector3.new(side * far, 0, 0)) * facing(i, 116 + settle * 34)
+			setPose(workers[i], place, poseAt(t + (if i == 2 and t < RUN_END then 0.02 else 0)), HANDS[i], lift)
+			dust[i].part.CFrame = CFrame.new(place.Position + Vector3.new(0, 0.1, 0))
 		end
+		local step = math.floor(t * 17 / math.pi)
+		if t < RUN_END and step ~= steps then
+			steps = step
+			dust[1].puff:Emit(4)
+			dust[2].puff:Emit(4)
+		end
+		if not jumped and t >= 0.85 then
+			jumped = true
+			dust[1].puff:Emit(12)
+			dust[2].puff:Emit(12)
+		end
+		if not hit and after >= 0 then
+			hit = true
+			stars:Emit(46)
+			for _, item in confetti do
+				item:Emit(16)
+			end
+		end
+		if not landed and after >= 0.27 then
+			landed = true
+			dust[1].puff:Emit(14)
+			dust[2].puff:Emit(14)
+		end
+		flash.Brightness = if after >= 0 then 9 * math.exp(-after * 9) else 0
 		for i = 3, #workers do -- ostatní vzadu jásají
 			local hop = math.abs(math.sin(t * 7 + i))
-			local cheer = { arm = 150 + hop * 20, elbow = 25, other = 0, otherElbow = 0, legA = 3, legB = -3, bend = 14 * (1 - hop), lean = 0 }
-			setPose(workers[i], CFrame.new((if i == 3 then -4.6 else 4.6), 0, -2.4) * CFrame.Angles(0, math.pi, 0), cheer, "Right", hop * 0.8, true)
+			local cheer = pose(148 + hop * 20, 24, 0, 0, 14 * (1 - hop) + 3, -28 * (1 - hop), 14 * (1 - hop) - 3, -28 * (1 - hop), 0, 0, -6)
+			setPose(workers[i], STAGE * CFrame.new((if i == 3 then -4.8 else 4.8), 0, -3) * CFrame.Angles(0, math.rad(if i == 3 then 160 else -160), 0), cheer, "Right", hop * 0.9, true)
 		end
-		local kick = if after > 0 then math.exp(-after * 9) * math.sin(after * 55) * 0.09 else 0
-		local push = 1 - math.clamp(t / HIT, 0, 1)
-		local zoom = out * out
-		local eye = Vector3.new(push * 1.6, 3.7 + kick, 12.2 + push * 2.5):Lerp(point + Vector3.new(0, 0, 4), zoom)
-		local look = Vector3.new(0, 3.5 + kick, 0):Lerp(point, zoom)
-		camera.CFrame = CFrame.lookAt(eye, look)
+
+		-- kamera: nízko a z boku přijíždí, při plácnutí cukne, pak pomalu obkružuje
+		local near = math.clamp(t / HIT, 0, 1)
+		near = 1 - (1 - near) ^ 2
+		local late = math.max(0, after)
+		local kick = if after > 0 then math.exp(-after * 9) * math.sin(after * 60) * 0.12 else 0
+		local eye = Vector3.new(-4.5 * (1 - near) + late * 0.9, 1.9 + near * 1.7 + kick, 14.5 - near * 3.4 - late * 0.5)
+		local look = Vector3.new(0, 3.1 + near * 0.7 + kick * 0.5 - math.min(late, 0.4) * 0.6, 0)
+		view = STAGE * CFrame.lookAt(eye, look) * CFrame.Angles(0, 0, math.rad(-3 * (1 - near) + kick * 8))
+		fov = 50 - near * 5 - (if after > 0 then 5 * math.exp(-after * 6) else 0)
 
 		local screen = cover.AbsoluteSize
-		local seen = camera.CFrame:PointToObjectSpace(point)
-		local size = 2 * -seen.Z * math.tan(math.rad(FOV / 2))
+		local seen = view:PointToObjectSpace((STAGE * CFrame.new(point)).Position)
+		local size = 2 * -seen.Z * math.tan(math.rad(fov / 2))
 		burst.Position = UDim2.fromScale(0.5 + seen.X / size * screen.Y / math.max(1, screen.X), 0.5 - seen.Y / size)
-		local spread = math.clamp(after / 0.32, 0, 1)
+		local spread = math.clamp(after / 0.34, 0, 1)
 		burst.Visible = after > 0 and spread < 1
 		for i, ray in rays do
-			local angle = math.rad(i * 30)
-			local distance = 0.12 + 0.36 * (1 - (1 - spread) ^ 2)
+			local angle = math.rad(i * 360 / 14)
+			local distance = 0.1 + 0.36 * (1 - (1 - spread) ^ 2)
 			ray.Position = UDim2.fromScale(0.5 + math.cos(angle) * distance, 0.5 + math.sin(angle) * distance)
-			ray.Size = UDim2.fromScale(0.2 * (1 - spread), 0.035 * (1 - spread * 0.6))
+			ray.Size = UDim2.fromScale((if i % 2 == 0 then 0.2 else 0.13) * (1 - spread), 0.03 * (1 - spread * 0.6))
 		end
 		local pop = math.clamp((after - 0.03) / 0.3, 0, 1)
 		textScale.Scale = math.max(0.001, 1 + 2.7 * (pop - 1) ^ 3 + 1.7 * (pop - 1) ^ 2)
 		text.Visible = after > 0
 	end
 	function self.destroy()
+		stopFilm()
 		cover:Destroy()
+		world:Destroy()
 	end
 	return self
 end

@@ -20,11 +20,32 @@ The game lives in Roblox Studio (Team Create). This repository does NOT sync by 
 - **Map, models, UI instances, remotes:** only in Studio. `place/` is a snapshot from 2026-12-26. For scripts trust `src/`, not the copies inside `place/`.
 - `src/Workspace/...` is for reading only, it is not part of the Rojo project.
 
-## Working together
+## Working together (several people, each with an own AI)
 
-1. `git pull`, then make a branch: `git switch -c short-name`.
-2. Edit files in `src/`, commit, push, open a pull request.
-3. After the merge ONE person puts it into Studio, either by pasting the changed scripts or with Rojo.
+**Before you start:** `git pull`, read the newest entries in every file in `progress/`, so you know what the others do. Do not work on something another person has under "Doing now".
+
+**While you work**
+- Own branch: `git switch -c name/short-task`. Never push to `main` directly, never force push.
+- Changed a script in Studio? Save exactly the same source to its file in `src/` too. Read the live source in Studio right before every edit.
+- New script in Studio = new file in `src/`, deleted script = delete the file.
+
+**When you finish a step**
+1. Write it in your own file `progress/<name>.md` (create it on first use, change only your own file).
+2. Commit only the files you changed, `git pull --rebase origin main`, push your branch, open a pull request.
+3. On a conflict keep the work of both sides. If you cannot tell which version is right, ask the people, do not guess.
+
+Format of a progress file, newest on top, a few lines per step:
+
+```
+# <name>
+Doing now: <task, scripts you are changing>
+
+## 2026-12-26 <task>
+- Done: ...
+- Changed: src/...
+- Studio: yes / no (is it already in Studio?)
+- Not tested / next: ...
+```
 
 ### Rojo
 

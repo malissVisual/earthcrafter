@@ -68,8 +68,10 @@
 	   GEAR page is gone (owner's wish), shovels come only from levels (not from the spin) and equip themselves. The XP bar and the bag bar are THICK on purpose,
 	   the owner did not like the thin lines.
 	   The bag bar sits bottom right above the held tool. The task card shows only the percent, no "Left: Dirt / Rocks" (owner's wish).
-	19. ReplicatedFirst.PrechodClient = transitions. Join: loading, then a short drone flight (module Dron). Round start alone: metal gate (Vrata). Round start with 2+ players:
-	   worker high five drawn in a ViewportFrame (Placnuti). Every other long teleport: gate. It only watches Site.Phase/EndsAt and character jumps, no other script has to call it.
+	19. ReplicatedFirst.PrechodClient = transitions. The drone flight (module Dron) plays ONLY when the player starts the game, not after a move between servers
+	   (attribute Pripojeni from PripojeniServer: nove / stavba / lobby, owner's wish). Round start with 2+ players: worker high five on the lobby platform (Placnuti, real world
+	   and camera, client only), it ends about when the round starts. Every other long teleport: a short dark fade. The metal gate was deleted (owner's wish), do not bring it back.
+	   It only watches Site.Phase/EndsAt and character jumps, no other script has to call it.
 	   End of a build (Phase Show): KonecClient.Oblet flies a drone around Site.Building with BUILD COMPLETE!, then KonecClient opens the wooden WHAT'S NEXT? window.
 	   No mouse sensitivity and no FOV in SETTINGS (owner's wish): sensitivity is Roblox's own, FOV is fixed in MenuData.FOV.
 	20. StavarServer (+ module Oblek) dresses the player's own avatar as a worker on the build site: own head, face and skin colour stay
@@ -97,7 +99,7 @@
 	   comes back through the lobby circle. When nobody stays, the main loop cancels playRound and a new choice starts. Use atSite() for the players who are
 	   really building, inRound() also counts those who left.
 	30. The site is a forest clearing (owner's wish: it must blend with nature, no prepared rectangle): Terrain grass and trampled earth around the pit,
-	   LeafyGrass parts only in and right next to the pit. No roof over the workbenches, no plank floor, no fence around, no stone ring. The well stands aside at
+	   LeafyGrass parts only in and right next to the pit. No roof over the workbenches, no plank floor, no fence around, no stone ring. No BUILD SITE gate on the site either (the owner did not like it). The well stands aside at
 	   (-15, -9.5). Old things are in ServerStorage.OdlozenoZeHry.StavenistePlac (also the old terrain as a TerrainRegion).
 	31. LOBBY ROOMS: Workspace.Mistnosti.Pole1..5 (5 circles). First player on a circle = host, picks the build and the number of players (VyberClient),
 	   CREATE ROOM, then START at once or wait for friends (a full room starts itself). KopaniServer ("Políčka v lobby") owns the state, RoomEvent sends

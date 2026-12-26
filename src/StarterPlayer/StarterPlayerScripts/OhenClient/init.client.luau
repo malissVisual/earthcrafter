@@ -21,6 +21,8 @@ local player = Players.LocalPlayer
 local building = workspace:WaitForChild("Site"):WaitForChild("Building")
 local Kousky = ReplicatedStorage:WaitForChild("Kousky")
 
+local Postavicka = require(script:WaitForChild("Postavicka")) :: any
+
 local folder = Instance.new("Folder")
 folder.Name = "ZapalovaniOhne"
 folder.Parent = workspace
@@ -140,12 +142,34 @@ local function makeTorch(): (Model, BasePart)
 	return model, tip
 end
 
--- Kdo zapaluje: nejbližší hráč u ohně.
+-- Kdo v poslední chvíli nesl pochodeň, ten zapaluje.
+local carriedAt: { [Player]: number } = {}
+local function watchCarry(other: Player)
+	local had = other:GetAttribute("Carry") == "pochoden"
+	other:GetAttributeChangedSignal("Carry"):Connect(function()
+		if had then
+			carriedAt[other] = os.clock()
+		end
+		had = other:GetAttribute("Carry") == "pochoden"
+	end)
+end
+Players.PlayerAdded:Connect(watchCarry)
+Players.PlayerRemoving:Connect(function(other)
+	carriedAt[other] = nil
+end)
+for _, other in Players:GetPlayers() do
+	watchCarry(other)
+end
+
+-- Nejbližší hráč u ohně, přednost má ten s pochodní.
 local function nearest(at: Vector3): Player?
 	local best, distance = nil, 24
 	for _, other in Players:GetPlayers() do
 		local root = other.Character and other.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local d = if root then (root.Position - at).Magnitude else math.huge
+		if d < 24 and (other:GetAttribute("Carry") == "pochoden" or os.clock() - (carriedAt[other] or -9) < 1.5) then
+			d -= 100
+		end
 		if d < distance then
 			best, distance = other, d
 		end
@@ -265,12 +289,28 @@ local function light(part: BasePart)
 	burning += 1
 	player:SetAttribute("Zapaluje", true)
 	local clock, stage = 0, 0
+	local function poking(): number
+		return if clock > REACH and clock < FLARE then math.sin((clock - REACH) * 9) else 0
+	end
+	local body = who and who.Character
+	local relax = if body then Postavicka.start(body, foot.Position, function()
+		return smooth((clock - LIFT * 0.5) / (REACH - LIFT * 0.5)) * (1 - smooth((clock - FLARE) / 0.7))
+	end, function()
+		return poking() * 4
+	end) else nil
 	crackle(spot, size.Y * 0.8, FLARE)
 	local ok, problem = pcall(function()
 		while clock < DONE and part.Parent do
 			clock += RunService.RenderStepped:Wait()
 			if torch.Parent then
-				if clock < FLARE then
+				local held = if body and not mine then Postavicka.torch(body, target, smooth((clock - LIFT) / (REACH - LIFT)) * (1 - smooth((clock - FLARE) / 0.5)), 0.62 * SCALE) else nil
+				if held then
+					-- kamarád: pochodeň drží v ruce jeho postavička
+					torch:PivotTo(held)
+					if clock > FLARE + 0.7 then
+						torch:Destroy()
+					end
+				elseif clock < FLARE then
 					-- vyjede zdola do ruky, pak k ohni a tam trochu šťouchá do dřeva
 					local rise = (1 - smooth(clock / LIFT)) * 1.6
 					local poke = if clock > REACH then math.sin((clock - REACH) * 9) * 0.06 else 0
@@ -343,6 +383,9 @@ local function light(part: BasePart)
 		end
 	end)
 	torch:Destroy()
+	if relax then
+		relax()
+	end
 	if arm then
 		arm.model:Destroy()
 		showHand(true)
