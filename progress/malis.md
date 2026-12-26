@@ -3,7 +3,8 @@ Doing now: nothing
 
 ## 2026-12-26 Quicker start of the upgrade tree
 - Done: a new player has one point at once, the first six levels need much less XP (level 2 after 60 XP instead of 300), the next nodes open at level 3, 5, 8 and 12 (was 5, 10, 15, 20). The first nodes are stronger, the last ones weaker, a full tree gives the same totals as before. Locked nodes are hidden, the tree grows as the player buys.
-- Changed: StromData, StromVzhled, MenuData (only xpNeeded), README_FOR_CLAUDE
+- Done: test as a new player in Studio, ServerStorage attribute NovyHrac = your UserId. Nothing is loaded or saved then.
+- Changed: StromData, StromVzhled, MenuData (only xpNeeded), StromServer, MenuServer, README_FOR_CLAUDE
 - Studio: yes. MenuData in Studio also has other finish XP (by stars), that change is not mine and is not in this branch.
 - Not tested in a running game yet.
 

@@ -127,7 +127,8 @@ end
 
 -- Vrátí data a true, nebo nil a false, když se načíst nedají. Dokud drží zámek jiný server, čeká.
 local function load(player: Player): ({ [string]: any }?, boolean)
-	if not hasStore then
+	-- Zkouška ve Studiu: koho má ServerStorage v atributu NovyHrac (UserId), ten hraje od nuly a nic se mu nenačte ani neuloží.
+	if not hasStore or (RunService:IsStudio() and game:GetService("ServerStorage"):GetAttribute("NovyHrac") == player.UserId) then
 		return nil, false
 	end
 	local failed = 0
