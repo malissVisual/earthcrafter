@@ -4,6 +4,7 @@ Doing now: nothing
 ## 2026-12-26 Money in small bits for every piece of work
 - Done: every dig pays at once (80 % of the dirt price, the rest at the machine), every placed part, workbench hit and bucket pays too. "+$" pops at the crosshair with a quiet coin sound. Placed parts pay 6 instead of 4.
 - Done: holding the left button after the first part places every outline the crosshair sweeps over (no autopilot).
+- Fixed: in co-op two players could prepare the same part twice, the extra planks then stayed on the workbench and nobody could take them. Piles now give only what can be placed now and what nobody else already carries (`pileFree` in KopaniServer). The hint skips a bench whose material cannot be placed yet.
 - Changed: MinceClient (new), KopaniClient, HudClient, KopaniServer, Vylepseni, StromData (texts), README_FOR_CLAUDE
 - Studio: yes
 - Seen while the owner played a round: digging, placing, workbench and money work, no errors. Not tested: phone and tablet. TutorialClient still says that money comes from the machine, its author should change the two sentences.
