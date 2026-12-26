@@ -1,0 +1,2176 @@
+# Place tree
+
+Text overview of everything in the Roblox place (generated from Studio on 2026-12-26). `xN` = N siblings with the same name and class, only the first one is shown. `(+N inside)` = deeper descendants that are not listed. Positions and sizes are in studs, `{...}` are attributes.
+
+## Workspace
+
+- Terrain [Terrain]
+  - Clouds [Clouds]
+- Baseplate [Part] pos(0.0, -17.0, 530.2) size(2048.0, 16.0, 987.7) Sand  x4
+  - Texture [Texture]
+- SpawnLocation [SpawnLocation] pos(579.0, 0.4, 12.5) size(14.0, 0.1, 14.0) Plastic
+  - Decal [Decal]
+- Site [Model] pos(1.5, -5.9, 25.2) size(92.0, 12.1, 82.5) {Phase=Choose, Progress=0}
+  - Ground [Folder]
+    - Grass1 [Part] pos(-28.6, -0.5, 25.2) size(31.9, 1.0, 82.5) LeafyGrass
+    - Dirt1 [Part] pos(-28.6, -2.0, 25.2) size(31.9, 2.0, 82.5) Ground {PuvodniBarva=0.588235, 0.407843, 0.258824, PuvodniMaterial=Sand}
+    - Sand1 [Part] pos(-28.6, -7.5, 25.2) size(31.9, 9.0, 82.5) Sandstone {PuvodniBarva=0.839216, 0.635294, 0.4, PuvodniMaterial=Sand}
+    - Grass2 [Part] pos(35.4, -0.5, 25.2) size(24.1, 1.0, 82.5) LeafyGrass
+    - Dirt2 [Part] pos(35.4, -2.0, 25.2) size(24.1, 2.0, 82.5) Ground {PuvodniBarva=0.588235, 0.407843, 0.258824, PuvodniMaterial=Sand}
+    - Sand2 [Part] pos(35.4, -7.5, 25.2) size(24.1, 9.0, 82.5) Sandstone {PuvodniBarva=0.839216, 0.635294, 0.4, PuvodniMaterial=Sand}
+    - Grass3 [Part] pos(5.3, -0.5, -3.8) size(36.0, 1.0, 24.4) LeafyGrass
+    - Dirt3 [Part] pos(5.3, -2.0, -3.8) size(36.0, 2.0, 24.4) Ground {PuvodniBarva=0.588235, 0.407843, 0.258824, PuvodniMaterial=Sand}
+    - Sand3 [Part] pos(5.3, -7.5, -3.8) size(36.0, 9.0, 24.4) Sandstone {PuvodniBarva=0.839216, 0.635294, 0.4, PuvodniMaterial=Sand}
+    - Grass4 [Part] pos(5.3, -0.5, 51.4) size(36.0, 1.0, 30.1) LeafyGrass
+    - Dirt4 [Part] pos(5.3, -2.0, 51.4) size(36.0, 2.0, 30.1) Ground {PuvodniBarva=0.588235, 0.407843, 0.258824, PuvodniMaterial=Sand}
+    - Sand4 [Part] pos(5.3, -7.5, 51.4) size(36.0, 9.0, 30.1) Sandstone {PuvodniBarva=0.839216, 0.635294, 0.4, PuvodniMaterial=Sand}
+    - PitFloor [Part] pos(5.4, -11.5, 22.4) size(36.0, 1.0, 28.0) Concrete {PuvodniBarva=0.470588, 0.407843, 0.360784, PuvodniMaterial=Slate}
+    - Plac [Part] pos(-22.6, -0.2, 25.4) size(20.0, 0.5, 58.0) LeafyGrass  x4
+  - Cells [Folder]
+  - DepotMisto [Part] pos(-23.6, -0.0, 22.4) size(6.0, 0.3, 34.0) WoodPlanks
+- Lobby [Model] pos(583.3, 61.7, 0.0) size(565.4, 141.5, 591.2)
+  - Ground [Folder]
+    - SpawnBorder [Part] pos(579.0, 0.1, 12.5) size(18.0, 0.2, 18.0) Wood
+    - Sand [Part] pos(626.0, -6.0, -26.8) size(36.0, 6.0, 109.5) Sand  x4
+    - Grass [Part] pos(558.5, -0.5, -1.5) size(99.0, 1.0, 160.0) Grass  x4
+    - Dirt [Part] pos(626.0, -2.0, -26.8) size(36.0, 2.0, 109.5) Sand  x4
+  - LobbySpawn [Part] pos(579.0, 0.2, 12.5) size(16.0, 0.3, 16.0) WoodPlanks
+  - Fence [Folder]
+    - Rail [Part] pos(579.0, 3.1, 77.5) size(138.0, 0.6, 0.3) Wood  x8
+    - Post [Part] pos(529.7, 2.0, -80.5) size(0.9, 4.0, 0.9) Wood  x60
+  - Walls [Folder]
+    - Wall [Part] pos(648.5, 20.0, -1.5) size(160.0, 40.0, 1.0) SmoothPlastic  x4
+  - Budovy [Folder]
+    - obchod [Model] pos(534.8, 9.2, -22.9) size(27.6, 18.5, 22.3)
+      - light [MeshPart] pos(533.9, 4.5, -23.6) size(22.0, 7.7, 15.3) WoodPlanks
+      - iron [MeshPart] pos(534.6, 9.9, -23.0) size(23.5, 11.0, 16.1) Metal
+      - PointLight [Part] pos(536.0, 8.0, -22.1) size(1.0, 1.0, 1.0) Plastic  (+1 inside)
+      - wood [MeshPart] pos(533.5, 8.9, -23.8) size(23.2, 16.3, 15.2) WoodPlanks
+      - sign [MeshPart] pos(540.9, 13.1, -18.9) size(13.8, 3.4, 0.3) Wood
+      - Cedule [Part] pos(541.0, 13.1, -18.8) size(13.4, 3.1, 0.1) Plastic  (+2 inside)
+      - glow [MeshPart] pos(547.2, 7.8, -28.2) size(0.6, 1.1, 0.6) Neon
+      - stone2 [MeshPart] pos(533.5, 0.4, -23.8) size(24.3, 0.8, 16.3) Slate
+      - yellow [MeshPart] pos(534.5, 5.1, -24.3) size(15.5, 2.7, 14.4) SmoothPlastic
+      - red [MeshPart] pos(536.6, 6.3, -23.0) size(22.0, 6.3, 19.4) Fabric
+      - green [MeshPart] pos(529.3, 5.1, -28.5) size(12.6, 3.8, 1.1) SmoothPlastic
+      - roofb [MeshPart] pos(533.6, 13.7, -23.9) size(26.9, 8.8, 19.1) Slate
+      - cream [MeshPart] pos(535.5, 6.3, -21.3) size(22.0, 6.3, 19.4) Fabric
+      - stone [MeshPart] pos(533.5, 0.4, -23.8) size(24.3, 0.8, 16.3) Slate
+      - roofa [MeshPart] pos(533.5, 13.7, -23.8) size(27.1, 8.8, 19.1) Slate
+      - Kolize [Part] pos(533.5, 8.5, -23.8) size(24.0, 17.0, 16.0) Plastic
+      - beam [MeshPart] pos(535.5, 9.2, -22.5) size(27.6, 18.5, 20.7) Wood
+      - glow1 [MeshPart] pos(534.7, 7.8, -9.4) size(0.6, 1.1, 0.6) Neon
+      - blue [MeshPart] pos(531.6, 5.1, -20.3) size(10.4, 3.8, 14.0) SmoothPlastic
+    - hospoda [Model] pos(623.6, 15.8, -22.5) size(33.8, 31.5, 30.7)
+      - red [MeshPart] pos(616.4, 8.0, -17.9) size(21.9, 9.6, 0.8) SmoothPlastic
+      - beam [MeshPart] pos(623.1, 14.2, -22.1) size(33.8, 28.4, 29.3) Wood
+      - plaster [MeshPart] pos(626.0, 18.4, -24.0) size(30.8, 17.2, 20.8) Plaster
+      - roofa [MeshPart] pos(624.5, 18.3, -23.0) size(33.3, 19.4, 28.5) Slate
+      - Smoke [Part] pos(624.3, 31.0, -34.2) size(1.0, 1.0, 1.0) Plastic  (+1 inside)
+      - iron [MeshPart] pos(618.1, 4.1, -13.6) size(19.3, 7.6, 4.4) Metal
+      - foam [MeshPart] pos(622.3, 6.2, -5.1) size(0.7, 0.6, 1.6) SmoothPlastic
+      - Kolize [Part] pos(608.0, 1.6, -24.4) size(6.4, 3.2, 6.4) Plastic  x4
+      - stone [MeshPart] pos(626.0, 15.2, -24.0) size(30.2, 30.3, 20.2) Slate
+      - Cedule [Part] pos(611.6, 10.1, -14.9) size(9.4, 2.1, 0.1) Plastic  (+2 inside)
+      - stone2 [MeshPart] pos(624.5, 15.5, -23.1) size(30.2, 31.0, 23.7) Slate
+      - light [MeshPart] pos(613.6, 4.4, -15.6) size(27.4, 5.6, 6.5) WoodPlanks
+      - PointLight [Part] pos(615.0, 7.0, -17.0) size(1.0, 1.0, 1.0) Plastic  (+1 inside)
+      - green [MeshPart] pos(616.6, 7.7, -18.0) size(22.4, 9.9, 1.2) Grass
+      - wood [MeshPart] pos(617.1, 6.1, -16.7) size(25.4, 12.1, 3.4) WoodPlanks
+      - gold [MeshPart] pos(622.0, 5.3, -4.9) size(0.7, 1.5, 1.9) Metal
+      - glow [MeshPart] pos(622.2, 9.5, -21.6) size(31.4, 13.0, 12.5) Neon
+      - roofb [MeshPart] pos(624.5, 18.3, -23.0) size(33.3, 19.4, 28.5) Slate
+      - sign [MeshPart] pos(611.8, 10.1, -15.0) size(9.7, 2.3, 0.3) Wood
+    - BranaRoomek [Model] pos(579.0, 6.8, -25.0) size(24.1, 14.3, 3.0)
+      - letokruhy [MeshPart] pos(579.0, 13.1, -25.0) size(24.1, 0.7, 0.7) Wood
+      - lano [MeshPart] pos(579.0, 11.5, -25.0) size(21.1, 4.9, 2.2) Fabric
+      - drevo [MeshPart] pos(579.0, 10.3, -25.0) size(9.4, 2.9, 0.5) Wood
+      - drevo_tmave [MeshPart] pos(579.0, 6.8, -24.9) size(24.0, 14.3, 1.8) Wood
+      - drevo_stredni [MeshPart] pos(579.0, 11.0, -25.0) size(17.6, 4.1, 0.6) Wood
+      - cedule [MeshPart] pos(579.0, 10.3, -25.0) size(8.2, 2.0, 0.3) SmoothPlastic  (+4 inside)
+      - kamen [MeshPart] pos(579.0, 0.4, -25.0) size(19.6, 0.7, 3.0) Slate
+      - kov_tmavy [MeshPart] pos(579.0, 10.3, -25.0) size(8.9, 2.7, 0.6) SmoothPlastic
+      - rez [MeshPart] pos(579.0, 13.1, -25.0) size(24.1, 1.2, 1.1) Wood
+  - Mobiliar [Folder]
+    - lavicka [Model] pos(585.9, 2.2, 38.4) size(7.0, 4.3, 3.0)  x8
+      - Kolize [Part] pos(586.2, 3.0, 39.4) size(7.0, 2.4, 0.5) Plastic  x2
+      - beam [MeshPart] pos(585.9, 2.2, 38.4) size(5.9, 4.2, 3.0) Wood
+      - light [MeshPart] pos(585.9, 3.0, 38.3) size(7.0, 2.4, 2.7) WoodPlanks
+    - bedny [Model] pos(640.9, 2.3, 2.3) size(8.2, 4.7, 3.3)  x2
+      - wood [MeshPart] pos(640.7, 2.3, 1.2) size(5.5, 4.5, 2.9) WoodPlanks
+      - Kolize [Part] pos(641.0, 1.4, 2.5) size(2.7, 2.7, 2.7) Plastic  x4
+      - iron [MeshPart] pos(641.2, 1.4, 5.2) size(2.3, 2.1, 2.3) Metal
+      - barrel [MeshPart] pos(641.2, 1.4, 5.2) size(2.2, 2.8, 2.2) WoodPlanks
+      - beam [MeshPart] pos(640.7, 2.3, 1.2) size(5.9, 4.7, 3.3) Wood
+    - lampa [Model] pos(555.6, 4.9, -12.3) size(1.8, 10.3, 3.4)  x10
+      - wood [MeshPart] pos(555.6, 5.0, -12.3) size(0.6, 9.6, 2.8) Wood
+      - PointLight [Part] pos(556.3, 7.3, -11.5) size(1.0, 1.0, 1.0) Plastic  (+1 inside)
+      - Kolize [Part] pos(555.0, 5.0, -13.0) size(0.8, 10.0, 0.8) Plastic
+      - iron [MeshPart] pos(556.3, 7.8, -11.5) size(1.2, 2.4, 1.2) Metal
+      - glow [MeshPart] pos(556.3, 7.4, -11.5) size(0.8, 1.1, 0.8) Neon
+      - stone [MeshPart] pos(555.1, 0.3, -13.0) size(1.8, 1.2, 1.7) Slate
+    - vozik [Model] pos(538.8, 2.6, 2.0) size(6.0, 5.4, 10.3)
+      - Kolize [Part] pos(540.0, 2.6, 3.5) size(4.3, 3.8, 6.5) Plastic
+      - wood [MeshPart] pos(540.0, 3.5, 3.5) size(4.3, 1.9, 6.5) WoodPlanks
+      - beam [MeshPart] pos(538.6, 1.9, 1.9) size(6.0, 3.9, 9.9) Wood
+      - sand [MeshPart] pos(539.9, 4.0, 3.4) size(3.9, 2.6, 5.9) Sand
+    - studna [Model] pos(610.0, 5.5, 12.5) size(7.2, 11.1, 6.9)
+      - water [MeshPart] pos(610.0, 1.7, 12.5) size(4.8, 0.2, 4.8) Glass
+      - stone2 [MeshPart] pos(610.0, 1.6, 12.5) size(6.8, 3.2, 6.8) Slate
+      - beam [MeshPart] pos(610.0, 6.7, 12.5) size(7.2, 8.9, 1.1) Wood
+      - Kolize [Part] pos(610.0, 1.6, 12.5) size(6.4, 3.2, 6.4) Plastic
+      - stone [MeshPart] pos(610.0, 1.4, 12.5) size(6.4, 2.8, 6.4) Slate
+      - roofb [MeshPart] pos(610.0, 8.9, 12.5) size(6.7, 3.5, 6.9) Slate
+      - wood [MeshPart] pos(610.0, 6.7, 12.5) size(5.5, 6.4, 4.6) WoodPlanks
+      - roofa [MeshPart] pos(610.0, 8.9, 12.5) size(6.7, 3.5, 6.9) Slate
+    - ohniste [Model] pos(535.5, 1.1, 45.1) size(16.8, 2.5, 14.5)
+      - ash [MeshPart] pos(535.0, 0.1, 45.5) size(4.1, 0.2, 4.1) Sand
+      - Kolize [Part] pos(536.0, 1.0, 52.4) size(6.0, 1.9, 1.9) Plastic  x3
+      - glow [MeshPart] pos(535.0, 0.4, 45.5) size(1.5, 0.7, 1.4) Neon
+      - cut [MeshPart] pos(535.5, 1.0, 45.1) size(16.5, 1.5, 14.3) Wood
+      - Fire [Part] pos(535.0, 1.0, 45.5) size(1.0, 1.0, 1.0) Plastic  (+1 inside)
+      - stone [MeshPart] pos(535.0, 0.3, 45.5) size(6.1, 1.1, 5.7) Slate
+      - log [MeshPart] pos(535.5, 1.2, 45.1) size(16.7, 2.3, 14.5) Wood
+  - Priroda [Folder]
+    - kameny_c [Model] pos(597.5, 3.0, 46.7) size(7.8, 7.2, 3.8)  x5
+      - moss [MeshPart] pos(596.7, 6.3, 46.7) size(2.0, 0.7, 1.7) Grass
+      - rock2 [MeshPart] pos(597.6, 1.4, 46.2) size(7.8, 4.1, 2.9) Slate
+      - rock [MeshPart] pos(597.2, 3.0, 46.7) size(4.7, 7.1, 3.7) Slate
+    - ker [Model] pos(556.4, 0.9, -67.1) size(4.1, 2.3, 2.8)  x26
+      - berry [MeshPart] pos(556.4, 0.9, -67.1) size(2.8, 1.0, 2.8) SmoothPlastic
+      - leaf2 [MeshPart] pos(556.9, 0.7, -68.0) size(2.1, 1.8, 2.0) Grass
+      - leaf [MeshPart] pos(556.3, 0.9, -66.8) size(3.5, 2.3, 2.7) Grass
+    - kameny_a [Model] pos(523.3, 1.4, -56.8) size(8.2, 4.0, 4.3)  x9
+      - rock [MeshPart] pos(523.6, 1.3, -57.6) size(6.4, 3.7, 4.3) Slate
+      - moss [MeshPart] pos(523.3, 3.0, -57.2) size(2.7, 0.7, 2.4) Grass
+      - rock2 [MeshPart] pos(523.1, 0.8, -54.0) size(2.8, 2.3, 2.5) Slate
+    - kameny_b [Model] pos(517.5, 0.7, -54.7) size(4.9, 2.2, 2.7)  x5
+      - rock [MeshPart] pos(517.2, 0.7, -54.7) size(3.0, 2.2, 2.4) Slate
+      - rock2 [MeshPart] pos(517.9, 0.3, -55.2) size(4.9, 1.2, 1.5) Slate
+    - cesty [Model] pos(577.3, -0.0, -17.1) size(73.3, 0.4, 116.0)
+      - s1 [MeshPart] pos(576.5, -0.0, -17.1) size(71.8, 0.4, 116.0) Slate
+      - s2 [MeshPart] pos(580.4, -0.0, -20.0) size(67.1, 0.4, 107.9) Slate
+      - s3 [MeshPart] pos(577.4, -0.0, -19.1) size(68.1, 0.4, 111.3) Slate
+    - jezirko [Model] pos(624.6, 1.3, 45.0) size(29.8, 4.7, 24.3)
+      - petal [MeshPart] pos(625.7, -0.3, 45.1) size(10.3, 0.6, 6.3) SmoothPlastic
+      - stone [MeshPart] pos(625.0, 0.2, 45.3) size(29.3, 1.9, 23.5) Slate
+      - reed [MeshPart] pos(615.7, 1.3, 44.9) size(3.2, 4.7, 3.1) Grass
+      - stone2 [MeshPart] pos(624.4, 0.2, 44.9) size(29.5, 1.7, 24.0) Slate
+      - cat [MeshPart] pos(615.8, 2.2, 45.1) size(3.0, 2.1, 2.8) Wood
+      - pad [MeshPart] pos(626.7, -0.6, 45.3) size(13.0, 0.1, 8.4) Grass
+    - vodopad [Model] pos(634.3, 5.2, 55.5) size(21.8, 15.1, 14.2)
+      - Kolize [Part] pos(626.9, 1.9, 60.1) size(4.4, 6.0, 4.4) Plastic  x5
+      - foam [MeshPart] pos(631.6, 4.5, 52.0) size(5.7, 13.3, 5.4) SmoothPlastic
+      - moss [MeshPart] pos(635.5, 8.5, 57.2) size(20.3, 8.6, 8.7) Grass
+      - rock [MeshPart] pos(635.5, 5.4, 57.2) size(21.7, 13.7, 10.2) Slate
+      - water [MeshPart] pos(633.3, 4.3, 54.3) size(5.3, 13.4, 8.6) Glass
+      - Dopad [Part] pos(630.7, -0.5, 50.8) size(4.4, 0.4, 1.6) Plastic  (+6 inside)
+      - rock2 [MeshPart] pos(633.0, 4.9, 53.9) size(17.3, 13.2, 6.7) Slate
+  - Trava [Folder]
+    - kytky_c [Model] pos(565.0, 0.6, -37.5) size(2.7, 1.3, 2.8)  x12
+      - petal [MeshPart] pos(565.0, 0.9, -37.5) size(2.7, 0.6, 2.8) SmoothPlastic
+      - mid [MeshPart] pos(565.0, 0.9, -37.5) size(2.3, 0.6, 2.4) SmoothPlastic
+      - stem [MeshPart] pos(565.0, 0.5, -37.5) size(2.2, 1.2, 2.2) Grass
+    - kytky_b [Model] pos(606.5, 0.7, -65.2) size(3.6, 1.6, 3.4)  x16
+      - stem [MeshPart] pos(606.4, 0.6, -65.3) size(2.9, 1.4, 2.7) Grass
+      - mid [MeshPart] pos(606.4, 1.1, -65.3) size(3.0, 0.7, 2.8) SmoothPlastic
+      - petal [MeshPart] pos(606.5, 1.1, -65.2) size(3.6, 0.6, 3.4) SmoothPlastic
+    - kytky_a [Model] pos(512.2, 0.7, -73.7) size(2.3, 1.5, 3.2)  x15
+      - mid [MeshPart] pos(512.2, 1.1, -73.7) size(1.8, 0.8, 2.8) SmoothPlastic
+      - petal [MeshPart] pos(512.2, 1.1, -73.7) size(2.3, 0.7, 3.2) SmoothPlastic
+      - stem [MeshPart] pos(512.2, 0.6, -73.7) size(1.7, 1.4, 2.6) Grass
+    - trava_a [Model] pos(595.1, 0.9, -42.8) size(5.9, 1.9, 5.7)  x130
+      - g2 [MeshPart] pos(595.1, 0.9, -42.7) size(5.4, 1.9, 5.7) Grass
+      - g1 [MeshPart] pos(595.1, 0.8, -42.8) size(5.9, 1.7, 5.7) Grass
+    - trava_b [Model] pos(630.5, 1.0, -62.0) size(3.3, 2.1, 3.4)  x63
+      - g2 [MeshPart] pos(630.8, 1.0, -62.1) size(2.5, 2.1, 2.7) Grass
+      - g1 [MeshPart] pos(630.5, 0.9, -62.0) size(3.3, 2.0, 3.4) Grass
+    - houby [Model] pos(511.5, 0.9, 65.7) size(2.8, 2.0, 1.9)  x10
+      - cap [MeshPart] pos(511.5, 1.2, 65.7) size(2.8, 1.3, 1.9) SmoothPlastic
+      - stem [MeshPart] pos(511.6, 0.6, 65.8) size(2.1, 1.5, 1.0) SmoothPlastic
+  - Kytky [Folder]
+    - tulipany [Model] pos(566.3, 1.2, 43.3) size(3.3, 2.6, 3.7)  x60
+      - stem [MeshPart] pos(566.4, 0.8, 43.4) size(3.0, 1.8, 3.4) SmoothPlastic
+      - petal2 [MeshPart] pos(566.3, 1.9, 43.3) size(3.2, 1.2, 3.6) SmoothPlastic
+      - petal [MeshPart] pos(566.5, 1.7, 43.6) size(1.9, 1.3, 3.5) SmoothPlastic
+    - louka [Model] pos(528.9, 0.5, 61.8) size(6.7, 1.2, 6.8)  x79
+      - b [MeshPart] pos(528.3, 0.7, 62.9) size(4.7, 0.7, 4.7) SmoothPlastic
+      - d [MeshPart] pos(529.5, 0.7, 61.7) size(6.2, 0.6, 5.4) SmoothPlastic
+      - a [MeshPart] pos(528.4, 0.7, 61.8) size(6.2, 0.5, 5.8) SmoothPlastic
+      - stem [MeshPart] pos(528.8, 0.4, 61.9) size(6.3, 1.1, 6.5) SmoothPlastic
+      - c [MeshPart] pos(528.6, 0.8, 62.2) size(6.2, 0.6, 3.4) SmoothPlastic
+    - levandule [Model] pos(520.2, 1.3, -2.4) size(3.3, 2.9, 3.2)  x59
+      - petal [MeshPart] pos(520.2, 2.0, -2.4) size(3.3, 1.7, 3.2) SmoothPlastic
+      - stem [MeshPart] pos(520.2, 0.9, -2.4) size(3.0, 2.1, 3.0) SmoothPlastic
+    - slunecnice [Model] pos(562.3, 2.1, 36.7) size(3.3, 4.4, 2.7)  x28
+      - mid [MeshPart] pos(562.4, 3.1, 37.1) size(2.6, 1.6, 1.9) SmoothPlastic
+      - stem [MeshPart] pos(562.6, 1.7, 36.6) size(2.7, 3.5, 2.7) SmoothPlastic
+      - petal [MeshPart] pos(562.4, 3.1, 37.1) size(3.3, 2.4, 1.8) SmoothPlastic
+  - Les [Folder]
+    - Les_9,0 [Model] pos(726.9, 68.9, 37.8) size(102.1, 107.8, 95.0)
+      - smrk_stihly_listi [MeshPart] pos(687.6, 33.7, 20.6) size(8.7, 22.5, 8.6) Fabric  x6  (+1 inside)
+      - dub_listi [MeshPart] pos(757.1, 87.4, 17.5) size(26.6, 16.3, 26.2) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(747.3, 91.5, 70.7) size(16.7, 34.2, 16.4) Fabric  x10  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(687.7, 33.2, 20.5) size(4.5, 21.6, 4.1) Fabric  x3
+      - smrk_kosaty_kmen [MeshPart] pos(699.8, 36.2, 70.7) size(6.5, 28.5, 6.6) Fabric  x4
+      - lipa_listi [MeshPart] pos(750.7, 74.2, 5.0) size(17.3, 15.4, 14.1) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(748.7, 83.5, 28.9) size(14.0, 17.7, 13.0) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(748.2, 78.4, 29.0) size(8.7, 26.7, 7.7) Fabric
+      - dub_kmen [MeshPart] pos(756.8, 81.9, 17.7) size(19.3, 22.8, 19.7) Fabric
+      - lipa_kmen [MeshPart] pos(751.1, 70.5, 4.5) size(10.9, 18.5, 9.0) Fabric
+    - Les_8,0 [Model] pos(674.4, 22.2, 48.2) size(69.4, 41.8, 54.0)
+      - briza_kmen [MeshPart] pos(655.9, 12.1, 41.1) size(7.1, 21.7, 6.3) Fabric  x3
+      - briza_listi [MeshPart] pos(656.4, 16.2, 41.1) size(11.4, 14.4, 10.6) Fabric  x3  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(674.0, 24.6, 30.1) size(18.1, 36.9, 17.8) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(683.0, 23.4, 74.5) size(23.4, 14.4, 23.1) Fabric  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(668.3, 17.1, 73.6) size(5.1, 24.5, 4.7) Fabric
+      - lipa_kmen [MeshPart] pos(656.6, 9.8, 65.2) size(9.3, 15.9, 7.7) Fabric
+      - smrk_stihly_listi [MeshPart] pos(668.4, 17.6, 73.5) size(9.9, 25.5, 9.8) Fabric  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(674.4, 23.8, 30.5) size(8.1, 35.5, 8.2) Fabric
+      - lipa_listi [MeshPart] pos(656.3, 13.0, 64.8) size(14.8, 13.2, 12.1) Fabric  (+1 inside)
+      - dub_kmen [MeshPart] pos(683.1, 18.5, 74.3) size(17.0, 20.1, 17.4) Fabric
+    - Les_10,-1 [Model] pos(800.4, 68.4, -44.2) size(99.9, 104.6, 99.4)
+      - briza_listi [MeshPart] pos(769.4, 79.2, -61.0) size(11.4, 14.4, 10.6) Fabric  (+1 inside)
+      - lipa_listi [MeshPart] pos(761.8, 51.2, -76.2) size(15.0, 13.4, 12.3) Fabric  x2  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(783.6, 60.4, -69.5) size(11.3, 29.1, 11.1) Fabric  x5  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(762.7, 102.2, -34.9) size(18.1, 37.0, 17.8) Fabric  x5  (+1 inside)
+      - dub_listi [MeshPart] pos(833.3, 30.3, -73.7) size(22.2, 13.7, 21.9) Fabric  (+1 inside)
+      - dub_kmen [MeshPart] pos(833.5, 25.6, -73.6) size(16.2, 19.1, 16.5) Fabric
+      - lipa_kmen [MeshPart] pos(835.0, 37.3, -32.2) size(11.8, 20.1, 9.7) Fabric  x2
+      - briza_kmen [MeshPart] pos(769.6, 75.1, -61.4) size(7.1, 21.7, 6.3) Fabric
+    - Les_9,-1 [Model] pos(714.0, 56.9, -38.2) size(106.8, 98.0, 98.3)
+      - lipa_kmen [MeshPart] pos(699.8, 23.1, -65.2) size(9.1, 15.5, 7.5) Fabric
+      - smrk_stihly_listi [MeshPart] pos(685.9, 21.6, -75.0) size(10.6, 27.3, 10.4) Fabric  x6  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(685.8, 21.0, -74.9) size(5.4, 26.2, 5.0) Fabric  x4
+      - lipa_listi [MeshPart] pos(699.8, 26.2, -64.7) size(14.5, 12.9, 11.8) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(689.2, 39.0, -3.4) size(17.6, 36.1, 17.3) Fabric  x6  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(688.7, 38.2, -3.5) size(7.9, 34.6, 8.0) Fabric  x2
+      - dub_listi [MeshPart] pos(750.8, 65.3, -66.4) size(23.1, 14.2, 22.8) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(720.1, 40.7, -70.6) size(11.6, 14.6, 10.7) Fabric  x2  (+1 inside)
+      - dub_kmen [MeshPart] pos(751.0, 60.5, -66.5) size(16.8, 19.8, 17.1) Fabric
+      - briza_kmen [MeshPart] pos(739.7, 61.4, -55.3) size(8.0, 24.5, 7.1) Fabric  x2
+    - Les_11,-2 [Model] pos(847.1, 17.9, -123.7) size(49.3, 34.2, 27.7)
+      - dub_listi [MeshPart] pos(850.3, 16.4, -110.7) size(23.0, 14.1, 22.6) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(840.6, 18.3, -139.6) size(16.4, 33.5, 16.1) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(847.3, 15.6, -127.8) size(11.3, 14.2, 10.4) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(847.7, 11.5, -127.6) size(7.0, 21.4, 6.2) Fabric
+      - dub_kmen [MeshPart] pos(850.4, 11.6, -110.9) size(16.7, 19.7, 17.0) Fabric
+    - Les_11,-1 [Model] pos(849.1, 21.5, -39.9) size(43.7, 30.7, 30.5)
+      - lipa_listi [MeshPart] pos(854.5, 19.5, -26.0) size(17.8, 15.9, 14.6) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(843.6, 28.8, -47.1) size(26.2, 16.1, 25.9) Fabric  (+1 inside)
+      - dub_kmen [MeshPart] pos(843.7, 23.4, -46.8) size(19.1, 22.5, 19.4) Fabric
+      - lipa_kmen [MeshPart] pos(853.9, 15.7, -26.1) size(11.2, 19.1, 9.3) Fabric
+    - Les_10,-3 [Model] pos(786.9, 15.4, -177.5) size(76.7, 38.2, 98.6)
+      - smrk_kosaty_listi [MeshPart] pos(793.8, 18.3, -195.5) size(15.8, 32.4, 15.6) Fabric  x2  (+1 inside)
+      - lipa_listi [MeshPart] pos(769.8, 21.5, -198.1) size(17.5, 15.6, 14.3) Fabric  x3  (+1 inside)
+      - dub_listi [MeshPart] pos(812.7, 9.9, -178.3) size(20.7, 12.7, 20.4) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(782.8, 25.5, -204.2) size(14.4, 18.1, 13.3) Fabric  x2  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(777.5, 18.6, -156.0) size(8.9, 22.9, 8.8) Fabric  (+1 inside)
+      - dub_kmen [MeshPart] pos(812.9, 5.6, -178.3) size(15.0, 17.7, 15.4) Fabric  x3
+      - lipa_kmen [MeshPart] pos(829.8, 4.6, -166.3) size(9.7, 16.5, 8.0) Fabric  x3
+      - briza_kmen [MeshPart] pos(782.3, 20.3, -203.9) size(8.9, 27.4, 7.9) Fabric  x2
+    - Les_11,1 [Model] pos(844.4, 16.4, 115.0) size(22.0, 26.8, 32.5)
+      - lipa_listi [MeshPart] pos(848.2, 15.9, 111.5) size(17.2, 15.4, 14.1) Fabric  x2  (+1 inside)
+      - lipa_kmen [MeshPart] pos(838.1, 17.7, 120.7) size(11.5, 19.5, 9.5) Fabric  x2
+    - Les_10,-4 [Model] pos(767.0, 7.7, -248.9) size(18.7, 22.4, 15.3)
+      - lipa_listi [MeshPart] pos(767.0, 10.5, -248.9) size(18.7, 16.7, 15.3) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(767.1, 6.5, -248.3) size(11.8, 20.0, 9.7) Fabric
+    - Les_10,1 [Model] pos(794.9, 66.5, 104.3) size(71.1, 67.3, 73.9)
+      - smrk_stihly_listi [MeshPart] pos(760.8, 68.0, 88.5) size(11.2, 28.7, 11.0) Fabric  x4  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(774.5, 82.3, 85.6) size(17.5, 35.8, 17.2) Fabric  x4  (+1 inside)
+    - Les_11,0 [Model] pos(842.9, 33.2, 45.9) size(28.6, 38.9, 29.9)
+      - lipa_listi [MeshPart] pos(843.3, 26.3, 53.2) size(16.7, 15.0, 13.7) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(843.1, 34.1, 37.9) size(18.1, 37.0, 17.8) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(843.2, 22.7, 53.8) size(10.6, 17.9, 8.7) Fabric
+    - Les_10,-2 [Model] pos(805.3, 37.6, -112.0) size(85.3, 53.0, 80.0)
+      - briza_listi [MeshPart] pos(771.6, 56.4, -91.3) size(12.2, 15.4, 11.3) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(809.8, 47.1, -89.3) size(15.1, 30.8, 14.8) Fabric  x3  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(771.4, 50.1, -120.7) size(10.1, 26.1, 10.0) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(825.1, 38.7, -103.7) size(21.1, 13.0, 20.8) Fabric  x2  (+1 inside)
+      - lipa_listi [MeshPart] pos(834.8, 22.4, -120.8) size(15.0, 13.4, 12.3) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(771.4, 52.0, -91.8) size(7.5, 23.2, 6.7) Fabric
+      - dub_kmen [MeshPart] pos(816.5, 35.4, -124.8) size(17.6, 20.7, 17.9) Fabric  x2
+      - lipa_kmen [MeshPart] pos(835.3, 19.2, -120.8) size(9.5, 16.1, 7.8) Fabric
+    - Les_4,2 [Model] pos(357.3, 37.7, 192.5) size(43.8, 56.2, 72.6)
+      - smrk_kosaty_listi [MeshPart] pos(353.1, 50.5, 164.2) size(14.9, 30.5, 14.7) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(377.8, 38.8, 209.7) size(23.5, 14.4, 23.1) Fabric  (+1 inside)
+      - lipa_listi [MeshPart] pos(335.1, 21.9, 175.3) size(16.4, 14.7, 13.4) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(352.5, 29.5, 189.5) size(10.6, 27.2, 10.4) Fabric  (+1 inside)
+      - dub_kmen [MeshPart] pos(377.5, 33.9, 209.8) size(17.0, 20.1, 17.4) Fabric
+      - lipa_kmen [MeshPart] pos(335.3, 18.4, 175.8) size(10.4, 17.6, 8.5) Fabric
+    - Les_9,-3 [Model] pos(723.1, 40.0, -189.8) size(100.8, 64.1, 92.3)
+      - lipa_listi [MeshPart] pos(703.3, 37.6, -152.6) size(19.4, 17.4, 15.9) Fabric  x3  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(686.5, 38.5, -163.2) size(9.4, 24.2, 9.3) Fabric  x2  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(707.9, 51.8, -215.6) size(16.6, 33.9, 16.3) Fabric  x4  (+1 inside)
+      - briza_listi [MeshPart] pos(738.2, 28.9, -153.0) size(13.6, 17.1, 12.5) Fabric  x3  (+1 inside)
+      - lipa_kmen [MeshPart] pos(746.7, 21.3, -228.1) size(9.9, 16.8, 8.2) Fabric  x3
+      - briza_kmen [MeshPart] pos(703.5, 38.0, -185.7) size(8.2, 25.1, 7.2) Fabric  x3
+    - Les_5,-4 [Model] pos(421.5, 22.1, -243.5) size(66.9, 43.3, 79.1)
+      - lipa_listi [MeshPart] pos(442.6, 36.6, -230.4) size(16.1, 14.4, 13.2) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(450.5, 32.0, -247.7) size(11.2, 14.1, 10.3) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(408.1, 24.9, -237.6) size(11.0, 28.4, 10.9) Fabric  x2  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(407.0, 19.4, -253.6) size(15.7, 32.2, 15.5) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(386.6, 15.5, -235.2) size(11.5, 19.6, 9.5) Fabric  x3
+      - briza_kmen [MeshPart] pos(451.0, 28.0, -247.6) size(6.9, 21.2, 6.1) Fabric
+    - Les_9,-4 [Model] pos(709.8, 21.5, -257.6) size(80.6, 45.7, 52.3)
+      - briza_listi [MeshPart] pos(710.0, 15.4, -277.4) size(12.9, 16.2, 11.9) Fabric  x3  (+1 inside)
+      - dub_listi [MeshPart] pos(702.4, 36.8, -245.5) size(24.5, 15.1, 24.2) Fabric  (+1 inside)
+      - lipa_listi [MeshPart] pos(686.1, 11.5, -282.9) size(14.9, 13.3, 12.2) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(734.8, 29.6, -240.3) size(8.8, 27.0, 7.8) Fabric  x3
+      - dub_kmen [MeshPart] pos(702.3, 31.7, -245.7) size(17.8, 21.0, 18.2) Fabric
+      - lipa_kmen [MeshPart] pos(686.0, 8.3, -282.4) size(9.4, 15.9, 7.7) Fabric
+    - Les_5,-1 [Model] pos(416.9, 47.9, -35.8) size(102.8, 76.4, 100.7)
+      - smrk_stihly_listi [MeshPart] pos(415.1, 46.1, -36.4) size(9.6, 24.7, 9.4) Fabric  x6  (+1 inside)
+      - dub_listi [MeshPart] pos(435.1, 29.2, -2.0) size(25.7, 15.8, 25.4) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(389.2, 49.9, -27.6) size(14.1, 28.9, 13.9) Fabric  x3  (+1 inside)
+      - lipa_listi [MeshPart] pos(445.9, 38.3, -66.4) size(14.7, 13.2, 12.1) Fabric  x4  (+1 inside)
+      - lipa_kmen [MeshPart] pos(443.9, 18.9, -14.9) size(10.9, 18.5, 9.0) Fabric  x4
+      - briza_listi [MeshPart] pos(431.0, 50.4, -60.7) size(12.6, 15.8, 11.6) Fabric  x2  (+1 inside)
+      - briza_kmen [MeshPart] pos(430.5, 45.9, -60.7) size(7.8, 23.8, 6.9) Fabric  x2
+      - dub_kmen [MeshPart] pos(434.8, 23.8, -1.9) size(18.7, 22.1, 19.1) Fabric
+    - Les_4,-1 [Model] pos(339.2, 37.2, -41.1) size(81.5, 80.5, 86.5)
+      - briza_listi [MeshPart] pos(358.5, 52.6, -20.3) size(13.1, 16.5, 12.1) Fabric  x2  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(372.5, 52.4, -26.9) size(13.8, 28.3, 13.6) Fabric  x5  (+1 inside)
+      - lipa_listi [MeshPart] pos(362.4, 49.9, -73.3) size(15.2, 13.5, 12.4) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(359.2, 60.1, -48.6) size(11.0, 28.3, 10.8) Fabric  x4  (+1 inside)
+      - briza_kmen [MeshPart] pos(358.9, 47.8, -20.1) size(8.1, 24.9, 7.2) Fabric  x2
+      - lipa_kmen [MeshPart] pos(362.3, 46.6, -72.7) size(9.6, 16.2, 7.9) Fabric
+    - Les_10,0 [Model] pos(796.7, 76.5, 34.0) size(94.0, 98.8, 72.2)
+      - briza_listi [MeshPart] pos(770.7, 106.6, 23.0) size(12.1, 15.2, 11.2) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(765.4, 112.0, 60.9) size(10.6, 27.4, 10.5) Fabric  x4  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(782.5, 111.8, 5.4) size(13.8, 28.2, 13.6) Fabric  x3  (+1 inside)
+      - briza_kmen [MeshPart] pos(770.7, 102.2, 23.5) size(7.5, 22.9, 6.6) Fabric
+    - Les_4,0 [Model] pos(348.9, 41.2, 36.2) size(77.1, 79.2, 88.8)
+      - briza_listi [MeshPart] pos(326.6, 23.7, 29.2) size(12.3, 15.5, 11.4) Fabric  x3  (+1 inside)
+      - lipa_listi [MeshPart] pos(324.6, 13.5, 9.4) size(15.9, 14.2, 13.0) Fabric  x4  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(356.1, 63.8, 75.5) size(16.6, 34.0, 16.4) Fabric  x3  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(371.0, 62.8, 74.8) size(9.1, 23.4, 9.0) Fabric  x4  (+1 inside)
+      - lipa_kmen [MeshPart] pos(340.3, 24.6, 38.9) size(11.0, 18.7, 9.1) Fabric  x4
+      - briza_kmen [MeshPart] pos(346.8, 43.8, 55.4) size(8.1, 24.9, 7.2) Fabric  x3
+    - Les_6,-2 [Model] pos(489.7, 36.2, -112.4) size(95.3, 68.3, 90.6)
+      - lipa_listi [MeshPart] pos(513.8, 16.6, -90.2) size(19.5, 17.4, 16.0) Fabric  x6  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(477.9, 57.3, -149.4) size(10.1, 26.1, 10.0) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(504.6, 23.4, -106.3) size(13.7, 17.3, 12.7) Fabric  x3  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(503.6, 41.4, -134.1) size(5.7, 27.5, 5.3) Fabric  x2
+      - lipa_kmen [MeshPart] pos(456.2, 29.2, -104.6) size(10.5, 17.9, 8.7) Fabric  x6
+      - briza_kmen [MeshPart] pos(504.9, 18.4, -105.8) size(8.5, 26.1, 7.5) Fabric  x3
+      - smrk_kosaty_listi [MeshPart] pos(497.0, 28.9, -120.9) size(15.2, 31.0, 14.9) Fabric  x4  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(517.5, 46.7, -136.6) size(7.3, 32.2, 7.5) Fabric  x3
+    - Les_8,-1 [Model] pos(667.5, 19.0, -41.9) size(62.6, 36.8, 78.6)
+      - smrk_kosaty_listi [MeshPart] pos(675.9, 22.5, -30.6) size(14.6, 29.8, 14.3) Fabric  x2  (+1 inside)
+      - briza_kmen [MeshPart] pos(659.6, 15.2, -19.6) size(8.1, 25.0, 7.2) Fabric  x2
+      - lipa_kmen [MeshPart] pos(682.0, 13.4, -60.6) size(9.8, 16.7, 8.1) Fabric  x6
+      - lipa_listi [MeshPart] pos(654.9, 14.0, -53.5) size(17.1, 15.3, 14.0) Fabric  x6  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(661.2, 15.7, -3.9) size(6.2, 27.5, 6.4) Fabric  x2
+      - briza_listi [MeshPart] pos(677.6, 25.6, -44.4) size(14.2, 17.9, 13.2) Fabric  x2  (+1 inside)
+    - Les_4,-2 [Model] pos(351.8, 44.5, -110.3) size(80.2, 86.1, 88.3)
+      - smrk_kosaty_listi [MeshPart] pos(376.9, 71.9, -106.2) size(15.4, 31.4, 15.1) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(320.2, 22.5, -127.5) size(12.5, 15.7, 11.5) Fabric  x4  (+1 inside)
+      - dub_listi [MeshPart] pos(339.4, 47.2, -89.6) size(24.6, 15.1, 24.2) Fabric  x2  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(363.2, 63.3, -109.7) size(9.0, 23.3, 8.9) Fabric  x3  (+1 inside)
+      - briza_kmen [MeshPart] pos(319.8, 18.0, -127.6) size(7.7, 23.7, 6.8) Fabric  x4
+      - dub_kmen [MeshPart] pos(339.1, 42.1, -89.5) size(17.8, 21.1, 18.2) Fabric  x2
+    - Les_6,-1 [Model] pos(486.6, 24.8, -37.9) size(78.9, 47.1, 68.8)
+      - smrk_kosaty_listi [MeshPart] pos(472.6, 21.5, -41.2) size(14.2, 29.0, 14.0) Fabric  x3  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(492.8, 17.2, -68.5) size(5.4, 26.4, 5.1) Fabric  x4
+      - lipa_kmen [MeshPart] pos(501.1, 9.5, -7.4) size(9.2, 15.7, 7.6) Fabric  x3
+      - smrk_stihly_listi [MeshPart] pos(458.8, 33.2, -58.1) size(9.0, 23.1, 8.8) Fabric  x4  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(472.7, 20.9, -41.6) size(6.3, 27.9, 6.5) Fabric  x3
+      - lipa_listi [MeshPart] pos(500.8, 12.6, -6.9) size(14.7, 13.1, 12.0) Fabric  x3  (+1 inside)
+      - dub_kmen [MeshPart] pos(476.0, 19.0, -57.4) size(14.9, 17.5, 15.2) Fabric
+      - dub_listi [MeshPart] pos(475.9, 23.3, -57.7) size(20.5, 12.6, 20.2) Fabric  (+1 inside)
+    - Les_10,2 [Model] pos(791.4, 32.0, 181.4) size(76.3, 62.7, 91.6)
+      - lipa_listi [MeshPart] pos(779.0, 56.0, 152.7) size(16.4, 14.7, 13.4) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(764.8, 52.4, 186.4) size(11.6, 14.5, 10.7) Fabric  x2  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(826.0, 24.7, 169.8) size(16.8, 34.4, 16.5) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(771.8, 33.8, 210.4) size(21.9, 13.5, 21.6) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(802.7, 10.0, 212.9) size(10.9, 18.5, 9.0) Fabric  x3
+      - briza_kmen [MeshPart] pos(797.7, 29.8, 176.7) size(8.1, 24.8, 7.2) Fabric  x2
+      - dub_kmen [MeshPart] pos(771.9, 29.2, 210.6) size(15.9, 18.8, 16.3) Fabric
+    - Les_4,-3 [Model] pos(355.5, 27.0, -189.0) size(59.5, 55.4, 78.6)
+      - lipa_listi [MeshPart] pos(347.2, 19.7, -188.5) size(18.5, 16.5, 15.1) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(346.6, 27.4, -165.2) size(12.6, 15.9, 11.7) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(368.8, 19.0, -218.8) size(24.1, 14.8, 23.8) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(347.4, 15.7, -187.8) size(11.7, 19.8, 9.6) Fabric  x3
+      - briza_kmen [MeshPart] pos(346.1, 22.9, -165.4) size(7.8, 24.0, 6.9) Fabric
+      - dub_kmen [MeshPart] pos(368.8, 14.0, -218.6) size(17.5, 20.7, 17.9) Fabric
+    - Les_8,-2 [Model] pos(641.7, 32.2, -110.9) size(98.1, 61.7, 72.8)
+      - briza_kmen [MeshPart] pos(617.2, 14.5, -97.8) size(7.8, 23.9, 6.9) Fabric  x3
+      - smrk_kosaty_listi [MeshPart] pos(636.1, 37.5, -131.7) size(13.1, 26.8, 12.9) Fabric  x4  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(646.5, 21.5, -119.3) size(4.2, 20.4, 3.9) Fabric  x3
+      - lipa_kmen [MeshPart] pos(674.7, 15.9, -109.2) size(11.2, 19.0, 9.2) Fabric  x3
+      - smrk_kosaty_kmen [MeshPart] pos(652.8, 44.1, -144.3) size(8.0, 35.1, 8.1) Fabric  x4
+      - smrk_stihly_listi [MeshPart] pos(611.0, 46.5, -140.6) size(10.3, 26.4, 10.1) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(616.8, 19.0, -97.4) size(12.6, 15.8, 11.6) Fabric  x3  (+1 inside)
+      - lipa_listi [MeshPart] pos(674.2, 19.7, -109.6) size(17.7, 15.8, 14.5) Fabric  x3  (+1 inside)
+    - Les_9,-2 [Model] pos(722.1, 42.9, -125.4) size(90.3, 53.8, 87.0)
+      - briza_kmen [MeshPart] pos(685.9, 28.9, -122.5) size(8.4, 25.7, 7.4) Fabric  x5
+      - briza_listi [MeshPart] pos(694.0, 35.5, -110.0) size(14.0, 17.6, 13.0) Fabric  x5  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(714.2, 37.8, -116.5) size(9.8, 25.2, 9.6) Fabric  x4  (+1 inside)
+      - lipa_kmen [MeshPart] pos(701.0, 32.6, -125.1) size(11.9, 20.3, 9.8) Fabric  x3
+      - smrk_kosaty_listi [MeshPart] pos(756.5, 52.0, -107.4) size(14.4, 29.5, 14.2) Fabric  x2  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(702.5, 32.0, -91.4) size(4.6, 22.3, 4.3) Fabric
+      - lipa_listi [MeshPart] pos(717.0, 33.3, -136.9) size(16.6, 14.8, 13.6) Fabric  x3  (+1 inside)
+    - Les_7,-2 [Model] pos(566.3, 47.8, -110.7) size(93.4, 93.4, 80.7)
+      - smrk_kosaty_listi [MeshPart] pos(574.6, 17.5, -91.6) size(15.7, 32.0, 15.4) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(599.1, 11.5, -87.0) size(6.7, 20.7, 6.0) Fabric  x2
+      - briza_listi [MeshPart] pos(599.0, 15.5, -86.6) size(10.9, 13.7, 10.1) Fabric  x2  (+1 inside)
+      - dub_listi [MeshPart] pos(568.1, 27.4, -112.6) size(25.7, 15.8, 25.3) Fabric  (+1 inside)
+      - dub_kmen [MeshPart] pos(567.9, 22.1, -112.8) size(18.7, 22.0, 19.0) Fabric
+      - smrk_stihly_kmen [MeshPart] pos(593.7, 24.3, -115.6) size(5.0, 24.1, 4.6) Fabric  x5
+      - lipa_kmen [MeshPart] pos(541.1, 53.2, -140.5) size(11.5, 19.5, 9.5) Fabric  x4
+      - smrk_stihly_listi [MeshPart] pos(558.5, 81.9, -150.4) size(9.8, 25.2, 9.6) Fabric  x5  (+1 inside)
+      - lipa_listi [MeshPart] pos(566.1, 53.2, -130.6) size(19.1, 17.1, 15.6) Fabric  x4  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(574.2, 16.9, -91.5) size(7.0, 30.7, 7.1) Fabric
+    - Les_5,3 [Model] pos(422.3, 32.0, 251.5) size(58.3, 55.7, 92.7)
+      - smrk_stihly_listi [MeshPart] pos(452.5, 41.9, 256.5) size(10.0, 25.8, 9.9) Fabric  x3  (+1 inside)
+      - lipa_listi [MeshPart] pos(411.6, 34.5, 243.9) size(18.9, 16.9, 15.5) Fabric  x2  (+1 inside)
+      - briza_listi [MeshPart] pos(453.2, 22.4, 275.9) size(13.9, 17.5, 12.9) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(385.5, 21.2, 229.2) size(9.1, 15.5, 7.5) Fabric  x2
+      - briza_kmen [MeshPart] pos(452.8, 17.4, 275.6) size(8.6, 26.4, 7.6) Fabric
+    - Les_6,3 [Model] pos(481.5, 50.7, 255.3) size(83.0, 96.6, 60.0)
+      - smrk_kosaty_listi [MeshPart] pos(461.1, 80.8, 231.5) size(17.9, 36.5, 17.6) Fabric  x2  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(475.2, 48.1, 253.6) size(9.3, 23.9, 9.1) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(517.0, 18.2, 275.5) size(11.1, 13.9, 10.2) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(479.6, 33.7, 267.0) size(24.5, 15.1, 24.2) Fabric  x2  (+1 inside)
+      - dub_kmen [MeshPart] pos(479.6, 28.6, 267.3) size(17.8, 21.0, 18.2) Fabric  x2
+      - briza_kmen [MeshPart] pos(517.2, 14.3, 275.1) size(6.8, 21.0, 6.1) Fabric
+    - Les_8,3 [Model] pos(651.4, 36.3, 251.4) size(75.5, 72.3, 83.9)
+      - lipa_listi [MeshPart] pos(659.3, 12.3, 284.1) size(16.2, 14.5, 13.3) Fabric  x3  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(618.5, 28.1, 262.7) size(13.5, 27.5, 13.2) Fabric  x4  (+1 inside)
+      - briza_listi [MeshPart] pos(683.0, 29.0, 266.8) size(11.7, 14.8, 10.9) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(656.3, 44.3, 245.0) size(9.2, 23.7, 9.0) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(675.6, 46.1, 232.8) size(11.7, 19.9, 9.7) Fabric  x3
+      - briza_kmen [MeshPart] pos(683.2, 24.7, 266.4) size(7.3, 22.3, 6.4) Fabric
+    - Les_7,3 [Model] pos(567.0, 28.0, 253.4) size(94.2, 52.8, 57.8)
+      - lipa_listi [MeshPart] pos(539.6, 24.0, 268.9) size(15.3, 13.7, 12.5) Fabric  x5  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(556.1, 42.4, 247.3) size(9.3, 24.0, 9.2) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(533.4, 35.9, 253.6) size(13.7, 28.0, 13.5) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(578.2, 38.2, 254.0) size(11.1, 13.9, 10.2) Fabric  x3  (+1 inside)
+      - lipa_kmen [MeshPart] pos(562.6, 13.1, 277.4) size(10.8, 18.3, 8.9) Fabric  x5
+      - briza_kmen [MeshPart] pos(578.5, 34.3, 253.6) size(6.8, 21.0, 6.1) Fabric  x3
+    - Les_9,3 [Model] pos(718.1, 34.6, 243.3) size(69.0, 63.6, 74.7)
+      - briza_listi [MeshPart] pos(684.2, 42.0, 249.6) size(13.8, 17.4, 12.8) Fabric  x2  (+1 inside)
+      - lipa_listi [MeshPart] pos(714.7, 16.8, 267.9) size(16.8, 15.0, 13.8) Fabric  x3  (+1 inside)
+      - dub_listi [MeshPart] pos(735.1, 19.6, 258.3) size(26.4, 16.2, 26.1) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(699.0, 50.6, 230.3) size(15.4, 31.5, 15.2) Fabric  x2  (+1 inside)
+      - dub_kmen [MeshPart] pos(735.3, 14.2, 258.0) size(19.2, 22.7, 19.6) Fabric
+      - briza_kmen [MeshPart] pos(684.5, 37.0, 249.1) size(8.5, 26.2, 7.6) Fabric  x2
+      - lipa_kmen [MeshPart] pos(715.2, 13.2, 267.5) size(10.6, 18.0, 8.7) Fabric  x3
+    - Les_7,-4 [Model] pos(565.0, 54.7, -258.0) size(72.9, 103.2, 84.2)
+      - smrk_stihly_listi [MeshPart] pos(572.0, 93.1, -228.4) size(9.6, 24.6, 9.4) Fabric  x4  (+1 inside)
+      - lipa_listi [MeshPart] pos(595.8, 70.5, -251.4) size(15.2, 13.6, 12.5) Fabric  x3  (+1 inside)
+      - dub_listi [MeshPart] pos(593.8, 19.4, -282.4) size(25.6, 15.7, 25.2) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(543.3, 63.5, -251.6) size(16.1, 33.0, 15.9) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(596.3, 67.3, -251.2) size(9.6, 16.3, 7.9) Fabric  x3
+      - dub_kmen [MeshPart] pos(593.7, 14.1, -282.1) size(18.6, 21.9, 19.0) Fabric
+    - Les_5,2 [Model] pos(422.5, 78.1, 192.0) size(88.4, 94.6, 85.6)
+      - smrk_kosaty_listi [MeshPart] pos(443.8, 106.7, 218.4) size(15.1, 30.8, 14.8) Fabric  x6  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(391.1, 46.2, 209.3) size(9.3, 23.9, 9.1) Fabric  x3  (+1 inside)
+    - Les_8,-4 [Model] pos(637.2, 64.8, -252.2) size(86.3, 87.2, 72.9)
+      - lipa_listi [MeshPart] pos(646.8, 58.7, -248.8) size(15.6, 14.0, 12.8) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(641.5, 39.5, -270.7) size(12.0, 15.1, 11.1) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(611.0, 93.8, -231.8) size(14.3, 29.3, 14.1) Fabric  x4  (+1 inside)
+      - lipa_kmen [MeshPart] pos(634.9, 67.3, -239.9) size(10.8, 18.3, 8.9) Fabric  x3
+      - briza_kmen [MeshPart] pos(641.9, 35.2, -271.1) size(7.4, 22.9, 6.6) Fabric
+    - Les_6,-4 [Model] pos(490.1, 48.9, -254.5) size(92.0, 86.7, 80.0)
+      - smrk_stihly_listi [MeshPart] pos(504.2, 41.0, -258.4) size(9.3, 24.0, 9.2) Fabric  x3  (+1 inside)
+      - dub_listi [MeshPart] pos(501.5, 59.5, -243.4) size(23.2, 14.3, 22.9) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(465.7, 35.1, -259.0) size(14.2, 29.0, 13.9) Fabric  x4  (+1 inside)
+      - lipa_listi [MeshPart] pos(512.6, 19.1, -277.6) size(15.4, 13.8, 12.6) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(488.3, 23.8, -280.7) size(14.0, 17.6, 12.9) Fabric  x2  (+1 inside)
+      - briza_kmen [MeshPart] pos(492.1, 33.1, -266.2) size(8.7, 26.8, 7.7) Fabric  x2
+      - dub_kmen [MeshPart] pos(501.7, 54.7, -243.2) size(16.9, 19.9, 17.2) Fabric
+      - lipa_kmen [MeshPart] pos(512.3, 15.8, -278.0) size(9.7, 16.5, 8.0) Fabric
+    - Les_7,2 [Model] pos(574.9, 41.4, 187.7) size(103.6, 75.6, 77.4)
+      - smrk_kosaty_listi [MeshPart] pos(572.3, 55.8, 201.6) size(14.1, 28.8, 13.8) Fabric  x7  (+1 inside)
+      - briza_listi [MeshPart] pos(605.2, 48.4, 155.0) size(12.9, 16.2, 11.9) Fabric  x4  (+1 inside)
+      - lipa_listi [MeshPart] pos(556.3, 14.5, 163.0) size(14.5, 13.0, 11.9) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(540.1, 53.5, 216.0) size(11.3, 29.1, 11.1) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(568.2, 18.9, 172.8) size(6.6, 20.3, 5.8) Fabric  x4
+      - lipa_kmen [MeshPart] pos(556.4, 11.4, 163.5) size(9.2, 15.6, 7.6) Fabric
+    - Les_6,2 [Model] pos(496.9, 77.9, 191.3) size(91.5, 109.1, 93.6)
+      - smrk_kosaty_listi [MeshPart] pos(457.7, 114.4, 216.8) size(17.6, 36.1, 17.3) Fabric  x6  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(507.2, 62.6, 225.8) size(9.4, 24.1, 9.2) Fabric  x7  (+1 inside)
+      - lipa_listi [MeshPart] pos(502.6, 48.2, 177.0) size(18.7, 16.7, 15.3) Fabric  x2  (+1 inside)
+      - lipa_kmen [MeshPart] pos(502.0, 44.2, 177.3) size(11.8, 20.0, 9.7) Fabric  x2
+    - Les_9,2 [Model] pos(709.9, 65.8, 190.7) size(104.2, 48.0, 88.8)
+      - smrk_kosaty_listi [MeshPart] pos(700.5, 63.4, 162.2) size(13.5, 27.6, 13.3) Fabric  x4  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(743.0, 63.8, 153.7) size(9.0, 23.2, 8.9) Fabric  x6  (+1 inside)
+      - briza_listi [MeshPart] pos(750.7, 59.0, 192.3) size(10.7, 13.4, 9.9) Fabric  (+1 inside)
+      - lipa_listi [MeshPart] pos(747.1, 66.0, 169.3) size(16.1, 14.4, 13.2) Fabric  (+1 inside)
+      - dub_listi [MeshPart] pos(684.8, 60.0, 223.1) size(24.2, 14.9, 23.9) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(750.8, 55.1, 192.7) size(6.6, 20.3, 5.8) Fabric
+      - lipa_kmen [MeshPart] pos(746.9, 62.6, 168.7) size(10.1, 17.2, 8.4) Fabric
+      - dub_kmen [MeshPart] pos(685.0, 54.9, 222.9) size(17.6, 20.8, 18.0) Fabric
+    - Les_8,2 [Model] pos(643.8, 54.8, 193.6) size(86.2, 43.5, 87.6)
+      - smrk_stihly_listi [MeshPart] pos(612.7, 47.4, 192.3) size(10.8, 27.8, 10.6) Fabric  x5  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(646.4, 48.9, 160.8) size(14.3, 29.2, 14.1) Fabric  x8  (+1 inside)
+      - lipa_listi [MeshPart] pos(611.7, 57.2, 211.0) size(18.7, 16.7, 15.3) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(612.2, 53.2, 211.5) size(11.8, 20.1, 9.7) Fabric
+    - Les_7,-3 [Model] pos(569.0, 90.2, -174.3) size(78.3, 73.8, 67.2)
+      - smrk_stihly_listi [MeshPart] pos(553.3, 112.2, -179.7) size(11.2, 28.8, 11.0) Fabric  x4  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(542.9, 90.9, -160.9) size(14.5, 29.7, 14.3) Fabric  x4  (+1 inside)
+    - Les_10,3 [Model] pos(770.2, 18.3, 235.5) size(36.9, 30.0, 15.9)
+      - briza_listi [MeshPart] pos(760.7, 25.2, 241.5) size(12.3, 15.5, 11.4) Fabric  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(781.9, 18.3, 230.2) size(11.7, 30.0, 11.5) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(760.7, 20.7, 241.0) size(7.6, 23.4, 6.7) Fabric
+    - Les_6,1 [Model] pos(496.8, 48.9, 118.6) size(90.4, 92.1, 94.8)
+      - lipa_listi [MeshPart] pos(485.4, 33.7, 100.9) size(17.3, 15.4, 14.1) Fabric  x4  (+1 inside)
+      - dub_listi [MeshPart] pos(486.0, 39.9, 114.3) size(22.2, 13.7, 21.9) Fabric  x2  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(519.2, 32.6, 132.6) size(5.7, 27.7, 5.3) Fabric  x3
+      - lipa_kmen [MeshPart] pos(500.4, 20.8, 104.9) size(9.9, 16.7, 8.1) Fabric  x4
+      - smrk_kosaty_listi [MeshPart] pos(464.2, 57.3, 114.1) size(15.1, 30.9, 14.8) Fabric  x6  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(522.5, 14.4, 89.6) size(9.0, 23.2, 8.9) Fabric  x4  (+1 inside)
+      - dub_kmen [MeshPart] pos(486.1, 35.3, 114.1) size(16.2, 19.1, 16.5) Fabric  x2
+      - smrk_kosaty_kmen [MeshPart] pos(510.5, 17.4, 96.1) size(6.2, 27.2, 6.3) Fabric  x4
+    - Les_7,1 [Model] pos(568.4, 25.1, 114.2) size(102.7, 47.0, 95.3)
+      - smrk_stihly_listi [MeshPart] pos(573.9, 13.7, 83.2) size(9.4, 24.2, 9.3) Fabric  x5  (+1 inside)
+      - briza_listi [MeshPart] pos(552.9, 21.8, 92.6) size(14.3, 17.9, 13.2) Fabric  x2  (+1 inside)
+      - lipa_kmen [MeshPart] pos(560.2, 14.3, 112.9) size(9.5, 16.1, 7.8) Fabric  x4
+      - smrk_stihly_kmen [MeshPart] pos(573.8, 13.3, 83.2) size(4.8, 23.3, 4.5) Fabric  x5
+      - smrk_kosaty_listi [MeshPart] pos(607.1, 16.7, 92.9) size(14.5, 29.6, 14.2) Fabric  x2  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(607.5, 16.1, 93.1) size(6.5, 28.4, 6.6) Fabric  x2
+      - briza_kmen [MeshPart] pos(588.1, 19.3, 114.2) size(7.2, 22.0, 6.4) Fabric  x2
+      - lipa_listi [MeshPart] pos(536.9, 15.1, 93.4) size(16.4, 14.7, 13.4) Fabric  x4  (+1 inside)
+      - dub_kmen [MeshPart] pos(559.1, 21.2, 126.1) size(19.3, 22.7, 19.7) Fabric  x2
+      - dub_listi [MeshPart] pos(558.8, 26.7, 126.2) size(26.5, 16.3, 26.2) Fabric  x2  (+1 inside)
+    - Les_4,1 [Model] pos(342.2, 44.4, 105.8) size(92.5, 79.4, 87.9)
+      - briza_listi [MeshPart] pos(375.6, 76.0, 123.8) size(12.7, 15.9, 11.7) Fabric  x3  (+1 inside)
+      - lipa_listi [MeshPart] pos(377.2, 51.9, 89.6) size(15.7, 14.0, 12.8) Fabric  x3  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(313.5, 26.6, 116.6) size(15.1, 30.9, 14.9) Fabric  x6  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(369.1, 70.5, 135.2) size(10.6, 27.3, 10.4) Fabric  x2  (+1 inside)
+      - lipa_kmen [MeshPart] pos(334.4, 45.2, 143.4) size(10.8, 18.3, 8.9) Fabric  x3
+      - briza_kmen [MeshPart] pos(313.8, 21.0, 101.1) size(8.7, 26.6, 7.7) Fabric  x3
+    - Les_5,1 [Model] pos(419.8, 79.9, 109.8) size(89.9, 83.7, 83.1)
+      - smrk_stihly_listi [MeshPart] pos(422.8, 93.3, 151.7) size(8.0, 20.7, 7.9) Fabric  x9  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(412.5, 70.9, 99.0) size(13.5, 27.5, 13.2) Fabric  x4  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(454.1, 62.7, 100.1) size(5.5, 26.8, 5.1) Fabric
+      - lipa_listi [MeshPart] pos(439.1, 69.5, 82.4) size(14.6, 13.0, 11.9) Fabric  (+1 inside)
+      - briza_listi [MeshPart] pos(394.6, 64.1, 76.8) size(13.6, 17.1, 12.5) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(394.3, 59.2, 77.3) size(8.4, 25.8, 7.4) Fabric
+      - lipa_kmen [MeshPart] pos(439.0, 66.4, 81.9) size(9.2, 15.6, 7.6) Fabric
+    - Les_6,-3 [Model] pos(498.6, 88.6, -185.8) size(110.9, 78.9, 90.8)
+      - smrk_stihly_listi [MeshPart] pos(522.4, 90.4, -169.4) size(9.3, 23.9, 9.1) Fabric  x6  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(472.3, 76.5, -174.6) size(13.6, 27.8, 13.4) Fabric  x7  (+1 inside)
+      - briza_listi [MeshPart] pos(457.9, 78.6, -192.0) size(13.3, 16.7, 12.3) Fabric  x2  (+1 inside)
+      - lipa_listi [MeshPart] pos(501.8, 62.3, -152.5) size(17.5, 15.6, 14.3) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(501.2, 58.5, -152.6) size(11.0, 18.8, 9.1) Fabric
+      - briza_kmen [MeshPart] pos(500.7, 70.1, -227.4) size(6.9, 21.2, 6.1) Fabric  x2
+    - Les_5,-2 [Model] pos(421.6, 56.7, -116.6) size(101.8, 71.7, 103.4)
+      - smrk_stihly_kmen [MeshPart] pos(452.9, 33.5, -82.5) size(5.2, 25.2, 4.8) Fabric
+      - smrk_stihly_listi [MeshPart] pos(453.1, 34.0, -82.4) size(10.2, 26.3, 10.0) Fabric  x8  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(400.4, 72.8, -119.3) size(15.6, 32.0, 15.4) Fabric  x5  (+1 inside)
+      - briza_listi [MeshPart] pos(421.5, 75.9, -142.8) size(13.0, 16.3, 12.0) Fabric  x3  (+1 inside)
+      - dub_listi [MeshPart] pos(445.7, 46.1, -114.1) size(21.6, 13.3, 21.3) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(405.4, 61.4, -149.0) size(8.9, 27.3, 7.9) Fabric  x3
+      - dub_kmen [MeshPart] pos(445.5, 41.6, -114.3) size(15.7, 18.5, 16.0) Fabric
+    - Les_8,1 [Model] pos(643.8, 31.3, 116.1) size(90.3, 61.5, 85.9)
+      - lipa_listi [MeshPart] pos(637.0, 15.6, 82.9) size(19.3, 17.2, 15.8) Fabric  x3  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(637.7, 40.5, 135.8) size(9.2, 23.7, 9.1) Fabric  x3  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(637.6, 40.1, 135.9) size(4.7, 22.7, 4.4) Fabric  x2
+      - dub_listi [MeshPart] pos(673.6, 24.9, 104.5) size(26.8, 16.5, 26.4) Fabric  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(625.1, 35.5, 131.0) size(17.2, 35.1, 16.9) Fabric  x3  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(677.7, 34.9, 127.0) size(7.7, 33.9, 7.8) Fabric  x3
+      - briza_kmen [MeshPart] pos(647.2, 31.6, 126.2) size(6.9, 21.3, 6.1) Fabric  x6
+      - briza_listi [MeshPart] pos(664.3, 26.1, 116.6) size(10.7, 13.4, 9.9) Fabric  x6  (+1 inside)
+      - lipa_kmen [MeshPart] pos(613.9, 18.7, 112.4) size(10.9, 18.6, 9.0) Fabric  x3
+      - dub_kmen [MeshPart] pos(674.0, 19.4, 104.5) size(19.5, 23.0, 19.9) Fabric
+    - Les_9,1 [Model] pos(721.2, 45.0, 109.6) size(94.2, 73.7, 80.3)
+      - smrk_kosaty_listi [MeshPart] pos(726.6, 56.2, 107.0) size(17.8, 36.4, 17.5) Fabric  x5  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(698.3, 37.5, 124.1) size(5.3, 25.5, 4.9) Fabric
+      - smrk_stihly_listi [MeshPart] pos(698.3, 38.0, 124.2) size(10.3, 26.6, 10.2) Fabric  x4  (+1 inside)
+      - lipa_kmen [MeshPart] pos(705.3, 30.2, 84.9) size(10.2, 17.3, 8.4) Fabric  x4
+      - lipa_listi [MeshPart] pos(705.5, 33.6, 85.4) size(16.1, 14.4, 13.2) Fabric  x4  (+1 inside)
+      - briza_kmen [MeshPart] pos(688.5, 22.2, 110.5) size(6.6, 20.4, 5.9) Fabric
+      - briza_listi [MeshPart] pos(688.2, 26.1, 110.3) size(10.7, 13.5, 9.9) Fabric  (+1 inside)
+    - Les_8,-3 [Model] pos(652.1, 59.2, -185.6) size(93.9, 74.9, 98.0)
+      - smrk_stihly_listi [MeshPart] pos(614.4, 52.5, -153.7) size(10.4, 26.7, 10.2) Fabric  x6  (+1 inside)
+      - dub_listi [MeshPart] pos(682.7, 35.7, -176.4) size(22.0, 13.5, 21.7) Fabric  x2  (+1 inside)
+      - lipa_listi [MeshPart] pos(662.6, 50.9, -204.9) size(17.2, 15.4, 14.1) Fabric  x4  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(638.8, 57.2, -158.7) size(16.5, 33.7, 16.2) Fabric  x2  (+1 inside)
+      - dub_kmen [MeshPart] pos(682.7, 31.1, -176.7) size(16.0, 18.8, 16.3) Fabric  x2
+      - lipa_kmen [MeshPart] pos(663.8, 34.5, -187.9) size(10.4, 17.7, 8.6) Fabric  x4
+    - Les_6,0 [Model] pos(485.6, 32.7, 32.6) size(72.3, 63.1, 70.9)
+      - smrk_stihly_listi [MeshPart] pos(490.3, 17.8, 65.1) size(8.8, 22.6, 8.6) Fabric  x4  (+1 inside)
+      - smrk_kosaty_listi [MeshPart] pos(457.6, 46.9, 47.8) size(16.9, 34.6, 16.6) Fabric  x2  (+1 inside)
+      - lipa_listi [MeshPart] pos(487.1, 18.6, 24.2) size(19.5, 17.4, 16.0) Fabric  x4  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(491.4, 18.8, 46.8) size(5.7, 27.8, 5.3) Fabric  x4
+      - lipa_kmen [MeshPart] pos(504.1, 10.8, 64.7) size(10.9, 18.4, 9.0) Fabric  x4
+      - dub_listi [MeshPart] pos(469.6, 26.1, 27.8) size(22.1, 13.6, 21.8) Fabric  (+1 inside)
+      - smrk_kosaty_kmen [MeshPart] pos(457.2, 46.2, 48.0) size(7.6, 33.2, 7.7) Fabric  x2
+      - dub_kmen [MeshPart] pos(469.4, 21.5, 28.0) size(16.1, 19.0, 16.4) Fabric
+    - Les_5,0 [Model] pos(420.2, 48.0, 38.2) size(103.1, 70.5, 87.9)
+      - dub_listi [MeshPart] pos(396.4, 64.3, 64.1) size(20.4, 12.6, 20.2) Fabric  (+1 inside)
+      - briza_kmen [MeshPart] pos(448.8, 25.5, 26.5) size(7.9, 24.3, 7.0) Fabric  x3
+      - lipa_kmen [MeshPart] pos(441.0, 22.5, 12.5) size(11.4, 19.4, 9.4) Fabric  x3
+      - smrk_kosaty_listi [MeshPart] pos(400.7, 51.4, 34.6) size(15.4, 31.5, 15.1) Fabric  x5  (+1 inside)
+      - lipa_listi [MeshPart] pos(440.5, 26.3, 12.1) size(18.2, 16.2, 14.9) Fabric  x3  (+1 inside)
+      - briza_listi [MeshPart] pos(449.3, 30.1, 26.6) size(12.8, 16.1, 11.8) Fabric  x3  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(455.1, 55.4, 70.9) size(10.7, 27.5, 10.5) Fabric  x5  (+1 inside)
+      - smrk_stihly_kmen [MeshPart] pos(455.1, 54.9, 70.7) size(5.5, 26.4, 5.1) Fabric
+      - dub_kmen [MeshPart] pos(396.2, 60.1, 64.0) size(14.9, 17.5, 15.2) Fabric
+    - Les_5,-3 [Model] pos(425.6, 59.2, -192.9) size(81.8, 74.1, 97.0)
+      - smrk_kosaty_listi [MeshPart] pos(406.2, 39.6, -224.5) size(17.1, 34.9, 16.8) Fabric  x7  (+1 inside)
+      - briza_listi [MeshPart] pos(404.7, 68.8, -164.1) size(14.2, 17.9, 13.2) Fabric  x2  (+1 inside)
+      - smrk_stihly_listi [MeshPart] pos(442.6, 73.9, -178.8) size(11.3, 29.2, 11.2) Fabric  x3  (+1 inside)
+      - lipa_listi [MeshPart] pos(447.6, 56.5, -219.1) size(17.6, 15.7, 14.4) Fabric  (+1 inside)
+      - lipa_kmen [MeshPart] pos(447.3, 52.7, -218.5) size(11.1, 18.9, 9.2) Fabric
+      - briza_kmen [MeshPart] pos(397.8, 38.7, -209.4) size(7.7, 23.7, 6.8) Fabric  x2
+- PracovniStoly [Folder]
+  - Stul1 [Model] pos(-26.0, 1.6, 49.2) size(7.7, 2.9, 5.8) {Index=1}
+    - Deska [Part] pos(-26.0, 2.8, 49.2) size(7.0, 0.4, 3.2) WoodPlanks {JenKolize=true}
+      - Prompt [ProximityPrompt]
+      - Popis [BillboardGui]  (+2 inside)
+    - Noha [Part] pos(-28.3, 1.4, 46.8) size(0.4, 2.5, 0.4) Wood {JenKolize=true}  x4
+    - Pricka [Part] pos(-28.8, 0.9, 47.9) size(0.3, 0.3, 2.2) Wood {JenKolize=true}  x2
+    - Police [Part] pos(-26.0, 1.1, 49.2) size(6.0, 0.2, 2.4) WoodPlanks {JenKolize=true}
+    - Sverak [Part] pos(-22.9, 2.7, 48.6) size(0.8, 0.7, 0.5) Metal {JenKolize=true}  x3
+    - Naklad [Folder]
+  - Stul2 [Model] pos(-15.0, 1.6, 50.7) size(7.3, 2.9, 4.4) {Index=2}
+    - Deska [Part] pos(-15.0, 2.8, 51.0) size(7.0, 0.4, 3.2) WoodPlanks {JenKolize=true}
+      - Prompt [ProximityPrompt]
+      - Popis [BillboardGui]  (+2 inside)
+    - Noha [Part] pos(-18.0, 1.4, 49.4) size(0.4, 2.5, 0.4) Wood {JenKolize=true}  x4
+    - Pricka [Part] pos(-18.1, 0.9, 50.7) size(0.3, 0.3, 2.2) Wood {JenKolize=true}  x2
+    - Police [Part] pos(-15.0, 1.1, 51.0) size(6.0, 0.2, 2.4) WoodPlanks {JenKolize=true}
+    - Sverak [Part] pos(-12.2, 2.7, 49.5) size(0.8, 0.7, 0.5) Metal {JenKolize=true}  x3
+    - Naklad [Folder]
+- Les [Folder]
+  - dub [Model] pos(57.6, 16.5, -30.1) size(27.3, 25.8, 26.9)  x8
+    - dub_listi [MeshPart] pos(57.6, 21.0, -30.1) size(27.3, 16.8, 26.9) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+    - dub_kmen [MeshPart] pos(57.6, 15.3, -29.8) size(19.8, 23.4, 20.3) Fabric
+    - Kolize [Part] pos(57.1, 9.8, -30.2) size(11.8, 2.5, 2.5) Plastic
+  - smrk_kosaty [Model] pos(-61.5, 19.0, 10.2) size(15.0, 30.6, 14.7)  x19
+    - smrk_kosaty_listi [MeshPart] pos(-61.5, 19.0, 10.2) size(15.0, 30.6, 14.7) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+    - smrk_kosaty_kmen [MeshPart] pos(-61.1, 18.4, 10.4) size(6.7, 29.4, 6.8) Fabric
+    - Kolize [Part] pos(-61.0, 9.7, 10.1) size(11.4, 1.3, 1.3) Plastic
+  - briza [Model] pos(28.7, 15.0, -52.9) size(11.8, 23.0, 10.9)  x15
+    - briza_listi [MeshPart] pos(28.7, 19.0, -52.9) size(11.8, 14.9, 10.9) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+    - briza_kmen [MeshPart] pos(29.1, 14.8, -52.9) size(7.3, 22.5, 6.5) Fabric
+    - Kolize [Part] pos(29.0, 9.5, -52.3) size(11.3, 1.0, 1.0) Plastic
+  - lipa [Model] pos(-31.0, 16.9, 107.1) size(17.0, 20.4, 13.9)  x10
+    - lipa_listi [MeshPart] pos(-31.0, 19.5, 107.1) size(17.0, 15.2, 13.9) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+    - lipa_kmen [MeshPart] pos(-31.6, 15.8, 107.1) size(10.7, 18.3, 8.9) Fabric
+    - Kolize [Part] pos(-32.2, 13.0, 107.4) size(12.1, 1.6, 1.6) Plastic
+  - smrk_stihly [Model] pos(-53.8, 26.3, 76.7) size(9.8, 25.1, 9.6)  x18
+    - smrk_stihly_listi [MeshPart] pos(-53.8, 26.3, 76.7) size(9.8, 25.1, 9.6) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+    - smrk_stihly_kmen [MeshPart] pos(-53.9, 25.8, 76.8) size(5.0, 24.1, 4.6) Fabric
+    - Kolize [Part] pos(-53.8, 19.7, 77.1) size(11.5, 1.1, 1.1) Plastic
+  - ker [Model] pos(-70.8, 7.7, 58.5) size(5.0, 3.6, 5.0)  x40
+    - ker_listi [MeshPart] pos(-70.8, 7.7, 58.5) size(5.0, 3.6, 5.0) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+    - ker_kmen [MeshPart] pos(-71.0, 7.2, 58.6) size(2.2, 2.5, 2.4) Fabric
+  - kapradi [Model] pos(15.2, 4.4, -25.1) size(6.1, 3.3, 6.1)  x55
+    - kapradi_listi [MeshPart] pos(15.2, 4.4, -25.1) size(6.1, 3.3, 6.1) Fabric
+      - SurfaceAppearance [SurfaceAppearance]
+  - kamen [Model] pos(-54.7, 8.8, 56.7) size(6.6, 4.3, 4.5)  x14
+    - kamen_skala [MeshPart] pos(-54.7, 8.8, 56.7) size(6.6, 4.3, 4.5) Fabric
+- StavenisteDekorace [Folder]
+  - Zelen [Model] pos(1.0, 2.2, 27.1) size(96.7, 4.6, 97.4)
+    - kapradi [Model] pos(-30.2, 2.1, -7.1) size(3.9, 2.1, 4.0)  x33
+      - kapradi_listi [MeshPart] pos(-30.2, 2.1, -7.1) size(3.9, 2.1, 4.0) Fabric  (+1 inside)
+    - kamen [Model] pos(-37.9, 3.3, 14.1) size(2.7, 1.7, 1.8)  x10
+      - kamen_skala [MeshPart] pos(-37.9, 3.3, 14.1) size(2.7, 1.7, 1.8) Fabric
+    - ker [Model] pos(-33.9, 2.0, 45.7) size(2.9, 2.0, 2.8)  x16
+      - ker_listi [MeshPart] pos(-33.9, 2.0, 45.7) size(2.9, 2.0, 2.8) Fabric  (+1 inside)
+      - ker_kmen [MeshPart] pos(-33.8, 1.7, 45.8) size(1.3, 1.4, 1.4) Fabric
+  - Plot [Model] pos(-5.2, 1.8, 25.2) size(46.3, 3.7, 63.1)
+    - Kulatina [Part] pos(-11.6, 3.2, 56.5) size(6.5, 0.3, 0.3) Wood {JenKolize=true}  x18
+  - Brana [Model] pos(5.0, 4.6, -6.0) size(16.0, 9.1, 1.1)
+    - Kulatina [Part] pos(-1.0, 4.5, -6.0) size(9.0, 1.1, 1.1) Wood {JenKolize=true}  x5
+  - Podlahy [Model]
+  - Lucerny [Model] pos(-0.7, 3.1, 24.5) size(62.6, 6.1, 55.6)
+    - Kulatina [Part] pos(-31.8, 3.3, 46.6) size(5.6, 0.5, 0.5) Wood {JenKolize=true}  x12
+    - Strop [Part] pos(-30.8, 5.5, 46.6) size(0.9, 0.2, 0.9) Wood {JenKolize=true}  x6
+    - Dno [Part] pos(-30.8, 4.6, 46.6) size(0.8, 0.1, 0.8) Wood {JenKolize=true}  x6
+    - Svetlo [Part] pos(-30.8, 5.0, 46.6) size(0.6, 0.8, 0.6) Neon {JenKolize=true}  x6
+      - PointLight [PointLight]
+  - Cesticky [Model] pos(-12.6, 0.2, 18.2) size(0.4, 58.2, 21.8)
+    - Kamen [Part] pos(-12.5, 0.1, 3.5) size(0.2, 1.6, 1.3) Slate  x14
+  - Trava [Model]
+  - Drevnik [Model] pos(-27.7, 1.6, 41.9) size(8.2, 6.2, 8.6)
+    - Kulatina [Part] pos(-31.5, 0.6, 41.4) size(3.2, 1.0, 1.0) Wood {JenKolize=true}  x13
+    - sekera [Model] pos(-24.2, 2.8, 42.2) size(0.4, 1.6, 3.6)
+      - akcent [MeshPart] pos(-23.6, 3.9, 43.1) size(0.4, 0.5, 0.4) SmoothPlastic
+      - kov [MeshPart] pos(-24.8, 2.1, 41.3) size(0.4, 1.6, 1.2) SmoothPlastic
+      - drevo [MeshPart] pos(-24.3, 3.0, 42.0) size(0.3, 0.4, 3.0) SmoothPlastic
+  - Bedny [Model] pos(8.1, 1.6, 50.1) size(7.1, 3.2, 4.6)
+    - Bedna [Part] pos(8.5, 0.9, 50.0) size(1.9, 1.9, 1.9) WoodPlanks {JenKolize=true}  x3
+    - Sud [Part] pos(5.4, 1.1, 49.4) size(2.3, 1.7, 1.7) WoodPlanks {JenKolize=true}  x2
+  - Rekvizity [Folder]
+    - spalek [Model] pos(-24.2, 0.7, 41.8) size(3.1, 1.9, 3.1)
+      - drevo_tmave [MeshPart] pos(-24.5, 0.7, 42.0) size(2.6, 1.9, 2.6) Wood
+      - letokruhy [MeshPart] pos(-24.5, 1.6, 41.8) size(1.4, 0.0, 1.3) Wood
+      - rez [MeshPart] pos(-24.0, 0.8, 41.5) size(2.6, 1.6, 2.5) Wood
+    - stul [Model] pos(-25.9, 1.6, 48.8) size(7.8, 2.9, 6.6)  x2
+      - drevo_stredni [MeshPart] pos(-26.0, 2.1, 49.2) size(6.0, 1.1, 2.7) Wood
+      - akcent [MeshPart] pos(-22.7, 2.6, 48.1) size(0.9, 0.8, 0.3) SmoothPlastic
+      - lano [MeshPart] pos(-27.4, 1.4, 48.3) size(1.5, 0.5, 1.7) Fabric
+      - drevo [MeshPart] pos(-26.0, 1.1, 49.2) size(6.0, 0.2, 2.4) Wood
+      - drevo_tmave [MeshPart] pos(-26.0, 1.4, 49.2) size(6.7, 2.6, 3.0) Wood
+      - kov_tmavy [MeshPart] pos(-25.8, 1.9, 48.7) size(6.3, 2.1, 4.2) SmoothPlastic
+      - kov [MeshPart] pos(-22.8, 2.6, 48.4) size(1.0, 0.8, 1.4) SmoothPlastic
+      - deska [MeshPart] pos(-26.0, 2.8, 49.2) size(7.0, 0.4, 3.2) Wood
+    - bedna [Model] pos(10.8, 0.7, 50.6) size(1.5, 1.5, 1.5)  x3
+      - drevo_tmave [MeshPart] pos(10.8, 0.7, 50.6) size(1.3, 1.3, 1.3) Wood
+      - drevo_stredni [MeshPart] pos(10.8, 0.7, 50.6) size(1.5, 1.5, 1.5) Wood
+      - drevo [MeshPart] pos(10.8, 0.7, 50.6) size(1.4, 1.5, 1.4) Wood
+    - brana [Model] pos(5.0, 4.4, -6.0) size(16.1, 9.6, 2.0)
+      - letokruhy [MeshPart] pos(5.0, 8.6, -6.0) size(16.1, 0.5, 0.5) Wood
+      - lano [MeshPart] pos(5.0, 7.5, -6.0) size(14.0, 3.3, 1.5) Fabric
+      - drevo [MeshPart] pos(5.0, 6.7, -6.0) size(6.2, 1.9, 0.3) Wood
+      - drevo_tmave [MeshPart] pos(5.0, 4.4, -6.0) size(16.0, 9.5, 1.2) Wood
+      - drevo_stredni [MeshPart] pos(5.0, 7.2, -6.0) size(11.7, 2.8, 0.4) Wood
+      - cedule [MeshPart] pos(5.0, 6.7, -6.0) size(5.5, 1.4, 0.2) SmoothPlastic  (+4 inside)
+      - kamen [MeshPart] pos(5.0, 0.1, -6.0) size(13.1, 0.5, 2.0) Slate
+      - kov_tmavy [MeshPart] pos(5.0, 6.7, -6.0) size(6.0, 1.8, 0.4) SmoothPlastic
+      - rez [MeshPart] pos(5.0, 8.6, -6.0) size(16.1, 0.8, 0.8) Wood
+    - lucerna [Model] pos(-2.6, 2.7, -2.8) size(2.0, 5.9, 1.0)  x6
+      - drevo_stredni [MeshPart] pos(-2.5, 4.9, -2.8) size(1.7, 1.1, 0.3) Wood
+      - kamen [MeshPart] pos(-3.0, 0.1, -2.7) size(1.1, 0.4, 0.9) Slate
+      - lano [MeshPart] pos(-2.6, 5.2, -2.8) size(1.4, 0.6, 0.6) Fabric
+      - drevo_tmave [MeshPart] pos(-3.0, 2.7, -2.8) size(0.5, 5.9, 0.5) Wood
+      - svetlo [MeshPart] pos(-2.0, 4.5, -2.8) size(0.5, 0.7, 0.5) Neon
+      - kov_tmavy [MeshPart] pos(-2.0, 4.6, -2.8) size(0.9, 1.2, 0.9) SmoothPlastic
+      - rez [MeshPart] pos(-3.0, 5.6, -2.8) size(0.3, 0.1, 0.3) Wood
+    - plot_dil [Model] pos(-4.5, 1.4, -6.1) size(7.1, 3.4, 0.9)  x5
+      - drevo_tmave [MeshPart] pos(-7.7, 1.3, -6.0) size(0.6, 3.4, 0.7) Wood
+      - rez [MeshPart] pos(-5.4, 2.1, -6.0) size(5.1, 1.9, 0.5) Wood
+      - lano [MeshPart] pos(-7.7, 1.6, -6.1) size(0.7, 2.0, 0.9) Fabric
+      - drevo_stredni [MeshPart] pos(-4.3, 1.7, -6.0) size(6.7, 1.6, 0.5) Wood
+    - drevnik [Model] pos(-29.4, 1.4, 41.4) size(5.5, 2.9, 3.2)
+      - drevo_tmave [MeshPart] pos(-29.4, 1.4, 41.4) size(5.5, 3.0, 3.1) Wood
+      - rez [MeshPart] pos(-29.4, 1.4, 41.4) size(5.4, 2.8, 3.1) Wood
+      - drevo_stredni [MeshPart] pos(-29.4, 0.0, 41.4) size(5.1, 0.2, 2.3) Wood
+      - drevo [MeshPart] pos(-29.4, 1.4, 41.4) size(4.5, 2.8, 3.1) Wood
+    - molo_dil [Model] pos(5.0, -4.9, -108.4) size(8.2, 8.9, 6.0)  x5
+      - drevo_stredni [MeshPart] pos(5.0, -2.3, -107.8) size(6.9, 0.3, 4.7) Wood
+      - lano [MeshPart] pos(5.0, -1.1, -108.4) size(7.9, 0.5, 0.9) Fabric
+      - drevo [MeshPart] pos(5.0, -2.3, -109.0) size(7.0, 0.3, 4.7) Wood
+      - drevo_tmave [MeshPart] pos(5.0, -4.9, -108.4) size(8.2, 8.9, 6.0) Wood
+      - kov_tmavy [MeshPart] pos(5.0, -2.2, -108.4) size(5.4, 0.1, 4.9) SmoothPlastic
+      - rez [MeshPart] pos(5.0, -0.5, -108.4) size(7.5, 0.1, 0.5) Wood
+    - sud [Model] pos(5.4, 1.2, 49.4) size(1.7, 2.3, 1.8)  x2
+      - drevo_tmave [MeshPart] pos(5.4, 2.3, 49.4) size(0.8, 0.0, 1.1) Wood
+      - rez [MeshPart] pos(5.4, 1.8, 49.2) size(1.2, 0.9, 1.5) Wood
+      - kov_tmavy [MeshPart] pos(5.4, 1.1, 49.4) size(1.7, 1.7, 1.8) SmoothPlastic
+      - drevo_stredni [MeshPart] pos(5.4, 1.1, 49.4) size(1.7, 2.3, 1.7) Wood
+- Stroj [Model] pos(-26.9, 4.7, 0.7) size(10.5, 9.5, 8.9)
+  - telo_tmava [MeshPart] pos(-28.9, 4.9, 0.7) size(8.8, 9.2, 6.5) SmoothPlastic
+  - telo_modra [MeshPart] pos(-29.4, 3.1, 0.7) size(6.4, 4.3, 4.2) SmoothPlastic
+  - telo_kov [MeshPart] pos(-29.0, 4.3, 0.6) size(8.8, 8.4, 6.4) SmoothPlastic
+  - telo_hlina [MeshPart] pos(-27.3, 2.5, 1.4) size(1.1, 1.6, 0.2) Ground
+  - Mince [MeshPart] pos(-26.5, 1.0, 3.6) size(1.7, 1.2, 1.2) SmoothPlastic
+  - plosina_pruhy [MeshPart] pos(-23.9, 0.2, 0.7) size(8.0, 0.3, 4.4) SmoothPlastic
+  - Kolo1 [MeshPart] pos(-26.9, 2.5, -1.0) size(2.4, 2.4, 0.5) SmoothPlastic
+  - plosina [MeshPart] pos(-23.9, 0.2, 0.7) size(7.9, 0.3, 4.3) SmoothPlastic
+  - telo_bila [MeshPart] pos(-27.1, 4.3, 1.6) size(1.0, 1.0, 0.2) SmoothPlastic
+  - Hlina [MeshPart] pos(-29.4, 8.2, 0.7) size(6.0, 1.8, 4.6) Ground
+  - Svetlo [MeshPart] pos(-28.5, 8.9, -3.2) size(0.7, 0.7, 0.7) Neon
+    - PointLight [PointLight]
+  - Kolo2 [MeshPart] pos(-26.9, 4.0, -0.1) size(1.7, 1.7, 0.5) SmoothPlastic
+  - telo_mosaz [MeshPart] pos(-28.9, 3.7, 0.1) size(7.5, 5.8, 6.4) SmoothPlastic
+  - telo_drevo [MeshPart] pos(-26.9, 1.4, 3.6) size(2.0, 2.6, 2.2) Wood
+  - telo_akcent [MeshPart] pos(-29.4, 5.2, 0.8) size(8.4, 7.6, 5.1) SmoothPlastic
+  - Plosina [Part] pos(-23.9, 0.2, 0.7) size(4.4, 0.3, 8.0) DiamondPlate
+  - Telo [Part] pos(-29.4, 2.8, 0.7) size(6.4, 5.6, 4.2) Plastic
+    - Popis [BillboardGui]
+      - TextLabel [TextLabel] "DIRT MACHINE"  x2  (+1 inside)
+  - KolizeNasypka [Part] pos(-29.4, 7.0, 0.7) size(6.0, 3.0, 4.6) Plastic
+  - KolizeTruhla [Part] pos(-26.5, 0.9, 3.6) size(2.0, 1.7, 1.6) Plastic
+  - Usti [Part] pos(-29.4, 7.6, 0.7) size(3.0, 0.3, 4.6) Sand
+    - Cil [Attachment]
+- OstrovDekorace [Folder]
+  - Cesta [Model] pos(5.1, 1.6, -41.4) size(6.2, 49.5, 61.5)
+    - Kamen [Part] pos(5.5, 0.1, -3.6) size(0.3, 2.0, 1.7) Slate  x34
+  - Molo [Model] pos(5.0, -4.9, -97.0) size(7.8, 9.0, 31.2)
+    - Prkno [Part] pos(5.0, -2.3, -82.0) size(7.0, 0.3, 1.2) WoodPlanks {JenKolize=true}  x24
+    - Kul [Part] pos(1.5, -4.9, -84.0) size(9.0, 0.8, 0.8) Wood {JenKolize=true}  x8
+    - Tram [Part] pos(2.4, -2.7, -97.0) size(0.4, 0.4, 31.0) Wood {JenKolize=true}  x2
+  - Kameny [Model] pos(9.3, -0.6, 32.4) size(304.0, 9.0, 271.4)
+    - kamen [Model] pos(-52.3, -2.6, -102.8) size(6.8, 4.4, 4.6)  x26
+      - kamen_skala [MeshPart] pos(-52.3, -2.6, -102.8) size(6.8, 4.4, 4.6) Fabric
+- OstrovPriroda [Folder]
+  - Kytky [Folder]
+    - Zahon1 [Model] pos(-8.2, 4.6, -15.3) size(11.5, 3.6, 9.6)
+      - tulipany [Model] pos(-8.1, 4.7, -15.9) size(4.1, 3.2, 4.6)  (+3 inside)
+      - kytky_b [Model] pos(-10.5, 4.0, -13.9) size(4.8, 2.1, 4.5)  (+3 inside)
+      - trava_a [Model] pos(-10.7, 4.1, -16.8) size(5.7, 1.9, 5.5)  (+2 inside)
+      - trava_b [Model] pos(-6.0, 4.7, -16.4) size(4.9, 3.1, 5.1)  (+2 inside)
+    - Zahon2 [Model] pos(19.9, 3.5, -17.6) size(14.0, 3.4, 15.5)
+      - louka [Model] pos(20.0, 3.4, -18.1) size(10.3, 1.8, 10.5)  (+5 inside)
+      - levandule [Model] pos(23.1, 3.9, -19.9) size(2.8, 2.5, 2.7)  (+2 inside)
+      - trava_a [Model] pos(18.9, 3.1, -13.7) size(6.1, 2.0, 5.9)  (+2 inside)
+    - Zahon3 [Model] pos(-9.2, 5.6, -32.6) size(13.4, 3.9, 11.7)
+      - louka [Model] pos(-10.3, 4.7, -32.6) size(9.2, 1.6, 9.3)  (+5 inside)
+      - levandule [Model] pos(-10.4, 5.0, -29.5) size(2.8, 2.5, 2.8)  (+2 inside)
+      - trava_b [Model] pos(-6.4, 5.7, -31.6) size(5.7, 3.6, 6.0)  (+2 inside)
+    - Zahon4 [Model] pos(18.8, 6.7, -40.3) size(13.2, 5.7, 11.7)
+      - slunecnice [Model] pos(19.7, 6.8, -41.2) size(4.2, 5.5, 3.5)  (+3 inside)
+      - tulipany [Model] pos(22.8, 5.4, -41.2) size(3.6, 2.8, 4.0)  (+3 inside)
+      - trava_a [Model] pos(17.3, 5.2, -39.6) size(7.3, 2.4, 7.1)  (+2 inside)
+      - trava_b [Model] pos(21.6, 5.5, -43.0) size(4.5, 2.8, 4.7)  (+2 inside)
+    - Zahon5 [Model] pos(-9.2, 5.5, -68.4) size(10.1, 4.3, 9.8)
+      - levandule [Model] pos(-10.0, 5.9, -66.3) size(3.5, 3.1, 3.4)  (+2 inside)
+      - kytky_a [Model] pos(-11.5, 5.1, -67.9) size(3.4, 2.3, 4.7)  (+3 inside)
+      - trava_a [Model] pos(-9.0, 5.3, -68.4) size(6.9, 2.2, 6.7)  (+2 inside)
+    - Zahon6 [Model] pos(20.6, 2.7, -68.3) size(12.2, 6.8, 13.5)
+      - louka [Model] pos(20.1, 3.1, -67.5) size(9.2, 1.6, 9.3)  (+5 inside)
+      - tulipany [Model] pos(21.4, 1.8, -72.6) size(4.2, 3.3, 4.7)  (+3 inside)
+      - trava_b [Model] pos(23.9, 2.1, -67.7) size(3.6, 2.3, 3.8)  (+2 inside)
+    - Zahon7 [Model] pos(-21.3, 7.1, 67.4) size(11.9, 8.2, 13.0)
+      - slunecnice [Model] pos(-19.1, 7.5, 65.2) size(4.9, 6.5, 4.1)  (+3 inside)
+      - kytky_c [Model] pos(-18.3, 4.2, 63.2) size(3.1, 1.5, 3.2)  (+3 inside)
+      - trava_a [Model] pos(-21.3, 6.5, 67.8) size(8.4, 2.7, 8.2)  (+2 inside)
+    - Zahon8 [Model] pos(17.1, 4.6, 64.7) size(13.0, 3.8, 11.7)
+      - louka [Model] pos(14.6, 3.3, 66.4) size(6.5, 1.1, 6.6)  (+5 inside)
+      - tulipany [Model] pos(18.5, 4.6, 66.4) size(4.6, 3.6, 5.2)  (+3 inside)
+      - trava_a [Model] pos(18.4, 4.1, 64.1) size(7.7, 2.5, 7.5)  (+2 inside)
+    - Zahon9 [Model] pos(41.0, 5.1, 64.6) size(9.1, 4.3, 10.2)
+      - levandule [Model] pos(43.0, 5.4, 64.7) size(3.7, 3.3, 3.6)  (+2 inside)
+      - kytky_b [Model] pos(42.5, 4.4, 62.0) size(4.7, 2.1, 4.5)  (+3 inside)
+      - trava_a [Model] pos(40.3, 4.6, 65.9) size(5.5, 1.8, 5.3)  (+2 inside)
+    - Zahon10 [Model] pos(1.3, 3.9, 69.9) size(13.3, 2.8, 13.7)
+      - louka [Model] pos(1.3, 3.8, 69.9) size(9.8, 1.7, 9.9)  (+5 inside)
+      - levandule [Model] pos(1.7, 4.0, 67.0) size(2.8, 2.5, 2.8)  (+2 inside)
+      - trava_b [Model] pos(4.1, 4.0, 69.0) size(3.5, 2.2, 3.7)  (+2 inside)
+    - Zahon11 [Model] pos(-46.6, 5.1, -4.1) size(10.8, 3.2, 11.1)
+      - tulipany [Model] pos(-44.3, 5.1, -5.0) size(3.4, 2.7, 3.8)  (+3 inside)
+      - kytky_a [Model] pos(-44.3, 4.6, -7.4) size(3.0, 2.0, 4.2)  (+3 inside)
+      - trava_a [Model] pos(-46.6, 5.2, -4.0) size(7.7, 2.5, 7.5)  (+2 inside)
+    - Zahon12 [Model] pos(-42.0, 6.0, 31.3) size(11.6, 7.8, 9.2)
+      - louka [Model] pos(-44.0, 4.1, 30.4) size(7.1, 1.2, 7.2)  (+5 inside)
+      - slunecnice [Model] pos(-41.8, 6.5, 32.9) size(4.9, 6.5, 4.1)  (+3 inside)
+      - trava_b [Model] pos(-39.7, 4.5, 30.0) size(5.1, 3.2, 5.4)  (+2 inside)
+    - Zahon13 [Model] pos(47.1, 3.8, 24.2) size(15.7, 3.7, 14.1)
+      - louka [Model] pos(47.6, 3.6, 24.3) size(10.4, 1.8, 10.5)  (+5 inside)
+      - tulipany [Model] pos(46.4, 4.2, 19.8) size(3.6, 2.8, 4.0)  (+3 inside)
+      - trava_a [Model] pos(43.1, 3.5, 22.8) size(5.6, 1.8, 5.5)  (+2 inside)
+    - Zahon14 [Model] pos(48.2, 4.7, -19.0) size(9.0, 2.9, 11.0)
+      - levandule [Model] pos(50.0, 4.7, -20.0) size(3.1, 2.8, 3.1)  (+2 inside)
+      - kytky_c [Model] pos(47.7, 4.2, -21.9) size(3.6, 1.8, 3.7)  (+3 inside)
+      - trava_a [Model] pos(48.2, 4.4, -17.9) size(6.6, 2.1, 6.4)  (+2 inside)
+    - Zahon15 [Model] pos(91.2, 6.1, 22.0) size(7.8, 4.5, 8.5)
+      - slunecnice [Model] pos(91.6, 6.2, 19.8) size(3.2, 4.2, 2.7)  (+3 inside)
+      - kytky_b [Model] pos(89.6, 4.9, 20.4) size(4.3, 1.9, 4.1)  (+3 inside)
+      - trava_b [Model] pos(91.4, 5.6, 22.7) size(4.9, 3.1, 5.1)  (+2 inside)
+    - Zahon16 [Model] pos(-85.9, 4.9, 24.9) size(14.1, 3.9, 12.4)
+      - louka [Model] pos(-85.2, 4.1, 25.0) size(9.6, 1.7, 9.7)  (+5 inside)
+      - levandule [Model] pos(-84.8, 4.9, 21.7) size(4.1, 3.7, 4.1)  (+2 inside)
+      - trava_a [Model] pos(-89.3, 4.5, 26.5) size(5.9, 1.9, 5.7)  (+2 inside)
+  - Trava [Folder]
+    - Trs [Model] pos(-35.7, 4.4, -16.0) size(8.8, 2.9, 6.4)  x12
+      - trava_a [Model] pos(-36.6, 3.9, -16.9) size(4.6, 1.5, 4.5)  (+2 inside)
+      - trava_b [Model] pos(-35.7, 4.1, -18.4) size(3.1, 2.0, 3.3)  x2  (+2 inside)
+    - TrsyStaveniste [Model] pos(3.4, 2.0, 25.9) size(90.0, 4.0, 87.9)
+      - trava_b [Model] pos(36.3, 2.0, -5.5) size(2.5, 1.6, 2.6)  x37  (+2 inside)
+      - trava_a [Model] pos(35.9, 1.4, 35.4) size(4.0, 1.3, 3.9)  x13  (+2 inside)
+  - Houby [Folder]
+    - houby [Model] pos(-58.6, 4.8, 10.5) size(2.0, 1.4, 1.3)  x8
+      - stem [MeshPart] pos(-58.7, 4.7, 10.6) size(1.5, 1.1, 0.7) SmoothPlastic
+      - cap [MeshPart] pos(-58.7, 5.1, 10.5) size(2.0, 0.9, 1.3) SmoothPlastic
+  - Kameny [Folder]
+    - kameny_b [Model] pos(113.9, -2.3, 22.4) size(1.6, 0.7, 0.9)  x11
+      - rock [MeshPart] pos(114.0, -2.3, 22.3) size(1.0, 0.7, 0.8) Slate
+      - rock2 [MeshPart] pos(113.9, -2.4, 22.6) size(1.6, 0.4, 0.5) Slate
+  - Rakosi [Folder]
+    - Rakosi [Model] pos(-49.0, -2.6, -58.5) size(3.0, 4.5, 3.1)  x9
+      - reed [MeshPart] pos(-49.0, -2.6, -58.4) size(3.0, 4.5, 3.0) Grass
+      - cat [MeshPart] pos(-48.9, -1.7, -58.7) size(2.8, 2.0, 2.7) Wood
+  - Drivi [Folder]
+    - Naplavenina [MeshPart] pos(26.1, -2.2, -77.2) size(3.1, 9.4, 2.7) Fabric  x4
+  - Ostruvky [Folder]
+    - Ostruvek3 [Model] pos(-187.9, 22.3, -507.5) size(129.7, 71.5, 50.5)
+      - kameny_a [Model] pos(-201.2, 9.7, -497.5) size(96.4, 46.4, 50.5)  (+3 inside)
+      - kameny_c [Model] pos(-161.1, 13.9, -535.9) size(52.8, 48.9, 26.0)  (+3 inside)
+      - smrk_stihly [Model] pos(-212.3, 39.4, -494.8) size(9.9, 25.5, 9.7)  (+3 inside)
+      - lipa [Model] pos(-199.6, 44.8, -501.3) size(22.0, 26.3, 18.0)  (+3 inside)
+    - Ostruvek4 [Model] pos(130.0, 29.9, -606.0) size(142.4, 88.1, 55.5)
+      - kameny_a [Model] pos(147.0, 11.4, -599.6) size(106.1, 51.1, 55.5)  (+3 inside)
+      - kameny_c [Model] pos(93.0, 15.9, -627.5) size(58.0, 53.8, 28.6)  (+3 inside)
+      - lipa [Model] pos(150.0, 47.3, -586.7) size(22.0, 26.3, 18.0)  (+3 inside)
+      - smrk_kosaty [Model] pos(145.8, 54.6, -598.1) size(18.9, 38.6, 18.5)  (+3 inside)
+      - smrk_stihly [Model] pos(156.4, 50.2, -602.9) size(11.3, 29.0, 11.1)  (+3 inside)
+    - Ostruvek5 [Model] pos(53.0, 26.1, 557.5) size(155.7, 81.9, 60.6)
+      - kameny_a [Model] pos(73.0, 13.0, 558.7) size(115.7, 55.7, 60.6)  (+3 inside)
+      - kameny_c [Model] pos(6.5, 17.9, 562.7) size(63.3, 58.7, 31.2)  (+3 inside)
+      - smrk_kosaty [Model] pos(82.6, 47.1, 547.9) size(18.6, 38.1, 18.3)  (+3 inside)
+      - smrk_stihly [Model] pos(59.6, 53.3, 566.3) size(10.7, 27.6, 10.5)  (+3 inside)
+      - lipa [Model] pos(62.8, 49.2, 545.7) size(18.8, 22.5, 15.4)  (+3 inside)
+    - Ostruvek6 [Model] pos(-337.8, 16.5, 459.1) size(103.6, 57.2, 40.4)
+      - kameny_a [Model] pos(-347.9, 6.5, 450.5) size(77.1, 37.1, 40.4)  (+3 inside)
+      - kameny_c [Model] pos(-317.9, 9.8, 483.0) size(42.2, 39.1, 20.8)  (+3 inside)
+      - smrk_stihly [Model] pos(-339.0, 31.2, 454.8) size(10.8, 27.7, 10.6)  (+3 inside)
+  - Pena [Folder]
+    - Pena [Part] pos(120.8, -3.9, 30.6) size(1.0, 0.2, 1.0) Plastic  x36
+      - V1_0 [Attachment]
+      - V1_2 [Attachment]
+      - V1_4 [Attachment]
+      - Pena1 [Beam]  x2
+      - V2_0 [Attachment]
+      - V2_2 [Attachment]
+      - V2_4 [Attachment]
+      - Pena2 [Beam]  x2
+- StavenisteTeren [Folder]
+  - Vrstvy [Folder]
+    - Pruh [Part] pos(-12.7, -0.5, 22.4) size(28.0, 0.2, 1.0) Ground  x4
+    - Jazyk [MeshPart] pos(-12.7, -3.0, 11.4) size(6.1, 0.1, 2.6) Ground  x40
+  - KamenyVeStene [Folder]
+    - Kamen [MeshPart] pos(-12.8, -6.5, 9.1) size(1.1, 0.7, 0.7) Slate  x32
+  - Zem [Folder]
+  - Oblazky [Folder]
+    - Oblazek [MeshPart] pos(19.2, 0.1, 4.0) size(0.3, 0.2, 0.2) Slate  x18
+- Studna [Model] pos(-14.2, 5.6, -8.4) size(9.3, 11.1, 8.5)
+  - water [MeshPart] pos(-15.0, 1.8, -9.5) size(4.8, 0.2, 4.8) Glass
+  - stone2 [MeshPart] pos(-15.0, 1.7, -9.5) size(6.8, 3.2, 6.8) Slate
+  - beam [MeshPart] pos(-15.0, 6.8, -9.5) size(7.2, 8.9, 1.1) Wood
+  - Kolize [Part] pos(-15.0, 1.7, -9.5) size(6.4, 3.2, 6.4) Plastic
+    - Nabrat [ProximityPrompt]
+    - Cedulka [BillboardGui]
+      - Text [TextLabel] "WELL"  (+1 inside)
+  - stone [MeshPart] pos(-15.0, 1.5, -9.5) size(6.4, 2.8, 6.4) Slate
+  - roofb [MeshPart] pos(-15.0, 9.0, -9.5) size(6.7, 3.5, 6.9) Slate
+  - wood [MeshPart] pos(-15.0, 6.8, -9.5) size(5.5, 6.4, 4.6) WoodPlanks
+  - roofa [MeshPart] pos(-15.0, 9.0, -9.5) size(6.7, 3.5, 6.9) Slate
+  - Kbelik1 [Model] pos(-17.4, 0.9, -5.2) size(1.4, 1.6, 1.6)
+    - kov [MeshPart] pos(-17.4, 0.9, -5.2) size(1.4, 1.5, 1.6) SmoothPlastic
+    - drevo [MeshPart] pos(-17.4, 1.6, -5.2) size(0.3, 0.3, 0.6) SmoothPlastic
+    - akcent [MeshPart] pos(-17.4, 0.5, -5.2) size(1.2, 0.2, 1.2) SmoothPlastic
+  - Kbelik2 [Model] pos(-15.6, 0.9, -4.8) size(1.4, 1.6, 1.6)
+    - kov [MeshPart] pos(-15.6, 0.9, -4.8) size(1.4, 1.5, 1.6) SmoothPlastic
+    - drevo [MeshPart] pos(-15.6, 1.6, -4.8) size(0.3, 0.3, 0.6) SmoothPlastic
+    - akcent [MeshPart] pos(-15.6, 0.5, -4.8) size(1.2, 0.2, 1.2) SmoothPlastic
+  - Kbelik3 [Model] pos(-11.0, 0.9, -6.9) size(1.4, 1.6, 1.6)
+    - kov [MeshPart] pos(-11.0, 0.9, -6.9) size(1.4, 1.5, 1.6) SmoothPlastic
+    - drevo [MeshPart] pos(-11.0, 1.6, -6.9) size(0.3, 0.3, 0.6) SmoothPlastic
+    - akcent [MeshPart] pos(-11.0, 0.5, -6.9) size(1.2, 0.2, 1.2) SmoothPlastic
+- Ostrov [Folder]
+  - Vybava [Folder]
+    - Namesti [Model] pos(-600.0, 6.5, 3.8) size(39.2, 2.9, 38.7)
+      - stone_tile [Model] pos(-600.0, 6.0, 15.4) size(5.8, 0.5, 2.4) {BezKolize=true, Dilek=stone_tile, Ram=-600, 6.01999998, 15.3999996, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=5.800000190734863, 0.5, 2.4000000953674316}  x15  (+2 inside)
+      - bench [Model] pos(-611.0, 7.1, 17.4) size(4.0, 1.6, 1.3) {Dilek=bench, Ram=-611, 7.10526133, 17.3999996, 0.852524519, 0, 0.522687256, 0, 1, 0, -0.522687256, 0, 0.852524519, Rozmer=4, 1.600000023841858, 1.2999999523162842}  x2  (+3 inside)
+    - Svetla [Model] pos(-600.0, 7.6, -1.5) size(34.8, 6.6, 25.8)
+      - torch [Model] pos(-614.0, 8.2, -14.0) size(0.8, 5.0, 0.8) {Dilek=torch, Ram=-614, 8.19870949, -14, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.800000011920929, 5, 0.800000011920929}  x4  (+6 inside)
+    - Rozcestnik [Model] pos(-606.9, 10.2, -15.4) size(9.0, 9.4, 8.8)
+      - Sipka [Part] pos(-608.5, 13.7, -16.2) size(5.6, 1.4, 1.3) Wood {Cislo=1}  x4  (+6 inside)
+      - log_post [Model] pos(-607.0, 10.2, -15.5) size(1.0, 9.4, 1.0) {Dilek=log_post, Ram=-607, 10.2272387, -15.5, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1, 9.399999618530273, 1}  (+3 inside)
+    - Pristaviste [Model] pos(-574.4, 7.3, -11.3) size(11.3, 7.5, 13.2)
+      - log_post [Model] pos(-579.1, 7.6, -9.2) size(0.7, 7.0, 0.7) {BezKolize=true, Dilek=log_post, Ram=-579.055176, 7.57306337, -9.20345402, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.699999988079071, 7, 0.699999988079071}  x2  (+2 inside)
+      - boat [Model] pos(-570.5, 4.7, -12.0) size(4.0, 2.2, 10.0) {Dilek=boat, Ram=-570.5, 4.69999981, -12, 0.825335622, 0, 0.564642489, 0, 1, 0, -0.564642489, 0, 0.825335622, Rozmer=4, 2.200000047683716, 10}  (+4 inside)
+    - Most1 [Model] pos(-600.0, 8.6, -26.0) size(26.0, 9.2, 7.3)
+      - plank_floor [Model] pos(-600.0, 6.6, -17.0) size(6.3, 0.4, 6.4) {Dilek=plank_floor, Ram=-600, 6.61494255, -17, -4.21520099e-08, 1.15712364e-08, 1, 0.264719039, 0.964325607, 0, -0.964325607, 0.264719039, -4.37113883e-08, Rozmer=6.321964740753174, 0.44999998807907104, 6.400000095367432}  x4  (+3 inside)
+      - bamboo_railing [Model] pos(-603.0, 8.1, -16.6) size(6.3, 2.6, 0.5) {Dilek=bamboo_railing, Ram=-603, 8.06143093, -16.6029205, -4.21520099e-08, 1.15712364e-08, 1, 0.264719039, 0.964325607, 0, -0.964325607, 0.264719039, -4.37113883e-08, Rozmer=6.321964740753174, 2.5999999046325684, 0.5}  x8  (+3 inside)
+      - log_post [Model] pos(-603.2, 7.5, -14.0) size(0.9, 5.0, 0.9) {BezKolize=true, Dilek=log_post, Ram=-603.200012, 7.45585918, -14, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.8999999761581421, 5, 0.8999999761581421}  x4  (+2 inside)
+    - Most2 [Model] pos(-564.5, 7.8, 2.0) size(25.6, 9.3, 7.3)
+      - plank_floor [Model] pos(-573.5, 6.4, 2.0) size(6.2, 0.5, 6.4) {Dilek=plank_floor, Ram=-573.5, 6.41352463, 2, 0.97794807, -0.208848327, 0, 0.208848327, 0.97794807, 0, 0, 0, 1, Rozmer=6.235295295715332, 0.44999998807907104, 6.400000095367432}  x4  (+3 inside)
+      - bamboo_railing [Model] pos(-573.8, 7.9, -1.0) size(6.2, 2.6, 0.5) {Dilek=bamboo_railing, Ram=-573.813293, 7.88044643, -1, 0.97794807, -0.208848327, 0, 0.208848327, 0.97794807, 0, 0, 0, 1, Rozmer=6.235295295715332, 2.5999999046325684, 0.5}  x8  (+3 inside)
+      - log_post [Model] pos(-576.5, 7.2, -1.2) size(0.9, 5.0, 0.9) {BezKolize=true, Dilek=log_post, Ram=-576.5, 7.16414928, -1.20000005, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.8999999761581421, 5, 0.8999999761581421}  x4  (+2 inside)
+    - Most3 [Model] pos(-600.0, 7.8, 122.0) size(25.6, 9.3, 7.3)
+      - plank_floor [Model] pos(-609.0, 7.0, 122.0) size(6.2, 0.4, 6.4) {Dilek=plank_floor, Ram=-609, 7.02902889, 122, 0.989746928, -0.142832071, 0, 0.142832071, 0.989746928, 0, 0, 0, 1, Rozmer=6.162155628204346, 0.44999998807907104, 6.400000095367432}  x4  (+3 inside)
+      - bamboo_railing [Model] pos(-609.2, 8.5, 119.0) size(6.2, 2.6, 0.5) {Dilek=bamboo_railing, Ram=-609.214233, 8.51364899, 119, 0.989746928, -0.142832071, 0, 0.142832071, 0.989746928, 0, 0, 0, 1, Rozmer=6.162155628204346, 2.5999999046325684, 0.5}  x8  (+3 inside)
+      - log_post [Model] pos(-612.0, 8.3, 118.8) size(0.9, 5.0, 0.9) {BezKolize=true, Dilek=log_post, Ram=-612, 8.31797314, 118.800003, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.8999999761581421, 5, 0.8999999761581421}  x4  (+2 inside)
+    - VodopadVelky [Model] pos(-804.3, 12.7, -0.5) size(15.8, 12.6, 9.5)
+      - Voda [Part] pos(-808.5, 20.1, 0.0) size(1.0, 1.0, 1.0) SmoothPlastic  (+36 inside)
+      - Pena [Part] pos(-802.0, 5.0, -4.3) size(0.2, 4.9, 4.9) SmoothPlastic  x7
+      - Mlha [Part] pos(-804.3, 5.5, 0.0) size(8.4, 0.4, 2.0) SmoothPlastic  (+1 inside)
+    - VodopadMaly [Model] pos(-599.7, 0.6, 155.0) size(14.1, 8.1, 5.9)
+      - Voda [Part] pos(-600.0, 4.1, 152.5) size(1.0, 1.0, 1.0) SmoothPlastic  (+36 inside)
+      - Pena [Part] pos(-594.3, -3.3, 155.3) size(0.2, 3.3, 3.3) SmoothPlastic  x7
+      - Mlha [Part] pos(-600.0, -3.0, 155.7) size(11.0, 0.4, 2.0) SmoothPlastic  (+1 inside)
+    - Vyhlidka1 [Model] pos(-598.8, 16.0, -208.6) size(14.4, 9.4, 9.2)
+      - bench [Model] pos(-600.0, 14.6, -208.0) size(4.0, 1.6, 1.3) {Dilek=bench, Ram=-600, 14.5826244, -208, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=4, 1.600000023841858, 1.2999999523162842}  (+3 inside)
+      - bamboo_railing [Model] pos(-604.0, 13.0, -213.0) size(4.0, 2.6, 0.5) {Dilek=bamboo_railing, Ram=-604, 12.9797802, -213, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=4, 2.5999999046325684, 0.5}  x3  (+3 inside)
+      - parasol [Model] pos(-595.6, 16.7, -208.0) size(8.0, 8.0, 8.0) {Dilek=parasol, Ram=-595.599976, 16.6818466, -208, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=8, 8, 8}  (+3 inside)
+    - Vyhlidka2 [Model] pos(-361.4, 18.3, -6.8) size(9.2, 8.9, 14.4)
+      - bench [Model] pos(-362.0, 17.0, -8.0) size(4.0, 1.6, 1.3) {Dilek=bench, Ram=-362, 16.9937496, -8, -4.37113883e-08, 0, -1, 0, 1, 0, 1, 0, -4.37113883e-08, Rozmer=4, 1.600000023841858, 1.2999999523162842}  (+3 inside)
+      - bamboo_railing [Model] pos(-357.0, 15.4, -12.0) size(4.0, 2.6, 0.5) {Dilek=bamboo_railing, Ram=-357, 15.4223003, -12, -4.37113883e-08, 0, -1, 0, 1, 0, 1, 0, -4.37113883e-08, Rozmer=4, 2.5999999046325684, 0.5}  x3  (+3 inside)
+      - parasol [Model] pos(-362.0, 18.8, -3.6) size(8.0, 8.0, 8.0) {Dilek=parasol, Ram=-362, 18.8217621, -3.5999999, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=8, 8, 8}  (+3 inside)
+    - Vyhlidka3 [Model] pos(-842.6, 33.5, 8.8) size(9.2, 10.7, 14.4)
+      - bench [Model] pos(-842.0, 31.6, 10.0) size(4.0, 1.6, 1.3) {Dilek=bench, Ram=-842, 31.5971432, 10, -4.37113883e-08, 0, 1, 0, 1, 0, -1, 0, -4.37113883e-08, Rozmer=4, 1.600000023841858, 1.2999999523162842}  (+3 inside)
+      - bamboo_railing [Model] pos(-847.0, 29.4, 14.0) size(4.0, 2.6, 0.5) {Dilek=bamboo_railing, Ram=-847, 29.4465923, 14, -4.37113883e-08, 0, 1, 0, 1, 0, -1, 0, -4.37113883e-08, Rozmer=4, 2.5999999046325684, 0.5}  x3  (+3 inside)
+      - parasol [Model] pos(-842.0, 34.8, 5.6) size(8.0, 8.0, 8.0) {Dilek=parasol, Ram=-842, 34.8253746, 5.5999999, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=8, 8, 8}  (+3 inside)
+  - Prichod [Part] pos(-600.0, 6.1, 0.0) size(6.0, 0.2, 6.0) SmoothPlastic
+  - Navrat [Part] pos(-581.0, 8.7, -11.0) size(6.4, 2.6, 0.5) Wood
+    - Gui [SurfaceGui]
+      - Napis [TextLabel] "BACK TO LOBBY"  (+1 inside)
+    - Zpet [ProximityPrompt]
+  - Pozemek1 [Model] pos(-720.0, 9.1, -133.1) size(153.0, 12.2, 141.7)
+    - Zem [Part] pos(-720.0, 3.5, -137.0) size(150.0, 1.0, 134.0) SmoothPlastic
+    - Stavby [Folder]
+    - Brana [Model] pos(-720.0, 9.3, -121.2) size(153.0, 11.9, 116.7)
+      - log_post [Model] pos(-725.0, 8.7, -67.0) size(1.3, 10.5, 1.3) {Dilek=log_post, Ram=-725, 8.72812462, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1.2999999523162842, 10.5, 1.2999999523162842}  x4  (+3 inside)
+      - rope_railing [Model] pos(-729.5, 5.1, -68.4) size(7.0, 2.6, 0.5) {Dilek=rope_railing, Ram=-729.5, 5.13436747, -68.4000015, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=7, 2.5999999046325684, 0.5}  x2  (+3 inside)
+      - log_beam [Model] pos(-720.0, 13.7, -67.0) size(13.0, 1.1, 1.1) {BezKolize=true, Dilek=log_beam, Ram=-720, 13.6917973, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=13, 1.100000023841858, 1.100000023841858}  (+2 inside)
+      - bamboo_beam [Model] pos(-720.0, 12.3, -67.0) size(11.0, 0.6, 0.6) {Dilek=bamboo_beam, Ram=-720, 12.2917967, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=11, 0.6000000238418579, 0.6000000238418579}  (+1 inside)
+      - thatch_ridge [Model] pos(-720.0, 14.7, -67.0) size(12.0, 1.1, 2.6) {Dilek=thatch_ridge, Ram=-720, 14.6917973, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=12, 1.100000023841858, 2.5999999046325684}  (+2 inside)
+      - bamboo_pole [Model] pos(-796.0, 5.4, -69.0) size(1.0, 4.0, 1.0) {Dilek=bamboo_pole, Ram=-796, 5.3990159, -69, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1, 4, 1}  x4  (+2 inside)
+    - Lucerny [Model] pos(-723.2, 11.2, -67.0) size(0.9, 1.5, 0.9)
+      - lantern [Model] pos(-723.2, 11.2, -67.0) size(0.9, 1.5, 0.9) {Dilek=lantern, Ram=-723.200012, 11.1917973, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.8999999761581421, 1.5, 0.8999999761581421}  (+4 inside)
+    - Cedule [Part] pos(-710.0, 8.6, -63.6) size(7.4, 3.0, 0.5) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+    - Cislo [Part] pos(-710.0, 10.8, -63.6) size(3.6, 1.2, 0.6) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+  - Pozemek2 [Model] pos(-480.0, 9.1, -133.1) size(153.0, 12.2, 141.7)
+    - Zem [Part] pos(-480.0, 3.5, -137.0) size(150.0, 1.0, 134.0) SmoothPlastic
+    - Stavby [Folder]
+    - Brana [Model] pos(-480.0, 9.3, -121.2) size(153.0, 11.8, 116.7)
+      - log_post [Model] pos(-485.0, 8.7, -67.0) size(1.3, 10.5, 1.3) {Dilek=log_post, Ram=-485, 8.70663261, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1.2999999523162842, 10.5, 1.2999999523162842}  x4  (+3 inside)
+      - rope_railing [Model] pos(-489.5, 5.1, -68.4) size(7.0, 2.6, 0.5) {Dilek=rope_railing, Ram=-489.5, 5.1343751, -68.4000015, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=7, 2.5999999046325684, 0.5}  x2  (+3 inside)
+      - log_beam [Model] pos(-480.0, 13.7, -67.0) size(13.0, 1.1, 1.1) {BezKolize=true, Dilek=log_beam, Ram=-480, 13.6664066, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=13, 1.100000023841858, 1.100000023841858}  (+2 inside)
+      - bamboo_beam [Model] pos(-480.0, 12.3, -67.0) size(11.0, 0.6, 0.6) {Dilek=bamboo_beam, Ram=-480, 12.2664061, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=11, 0.6000000238418579, 0.6000000238418579}  (+1 inside)
+      - thatch_ridge [Model] pos(-480.0, 14.7, -67.0) size(12.0, 1.1, 2.6) {Dilek=thatch_ridge, Ram=-480, 14.6664066, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=12, 1.100000023841858, 2.5999999046325684}  (+2 inside)
+      - bamboo_pole [Model] pos(-556.0, 5.4, -69.0) size(1.0, 4.0, 1.0) {Dilek=bamboo_pole, Ram=-556, 5.39608622, -69, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1, 4, 1}  x4  (+2 inside)
+    - Lucerny [Model] pos(-483.2, 11.2, -67.0) size(0.9, 1.5, 0.9)
+      - lantern [Model] pos(-483.2, 11.2, -67.0) size(0.9, 1.5, 0.9) {Dilek=lantern, Ram=-483.200012, 11.1664066, -67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=0.8999999761581421, 1.5, 0.8999999761581421}  (+4 inside)
+    - Cedule [Part] pos(-470.0, 8.6, -63.6) size(7.4, 3.0, 0.5) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+    - Cislo [Part] pos(-470.0, 10.8, -63.6) size(3.6, 1.2, 0.6) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+  - Pozemek3 [Model] pos(-720.0, 9.1, 133.1) size(153.0, 12.2, 141.7)
+    - Zem [Part] pos(-720.0, 3.5, 137.0) size(150.0, 1.0, 134.0) SmoothPlastic
+    - Stavby [Folder]
+    - Brana [Model] pos(-720.0, 9.3, 121.2) size(153.0, 11.9, 116.7)
+      - log_post [Model] pos(-715.0, 8.7, 67.0) size(1.3, 10.5, 1.3) {Dilek=log_post, Ram=-715, 8.73007774, 67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1.2999999523162842, 10.5, 1.2999999523162842}  x4  (+3 inside)
+      - rope_railing [Model] pos(-710.5, 5.1, 68.4) size(7.0, 2.6, 0.5) {Dilek=rope_railing, Ram=-710.5, 5.1343751, 68.4000015, -1, 0, -1.50995803e-07, 0, 1, 0, 1.50995803e-07, 0, -1, Rozmer=7, 2.5999999046325684, 0.5}  x2  (+3 inside)
+      - log_beam [Model] pos(-720.0, 13.7, 67.0) size(13.0, 1.1, 1.1) {BezKolize=true, Dilek=log_beam, Ram=-720, 13.6917973, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=13, 1.100000023841858, 1.100000023841858}  (+2 inside)
+      - bamboo_beam [Model] pos(-720.0, 12.3, 67.0) size(11.0, 0.6, 0.6) {Dilek=bamboo_beam, Ram=-720, 12.2917967, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=11, 0.6000000238418579, 0.6000000238418579}  (+1 inside)
+      - thatch_ridge [Model] pos(-720.0, 14.7, 67.0) size(12.0, 1.1, 2.6) {Dilek=thatch_ridge, Ram=-720, 14.6917973, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=12, 1.100000023841858, 2.5999999046325684}  (+2 inside)
+      - bamboo_pole [Model] pos(-644.0, 5.4, 69.0) size(1.0, 4.0, 1.0) {Dilek=bamboo_pole, Ram=-644, 5.39316416, 68.9999924, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1, 4, 1}  x4  (+2 inside)
+    - Lucerny [Model] pos(-716.8, 11.2, 67.0) size(0.9, 1.5, 0.9)
+      - lantern [Model] pos(-716.8, 11.2, 67.0) size(0.9, 1.5, 0.9) {Dilek=lantern, Ram=-716.799988, 11.1917973, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=0.8999999761581421, 1.5, 0.8999999761581421}  (+4 inside)
+    - Cedule [Part] pos(-730.0, 8.7, 63.6) size(7.4, 3.0, 0.5) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+    - Cislo [Part] pos(-730.0, 10.9, 63.6) size(3.6, 1.2, 0.6) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+  - Pozemek4 [Model] pos(-480.0, 9.1, 133.1) size(153.0, 12.3, 141.7)
+    - Zem [Part] pos(-480.0, 3.5, 137.0) size(150.0, 1.0, 134.0) SmoothPlastic
+    - Stavby [Folder]
+    - Brana [Model] pos(-480.0, 9.3, 121.2) size(153.0, 11.9, 116.7)
+      - log_post [Model] pos(-475.0, 8.7, 67.0) size(1.3, 10.5, 1.3) {Dilek=log_post, Ram=-475, 8.74570274, 67, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1.2999999523162842, 10.5, 1.2999999523162842}  x4  (+3 inside)
+      - rope_railing [Model] pos(-470.5, 5.1, 68.4) size(7.0, 2.6, 0.5) {Dilek=rope_railing, Ram=-470.5, 5.1343751, 68.4000015, -1, 0, -1.50995803e-07, 0, 1, 0, 1.50995803e-07, 0, -1, Rozmer=7, 2.5999999046325684, 0.5}  x2  (+3 inside)
+      - log_beam [Model] pos(-480.0, 13.7, 67.0) size(13.0, 1.1, 1.1) {BezKolize=true, Dilek=log_beam, Ram=-480, 13.7083988, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=13, 1.100000023841858, 1.100000023841858}  (+2 inside)
+      - bamboo_beam [Model] pos(-480.0, 12.3, 67.0) size(11.0, 0.6, 0.6) {Dilek=bamboo_beam, Ram=-480, 12.3083982, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=11, 0.6000000238418579, 0.6000000238418579}  (+1 inside)
+      - thatch_ridge [Model] pos(-480.0, 14.7, 67.0) size(12.0, 1.1, 2.6) {Dilek=thatch_ridge, Ram=-480, 14.7083988, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=12, 1.100000023841858, 2.5999999046325684}  (+2 inside)
+      - bamboo_pole [Model] pos(-404.0, 5.4, 69.0) size(1.0, 4.0, 1.0) {Dilek=bamboo_pole, Ram=-404, 5.39608622, 68.9999924, 1, 0, 0, 0, 1, 0, 0, 0, 1, Rozmer=1, 4, 1}  x4  (+2 inside)
+    - Lucerny [Model] pos(-476.8, 11.2, 67.0) size(0.9, 1.5, 0.9)
+      - lantern [Model] pos(-476.8, 11.2, 67.0) size(0.9, 1.5, 0.9) {Dilek=lantern, Ram=-476.799988, 11.2083988, 67, -1, 0, -8.74227766e-08, 0, 1, 0, 8.74227766e-08, 0, -1, Rozmer=0.8999999761581421, 1.5, 0.8999999761581421}  (+4 inside)
+    - Cedule [Part] pos(-490.0, 8.7, 63.6) size(7.4, 3.0, 0.5) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+    - Cislo [Part] pos(-490.0, 10.9, 63.6) size(3.6, 1.2, 0.6) Wood
+      - Gui [SurfaceGui]  (+2 inside)
+  - Zdroje [Folder]
+    - clay1_1 [Model] pos(-834.4, 3.4, -208.8) size(7.8, 3.6, 7.1) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-834.3, 3.4, -208.9) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-834.3, 2.8, -208.9) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-834.286316, 2.7868607, -208.873428, -0.770252407, 0, 0.637739122, 0, 1, 0, -0.637739122, 0, -0.770252407, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay1_2 [Model] pos(-636.4, 2.8, -172.5) size(7.5, 3.7, 8.3) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-636.4, 2.9, -173.2) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-636.4, 2.3, -173.2) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-636.407471, 2.27987981, -173.186783, 0.101392925, 0, 0.994846463, 0, 1, 0, -0.994846463, 0, 0.101392925, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay1_3 [Model] pos(-622.2, 3.9, -219.3) size(7.5, 4.1, 7.0) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-622.2, 3.7, -219.3) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-622.2, 3.1, -219.3) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-622.19989, 3.05452275, -219.298416, 0.831951618, 0, 0.554848194, 0, 1, 0, -0.554848194, 0, 0.831951618, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - stone1_1 [Model] pos(-784.6, 9.1, -46.8) size(8.5, 5.0, 9.6) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-785.0, 8.8, -46.1) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-784.6, 9.1, -46.5) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone1_2 [Model] pos(-805.4, 7.0, -74.9) size(9.8, 5.3, 8.4) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-805.4, 6.8, -74.4) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-806.0, 7.1, -74.5) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone1_3 [Model] pos(-800.3, 11.8, -42.0) size(10.1, 5.1, 7.7) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-800.0, 11.5, -42.7) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-799.5, 11.8, -42.4) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone1_4 [Model] pos(-632.7, 7.3, -73.4) size(10.2, 5.3, 9.4) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-632.4, 7.1, -72.7) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-632.5, 7.4, -73.3) size(8.5, 5.0, 7.0) SmoothPlastic
+    - wood1_1 [Model] pos(-618.2, 16.8, -208.6) size(25.7, 19.8, 25.9) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-618.2, 16.9, -208.6) size(20.7, 19.6, 20.4)  (+4 inside)
+      - Zona [Part] pos(-618.5, 12.4, -208.8) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood1_2 [Model] pos(-818.8, 21.9, -51.8) size(31.3, 21.6, 31.3) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-818.8, 22.1, -51.8) size(22.6, 21.3, 22.3)  (+4 inside)
+      - Zona [Part] pos(-818.3, 16.7, -51.8) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood1_3 [Model] pos(-737.8, 17.8, -33.2) size(15.3, 20.7, 18.2) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-737.8, 17.9, -33.2) size(17.2, 20.5, 14.0)  (+4 inside)
+      - Zona [Part] pos(-738.6, 13.0, -34.1) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood1_4 [Model] pos(-708.5, 18.7, -42.9) size(30.2, 20.8, 30.3) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-708.5, 18.9, -42.9) size(21.8, 20.6, 21.5)  (+4 inside)
+      - Zona [Part] pos(-708.4, 13.8, -42.5) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood1_5 [Model] pos(-617.6, 14.9, -152.2) size(23.4, 21.9, 23.0) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-617.6, 14.9, -152.2) size(18.1, 21.7, 14.8)  (+4 inside)
+      - Zona [Part] pos(-616.3, 9.4, -152.3) size(4.5, 11.0, 4.5) SmoothPlastic
+    - bamboo1_1 [Model] pos(-818.5, 13.0, -147.5) size(9.0, 16.1, 11.4) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-817.0, 11.3, -148.1) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-816.7, 10.8, -146.5) size(1.0, 11.6, 1.0) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-816.651001, 10.8123131, -146.549896, 0.99989289, 0.0146363117, 0, -0.0146020334, 0.997551143, -0.0683991909, -0.00100111193, 0.068391867, 0.997658014, Rozmer=0.9517119526863098, 11.581624031066895, 0.9517119526863098}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-816.2, 14.2, -144.3) size(2.0, 0.8, 4.6) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm_leaf, Ram=-816.164856, 14.2150517, -144.281311, -0.977790058, -0.0167718418, -0.208914682, -2.28509307e-05, 0.996801496, -0.0799170807, 0.209586829, -0.0781373531, -0.97466296, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo1_2 [Model] pos(-777.6, 15.3, -27.5) size(8.9, 14.6, 12.0) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-776.2, 14.2, -27.6) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-776.4, 13.6, -26.3) size(1.0, 11.1, 1.0) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-776.388184, 13.6236191, -26.2583675, 0.999923766, -0.0123473937, 0, 0.0123180961, 0.997551143, -0.0688478425, 0.000850091397, 0.0688425973, 0.997627199, Rozmer=0.987488329410553, 11.073447227478027, 0.987488329410553}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-776.8, 16.9, -24.0) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-776.79657, 16.8844147, -23.9846134, -0.984244287, 0.014149514, 0.176246986, 1.95335597e-05, 0.996801555, -0.0799164325, -0.176814049, -0.0786538497, -0.981096506, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo1_3 [Model] pos(-809.5, 20.7, -39.0) size(9.1, 17.0, 11.7) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-807.9, 18.7, -39.4) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-808.3, 19.8, -38.0) size(0.9, 14.0, 0.9) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-808.258179, 19.8220825, -37.9514847, 0.999887824, -0.0149759836, 0, 0.0149409864, 0.997551143, -0.0683258399, 0.00102324667, 0.0683181733, 0.997663081, Rozmer=0.8997306823730469, 14.044957160949707, 0.8997306823730469}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-808.8, 23.9, -35.6) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-808.765991, 23.9128666, -35.638237, -0.976734936, 0.0171609856, 0.213762492, 2.33389437e-05, 0.996801436, -0.0799171925, -0.214450255, -0.078052938, -0.973611295, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo1_4 [Model] pos(-777.6, 15.4, -38.1) size(9.1, 16.8, 12.3) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-776.1, 13.3, -38.3) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-775.7, 14.3, -36.8) size(0.9, 13.9, 0.9) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-775.650208, 14.2612848, -36.7523499, 0.999838889, 0.0179507229, 0, -0.0179096516, 0.997551262, -0.0676073655, -0.00121360109, 0.0675964728, 0.997712016, Rozmer=0.860620379447937, 13.92064380645752, 0.860620379447937}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-775.0, 18.3, -34.5) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-775.042236, 18.3173485, -34.4659195, -0.966401041, -0.0205684993, -0.256214768, -2.73995101e-05, 0.996801436, -0.0799182206, 0.25703904, -0.0772260204, -0.96331054, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo1_5 [Model] pos(-760.4, 12.7, -59.8) size(9.4, 16.0, 11.5) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-758.8, 11.1, -60.3) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-758.4, 12.0, -58.9) size(0.9, 13.2, 0.9) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-758.380615, 12.030262, -58.8506126, 0.999851584, 0.0172284115, 0, -0.0171887744, 0.997551262, -0.0677944943, -0.00116799143, 0.067784436, 0.99769932, Rozmer=0.9477453827857971, 13.249588012695312, 0.9477453827857971}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-757.8, 15.9, -56.6) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-757.800293, 15.8988895, -56.5705528, -0.969092369, -0.0197411589, -0.245907098, -2.64421105e-05, 0.996801436, -0.0799179673, 0.246698216, -0.0774413645, -0.965993166, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo1_6 [Model] pos(-765.1, 15.4, -26.3) size(9.0, 15.8, 11.2) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-763.6, 13.6, -26.9) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-763.9, 13.3, -25.5) size(0.8, 11.5, 0.8) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-763.864807, 13.2719355, -25.5045624, 0.999907672, -0.0135882283, 0, 0.0135562038, 0.997551143, -0.0686144456, 0.000932348776, 0.0686081126, 0.997643232, Rozmer=0.8093558549880981, 11.512741088867188, 0.8093558549880981}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-764.3, 16.7, -23.2) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-764.315857, 16.6554356, -23.2301254, -0.980886519, 0.0155711267, 0.193956554, 2.13487074e-05, 0.996801496, -0.0799167678, -0.194580585, -0.0783851445, -0.977749467, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - leaves1_1 [Model] pos(-616.6, 11.0, -41.6) size(9.6, 5.5, 8.4) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-618.0, 10.0, -40.8) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-615.8, 11.0, -41.8) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-615.8, 10.9, -41.8) size(5.8, 4.5, 5.8) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-615.776794, 10.8525267, -41.7857933, -0.928484261, 0, 0.371371686, 0, 1, 0, -0.371371686, 0, -0.928484261, Rozmer=5.856235027313232, 4.489779949188232, 5.856235027313232}  (+3 inside)
+    - leaves1_2 [Model] pos(-825.0, 7.8, -146.6) size(8.0, 5.5, 9.6) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-824.8, 7.5, -148.6) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-825.0, 7.8, -145.8) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-825.0, 7.5, -145.8) size(5.5, 4.2, 5.5) {Barva=0.407843, 0.690196, 0.258824, BezKolize=true, Dilek=bush, Ram=-825.046143, 7.52668428, -145.842041, 0.102709532, 0, -0.994711399, 0, 1, 0, 0.994711399, 0, 0.102709532, Rozmer=5.500933647155762, 4.217382431030273, 5.500933647155762}  (+3 inside)
+    - leaves1_3 [Model] pos(-805.4, 6.9, -117.4) size(8.0, 5.5, 9.4) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-805.4, 6.3, -119.4) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-805.4, 6.9, -116.7) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-805.4, 6.9, -116.7) size(6.1, 4.7, 6.1) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-805.420349, 6.89882755, -116.663139, 0.0199905541, 0, -0.999800146, 0, 1, 0, 0.999800146, 0, 0.0199905541, Rozmer=6.150671005249023, 4.715514183044434, 6.150671005249023}  (+3 inside)
+    - leaves1_4 [Model] pos(-635.9, 8.4, -43.3) size(9.7, 5.5, 8.6) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-634.5, 8.0, -42.5) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-636.8, 8.4, -43.6) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-636.8, 8.2, -43.6) size(5.7, 4.4, 5.7) {Barva=0.494118, 0.721569, 0.27451, BezKolize=true, Dilek=bush, Ram=-636.753967, 8.23845387, -43.6302795, 0.908281505, 0, 0.418359488, 0, 1, 0, -0.418359488, 0, 0.908281505, Rozmer=5.763889312744141, 4.418982028961182, 5.763889312744141}  (+3 inside)
+    - leaves1_5 [Model] pos(-796.3, 12.0, -21.4) size(9.5, 5.8, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-794.6, 11.0, -20.8) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-797.0, 12.1, -21.4) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-797.0, 12.2, -21.4) size(6.3, 4.8, 6.3) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-797.032104, 12.1666746, -21.3899117, 0.978941202, 0, 0.204142511, 0, 1, 0, -0.204142511, 0, 0.978941202, Rozmer=6.3285064697265625, 4.8518548011779785, 6.3285064697265625}  (+3 inside)
+    - clay2_1 [Model] pos(-357.9, -2.4, -211.1) size(7.5, 5.7, 7.4) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-357.9, -1.3, -210.9) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-357.9, -1.9, -210.9) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-357.916565, -1.89988399, -210.942856, 0.496581346, 0, -0.867990196, 0, 1, 0, 0.867990196, 0, 0.496581346, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay2_2 [Model] pos(-367.9, -1.8, -90.3) size(7.5, 4.8, 7.7) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-367.9, -1.2, -90.0) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-367.9, -1.8, -90.0) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-367.901947, -1.80157161, -89.9806519, 0.412950337, 0, -0.910753548, 0, 1, 0, 0.910753548, 0, 0.412950337, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay2_3 [Model] pos(-379.0, 3.4, -132.5) size(7.5, 3.6, 8.3) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-379.0, 3.4, -131.9) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-379.0, 2.8, -131.9) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-378.959656, 2.80503392, -131.8759, 0.0561871231, 0, -0.998420238, 0, 1, 0, 0.998420238, 0, 0.0561871231, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - stone2_1 [Model] pos(-398.1, 6.2, -140.8) size(9.7, 5.0, 10.3) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-397.9, 5.9, -139.9) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-397.9, 6.3, -140.5) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone2_2 [Model] pos(-477.6, 8.0, -28.2) size(8.8, 5.0, 9.1) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-477.2, 7.7, -28.2) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-477.8, 8.0, -28.0) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone2_3 [Model] pos(-417.2, 9.2, -36.8) size(9.6, 5.0, 10.4) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-417.0, 8.9, -35.8) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-417.0, 9.2, -36.4) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone2_4 [Model] pos(-562.2, 3.9, -176.2) size(10.3, 5.8, 7.6) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-562.6, 4.0, -176.6) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-562.2, 4.3, -176.1) size(8.5, 5.0, 7.0) SmoothPlastic
+    - wood2_1 [Model] pos(-516.9, 15.4, -21.0) size(27.7, 19.9, 27.8) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-516.9, 15.5, -21.0) size(20.8, 19.6, 20.5)  (+4 inside)
+      - Zona [Part] pos(-516.6, 10.9, -20.9) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood2_2 [Model] pos(-579.5, 16.0, -122.5) size(17.3, 21.4, 19.9) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-579.5, 16.1, -122.5) size(17.7, 21.2, 14.5)  (+4 inside)
+      - Zona [Part] pos(-578.8, 10.8, -121.5) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood2_3 [Model] pos(-550.0, 19.0, -19.9) size(22.3, 23.2, 19.7) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-550.0, 19.1, -19.9) size(19.2, 23.0, 15.7)  (+4 inside)
+      - Zona [Part] pos(-549.2, 13.0, -21.0) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood2_4 [Model] pos(-372.9, 16.3, -62.1) size(23.9, 23.7, 21.7) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-372.9, 16.4, -62.1) size(19.7, 23.6, 16.1)  (+4 inside)
+      - Zona [Part] pos(-373.5, 10.0, -60.9) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood2_5 [Model] pos(-571.6, 15.5, -149.9) size(19.5, 23.0, 22.1) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-571.6, 15.6, -149.9) size(19.1, 22.9, 15.6)  (+4 inside)
+      - Zona [Part] pos(-572.3, 9.5, -151.1) size(4.5, 11.0, 4.5) SmoothPlastic
+    - bamboo2_1 [Model] pos(-465.8, 13.5, -21.6) size(9.4, 16.1, 12.5) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-464.1, 11.9, -22.0) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-463.9, 13.0, -20.1) size(1.0, 15.0, 1.0) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-463.926025, 13.0163498, -20.1117172, 0.999969363, 0.00783026684, 0, -0.00781133072, 0.997551084, -0.0695045814, -0.000544239418, 0.0695024505, 0.997581661, Rozmer=0.9763189554214478, 14.998065948486328, 0.9763189554214478}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-463.7, 17.4, -17.7) size(2.0, 0.8, 4.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm_leaf, Ram=-463.658417, 17.3733463, -17.7397633, -0.993693292, -0.00897360779, -0.111772753, -1.26226805e-05, 0.996801674, -0.0799154192, 0.112132385, -0.0794100016, -0.990515292, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo2_2 [Model] pos(-580.5, 13.0, -180.7) size(9.4, 16.7, 12.0) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-578.8, 10.9, -181.1) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-578.5, 10.8, -179.5) size(0.8, 12.2, 0.8) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-578.530945, 10.8184891, -179.5177, 0.999936581, 0.0112646986, 0, -0.0112378253, 0.997551143, -0.069032684, -0.000777632406, 0.069028303, 0.997614384, Rozmer=0.8463375568389893, 12.230345726013184, 0.8463375568389893}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-578.2, 14.4, -177.2) size(2.0, 0.8, 4.6) {Barva=0.243137, 0.572549, 0.329412, Dilek=palm_leaf, Ram=-578.154724, 14.4024239, -177.215439, -0.986903608, -0.0129090045, -0.160793945, -1.79186463e-05, 0.996801615, -0.0799161494, 0.161311299, -0.0788666457, -0.983747303, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo2_3 [Model] pos(-408.8, 14.9, -46.5) size(9.5, 15.5, 12.1) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-407.0, 13.5, -46.8) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-407.0, 13.9, -45.1) size(0.8, 13.2, 0.8) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-406.956238, 13.9498854, -45.111557, 0.999997437, 0.00227215886, 0, -0.00226660026, 0.997551024, -0.0699060485, -0.000158837647, 0.0699058697, 0.997553587, Rozmer=0.82331782579422, 13.234308242797852, 0.82331782579422}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-406.9, 17.8, -42.8) size(2.0, 0.8, 4.6) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm_leaf, Ram=-406.8797, 17.8142395, -42.7603378, -0.999470472, -0.0026040196, -0.0324344151, -3.70456837e-06, 0.996801674, -0.0799147636, 0.0325387754, -0.07987234, -0.996273935, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo2_4 [Model] pos(-584.2, 15.6, -202.5) size(9.5, 16.6, 12.0) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-582.4, 13.7, -202.7) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-582.3, 15.0, -201.2) size(1.0, 15.1, 1.0) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-582.340576, 15.0427942, -201.23616, 0.99999249, 0.0038733026, 0, -0.00386384572, 0.997550964, -0.069835864, -0.000270495424, 0.0698353425, 0.997558475, Rozmer=0.9582343697547913, 15.12501335144043, 0.9582343697547913}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-582.2, 19.4, -198.9) size(2.0, 0.8, 4.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm_leaf, Ram=-582.208069, 19.4352474, -198.850357, -0.998460412, -0.00443901028, -0.0552902222, -6.31203875e-06, 0.996801615, -0.0799148753, 0.0554681271, -0.0797914937, -0.995267093, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo2_5 [Model] pos(-517.6, 14.1, -34.8) size(9.7, 16.8, 12.8) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-515.8, 12.0, -34.9) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-515.5, 13.4, -33.2) size(0.9, 15.2, 0.9) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-515.475891, 13.3817339, -33.1905098, 0.999906182, 0.013697247, 0, -0.013664986, 0.997551143, -0.068592824, -0.000939532882, 0.0685863867, 0.997644722, Rozmer=0.9122888445854187, 15.181217193603516, 0.9122888445854187}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-515.0, 17.8, -30.8) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-515.00708, 17.7898922, -30.8463402, -0.980575562, -0.0156960469, -0.195512637, -2.15163454e-05, 0.996801496, -0.0799167976, 0.196141675, -0.0783602819, -0.977439642, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo2_6 [Model] pos(-588.6, 12.5, -145.7) size(9.3, 16.5, 12.4) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-587.0, 10.5, -145.9) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-586.9, 11.2, -144.2) size(0.9, 13.4, 0.9) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-586.881897, 11.2083797, -144.246613, 0.999991059, 0.00422845269, 0, -0.00421813503, 0.997550964, -0.0698153302, -0.000295210833, 0.0698147044, 0.997559905, Rozmer=0.9115148782730103, 13.396470069885254, 0.9115148782730103}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-586.7, 15.1, -141.9) size(2.0, 0.8, 4.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm_leaf, Ram=-586.739258, 15.1180258, -141.895294, -0.998164892, -0.00484602153, -0.0603598095, -6.88573346e-06, 0.996801615, -0.0799149126, 0.0605540276, -0.0797678381, -0.994972467, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - leaves2_1 [Model] pos(-433.9, 9.4, -50.8) size(9.5, 5.5, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-432.3, 8.6, -51.4) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-434.6, 9.4, -50.8) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-434.6, 9.1, -50.8) size(5.5, 4.2, 5.5) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-434.639191, 9.11387062, -50.817524, 0.977648616, 0, -0.210245579, 0, 1, 0, 0.210245579, 0, 0.977648616, Rozmer=5.556336402893066, 4.259857654571533, 5.556336402893066}  (+3 inside)
+    - leaves2_2 [Model] pos(-394.1, 6.7, -158.4) size(9.6, 5.5, 8.8) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-392.8, 6.5, -159.3) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-394.9, 6.7, -158.0) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-394.9, 6.5, -158.0) size(5.8, 4.5, 5.8) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-394.894928, 6.50835896, -158.003799, 0.880491078, 0, -0.474062681, 0, 1, 0, 0.474062681, 0, 0.880491078, Rozmer=5.837032318115234, 4.475058078765869, 5.837032318115234}  (+3 inside)
+    - leaves2_3 [Model] pos(-393.6, 7.4, -169.1) size(9.6, 5.5, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-392.1, 7.4, -169.9) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-394.4, 7.4, -169.1) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-394.4, 7.3, -169.1) size(6.0, 4.6, 6.0) {Barva=0.407843, 0.690196, 0.258824, BezKolize=true, Dilek=bush, Ram=-394.425751, 7.34707117, -169.131866, 0.954915881, 0, -0.29687652, 0, 1, 0, 0.29687652, 0, 0.954915881, Rozmer=6.077511787414551, 4.659425258636475, 6.077511787414551}  (+3 inside)
+    - leaves2_4 [Model] pos(-391.7, 7.8, -97.1) size(9.1, 5.5, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-389.8, 7.0, -97.2) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-392.2, 7.8, -97.1) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-392.2, 7.5, -97.1) size(5.4, 4.2, 5.4) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-392.211731, 7.50405598, -97.0900421, 0.999401629, 0, -0.034588892, 0, 1, 0, 0.034588892, 0, 0.999401629, Rozmer=5.451913833618164, 4.179800510406494, 5.451913833618164}  (+3 inside)
+    - leaves2_5 [Model] pos(-399.0, 7.4, -65.9) size(9.6, 5.9, 9.5) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-400.1, 6.3, -67.0) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-398.3, 7.6, -65.2) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-398.3, 7.5, -65.2) size(5.8, 4.4, 5.8) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-398.267517, 7.45986652, -65.1772156, -0.755653977, 0, -0.654971063, 0, 1, 0, 0.654971063, 0, -0.755653977, Rozmer=5.7879133224487305, 4.437399864196777, 5.7879133224487305}  (+3 inside)
+    - clay3_1 [Model] pos(-624.3, 2.1, 208.8) size(8.6, 3.6, 7.0) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-624.9, 2.1, 208.8) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-624.9, 1.5, 208.8) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-624.861511, 1.52672887, 208.803665, 0.992711663, 0, -0.120513834, 0, 1, 0, 0.120513834, 0, 0.992711663, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay3_2 [Model] pos(-616.5, -1.1, 207.2) size(7.5, 3.6, 7.2) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-616.5, -1.1, 207.2) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-616.5, -1.7, 207.2) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-616.479126, -1.71767879, 207.227264, -0.72518605, 0, -0.688552976, 0, 1, 0, 0.688552976, 0, -0.72518605, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay3_3 [Model] pos(-812.0, 0.3, 220.2) size(8.5, 4.2, 7.0) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-812.5, 0.6, 220.2) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-812.5, 0.0, 220.2) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-812.454468, 0.0472137928, 220.20166, 0.950559318, 0, -0.310543031, 0, 1, 0, 0.310543031, 0, 0.950559318, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - stone3_1 [Model] pos(-769.4, 9.0, 29.9) size(8.5, 5.1, 9.6) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-769.0, 8.7, 28.7) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-769.4, 9.0, 29.1) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone3_2 [Model] pos(-825.2, 8.0, 193.1) size(8.9, 5.1, 10.4) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-825.2, 7.8, 194.3) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-825.0, 8.1, 193.7) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone3_3 [Model] pos(-613.2, 8.1, 133.9) size(9.0, 5.0, 10.4) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-613.2, 7.8, 135.0) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-613.0, 8.2, 134.5) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone3_4 [Model] pos(-809.5, 7.0, 86.1) size(9.5, 5.0, 10.5) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-809.4, 6.7, 87.2) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-809.3, 7.0, 86.6) size(8.5, 5.0, 7.0) SmoothPlastic
+    - wood3_1 [Model] pos(-795.7, 19.3, 51.2) size(22.9, 23.2, 20.5) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-795.7, 19.4, 51.2) size(19.3, 23.1, 15.8)  (+4 inside)
+      - Zona [Part] pos(-796.3, 13.2, 52.3) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood3_2 [Model] pos(-721.2, 15.3, 24.1) size(28.7, 20.6, 28.6) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-721.2, 15.5, 24.1) size(21.6, 20.4, 21.3)  (+4 inside)
+      - Zona [Part] pos(-720.9, 10.5, 23.9) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood3_3 [Model] pos(-762.0, 17.1, 43.9) size(30.5, 20.9, 30.6) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-762.0, 17.2, 43.9) size(21.9, 20.6, 21.6)  (+4 inside)
+      - Zona [Part] pos(-761.6, 12.1, 43.9) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood3_4 [Model] pos(-836.9, 15.8, 200.2) size(15.5, 22.7, 18.9) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-836.9, 15.9, 200.2) size(18.8, 22.5, 15.4)  (+4 inside)
+      - Zona [Part] pos(-836.0, 10.0, 201.1) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood3_5 [Model] pos(-823.7, 18.4, 167.9) size(17.8, 22.8, 20.8) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-823.7, 18.5, 167.9) size(18.9, 22.6, 15.5)  (+4 inside)
+      - Zona [Part] pos(-824.4, 12.5, 166.9) size(4.5, 11.0, 4.5) SmoothPlastic
+    - bamboo3_1 [Model] pos(-777.3, 11.4, 63.2) size(8.7, 15.0, 11.9) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-776.0, 10.3, 63.0) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-775.7, 9.4, 64.4) size(0.9, 11.0, 0.9) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-775.719299, 9.37079906, 64.3906784, 0.999935031, 0.0113964388, 0, -0.0113692684, 0.997551084, -0.0690111294, -0.000786481134, 0.0690066442, 0.997615874, Rozmer=0.8589364290237427, 11.010309219360352, 0.8589364290237427}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-775.3, 12.6, 66.7) size(2.0, 0.8, 4.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm_leaf, Ram=-775.342529, 12.6139603, 66.6686401, -0.986593366, -0.0130599597, -0.162674338, -1.81216747e-05, 0.996801555, -0.0799161792, 0.163197741, -0.0788418204, -0.983438075, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo3_2 [Model] pos(-689.1, 13.9, 59.8) size(9.1, 17.6, 11.8) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-687.6, 11.8, 59.3) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-687.6, 11.5, 60.9) size(0.9, 12.8, 0.9) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-687.613892, 11.4773808, 60.9494324, 0.999999046, -0.00140189391, 0, 0.00139846199, 0.997551024, -0.0699288473, 9.80328259e-05, 0.0699287802, 0.997551978, Rozmer=0.9476860165596008, 12.772588729858398, 0.9476860165596008}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-687.7, 15.2, 63.3) size(2.0, 0.8, 4.6) {Barva=0.243137, 0.572549, 0.329412, Dilek=palm_leaf, Ram=-687.66095, 15.2127676, 63.2923813, -0.999798477, 0.00160665787, 0.020011697, 2.29058787e-06, 0.996801734, -0.0799147189, -0.0200760867, -0.0798985586, -0.996600747, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo3_3 [Model] pos(-649.6, 13.2, 20.6) size(9.6, 15.7, 12.0) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-647.8, 11.9, 20.5) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-647.7, 12.8, 21.9) size(0.9, 14.1, 0.9) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-647.743408, 12.8043976, 21.924345, 0.99999994, 0.00033489929, 0, -0.000334079145, 0.997551024, -0.0699420422, -2.34235395e-05, 0.0699420348, 0.997551084, Rozmer=0.8853409290313721, 14.136351585388184, 0.8853409290313721}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-647.7, 16.9, 24.3) size(2.0, 0.8, 4.6) {Barva=0.243137, 0.572549, 0.329412, Dilek=palm_leaf, Ram=-647.732056, 16.920702, 24.2944489, -0.999988496, -0.000383809151, -0.00478056446, -5.44183422e-07, 0.996801734, -0.079914704, 0.00479594711, -0.079913795, -0.99679029, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo3_4 [Model] pos(-815.9, 18.6, 44.9) size(9.4, 17.0, 12.8) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-814.2, 16.5, 44.7) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-814.6, 17.8, 46.5) size(0.8, 15.4, 0.8) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-814.634399, 17.7584381, 46.4757957, 0.999852955, -0.017148966, 0, 0.0171094891, 0.997551262, -0.0678145811, 0.00116294995, 0.0678046122, 0.997697949, Rozmer=0.7955230474472046, 15.394220352172852, 0.7955230474472046}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-815.2, 22.2, 48.8) size(2.0, 0.8, 4.6) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm_leaf, Ram=-815.222351, 22.2260933, 48.7972488, -0.969381213, 0.0196501259, 0.244773149, 2.63210386e-05, 0.996801496, -0.0799179301, -0.245560631, -0.0774644837, -0.966281176, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo3_5 [Model] pos(-634.0, 12.0, 151.8) size(9.2, 16.1, 10.8) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-632.4, 10.2, 151.1) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-632.1, 9.7, 152.5) size(0.8, 11.6, 0.8) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-632.132874, 9.74144173, 152.485855, 0.999905527, 0.013744195, 0, -0.0137118325, 0.997551143, -0.0685834661, -0.000942624523, 0.0685769841, 0.997645378, Rozmer=0.8323008418083191, 11.560052871704102, 0.8323008418083191}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-631.7, 13.1, 154.8) size(2.0, 0.8, 4.6) {Barva=0.27451, 0.556863, 0.227451, Dilek=palm_leaf, Ram=-631.676453, 13.138155, 154.760162, -0.980440855, -0.0157498345, -0.196182683, -2.15861946e-05, 0.996801496, -0.0799168199, 0.196813881, -0.0783494934, -0.977305293, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo3_6 [Model] pos(-815.0, 13.4, 201.2) size(9.2, 17.2, 12.8) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-813.4, 11.1, 201.0) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-812.9, 11.9, 202.7) size(0.8, 14.1, 0.8) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-812.896729, 11.9128895, 202.747742, 0.999796152, 0.0201919116, 0, -0.0201465767, 0.997551382, -0.0669739395, -0.00135233183, 0.0669602901, 0.997754753, Rozmer=0.8135482668876648, 14.127418518066406, 0.8135482668876648}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-812.2, 16.0, 205.0) size(2.0, 0.8, 4.6) {Barva=0.243137, 0.572549, 0.329412, Dilek=palm_leaf, Ram=-812.21167, 16.0267105, 205.016495, -0.95729208, -0.0231352616, -0.288195431, -3.02419066e-05, 0.996801436, -0.0799190849, 0.289122552, -0.0764971599, -0.954230726, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - leaves3_1 [Model] pos(-635.5, 7.5, 138.5) size(8.0, 5.5, 9.4) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-635.4, 6.9, 140.6) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-635.5, 7.5, 137.8) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-635.5, 7.4, 137.8) size(6.0, 4.6, 6.0) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-635.513245, 7.44715738, 137.798798, 0.0344723873, 0, 0.999405622, 0, 1, 0, -0.999405622, 0, 0.0344723873, Rozmer=6.051886558532715, 4.639779567718506, 6.051886558532715}  (+3 inside)
+    - leaves3_2 [Model] pos(-780.9, 9.4, 38.8) size(9.6, 5.5, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-779.3, 8.7, 38.0) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-781.7, 9.4, 38.8) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-781.7, 9.2, 38.8) size(5.7, 4.4, 5.7) {Barva=0.407843, 0.690196, 0.258824, BezKolize=true, Dilek=bush, Ram=-781.666565, 9.17221642, 38.8175659, 0.955261886, 0, -0.295761198, 0, 1, 0, 0.295761198, 0, 0.955261886, Rozmer=5.728287696838379, 4.391686916351318, 5.728287696838379}  (+3 inside)
+    - leaves3_3 [Model] pos(-807.3, 7.1, 107.6) size(9.2, 5.5, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-805.5, 6.4, 107.4) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-807.9, 7.1, 107.6) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-807.9, 7.0, 107.6) size(5.9, 4.5, 5.9) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-807.917236, 6.95942402, 107.562347, 0.998691916, 0, -0.0511321314, 0, 1, 0, 0.0511321314, 0, 0.998691916, Rozmer=5.9463982582092285, 4.558905124664307, 5.9463982582092285}  (+3 inside)
+    - leaves3_4 [Model] pos(-680.6, 10.4, 46.4) size(8.0, 5.5, 9.6) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-680.2, 9.7, 44.5) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-680.6, 10.4, 47.2) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-680.5, 10.6, 47.2) size(6.7, 5.1, 6.7) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-680.551514, 10.6081953, 47.2225418, 0.135028064, 0, -0.990841746, 0, 1, 0, 0.990841746, 0, 0.135028064, Rozmer=6.699315547943115, 5.136141777038574, 6.699315547943115}  (+3 inside)
+    - leaves3_5 [Model] pos(-670.6, 10.4, 37.2) size(9.2, 5.5, 10.3) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-669.5, 9.8, 38.8) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-670.8, 10.4, 36.4) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-670.8, 10.4, 36.4) size(6.3, 4.9, 6.3) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-670.790405, 10.4029808, 36.4130554, 0.514980614, 0, 0.857201815, 0, 1, 0, -0.857201815, 0, 0.514980614, Rozmer=6.369130611419678, 4.882999897003174, 6.369130611419678}  (+3 inside)
+    - clay4_1 [Model] pos(-378.4, 4.1, 128.3) size(7.5, 3.6, 7.2) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-378.4, 4.1, 128.4) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-378.4, 3.5, 128.4) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-378.410187, 3.45200658, 128.359894, -0.725279093, 0, -0.688454926, 0, 1, 0, 0.688454926, 0, -0.725279093, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay4_2 [Model] pos(-356.0, 3.3, 205.1) size(7.5, 3.6, 8.2) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-356.0, 3.3, 205.7) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-356.0, 2.7, 205.7) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-355.964508, 2.72558141, 205.747864, -0.305969834, 0, -0.952041209, 0, 1, 0, 0.952041209, 0, -0.305969834, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - clay4_3 [Model] pos(-584.0, 1.6, 159.2) size(8.6, 6.2, 7.0) {Surovina=clay, Zbyva=4}
+      - Zona [Part] pos(-583.5, 2.9, 159.2) size(7.5, 3.6, 7.0) SmoothPlastic
+      - boulder [Model] pos(-583.5, 2.3, 159.2) size(5.4, 2.4, 4.6) {Barva=0.768627, 0.407843, 0.243137, Dilek=boulder, Ram=-583.504639, 2.31912541, 159.216217, -0.99621737, 0, 0.0868962705, 0, 1, 0, -0.0868962705, 0, -0.99621737, Rozmer=5.400000095367432, 2.4000000953674316, 4.599999904632568}  x2  (+2 inside)
+    - stone4_1 [Model] pos(-424.1, 9.5, 23.1) size(9.9, 5.1, 8.3) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-424.0, 9.2, 22.5) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-423.4, 9.5, 22.6) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone4_2 [Model] pos(-376.4, 7.8, 190.7) size(10.4, 5.0, 7.0) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-376.6, 7.5, 190.3) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-376.2, 7.8, 190.7) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone4_3 [Model] pos(-357.2, 7.4, 169.9) size(10.1, 5.0, 7.7) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-356.9, 7.1, 169.2) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-356.4, 7.4, 169.5) size(8.5, 5.0, 7.0) SmoothPlastic
+    - stone4_4 [Model] pos(-569.5, 9.1, 74.2) size(9.0, 5.3, 8.9) {Surovina=stone, Zbyva=4}
+      - kamen [Model] pos(-569.2, 8.9, 74.3) size(6.9, 4.5, 4.7)  x3  (+1 inside)
+      - Zona [Part] pos(-569.8, 9.2, 74.4) size(8.5, 5.0, 7.0) SmoothPlastic
+    - wood4_1 [Model] pos(-454.0, 18.4, 22.2) size(25.5, 24.0, 25.7) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-454.0, 18.5, 22.2) size(19.9, 23.8, 16.3)  (+4 inside)
+      - Zona [Part] pos(-454.0, 11.9, 23.6) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood4_2 [Model] pos(-567.1, 18.3, 52.8) size(19.4, 23.1, 15.9) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-567.1, 18.4, 52.8) size(19.2, 23.0, 15.7)  (+4 inside)
+      - Zona [Part] pos(-568.1, 12.2, 53.7) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood4_3 [Model] pos(-491.7, 17.0, 21.2) size(29.6, 20.3, 29.6) {Surovina=wood, Zbyva=4}
+      - dub [Model] pos(-491.7, 17.1, 21.2) size(21.3, 20.1, 21.0)  (+4 inside)
+      - Zona [Part] pos(-491.6, 12.3, 21.5) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood4_4 [Model] pos(-376.7, 14.9, 87.1) size(16.9, 21.9, 19.8) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-376.7, 14.9, 87.1) size(18.1, 21.7, 14.8)  (+4 inside)
+      - Zona [Part] pos(-377.6, 9.4, 86.4) size(4.5, 11.0, 4.5) SmoothPlastic
+    - wood4_5 [Model] pos(-433.7, 16.5, 51.3) size(19.9, 21.7, 21.9) {Surovina=wood, Zbyva=4}
+      - lipa [Model] pos(-433.7, 16.6, 51.3) size(18.0, 21.5, 14.7)  (+4 inside)
+      - Zona [Part] pos(-433.2, 11.1, 52.5) size(4.5, 11.0, 4.5) SmoothPlastic
+    - bamboo4_1 [Model] pos(-372.5, 12.6, 148.8) size(9.3, 16.6, 11.5) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-370.8, 10.6, 148.1) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-371.0, 10.9, 149.8) size(1.0, 12.7, 1.0) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-370.972748, 10.9046049, 149.812958, 0.999980271, -0.00628207903, 0, 0.00626681792, 0.997551024, -0.0696610734, 0.000437616371, 0.0696597025, 0.997570693, Rozmer=0.9566295146942139, 12.65040397644043, 0.9566295146942139}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-371.2, 14.6, 152.1) size(2.0, 0.8, 4.6) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm_leaf, Ram=-371.183319, 14.6058655, 152.144485, -0.995945156, 0.00719946716, 0.0896739215, 1.01770274e-05, 0.996801615, -0.0799151585, -0.0899624601, -0.0795901939, -0.992759824, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo4_2 [Model] pos(-433.3, 14.1, 32.3) size(9.6, 16.2, 11.5) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-431.4, 12.3, 31.7) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-431.2, 13.0, 33.3) size(0.9, 13.9, 0.9) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-431.163696, 12.9928131, 33.3194008, 0.999925792, 0.0121816676, 0, -0.0121527379, 0.997551084, -0.0688772723, -0.000839040033, 0.0688721612, 0.997625113, Rozmer=0.886993944644928, 13.871940612792969, 0.886993944644928}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-430.8, 17.0, 35.6) size(2.0, 0.8, 4.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm_leaf, Ram=-430.751251, 17.0352688, 35.648098, -0.984667599, -0.013959635, -0.17388165, -1.92904845e-05, 0.996801496, -0.0799163803, 0.174441114, -0.0786877126, -0.981518447, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo4_3 [Model] pos(-391.8, 12.6, 92.3) size(8.7, 17.0, 11.3) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-390.4, 10.3, 91.5) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-390.6, 11.0, 93.2) size(1.0, 13.7, 1.0) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-390.571289, 11.0143347, 93.1517639, 0.999969423, -0.00781865884, 0, 0.00779974973, 0.997551024, -0.0695058778, 0.000543442729, 0.0695037544, 0.997581542, Rozmer=0.961749792098999, 13.653371810913086, 0.961749792098999}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-390.8, 15.0, 95.5) size(2.0, 0.8, 4.6) {Barva=0.27451, 0.556863, 0.227451, Dilek=palm_leaf, Ram=-390.835541, 14.9957371, 95.4975967, -0.993712008, 0.00896029547, 0.111606985, 1.25989318e-05, 0.996801615, -0.0799154043, -0.111966081, -0.0794114918, -0.990533948, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo4_4 [Model] pos(-475.4, 15.1, 32.7) size(9.2, 15.9, 12.6) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-473.8, 13.3, 32.8) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-473.5, 13.3, 34.3) size(1.0, 12.3, 1.0) {Barva=0.658824, 0.721569, 0.329412, BezKolize=true, Dilek=bamboo_pole, Ram=-473.457031, 13.3121662, 34.2727547, 0.999898374, 0.0142573873, 0, -0.0142239193, 0.997551203, -0.0684789345, -0.000976330659, 0.0684719756, 0.99765259, Rozmer=0.9561029672622681, 12.275885581970215, 0.9561029672622681}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-473.0, 16.9, 36.6) size(2.0, 0.8, 4.6) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm_leaf, Ram=-472.980682, 16.9088211, 36.5573044, -0.978937209, -0.0163377654, -0.203506932, -2.23210081e-05, 0.996801555, -0.0799169913, 0.204161674, -0.0782291591, -0.975806534, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo4_5 [Model] pos(-588.3, 14.8, 99.1) size(9.3, 15.9, 12.3) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-586.6, 13.3, 99.0) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-586.9, 14.8, 100.4) size(0.9, 15.4, 0.9) {Barva=0.870588, 0.698039, 0.360784, BezKolize=true, Dilek=bamboo_pole, Ram=-586.858154, 14.8479815, 100.424141, 0.999920547, -0.0126057873, 0, 0.0125759169, 0.997551143, -0.0688011423, 0.000867292576, 0.0687956735, 0.997630417, Rozmer=0.8851402997970581, 15.411792755126953, 0.8851402997970581}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-587.3, 19.3, 102.8) size(2.0, 0.8, 4.6) {Barva=0.243137, 0.572549, 0.329412, Dilek=palm_leaf, Ram=-587.290405, 19.3205395, 102.779907, -0.983572423, 0.0144455694, 0.179934978, 1.99191272e-05, 0.996801555, -0.0799164996, -0.180513889, -0.0786000788, -0.980426848, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - bamboo4_6 [Model] pos(-474.9, 12.3, 62.4) size(9.5, 16.6, 12.5) {Surovina=bamboo, Zbyva=4}
+      - Zona [Part] pos(-473.1, 10.3, 62.4) size(6.0, 12.0, 6.0) SmoothPlastic
+      - bamboo_pole [Model] pos(-473.4, 11.0, 63.8) size(0.8, 14.0, 0.8) {Barva=0.768627, 0.729412, 0.345098, BezKolize=true, Dilek=bamboo_pole, Ram=-473.395569, 10.9689207, 63.8369102, 0.999920726, -0.0125898328, 0, 0.0125599969, 0.997551084, -0.0688040555, 0.000866231567, 0.0687986016, 0.997630179, Rozmer=0.7582026124000549, 14.005727767944336, 0.7582026124000549}  x5  (+1 inside)
+      - palm_leaf [Model] pos(-473.8, 15.0, 66.2) size(2.0, 0.8, 4.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm_leaf, Ram=-473.822327, 15.0487452, 66.1656952, -0.983614326, 0.0144272847, 0.179707244, 1.98949128e-05, 0.996801496, -0.0799164921, -0.180285439, -0.0786034316, -0.980468571, Rozmer=2, 0.800000011920929, 4.599999904632568}  x3  (+2 inside)
+    - leaves4_1 [Model] pos(-444.0, 7.7, 45.8) size(9.4, 5.5, 8.0) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-445.6, 7.1, 46.4) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-443.2, 7.7, 45.8) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-443.2, 7.5, 45.8) size(5.7, 4.4, 5.7) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-443.230652, 7.46141195, 45.8035088, -0.978543341, 0, 0.206041127, 0, 1, 0, -0.206041127, 0, -0.978543341, Rozmer=5.768299102783203, 4.422362804412842, 5.768299102783203}  (+3 inside)
+    - leaves4_2 [Model] pos(-526.8, 10.0, 50.3) size(10.2, 5.5, 9.8) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-528.4, 9.3, 51.6) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-526.4, 10.0, 50.1) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-526.4, 10.1, 50.1) size(6.7, 5.1, 6.7) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-526.364136, 10.1326246, 50.0676308, -0.817765594, 0, 0.57555145, 0, 1, 0, -0.57555145, 0, -0.817765594, Rozmer=6.709664344787598, 5.144075870513916, 6.709664344787598}  (+3 inside)
+    - leaves4_3 [Model] pos(-461.6, 9.2, 38.8) size(9.7, 5.5, 8.6) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-463.0, 8.9, 37.9) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-460.8, 9.2, 39.1) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-460.8, 9.1, 39.1) size(5.9, 4.5, 5.9) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-460.751709, 9.09411621, 39.1094856, -0.908394337, 0, -0.418114483, 0, 1, 0, 0.418114483, 0, -0.908394337, Rozmer=5.9227824211120605, 4.540799617767334, 5.9227824211120605}  (+3 inside)
+    - leaves4_4 [Model] pos(-386.8, 7.7, 149.0) size(8.6, 5.5, 9.9) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-387.6, 6.8, 147.5) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-386.5, 7.8, 150.0) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-386.5, 7.4, 150.0) size(5.4, 4.1, 5.4) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-386.484894, 7.44666672, 150.005493, -0.446573079, 0, -0.894747138, 0, 1, 0, 0.894747138, 0, -0.446573079, Rozmer=5.419629096984863, 4.155048847198486, 5.419629096984863}  (+3 inside)
+    - leaves4_5 [Model] pos(-413.9, 8.7, 27.1) size(8.0, 5.5, 9.7) {Surovina=leaves, Zbyva=4}
+      - ker [Model] pos(-413.4, 8.4, 25.3) size(5.2, 3.7, 5.2)  (+3 inside)
+      - Zona [Part] pos(-413.9, 8.7, 28.0) size(8.0, 5.5, 8.0) SmoothPlastic
+      - bush [Model] pos(-413.9, 8.8, 28.0) size(6.4, 4.9, 6.4) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-413.859863, 8.82299614, 27.9576607, 0.194732621, 0, -0.980856359, 0, 1, 0, 0.980856359, 0, 0.194732621, Rozmer=6.481328010559082, 4.96901798248291, 6.481328010559082}  (+3 inside)
+  - Priroda [Folder]
+    - Kus0_2 [Model] pos(-817.1, 20.3, 83.2) size(166.2, 42.9, 108.7)
+      - dub [Model] pos(-849.3, 24.6, 51.2) size(36.3, 34.2, 35.8)  (+4 inside)
+      - palm [Model] pos(-859.1, 14.8, 41.3) size(14.5, 19.4, 14.5) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm, Ram=-859.111572, 14.7910309, 41.3296165, -0.753725708, 0, 0.657189131, 0, 1, 0, -0.657189131, 0, -0.753725708, Rozmer=14.5717134475708, 19.546428680419922, 14.5717134475708}  x5  (+3 inside)
+      - ker [Model] pos(-815.2, 6.4, 111.3) size(6.4, 4.5, 6.3)  x2  (+3 inside)
+      - bush [Model] pos(-762.7, 8.6, 26.4) size(4.8, 3.6, 4.8) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-762.733887, 8.55171299, 26.349844, -0.936905503, 0, 0.349582702, 0, 1, 0, -0.349582702, 0, -0.936905503, Rozmer=4.8249688148498535, 3.6187267303466797, 4.8249688148498535}  (+3 inside)
+      - fern [Model] pos(-798.4, 5.1, 107.4) size(3.9, 2.4, 3.9) {Barva=0.337255, 0.619608, 0.243137, Dilek=fern, Ram=-798.383362, 5.13398266, 107.399834, -0.0180658251, 0, 0.999836802, 0, 1, 0, -0.999836802, 0, -0.0180658251, Rozmer=3.9653570652008057, 2.379214286804199, 3.9653570652008057}  x5  (+2 inside)
+      - kapradi [Model] pos(-835.1, 21.3, 1.2) size(3.1, 1.7, 3.1)  x3  (+2 inside)
+      - flower [Model] pos(-834.6, 16.5, 43.6) size(2.3, 2.3, 2.3) {Barva=0.909804, 0.305882, 0.243137, Dilek=flower, Ram=-834.632874, 16.4700432, 43.5583382, 0.555390298, 0, 0.831589818, 0, 1, 0, -0.831589818, 0, 0.555390298, Rozmer=2.3246490955352783, 2.3246490955352783, 2.3246490955352783}  x5  (+3 inside)
+      - kamen [Model] pos(-819.2, 3.5, 132.8) size(8.3, 5.3, 5.6)  x4  (+1 inside)
+    - Kus3_1 [Model] pos(-409.7, 16.3, -48.2) size(144.0, 39.8, 135.9)
+      - dub [Model] pos(-447.8, 21.0, -10.5) size(32.2, 30.4, 31.8)  (+4 inside)
+      - ker [Model] pos(-371.9, 9.6, -39.2) size(4.3, 3.1, 4.3)  (+3 inside)
+      - kapradi [Model] pos(-373.5, 11.1, -30.9) size(3.2, 1.7, 3.2)  x2  (+2 inside)
+      - kamen [Model] pos(-337.9, -2.0, -31.4) size(4.9, 3.2, 3.3)  x2  (+1 inside)
+      - palm [Model] pos(-366.7, 16.9, -33.8) size(13.5, 18.2, 13.5) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm, Ram=-366.718842, 16.91745, -33.8297653, -0.971750259, 0, 0.236011624, 0, 1, 0, -0.236011624, 0, -0.971750259, Rozmer=13.573589324951172, 18.278972625732422, 13.573589324951172}  x5  (+3 inside)
+      - bush [Model] pos(-362.8, 6.6, -51.4) size(5.0, 3.8, 5.0) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-362.829071, 6.59154177, -51.42313, -0.355480909, 0, 0.934683561, 0, 1, 0, -0.934683561, 0, -0.355480909, Rozmer=5.035610675811768, 3.7767081260681152, 5.035610675811768}  (+3 inside)
+      - fern [Model] pos(-445.1, 7.9, -20.9) size(3.1, 1.8, 3.1) {Barva=0.494118, 0.721569, 0.27451, Dilek=fern, Ram=-445.078247, 7.8553319, -20.941349, -0.919325471, 0, 0.393497944, 0, 1, 0, -0.393497944, 0, -0.919325471, Rozmer=3.084127902984619, 1.8504767417907715, 3.084127902984619}  (+2 inside)
+      - flower [Model] pos(-403.5, 8.3, -1.4) size(2.1, 2.1, 2.1) {Barva=0.909804, 0.305882, 0.243137, Dilek=flower, Ram=-403.509033, 8.33978367, -1.43507731, 0.642887235, 0, -0.765960872, 0, 1, 0, 0.765960872, 0, 0.642887235, Rozmer=2.1565535068511963, 2.1565535068511963, 2.1565535068511963}  x2  (+3 inside)
+    - Kus1_1 [Model] pos(-675.9, 22.5, -66.5) size(175.7, 40.4, 148.2)
+      - dub [Model] pos(-622.7, 25.1, -116.8) size(37.2, 35.1, 36.6)  x2  (+4 inside)
+      - palm [Model] pos(-648.6, 13.9, -3.7) size(10.9, 14.0, 10.8) {Barva=0.27451, 0.556863, 0.227451, Dilek=palm, Ram=-648.594421, 13.925005, -3.70531273, 0.732047379, 0, 0.681253731, 0, 1, 0, -0.681253731, 0, 0.732047379, Rozmer=10.91611099243164, 14.113311767578125, 10.91611099243164}  x7  (+3 inside)
+      - bush [Model] pos(-661.0, 6.9, -16.1) size(4.1, 3.1, 4.1) {Barva=0.407843, 0.690196, 0.258824, BezKolize=true, Dilek=bush, Ram=-661.046265, 6.91870642, -16.0620251, -0.866693854, 0, 0.498840421, 0, 1, 0, -0.498840421, 0, -0.866693854, Rozmer=4.108672618865967, 3.0815043449401855, 4.108672618865967}  x3  (+3 inside)
+      - ker [Model] pos(-629.3, 8.9, -2.2) size(5.3, 3.7, 5.3)  (+3 inside)
+      - fern [Model] pos(-647.5, 7.3, -13.5) size(3.8, 2.3, 3.8) {Barva=0.407843, 0.690196, 0.258824, Dilek=fern, Ram=-647.497803, 7.31838131, -13.5129328, -0.978691339, 0, 0.205336973, 0, 1, 0, -0.205336973, 0, -0.978691339, Rozmer=3.868806838989258, 2.321284055709839, 3.868806838989258}  x5  (+2 inside)
+      - kapradi [Model] pos(-735.7, 5.3, -63.7) size(4.2, 2.3, 4.2)  x3  (+2 inside)
+      - flower [Model] pos(-615.5, 9.9, -59.9) size(2.5, 2.5, 2.5) {Barva=0.980392, 0.588235, 0.203922, Dilek=flower, Ram=-615.465942, 9.85670376, -59.8802795, -0.54475379, 0, 0.838596046, 0, 1, 0, -0.838596046, 0, -0.54475379, Rozmer=2.514932870864868, 2.514932870864868, 2.514932870864868}  x4  (+3 inside)
+      - kamen [Model] pos(-747.7, 4.9, -6.8) size(3.3, 2.1, 2.3)  x8  (+1 inside)
+    - Kus0_1 [Model] pos(-832.2, 22.4, -64.0) size(162.7, 43.2, 121.9)
+      - kapradi [Model] pos(-833.0, 6.0, -146.1) size(3.7, 2.0, 3.7)  x2  (+2 inside)
+      - kamen [Model] pos(-827.4, 2.3, -83.3) size(4.6, 3.0, 3.1)  x5  (+1 inside)
+      - palm [Model] pos(-831.2, 25.8, -37.1) size(13.4, 19.5, 13.3) {Barva=0.337255, 0.619608, 0.243137, Dilek=palm, Ram=-831.172729, 25.7808533, -37.1102409, -0.308029205, 0, -0.951376915, 0, 1, 0, 0.951376915, 0, -0.308029205, Rozmer=13.4243803024292, 19.61398696899414, 13.4243803024292}  x8  (+3 inside)
+      - fern [Model] pos(-763.0, 8.5, -39.9) size(3.7, 2.2, 3.7) {Barva=0.243137, 0.572549, 0.329412, Dilek=fern, Ram=-762.982178, 8.52027035, -39.9044456, 0.785989702, 0, 0.618239582, 0, 1, 0, -0.618239582, 0, 0.785989702, Rozmer=3.717770576477051, 2.2306623458862305, 3.717770576477051}  x4  (+2 inside)
+    - Kus1_2 [Model] pos(-649.5, 9.2, 64.3) size(122.8, 31.4, 200.9)
+      - palm [Model] pos(-668.9, 15.6, 50.2) size(11.7, 15.4, 11.6) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm, Ram=-668.872131, 15.5567074, 50.2160568, 0.634137154, 0, 0.773220599, 0, 1, 0, -0.773220599, 0, 0.634137154, Rozmer=11.721441268920898, 15.502312660217285, 11.721441268920898}  x7  (+3 inside)
+      - bush [Model] pos(-738.4, 8.3, 58.0) size(4.3, 3.2, 4.3) {Barva=0.337255, 0.619608, 0.243137, BezKolize=true, Dilek=bush, Ram=-738.396423, 8.33535576, 57.9491959, -0.78220737, 0, -0.623018205, 0, 1, 0, 0.623018205, 0, -0.78220737, Rozmer=4.297781944274902, 3.2233364582061768, 4.297781944274902}  x5  (+3 inside)
+      - ker [Model] pos(-602.5, 8.4, 38.8) size(5.5, 3.9, 5.5)  x4  (+3 inside)
+      - kapradi [Model] pos(-735.8, 9.3, 54.0) size(5.5, 3.0, 5.5)  x4  (+2 inside)
+      - fern [Model] pos(-711.3, 6.8, 23.0) size(4.3, 2.6, 4.3) {Barva=0.337255, 0.619608, 0.243137, Dilek=fern, Ram=-711.270691, 6.82623863, 23.0372753, -0.21985577, 0, 0.975532413, 0, 1, 0, -0.975532413, 0, -0.21985577, Rozmer=4.359450817108154, 2.6156704425811768, 4.359450817108154}  x6  (+2 inside)
+      - flower [Model] pos(-654.5, 6.8, 23.8) size(1.9, 1.9, 1.9) {Barva=0.909804, 0.305882, 0.243137, Dilek=flower, Ram=-654.462036, 6.79999065, 23.7822628, -0.394024253, 0, 0.919100046, 0, 1, 0, -0.919100046, 0, -0.394024253, Rozmer=1.9187347888946533, 1.9187347888946533, 1.9187347888946533}  x10  (+3 inside)
+      - kamen [Model] pos(-603.5, 3.8, 87.2) size(4.8, 3.1, 3.2)  x5  (+1 inside)
+    - Kus3_2 [Model] pos(-384.4, 11.9, 69.7) size(168.9, 34.3, 158.7)
+      - palm [Model] pos(-359.3, 15.6, 29.3) size(15.0, 20.3, 15.0) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm, Ram=-359.342499, 15.6185846, 29.2961311, 0.439729989, 0, 0.89813, 0, 1, 0, -0.89813, 0, 0.439729989, Rozmer=15.127531051635742, 20.36134147644043, 15.127531051635742}  x11  (+3 inside)
+      - bush [Model] pos(-357.1, 6.7, 160.3) size(4.6, 3.4, 4.6) {Barva=0.494118, 0.721569, 0.27451, BezKolize=true, Dilek=bush, Ram=-357.059784, 6.6688633, 160.265625, -0.589445472, 0, 0.807808161, 0, 1, 0, -0.807808161, 0, -0.589445472, Rozmer=4.623861312866211, 3.467895984649658, 4.623861312866211}  x4  (+3 inside)
+      - ker [Model] pos(-401.9, 9.0, 31.5) size(5.9, 4.1, 5.8)  x3  (+3 inside)
+      - fern [Model] pos(-417.5, 6.7, 36.5) size(3.1, 1.9, 3.2) {Barva=0.27451, 0.556863, 0.227451, Dilek=fern, Ram=-417.493317, 6.74524069, 36.4768295, 0.191815138, 0, -0.981431067, 0, 1, 0, 0.981431067, 0, 0.191815138, Rozmer=3.1673941612243652, 1.9004364013671875, 3.1673941612243652}  x2  (+2 inside)
+      - kapradi [Model] pos(-441.6, 6.2, 58.5) size(5.0, 2.7, 5.0)  x4  (+2 inside)
+      - kamen [Model] pos(-330.2, -3.6, 9.6) size(5.0, 3.2, 3.4)  x2  (+1 inside)
+    - Kus2_1 [Model] pos(-539.5, 14.0, -80.0) size(177.1, 26.4, 138.3)
+      - palm [Model] pos(-528.1, 15.4, -37.7) size(14.3, 20.9, 14.3) {Barva=0.27451, 0.556863, 0.227451, Dilek=palm, Ram=-528.059265, 15.4282579, -37.6515541, 0.138111874, 0, 0.990416646, 0, 1, 0, -0.990416646, 0, 0.138111874, Rozmer=14.379781723022461, 21.0025691986084, 14.379781723022461}  x3  (+3 inside)
+      - bush [Model] pos(-489.4, 7.1, -28.5) size(3.6, 2.7, 3.6) {Barva=0.243137, 0.572549, 0.329412, BezKolize=true, Dilek=bush, Ram=-489.374756, 7.09554052, -28.4702015, 0.343025833, 0, -0.939325988, 0, 1, 0, 0.939325988, 0, 0.343025833, Rozmer=3.625314712524414, 2.7189860343933105, 3.625314712524414}  x2  (+3 inside)
+      - ker [Model] pos(-493.9, 7.2, -22.7) size(4.7, 3.3, 4.6)  x3  (+3 inside)
+      - kapradi [Model] pos(-580.3, 7.8, -94.3) size(4.5, 2.4, 4.5)  x4  (+2 inside)
+      - fern [Model] pos(-578.5, 9.0, -64.6) size(3.4, 2.0, 3.4) {Barva=0.407843, 0.690196, 0.258824, Dilek=fern, Ram=-578.543396, 9.04645348, -64.6435928, 0.503843665, 0, -0.863794863, 0, 1, 0, 0.863794863, 0, 0.503843665, Rozmer=3.4179818630218506, 2.0507891178131104, 3.4179818630218506}  x4  (+2 inside)
+      - flower [Model] pos(-591.0, 7.2, -96.1) size(2.5, 2.5, 2.5) {Barva=0.964706, 0.8, 0.298039, Dilek=flower, Ram=-590.961731, 7.1580615, -96.0738525, -0.839345038, 0, -0.54359901, 0, 1, 0, 0.54359901, 0, -0.839345038, Rozmer=2.5399513244628906, 2.5399513244628906, 2.5399513244628906}  x4  (+3 inside)
+      - kamen [Model] pos(-569.3, 2.2, -160.6) size(4.3, 2.7, 2.9)  x2  (+1 inside)
+    - Kus2_0 [Model] pos(-569.5, 11.2, -239.5) size(142.5, 26.5, 35.2)
+      - ker [Model] pos(-576.7, 7.7, -195.6) size(5.2, 3.7, 5.2)  (+3 inside)
+      - palm [Model] pos(-591.3, 15.4, -178.7) size(13.4, 18.1, 13.4) {Barva=0.243137, 0.572549, 0.329412, Dilek=palm, Ram=-591.302856, 15.4123859, -178.710785, 0.924272478, 0, -0.381733418, 0, 1, 0, 0.381733418, 0, 0.924272478, Rozmer=13.47906494140625, 18.1839599609375, 13.47906494140625}  x3  (+3 inside)
+      - bush [Model] pos(-599.6, 12.4, -214.9) size(4.1, 3.1, 4.1) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-599.55127, 12.3949003, -214.899689, -0.587283432, 0, -0.809381366, 0, 1, 0, 0.809381366, 0, -0.587283432, Rozmer=4.091393947601318, 3.068545341491699, 4.091393947601318}  (+3 inside)
+      - fern [Model] pos(-593.2, 13.0, -202.6) size(4.1, 2.4, 4.1) {Barva=0.337255, 0.619608, 0.243137, Dilek=fern, Ram=-593.150635, 13.021122, -202.619507, -0.670063376, 0, -0.742303908, 0, 1, 0, 0.742303908, 0, -0.670063376, Rozmer=4.098365783691406, 2.459019660949707, 4.098365783691406}  (+2 inside)
+    - Kus2_2 [Model] pos(-543.8, 10.6, 78.1) size(141.4, 30.7, 191.2)
+      - palm [Model] pos(-535.8, 14.1, 38.0) size(12.6, 17.6, 12.5) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm, Ram=-535.76355, 14.0654459, 38.0309601, -0.0268565193, 0, -0.999639273, 0, 1, 0, 0.999639273, 0, -0.0268565193, Rozmer=12.623579025268555, 17.71009635925293, 12.623579025268555}  x6  (+3 inside)
+      - ker [Model] pos(-583.0, 8.8, 136.2) size(6.7, 4.7, 6.6)  x3  (+3 inside)
+      - kapradi [Model] pos(-565.8, 8.4, 61.7) size(5.3, 2.8, 5.3)  x5  (+2 inside)
+      - flower [Model] pos(-514.7, 8.9, 27.5) size(2.0, 2.0, 2.0) {Barva=0.964706, 0.8, 0.298039, Dilek=flower, Ram=-514.653259, 8.92619228, 27.4704571, 0.999935925, 0, 0.0113219544, 0, 1, 0, -0.0113219544, 0, 0.999935925, Rozmer=2.0348458290100098, 2.0348458290100098, 2.0348458290100098}  x7  (+3 inside)
+      - kamen [Model] pos(-566.0, 3.8, 164.2) size(9.4, 6.1, 6.4)  x8  (+1 inside)
+    - Kus0_0 [Model] pos(-845.2, 9.8, -186.0) size(39.4, 24.2, 43.9)
+      - ker [Model] pos(-830.4, 7.0, -196.8) size(5.1, 3.6, 5.1)  (+3 inside)
+      - kapradi [Model] pos(-820.9, 7.1, -175.8) size(3.2, 1.7, 3.2)  (+2 inside)
+      - kamen [Model] pos(-859.7, -0.7, -198.6) size(5.2, 3.3, 3.5)  (+1 inside)
+      - palm [Model] pos(-855.5, 11.9, -169.9) size(12.4, 19.9, 12.4) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm, Ram=-855.536621, 11.9380569, -169.949203, 0.198480353, 0, -0.980104864, 0, 1, 0, 0.980104864, 0, 0.198480353, Rozmer=12.491924285888672, 19.985485076904297, 12.491924285888672}  x2  (+3 inside)
+      - fern [Model] pos(-839.7, 5.6, -199.2) size(4.1, 2.4, 4.1) {Barva=0.27451, 0.556863, 0.227451, Dilek=fern, Ram=-839.697937, 5.55976677, -199.236191, -0.101741381, 0, -0.994810879, 0, 1, 0, 0.994810879, 0, -0.101741381, Rozmer=4.098448753356934, 2.45906925201416, 4.098448753356934}  (+2 inside)
+    - Kus3_0 [Model] pos(-373.8, 13.5, -185.6) size(38.4, 20.1, 46.4)
+      - ker [Model] pos(-371.5, 7.5, -170.1) size(5.3, 3.8, 5.3)  (+3 inside)
+      - kapradi [Model] pos(-376.5, 5.1, -204.1) size(3.9, 2.1, 4.0)  x2  (+2 inside)
+      - palm [Model] pos(-356.4, 13.5, -184.8) size(12.9, 20.1, 12.9) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm, Ram=-356.440613, 13.5387115, -184.778046, -0.31445989, 0, -0.949270785, 0, 1, 0, 0.949270785, 0, -0.31445989, Rozmer=12.979033470153809, 20.179927825927734, 12.979033470153809}  (+3 inside)
+    - Kus1_0 [Model] pos(-617.2, 16.3, -186.5) size(28.5, 24.5, 16.8)
+      - kapradi [Model] pos(-620.9, 6.9, -190.2) size(4.6, 2.5, 4.6)  x2  (+2 inside)
+      - palm [Model] pos(-611.5, 17.8, -190.1) size(15.1, 21.6, 15.1) {Barva=0.407843, 0.690196, 0.258824, Dilek=palm, Ram=-611.490356, 17.796402, -190.074371, 0.774624407, 0, 0.632421553, 0, 1, 0, -0.632421553, 0, 0.774624407, Rozmer=15.178272247314453, 21.719022750854492, 15.178272247314453}  (+3 inside)
+    - Kus0_3 [Model] pos(-836.8, 10.3, 222.8) size(111.3, 28.2, 96.4)
+      - ker [Model] pos(-808.2, 6.2, 188.0) size(5.8, 4.1, 5.7)  (+3 inside)
+      - kapradi [Model] pos(-833.1, 6.8, 183.0) size(5.1, 2.7, 5.1)  x2  (+2 inside)
+      - kamen [Model] pos(-824.3, 4.5, 217.6) size(9.3, 6.0, 6.3)  x2  (+1 inside)
+      - palm [Model] pos(-854.5, 14.0, 185.4) size(13.7, 20.9, 13.7) {Barva=0.494118, 0.721569, 0.27451, Dilek=palm, Ram=-854.467041, 14.0114431, 185.361954, -0.893819213, 0, -0.448427498, 0, 1, 0, 0.448427498, 0, -0.893819213, Rozmer=13.787261009216309, 20.9622745513916, 13.787261009216309}  x2  (+3 inside)
+    - Kus1_3 [Model] pos(-631.3, 3.6, 192.3) size(20.5, 7.8, 8.3)
+      - kamen [Model] pos(-637.1, 2.1, 189.1) size(7.6, 4.9, 5.1)  (+1 inside)
+      - bush [Model] pos(-624.6, 5.7, 195.3) size(4.8, 3.6, 4.8) {Barva=0.27451, 0.556863, 0.227451, BezKolize=true, Dilek=bush, Ram=-624.567566, 5.67395592, 195.33519, 0.0218054764, 0, -0.999762237, 0, 1, 0, 0.999762237, 0, 0.0218054764, Rozmer=4.847037315368652, 3.6352779865264893, 4.847037315368652}  (+3 inside)
+    - Kus3_3 [Model] pos(-362.2, 3.7, 190.7) size(55.3, 14.9, 32.0)
+      - ker [Model] pos(-385.9, 8.8, 181.0) size(6.6, 4.7, 6.6)  (+3 inside)
+      - kapradi [Model] pos(-374.8, 7.7, 176.7) size(4.0, 2.2, 4.1)  x2  (+2 inside)
+      - kamen [Model] pos(-355.6, -1.4, 216.9) size(7.4, 4.7, 5.0)  (+1 inside)
+      - fern [Model] pos(-367.3, 6.1, 190.7) size(3.5, 2.1, 3.5) {Barva=0.27451, 0.556863, 0.227451, Dilek=fern, Ram=-367.347839, 6.08320665, 190.741562, -0.814893723, 0, 0.579610407, 0, 1, 0, -0.579610407, 0, -0.814893723, Rozmer=3.550309658050537, 2.130185604095459, 3.550309658050537}  (+2 inside)
+    - Kus2_3 [Model] pos(-585.4, 2.1, 179.2) size(9.7, 6.3, 6.6)
+      - kamen [Model] pos(-585.4, 2.1, 179.2) size(9.7, 6.3, 6.6)  (+1 inside)
+  - Laguny [Folder]
+    - Laguna11 [Part] pos(-720.0, -3.7, -193.0) size(176.0, 0.1, 78.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna12 [Part] pos(-720.0, -3.6, -193.0) size(150.0, 0.1, 58.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna13 [Part] pos(-720.0, -3.6, -193.0) size(124.0, 0.1, 40.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna21 [Part] pos(-480.0, -3.7, -193.0) size(176.0, 0.1, 78.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna22 [Part] pos(-480.0, -3.6, -193.0) size(150.0, 0.1, 58.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna23 [Part] pos(-480.0, -3.6, -193.0) size(124.0, 0.1, 40.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna31 [Part] pos(-720.0, -3.7, 193.0) size(176.0, 0.1, 78.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna32 [Part] pos(-720.0, -3.6, 193.0) size(150.0, 0.1, 58.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna33 [Part] pos(-720.0, -3.6, 193.0) size(124.0, 0.1, 40.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna41 [Part] pos(-480.0, -3.7, 193.0) size(176.0, 0.1, 78.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna42 [Part] pos(-480.0, -3.6, 193.0) size(150.0, 0.1, 58.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Laguna43 [Part] pos(-480.0, -3.6, 193.0) size(124.0, 0.1, 40.0) SmoothPlastic
+      - Mesh [SpecialMesh]
+    - Potok [Part] pos(-600.0, 2.0, 0.0) size(1.0, 1.0, 1.0) SmoothPlastic
+      - Attachment [Attachment]  x52
+      - Beam [Beam]  x40
+    - Tun [Part] pos(-799.0, 4.4, 0.0) size(0.1, 23.0, 23.0) SmoothPlastic
+  - Pena [Folder]
+    - Pena [Part] pos(-876.0, -6.0, -27.3) size(1.0, 1.0, 1.0) SmoothPlastic  x27
+      - Attachment [Attachment]  x7
+      - Beam [Beam]  x12
+- Mistnosti [Folder]
+  - Pole1 [Model] pos(554.3, 3.1, -3.1) size(12.8, 6.4, 12.8) {Cislo=1, Stav=Empty}
+    - Podlaha [Part] pos(554.3, 0.2, -3.1) size(9.9, 0.2, 9.9) SmoothPlastic
+    - Okraj [Part] pos(554.3, 0.1, -3.1) size(0.1, 11.2, 11.2) WoodPlanks
+    - Prstenec [Part] pos(554.3, 0.1, -3.1) size(0.1, 10.2, 10.2) Neon
+      - Jiskry [ParticleEmitter]
+    - Stred [Part] pos(554.3, 0.1, -3.1) size(0.2, 9.3, 9.3) WoodPlanks
+    - Prstenec2 [Part] pos(554.3, 0.2, -3.1) size(0.2, 4.0, 4.0) Neon
+    - Stred2 [Part] pos(554.3, 0.2, -3.1) size(0.2, 3.5, 3.5) SmoothPlastic
+    - Zare [Part] pos(554.3, 1.6, -3.1) size(3.1, 10.0, 10.0) Neon
+    - Cedule [Part] pos(554.3, 6.0, -3.1) size(0.6, 0.6, 0.6) SmoothPlastic
+      - Gui [BillboardGui]  (+4 inside)
+      - PointLight [PointLight]
+    - Podstavec [Part] pos(554.3, 0.0, -3.1) size(0.2, 12.8, 12.8) Cobblestone
+  - Pole2 [Model] pos(564.9, 3.1, -12.9) size(12.8, 6.4, 12.8) {Cislo=2, Stav=Empty}
+    - Podlaha [Part] pos(564.9, 0.2, -12.9) size(9.9, 0.2, 9.9) SmoothPlastic
+    - Okraj [Part] pos(564.9, 0.1, -12.9) size(0.1, 11.2, 11.2) WoodPlanks
+    - Prstenec [Part] pos(564.9, 0.1, -12.9) size(0.1, 10.2, 10.2) Neon
+      - Jiskry [ParticleEmitter]
+    - Stred [Part] pos(564.9, 0.1, -12.9) size(0.2, 9.3, 9.3) WoodPlanks
+    - Prstenec2 [Part] pos(564.9, 0.2, -12.9) size(0.2, 4.0, 4.0) Neon
+    - Stred2 [Part] pos(564.9, 0.2, -12.9) size(0.2, 3.5, 3.5) SmoothPlastic
+    - Zare [Part] pos(564.9, 1.6, -12.9) size(3.1, 10.0, 10.0) Neon
+    - Cedule [Part] pos(564.9, 6.0, -12.9) size(0.6, 0.6, 0.6) SmoothPlastic
+      - Gui [BillboardGui]  (+4 inside)
+      - PointLight [PointLight]
+    - Podstavec [Part] pos(564.9, 0.0, -12.9) size(0.2, 12.8, 12.8) Cobblestone
+  - Pole3 [Model] pos(579.0, 3.1, -16.5) size(12.8, 6.4, 12.8) {Cislo=3, Stav=Empty}
+    - Podlaha [Part] pos(579.0, 0.2, -16.5) size(9.9, 0.2, 9.9) SmoothPlastic
+    - Okraj [Part] pos(579.0, 0.1, -16.5) size(0.1, 11.2, 11.2) WoodPlanks
+    - Prstenec [Part] pos(579.0, 0.1, -16.5) size(0.1, 10.2, 10.2) Neon
+      - Jiskry [ParticleEmitter]
+    - Stred [Part] pos(579.0, 0.1, -16.5) size(0.2, 9.3, 9.3) WoodPlanks
+    - Prstenec2 [Part] pos(579.0, 0.2, -16.5) size(0.2, 4.0, 4.0) Neon
+    - Stred2 [Part] pos(579.0, 0.2, -16.5) size(0.2, 3.5, 3.5) SmoothPlastic
+    - Zare [Part] pos(579.0, 1.6, -16.5) size(3.1, 10.0, 10.0) Neon
+    - Cedule [Part] pos(579.0, 6.0, -16.5) size(0.6, 0.6, 0.6) SmoothPlastic
+      - Gui [BillboardGui]  (+4 inside)
+      - PointLight [PointLight]
+    - Podstavec [Part] pos(579.0, 0.0, -16.5) size(0.2, 12.8, 12.8) Cobblestone
+  - Pole4 [Model] pos(593.1, 3.1, -12.9) size(12.8, 6.4, 12.8) {Cislo=4, Stav=Empty}
+    - Podlaha [Part] pos(593.1, 0.2, -12.9) size(9.9, 0.2, 9.9) SmoothPlastic
+    - Okraj [Part] pos(593.1, 0.1, -12.9) size(0.1, 11.2, 11.2) WoodPlanks
+    - Prstenec [Part] pos(593.1, 0.1, -12.9) size(0.1, 10.2, 10.2) Neon
+      - Jiskry [ParticleEmitter]
+    - Stred [Part] pos(593.1, 0.1, -12.9) size(0.2, 9.3, 9.3) WoodPlanks
+    - Prstenec2 [Part] pos(593.1, 0.2, -12.9) size(0.2, 4.0, 4.0) Neon
+    - Stred2 [Part] pos(593.1, 0.2, -12.9) size(0.2, 3.5, 3.5) SmoothPlastic
+    - Zare [Part] pos(593.1, 1.6, -12.9) size(3.1, 10.0, 10.0) Neon
+    - Cedule [Part] pos(593.1, 6.0, -12.9) size(0.6, 0.6, 0.6) SmoothPlastic
+      - Gui [BillboardGui]  (+4 inside)
+      - PointLight [PointLight]
+    - Podstavec [Part] pos(593.1, 0.0, -12.9) size(0.2, 12.8, 12.8) Cobblestone
+  - Pole5 [Model] pos(603.7, 3.1, -3.1) size(12.8, 6.4, 12.8) {Cislo=5, Stav=Empty}
+    - Podlaha [Part] pos(603.7, 0.2, -3.1) size(9.9, 0.2, 9.9) SmoothPlastic
+    - Okraj [Part] pos(603.7, 0.1, -3.1) size(0.1, 11.2, 11.2) WoodPlanks
+    - Prstenec [Part] pos(603.7, 0.1, -3.1) size(0.1, 10.2, 10.2) Neon
+      - Jiskry [ParticleEmitter]
+    - Stred [Part] pos(603.7, 0.1, -3.1) size(0.2, 9.3, 9.3) WoodPlanks
+    - Prstenec2 [Part] pos(603.7, 0.2, -3.1) size(0.2, 4.0, 4.0) Neon
+    - Stred2 [Part] pos(603.7, 0.2, -3.1) size(0.2, 3.5, 3.5) SmoothPlastic
+    - Zare [Part] pos(603.7, 1.6, -3.1) size(3.1, 10.0, 10.0) Neon
+    - Cedule [Part] pos(603.7, 6.0, -3.1) size(0.6, 0.6, 0.6) SmoothPlastic
+      - Gui [BillboardGui]  (+4 inside)
+      - PointLight [PointLight]
+    - Podstavec [Part] pos(603.7, 0.0, -3.1) size(0.2, 12.8, 12.8) Cobblestone
+- ObchodKolecko [Model] pos(600.0, 1.7, 23.0) size(3.4, 9.2, 9.2)
+  - Obruba [Part] pos(600.0, 0.2, 23.0) size(0.4, 9.2, 9.2) WoodPlanks
+  - Podstavec [Part] pos(600.0, 0.3, 23.0) size(0.6, 8.4, 8.4) WoodPlanks
+    - Cedule [BillboardGui]
+      - Nazev [TextLabel] "WHEELBARROW"  (+1 inside)
+      - Cena [TextLabel] "$25,000"  (+1 inside)
+    - Koupit [ProximityPrompt]
+  - Kolize [Part] pos(600.0, 1.9, 23.0) size(4.2, 2.6, 4.2) SmoothPlastic
+  - Vystava [Model] pos(600.5, 2.0, 22.9) size(3.4, 2.8, 6.9)
+    - vana_kov [MeshPart] pos(600.0, 2.7, 23.0) size(3.4, 1.3, 4.2) SmoothPlastic
+    - ram_mosaz [MeshPart] pos(602.6, 2.8, 22.6) size(2.4, 0.4, 0.4) SmoothPlastic
+    - vana_drevo [MeshPart] pos(600.0, 2.0, 23.0) size(2.6, 0.1, 3.0) WoodPlanks
+    - vana_akcent [MeshPart] pos(600.0, 2.6, 23.0) size(3.3, 1.4, 4.1) SmoothPlastic
+    - ram_tmava [MeshPart] pos(600.1, 1.8, 23.0) size(2.4, 2.4, 5.0) SmoothPlastic
+    - kolo_kov [MeshPart] pos(597.8, 1.4, 23.3) size(0.6, 1.0, 1.0) SmoothPlastic
+    - ram_kov [MeshPart] pos(599.5, 1.9, 23.1) size(2.4, 1.7, 3.7) SmoothPlastic
+    - kolo [MeshPart] pos(597.8, 1.4, 23.3) size(0.4, 1.5, 1.5) SmoothPlastic
+    - vana_tmava [MeshPart] pos(600.0, 2.5, 23.0) size(3.4, 0.7, 1.6) SmoothPlastic
+    - ram_akcent [MeshPart] pos(603.3, 2.8, 22.5) size(2.5, 0.5, 1.1) SmoothPlastic
+    - ram_drevo [MeshPart] pos(601.1, 2.3, 22.8) size(2.3, 1.3, 4.9) Wood
+    - kolo_akcent [MeshPart] pos(597.8, 1.4, 23.3) size(0.2, 0.9, 0.9) SmoothPlastic
+- StojanZebriku [Model] pos(-2.6, 3.2, 49.3) size(8.4, 6.1, 2.1)
+  - Podstavec [Part] pos(-2.6, 1.8, 49.5) size(8.0, 3.2, 1.6) Wood
+  - Sloupek [Part] pos(-6.4, 2.7, 50.1) size(5.0, 0.5, 0.5) Wood  x2
+  - Bidlo [Part] pos(-2.6, 4.8, 50.1) size(8.4, 0.4, 0.4) Wood
+  - Bocnice [Part] pos(-5.8, 3.3, 49.2) size(0.3, 6.2, 0.3) Wood  x6
+  - Pricka [Part] pos(-5.1, 0.7, 48.5) size(1.7, 0.2, 0.2) Wood  x18
+
+## ReplicatedStorage
+
+- Inputs [Folder]
+  - PlayContext [InputContext]
+    - Dig [InputAction]  (+3 inside)
+    - Obchod [InputAction]  (+2 inside)
+    - Hlasovat [InputAction]  (+2 inside)
+    - Nastroj1 [InputAction]  (+1 inside)
+    - Nastroj2 [InputAction]  (+1 inside)
+    - Nastroj3 [InputAction]  (+1 inside)
+    - Nastroj4 [InputAction]  (+1 inside)
+    - Nastroj5 [InputAction]  (+1 inside)
+    - Nastroj6 [InputAction]  (+1 inside)
+    - VolneRuce [InputAction]  (+2 inside)
+    - DalsiNastroj [InputAction]  (+1 inside)
+    - PredchoziNastroj [InputAction]  (+1 inside)
+  - MenuContext [InputContext]
+    - Nastaveni [InputAction]  (+1 inside)
+    - Spin [InputAction]  (+1 inside)
+    - Odmeny [InputAction]  (+1 inside)
+    - Zavrit [InputAction]  (+1 inside)
+    - Kurzor [InputAction]  (+1 inside)
+    - Urovne [InputAction]  (+1 inside)
+    - Beh [InputAction]  (+2 inside)
+    - Odejit [InputAction]  (+1 inside)
+  - ZakladnaVstup [InputContext]
+    - NaZakladnu [InputAction]  (+3 inside)
+  - ZakladnaContext [InputContext]
+    - Menu [InputAction]  (+3 inside)
+    - Lobby [InputAction]  (+3 inside)
+    - Pracovat [InputAction]  (+3 inside)
+    - Detail [InputAction]  (+3 inside)
+    - Zavrit [InputAction]  (+2 inside)
+  - ZakladnaUmisteni [InputContext]
+    - Polozit [InputAction]  (+3 inside)
+    - Otocit [InputAction]  (+3 inside)
+    - Kolecko [InputAction]  (+1 inside)
+    - Dal [InputAction]  (+3 inside)
+    - Bliz [InputAction]  (+3 inside)
+    - Zrusit [InputAction]  (+4 inside)
+  - FunkceContext [InputContext]
+    - Sbirat [InputAction]  (+3 inside)
+    - Lano [InputAction]  (+3 inside)
+- DigEvent [RemoteEvent]
+- Stavby [ModuleScript]
+- VoteEvent [RemoteEvent]
+- PlaceEvent [RemoteEvent]
+- Ikonky [Folder]
+  - prkna [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Skupina [Frame]  (+30 inside)
+  - drevo [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x15  (+1 inside)
+  - kamen [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x9  (+1 inside)
+  - kachle [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x12  (+1 inside)
+  - hlina [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x12  (+1 inside)
+  - drny [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x17  (+1 inside)
+  - slama [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x15  (+1 inside)
+  - koliky [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Skupina [Frame]  x3  (+12 inside)
+    - Tvar [Frame]  x2  (+1 inside)
+  - latka [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x9  (+1 inside)
+  - kopat [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Skupina [Frame]  (+20 inside)
+  - stavet [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Skupina [Frame]  (+16 inside)
+  - voda [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x5  (+1 inside)
+  - vybrat [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x7  (+1 inside)
+  - cas [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x9  (+1 inside)
+  - hotovo [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x12  (+1 inside)
+  - spin [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x23  (+1 inside)
+  - obchod [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x25  (+1 inside)
+  - kolecko [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x14  (+1 inside)
+  - nastaveni [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x13  (+1 inside)
+  - odmeny [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x12  (+1 inside)
+  - ruce [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x16  (+1 inside)
+  - vybaveni [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Skupina [Frame]  x2  (+10 inside)
+  - boty [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Tvar [Frame]  x11  (+1 inside)
+  - penize [Frame]
+    - UIAspectRatioConstraint [UIAspectRatioConstraint]
+    - Skupina [Frame]  (+12 inside)
+    - Tvar [Frame]  x4  (+1 inside)
+- Vylepseni [ModuleScript]
+- BuyEvent [RemoteEvent]
+- CartEvent [RemoteEvent]
+- Menu [Folder]
+  - MenuData [ModuleScript]
+  - MenuAkce [RemoteFunction]
+  - Obrazky [ModuleScript]
+- Nastroje [Folder]
+  - lopata [Model] pos(0.0, 0.0, -0.9) size(1.2, 0.5, 4.5)
+    - kov [MeshPart] pos(0.0, 0.0, -2.4) size(1.2, 0.5, 1.7) SmoothPlastic
+    - drevo [MeshPart] pos(0.0, 0.0, -0.4) size(0.3, 0.3, 2.8) SmoothPlastic
+    - akcent [MeshPart] pos(0.0, 0.0, 1.0) size(1.0, 0.2, 0.5) SmoothPlastic
+  - krumpac [Model] pos(0.0, -0.1, -1.0) size(0.8, 2.7, 4.0)
+    - kov [MeshPart] pos(0.0, -0.1, -2.6) size(0.8, 2.7, 0.7) SmoothPlastic
+    - drevo [MeshPart] pos(-0.0, 0.0, -1.2) size(0.3, 0.4, 3.6) SmoothPlastic
+    - akcent [MeshPart] pos(-0.0, 0.0, 0.8) size(0.4, 0.5, 0.4) SmoothPlastic
+  - kladivo [Model] pos(0.0, 0.0, -0.5) size(0.6, 1.4, 2.2)
+    - kov [MeshPart] pos(0.0, 0.0, -1.2) size(0.6, 1.4, 0.6) SmoothPlastic
+    - drevo [MeshPart] pos(0.0, 0.0, -0.6) size(0.3, 0.4, 1.9) SmoothPlastic
+    - akcent [MeshPart] pos(0.0, 0.0, 0.4) size(0.4, 0.4, 0.3) SmoothPlastic
+  - pila [Model] pos(0.0, -0.0, -1.1) size(0.4, 1.1, 3.0)
+    - kov [MeshPart] pos(0.0, -0.1, -1.5) size(0.4, 0.9, 2.2) SmoothPlastic
+    - drevo [MeshPart] pos(0.0, -0.0, -0.3) size(0.3, 1.1, 1.3) SmoothPlastic
+    - akcent [MeshPart] pos(0.0, 0.3, -1.7) size(0.2, 0.2, 1.9) SmoothPlastic
+  - zednicka_lzice [Model] pos(0.0, -0.1, -0.5) size(0.9, 0.5, 1.8)
+    - kov [MeshPart] pos(0.0, -0.1, -0.8) size(0.9, 0.4, 1.0) SmoothPlastic
+    - drevo [MeshPart] pos(0.0, 0.0, -0.1) size(0.3, 0.3, 0.6) SmoothPlastic
+    - akcent [MeshPart] pos(0.0, 0.0, 0.3) size(0.4, 0.4, 0.2) SmoothPlastic
+  - kbelik [Model] pos(0.0, -0.7, 0.0) size(1.4, 1.6, 1.6)
+    - kov [MeshPart] pos(0.0, -0.7, 0.0) size(1.4, 1.5, 1.6) SmoothPlastic
+    - drevo [MeshPart] pos(0.0, 0.0, 0.0) size(0.3, 0.3, 0.6) SmoothPlastic
+    - akcent [MeshPart] pos(0.0, -1.1, 0.0) size(1.2, 0.2, 1.2) SmoothPlastic
+  - sekera [Model] pos(0.0, -0.3, -0.9) size(0.4, 1.6, 3.6)
+    - akcent [MeshPart] pos(0.0, -0.0, 0.7) size(0.4, 0.5, 0.4) SmoothPlastic
+    - kov [MeshPart] pos(0.0, -0.3, -2.1) size(0.4, 1.6, 1.2) SmoothPlastic
+    - drevo [MeshPart] pos(0.0, 0.0, -0.9) size(0.3, 0.4, 3.0) SmoothPlastic
+- EndVoteEvent [RemoteEvent]
+- WorkEvent [RemoteEvent]
+- ToolEvent [RemoteEvent]
+- LearnEvent [RemoteEvent]
+- Mineraly [ModuleScript]
+- WaterEvent [RemoteEvent]
+- Kousky [ModuleScript]
+  - slama [Folder] {Krabice=0.800000011920929, 0.6000000238418579, 1.7999999523162842}
+    - slama_snop [MeshPart] pos(0.0, -0.0, 0.0) size(0.8, 0.6, 1.8) SmoothPlastic
+    - slama_provaz [MeshPart] pos(-0.0, 0.0, -0.0) size(0.8, 0.6, 0.3) Fabric
+  - raw_prkna [Folder] {Krabice=0.800000011920929, 0.800000011920929, 2.5999999046325684}
+    - raw_prkna_rez [MeshPart] pos(-0.0, 0.0, 0.0) size(0.8, 0.7, 2.6) Wood
+    - raw_prkna_kura [MeshPart] pos(0.0, 0.0, 0.0) size(0.8, 0.8, 2.6) Wood
+  - raw_kamen [Folder] {Krabice=1.149999976158142, 0.949999988079071, 1.100000023841858}
+    - raw_kamen_mech [MeshPart] pos(-0.1, 0.2, 0.0) size(1.0, 0.5, 1.1) Grass
+    - raw_kamen_balvan [MeshPart] pos(0.0, -0.0, 0.0) size(1.1, 0.9, 1.1) Slate
+  - hlina [Folder] {Krabice=0.8999999761581421, 0.699999988079071, 0.8999999761581421}
+    - hlina_hrouda [MeshPart] pos(0.0, -0.0, -0.0) size(0.9, 0.7, 0.9) SmoothPlastic
+    - hlina_tahy [MeshPart] pos(-0.0, 0.1, 0.0) size(0.9, 0.6, 0.9) SmoothPlastic
+  - prkna [Folder] {Krabice=0.699999988079071, 0.20000000298023224, 2.5999999046325684}
+    - prkna_tmava [MeshPart] pos(0.0, 0.1, 0.0) size(0.5, 0.0, 2.2) SmoothPlastic
+    - prkna_drevo [MeshPart] pos(0.0, -0.0, 0.0) size(0.7, 0.2, 2.6) Wood
+  - koliky [Folder] {Krabice=0.4000000059604645, 0.4000000059604645, 2.5999999046325684}
+    - koliky_provaz [MeshPart] pos(-0.0, 0.0, 0.6) size(0.4, 0.4, 0.5) Fabric
+    - koliky_hrot [MeshPart] pos(-0.0, 0.0, -1.0) size(0.3, 0.3, 0.6) SmoothPlastic
+    - koliky_drevo [MeshPart] pos(0.0, 0.0, 0.2) size(0.4, 0.4, 2.1) Wood
+  - raw_drevo [Folder] {Krabice=0.949999988079071, 0.949999988079071, 2.799999952316284}
+    - raw_drevo_rez [MeshPart] pos(0.0, 0.0, 0.0) size(0.9, 0.8, 2.8) Wood
+    - raw_drevo_kura [MeshPart] pos(0.0, 0.0, 0.2) size(0.9, 0.9, 2.4) Wood
+  - paleta [Folder] {Krabice=4, 0.4000000059604645, 3.5999999046325684}
+    - paleta_prkna [MeshPart] pos(0.0, -0.0, 0.0) size(4.0, 0.4, 3.6) Wood
+    - paleta_tmava [MeshPart] pos(0.0, 0.0, 0.0) size(3.9, 0.4, 3.5) Wood
+  - latka [Folder] {Krabice=1.399999976158142, 0.30000001192092896, 1.100000023841858}
+    - latka_pruhy [MeshPart] pos(0.0, 0.0, -0.2) size(1.4, 0.3, 0.3) Fabric
+    - latka_latka [MeshPart] pos(0.0, 0.0, 0.0) size(1.4, 0.3, 1.1) Fabric
+  - kamen [Folder] {Krabice=0.8999999761581421, 0.6000000238418579, 0.8999999761581421}
+    - kamen_svetla [MeshPart] pos(0.0, 0.0, 0.0) size(0.9, 0.6, 0.9) Slate
+    - kamen_kvadr [MeshPart] pos(-0.0, -0.0, -0.0) size(0.9, 0.6, 0.9) Slate
+  - kachle [Folder] {Krabice=1.100000023841858, 0.20000000298023224, 1.100000023841858}
+    - kachle_svetla [MeshPart] pos(0.0, 0.0, 0.0) size(1.0, 0.2, 1.0) SmoothPlastic
+    - kachle_glazura [MeshPart] pos(0.0, 0.0, 0.0) size(1.1, 0.1, 1.1) SmoothPlastic
+  - drny [Folder] {Krabice=1.2000000476837158, 0.4000000059604645, 1.2000000476837158}
+    - drny_stebla [MeshPart] pos(0.0, 0.1, -0.0) size(1.2, 0.1, 1.2) SmoothPlastic
+    - drny_trava [MeshPart] pos(0.0, 0.0, 0.0) size(1.2, 0.2, 1.2) Grass
+    - drny_hlina [MeshPart] pos(0.0, -0.1, 0.0) size(1.1, 0.3, 1.1) Ground
+  - drevo [Folder] {Krabice=0.5, 0.5, 2.5999999046325684}
+    - drevo_tram [MeshPart] pos(0.0, -0.0, 0.0) size(0.5, 0.5, 2.6) Wood
+    - drevo_svetla [MeshPart] pos(0.0, 0.0, 0.0) size(0.5, 0.4, 2.6) Wood
+  - rostliny [Folder] {Krabice=1.100000023841858, 0.8999999761581421, 1.100000023841858}
+    - listy [MeshPart] pos(0.0, -0.0, -0.0) size(1.1, 0.7, 1.1) SmoothPlastic {Barva=true}
+    - svetle [MeshPart] pos(-0.0, 0.0, -0.0) size(0.9, 0.8, 0.9) SmoothPlastic
+    - stred [MeshPart] pos(-0.0, -0.1, -0.0) size(0.4, 0.6, 0.4) SmoothPlastic
+  - vybava [Folder] {Krabice=1, 1, 1}
+    - bedna [MeshPart] pos(0.0, 0.0, 0.0) size(0.9, 0.9, 0.9) Wood {Barva=true}
+    - ram [MeshPart] pos(0.0, 0.0, 0.0) size(1.0, 1.0, 1.0) Wood
+    - vzpery [MeshPart] pos(0.0, 0.0, 0.0) size(1.0, 0.9, 1.0) Wood
+  - bambus [Folder] {Krabice=0.44999998807907104, 0.44999998807907104, 2.5999999046325684}
+    - bambus [MeshPart] pos(0.0, 0.0, 0.0) size(0.4, 2.6, 0.5) SmoothPlastic {Barva=true}
+  - zebrik [Folder] {Krabice=1.5, 0.30000001192092896, 3.5999999046325684}
+    - bocnice [Part] pos(-0.6, 0.0, 0.0) size(0.2, 0.3, 3.6) Wood  x2
+    - pricka [Part] pos(0.0, 0.0, -1.4) size(1.4, 0.2, 0.2) Wood  x5
+  - pochoden [Folder] {Krabice=0.3499999940395355, 0.3499999940395355, 2.200000047683716}
+    - tyc [Part] pos(0.0, 0.0, 0.2) size(1.7, 0.2, 0.2) Wood
+    - obal [Part] pos(0.0, 0.0, -0.7) size(0.4, 0.3, 0.3) Fabric
+    - plamen [Part] pos(0.0, 0.0, -1.0) size(0.3, 0.3, 0.3) Neon
+- Zakladna [Folder]
+  - Plany [Folder]
+    - underground_pool [ModuleScript]
+    - primitive_shelter [ModuleScript]
+    - campfire [ModuleScript]
+    - outdoor_kitchen [ModuleScript]
+    - wooden_storage [ModuleScript]
+    - bamboo_hut [ModuleScript]
+    - rainwater_collector [ModuleScript]
+    - hammock_grove [ModuleScript]
+    - hidden_base [ModuleScript]
+    - underground_villa [ModuleScript]
+    - water_wheel [ModuleScript]
+    - underground_house [ModuleScript]
+    - fishing_dock [ModuleScript]
+    - tree_house [ModuleScript]
+    - watchtower [ModuleScript]
+    - bamboo_mansion [ModuleScript]
+    - bamboo_bridge [ModuleScript]
+    - clay_furnace [ModuleScript]
+    - small_farm [ModuleScript]
+    - fruit_stall [ModuleScript]
+    - waterfall_house [ModuleScript]
+    - jungle_villa [ModuleScript]
+    - underground_temple [ModuleScript]
+    - massive_pool [ModuleScript]
+    - underground_mansion [ModuleScript]
+    - tropical_resort [ModuleScript]
+    - sky_pagoda [ModuleScript]
+  - Suroviny [ModuleScript]
+  - Dily [ModuleScript]
+    - sofa [Folder]  (+3 inside)
+    - plank_floor [Folder]  (+2 inside)
+    - rope_railing [Folder]  (+2 inside)
+    - bamboo_lattice [Folder]  (+2 inside)
+    - fishing_rod [Folder]  (+3 inside)
+    - brazier [Folder]  (+3 inside)
+    - water_wheel [Folder]  (+3 inside)
+    - totem [Folder]  (+3 inside)
+    - fern [Folder]  (+2 inside)
+    - sleeping_mat [Folder]  (+3 inside)
+    - barrel [Folder]  (+3 inside)
+    - stone_stairs [Folder]  (+2 inside)
+    - log_beam [Folder]  (+2 inside)
+    - crop_corn [Folder]  (+2 inside)
+    - stone_block [Folder]  (+1 inside)
+    - flower [Folder]  (+3 inside)
+    - pool_tile [Folder]  (+2 inside)
+    - hammock [Folder]  (+3 inside)
+    - stone_wall [Folder]  (+2 inside)
+    - rain_barrel [Folder]  (+3 inside)
+    - bamboo_door [Folder]  (+3 inside)
+    - stone_pillar [Folder]  (+1 inside)
+    - bamboo_railing [Folder]  (+2 inside)
+    - diving_board [Folder]  (+3 inside)
+    - boulder [Folder]  (+1 inside)
+    - chair [Folder]  (+3 inside)
+    - grass_edge [Folder]  (+2 inside)
+    - plank_stairs [Folder]  (+2 inside)
+    - bench [Folder]  (+2 inside)
+    - rug [Folder]  (+3 inside)
+    - table [Folder]  (+2 inside)
+    - water_chute [Folder]  (+3 inside)
+    - lounger [Folder]  (+3 inside)
+    - furnace [Folder]  (+3 inside)
+    - clay_wall [Folder]  (+2 inside)
+    - thatch_ridge [Folder]  (+2 inside)
+    - bamboo_ladder [Folder]  (+2 inside)
+    - clay_edge [Folder]  (+2 inside)
+    - basket [Folder]  (+2 inside)
+    - bamboo_wall [Folder]  (+2 inside)
+    - boat [Folder]  (+3 inside)
+    - pool_edge [Folder]  (+2 inside)
+    - thatch [Folder]  (+2 inside)
+    - bed [Folder]  (+3 inside)
+    - bamboo_wall_window [Folder]  (+3 inside)
+    - lantern [Folder]  (+2 inside)
+    - parasol [Folder]  (+3 inside)
+    - vine [Folder]  (+2 inside)
+    - crate [Folder]  (+3 inside)
+    - bush [Folder]  (+3 inside)
+    - palm [Folder]  (+3 inside)
+    - crop_carrot [Folder]  (+3 inside)
+    - crop_pumpkin [Folder]  (+2 inside)
+    - spit [Folder]  (+3 inside)
+    - scarecrow [Folder]  (+3 inside)
+    - statue [Folder]  (+3 inside)
+    - palm_leaf [Folder]  (+2 inside)
+    - canopy [Folder]  (+3 inside)
+    - turf_roof [Folder]  (+2 inside)
+    - log_post [Folder]  (+2 inside)
+    - stone_arch [Folder]  (+2 inside)
+    - stone_tile [Folder]  (+2 inside)
+    - thatch_corner [Folder]  (+2 inside)
+    - bamboo_pole [Folder]  (+1 inside)
+    - pot [Folder]  (+2 inside)
+    - chest [Folder]  (+3 inside)
+    - bamboo_beam [Folder]  (+1 inside)
+    - torch [Folder]  (+3 inside)
+    - bamboo_roof [Folder]  (+2 inside)
+    - campfire [Folder]  (+3 inside)
+    - planter [Folder]  (+3 inside)
+    - leaf_funnel [Folder]  (+2 inside)
+    - shelf [Folder]  (+3 inside)
+  - Katalog [ModuleScript]
+  - Stavitel [ModuleScript]
+  - BaseEvent [RemoteEvent]
+  - BaseFx [RemoteEvent]
+  - Pomocnik [ModuleScript]
+  - PomocnikVelky [ModuleScript]
+  - Pravidla [ModuleScript]
+  - Hospodarstvi [ModuleScript]
+- StromData [ModuleScript]
+- StromVzhled [ModuleScript]
+- PowerEvent [RemoteEvent]
+- Ikony [ModuleScript]
+- StavbyPlany [ModuleScript]
+- Stavar [Folder]
+  - Kusy [Folder]
+    - UpperTorso_vesta [MeshPart] pos(0.0, 0.0, -0.0) size(1.6, 1.7, 1.2) SmoothPlastic
+    - UpperTorso_triko [MeshPart] pos(0.0, -0.0, 0.0) size(1.5, 1.7, 1.0) SmoothPlastic
+    - UpperTorso_tmava [MeshPart] pos(-0.0, -0.0, -0.1) size(1.7, 1.6, 1.3) SmoothPlastic
+    - UpperTorso_reflex [MeshPart] pos(0.0, 0.2, 0.0) size(1.7, 1.6, 1.2) SmoothPlastic
+    - UpperTorso_pokozka [MeshPart] pos(0.0, 0.8, 0.0) size(0.5, 0.3, 0.5) SmoothPlastic
+    - UpperLeg_kalhoty [MeshPart] pos(0.0, 0.0, 0.0) size(0.8, 1.2, 0.8) SmoothPlastic
+    - LowerTorso_kalhoty [MeshPart] pos(0.0, 0.0, 0.0) size(1.6, 0.6, 1.0) SmoothPlastic
+    - UpperArm_reflex [MeshPart] pos(0.0, -0.0, 0.0) size(0.7, 0.1, 0.7) SmoothPlastic
+    - UpperArm_kosile [MeshPart] pos(0.0, -0.4, 0.0) size(0.8, 0.2, 0.8) SmoothPlastic
+    - UpperArm_triko [MeshPart] pos(0.0, 0.1, 0.0) size(0.7, 1.0, 0.7) SmoothPlastic
+    - RightUpperLeg_kov [MeshPart] pos(0.4, 0.1, 0.0) size(0.0, 0.1, 0.1) SmoothPlastic
+    - LowerTorso_kuze [MeshPart] pos(0.0, -0.0, -0.1) size(1.8, 0.5, 1.4) SmoothPlastic
+    - RightUpperLeg_kalhoty [MeshPart] pos(0.4, -0.1, 0.0) size(0.1, 0.4, 0.4) SmoothPlastic
+    - UpperTorso_kosile [MeshPart] pos(-0.0, 0.8, -0.0) size(0.9, 0.2, 0.8) SmoothPlastic
+    - LowerTorso_tmava [MeshPart] pos(0.6, 0.1, 0.7) size(0.2, 0.2, 0.1) SmoothPlastic
+    - UpperTorso_cervena [MeshPart] pos(0.1, 0.2, -0.6) size(0.8, 0.4, 0.1) SmoothPlastic
+    - LowerTorso_drevo [MeshPart] pos(0.5, -0.2, -0.7) size(0.1, 0.9, 0.1) SmoothPlastic
+    - Foot_reflex [MeshPart] pos(-0.0, 0.2, -0.5) size(0.4, 0.3, 0.0) SmoothPlastic
+    - LowerTorso_cervena [MeshPart] pos(-0.3, 0.3, -0.7) size(0.1, 0.2, 0.1) SmoothPlastic
+    - UpperTorso_svetlo [MeshPart] pos(0.4, 0.3, -0.7) size(0.1, 0.1, 0.0) Neon
+    - LowerLeg_vesta [MeshPart] pos(-0.0, 0.4, -0.5) size(0.5, 0.3, 0.2) SmoothPlastic
+    - LowerLeg_kalhoty [MeshPart] pos(0.0, -0.0, 0.0) size(0.7, 1.0, 0.8) SmoothPlastic
+    - LowerTorso_zlata [MeshPart] pos(0.0, 0.1, -0.1) size(1.3, 0.5, 1.7) SmoothPlastic
+    - LowerArm_rukavice [MeshPart] pos(0.0, -0.3, 0.0) size(0.8, 0.2, 0.8) SmoothPlastic
+    - LeftUpperLeg_kov [MeshPart] pos(-0.4, 0.1, 0.0) size(0.0, 0.1, 0.1) SmoothPlastic
+    - LowerTorso_kov [MeshPart] pos(0.0, 0.3, -0.7) size(1.4, 0.3, 0.2) SmoothPlastic
+    - LeftUpperLeg_kalhoty [MeshPart] pos(-0.4, -0.1, 0.0) size(0.1, 0.4, 0.4) SmoothPlastic
+    - Head_zorniceD [MeshPart] pos(-0.0, -0.3, -0.6) size(0.4, 0.1, 0.1) SmoothPlastic
+    - Foot_kuze [MeshPart] pos(0.0, 0.1, 0.0) size(0.8, 0.6, 1.1) SmoothPlastic
+    - LowerLeg_tmava [MeshPart] pos(-0.0, 0.4, -0.1) size(0.8, 0.5, 1.0) SmoothPlastic
+    - Head_zorniceB [MeshPart] pos(-0.0, -0.2, -0.6) size(0.7, 0.4, 0.1) SmoothPlastic
+    - Head_zorniceA [MeshPart] pos(-0.0, -0.4, -0.6) size(0.2, 0.1, 0.0) SmoothPlastic
+    - Foot_kuze2 [MeshPart] pos(0.0, 0.1, 0.0) size(0.9, 0.7, 1.2) SmoothPlastic
+    - Head_vlasyB [MeshPart] pos(0.0, -0.2, 0.2) size(1.3, 1.1, 1.6) SmoothPlastic
+    - UpperTorso_kov [MeshPart] pos(0.1, -0.2, -0.6) size(0.8, 1.0, 0.1) SmoothPlastic
+    - LowerTorso_kuze2 [MeshPart] pos(-0.1, -0.0, -0.2) size(1.3, 0.5, 1.5) SmoothPlastic
+    - Head_svetlo [MeshPart] pos(-0.0, 0.5, -1.1) size(0.2, 0.2, 0.0) Neon
+    - Foot_tmava [MeshPart] pos(0.0, -0.3, 0.0) size(0.8, 0.1, 1.1) SmoothPlastic
+    - Head_tmavaD [MeshPart] pos(0.0, -0.0, -0.4) size(1.2, 0.3, 0.6) SmoothPlastic
+    - Head_vlasyD [MeshPart] pos(-0.0, -0.1, -0.0) size(1.2, 0.9, 1.2) SmoothPlastic
+    - Head_pusaC [MeshPart] pos(0.0, -0.4, -0.6) size(0.2, 0.1, 0.1) SmoothPlastic
+    - Head_pokozka [MeshPart] pos(0.0, 0.0, 0.0) size(1.2, 1.2, 1.2) SmoothPlastic
+    - Head_kov [MeshPart] pos(-0.0, 0.3, -0.5) size(1.8, 0.6, 1.1) SmoothPlastic
+    - LeftUpperLeg_kalhoty2 [MeshPart] pos(-0.4, 0.1, 0.0) size(0.1, 0.1, 0.4) SmoothPlastic
+    - Hand_rukavice2 [MeshPart] pos(0.0, 0.1, 0.0) size(0.7, 0.1, 0.7) SmoothPlastic
+    - RightUpperLeg_kalhoty2 [MeshPart] pos(0.4, 0.1, 0.0) size(0.1, 0.1, 0.4) SmoothPlastic
+    - Hand_rukavice [MeshPart] pos(0.0, 0.0, 0.0) size(0.7, 0.6, 0.7) SmoothPlastic
+    - Head_zornice [MeshPart] pos(-0.0, -0.0, -0.6) size(0.5, 0.2, 0.1) SmoothPlastic
+    - Head_cervenaB [MeshPart] pos(0.0, -0.1, 0.7) size(0.3, 0.3, 0.1) SmoothPlastic
+    - LowerArm_pokozka [MeshPart] pos(0.0, 0.0, 0.0) size(0.7, 0.9, 0.7) SmoothPlastic
+    - Head_tmava [MeshPart] pos(-0.0, 0.2, -0.0) size(1.8, 1.1, 2.0) SmoothPlastic
+    - Head_skloD [MeshPart] pos(0.0, -0.0, -0.6) size(0.7, 0.2, 0.1) SmoothPlastic
+    - Head_vlasyC [MeshPart] pos(-0.0, -0.2, -0.1) size(1.3, 1.1, 1.3) SmoothPlastic
+    - Head_helma [MeshPart] pos(0.0, 0.6, -0.1) size(1.8, 0.9, 2.3) SmoothPlastic
+    - Head_vlasyA [MeshPart] pos(0.0, -0.0, -0.0) size(1.2, 0.7, 1.3) SmoothPlastic
+    - Head_cervena [MeshPart] pos(0.0, -0.1, 0.0) size(1.6, 0.4, 0.4) SmoothPlastic
+    - Head_bila [MeshPart] pos(0.0, -0.0, -0.6) size(0.4, 0.1, 0.0) SmoothPlastic
+  - Oblek [ModuleScript]
+- RoomEvent [RemoteEvent]
+
+## ReplicatedFirst
+
+- PrechodClient [LocalScript]
+  - Placnuti [ModuleScript]
+  - Vrata [ModuleScript]
+  - Dron [ModuleScript]
+
+## ServerScriptService
+
+- KopaniServer [Script]
+- MenuServer [Script]
+- README_FOR_CLAUDE [ModuleScript]
+- NapovedaServer [Script]
+- ZakladnaServer [Script]
+  - Api [ModuleScript]
+  - Teren [ModuleScript]
+  - Ulozeni [ModuleScript]
+  - Stavby [ModuleScript]
+  - Jadro [ModuleScript]
+  - Okraje [ModuleScript]
+- KopaniApi [ModuleScript]
+- StromServer [Script]
+- SilyServer [Script]
+- ZakladnaFunkce [Script]
+  - Most [ModuleScript]
+  - Sber [ModuleScript]
+  - Pouziti [ModuleScript]
+- StavarServer [Script]
+
+## StarterPlayer
+
+- StarterPlayerScripts [StarterPlayerScripts]
+  - KopaniClient [LocalScript]
+  - IkonkyClient [LocalScript]
+  - MenuClient [LocalScript]
+  - KonecClient [LocalScript]
+    - Oblet [ModuleScript]
+  - BatohClient [LocalScript]
+  - InventarClient [LocalScript]
+  - NapovedaClient [LocalScript]
+  - PrirodaClient [LocalScript]
+  - VodaClient [LocalScript]
+  - ZakladnaUI [Folder]
+    - Stav [ModuleScript]
+    - Styl [ModuleScript]
+    - Obrazek [ModuleScript]
+    - Umisteni [ModuleScript]
+    - Efekty [ModuleScript]
+    - Duch [ModuleScript]
+    - Karta [ModuleScript]
+    - Hud [ModuleScript]
+    - Ikony [ModuleScript]
+  - ZakladnaMenu [ModuleScript]
+  - StromClient [LocalScript]
+  - SilyClient [LocalScript]
+  - ZakladnaFunkceClient [LocalScript]
+    - Efekt [ModuleScript]
+    - Zdroje [ModuleScript]
+    - Mista [ModuleScript]
+    - Posily [ModuleScript]
+    - Rybar [ModuleScript]
+    - Ruce [ModuleScript]
+  - ZakladnaClient [LocalScript]
+  - HudClient [LocalScript]
+  - MysClient [LocalScript]
+  - VyberClient [LocalScript]
+  - KoleckoClient [LocalScript]
+  - BehClient [LocalScript]
+  - KrokyClient [LocalScript]
+    - Kameny [ModuleScript]
+  - OhenClient [LocalScript]
+- StarterCharacterScripts [StarterCharacterScripts]
+
+## StarterPack
+
+- Lopata [Tool] pos(0.0, -0.1, -0.9) size(1.2, 2.7, 4.5)
+  - Blade [MeshPart] pos(0.0, 0.0, -2.4) size(1.2, 0.5, 1.7) SmoothPlastic  (+1 inside)
+  - Nasada [MeshPart] pos(0.0, 0.0, -0.4) size(0.3, 0.3, 2.8) SmoothPlastic  (+1 inside)
+  - Knob [MeshPart] pos(0.0, 0.0, 1.0) size(1.0, 0.2, 0.5) SmoothPlastic  (+1 inside)
+  - Handle [Part] pos(0.0, 0.0, 0.0) size(0.3, 0.3, 0.3) Plastic
+  - Krumpac_kov [MeshPart] pos(0.0, -0.1, -2.6) size(0.8, 2.7, 0.7) SmoothPlastic  (+1 inside)
+  - Krumpac_drevo [MeshPart] pos(-0.0, 0.0, -1.2) size(0.3, 0.4, 3.6) SmoothPlastic  (+1 inside)
+  - Krumpac_akcent [MeshPart] pos(-0.0, 0.0, 0.8) size(0.4, 0.5, 0.4) SmoothPlastic  (+1 inside)
+
+## Lighting
+
+- Sky [Sky]
+- Atmosphere [Atmosphere]
+- Barvy [ColorCorrectionEffect]
+- Zare [BloomEffect]
+- Paprsky [SunRaysEffect]
+
+## MaterialService
+
+
+## ServerStorage
+
+- ObbySchovane [Folder]
+  - ObbyServer [Script]
+  - ObbyClient [LocalScript]
+  - Obby [Model] pos(-48.0, 22.5, -78.5) size(140.0, 45.0, 301.0)  (+35 inside)
+- KopaniZaloha [Folder]
+  - KopaniServer [Script]
+  - KopaniClient [LocalScript]
+  - Stairs [Folder]  (+7 inside)
+  - LopataStara [Tool] pos(0.0, 0.0, -0.9) size(1.3, 0.4, 5.8)  (+9 inside)
+  - LesStary [Folder]  (+420 inside)
+  - StrojStary [Model] pos(29.3, 4.1, 22.4) size(10.7, 8.1, 9.0)  (+40 inside)
+  - SvetloStare [Folder] {Ambient=0.27451, 0.27451, 0.27451, Brightness=3, ClockTime=14.5, ExposureCompensation=0, GeographicLatitude=0, LightingStyle=Soft, OutdoorAmbient=0.27451, 0.27451, 0.27451, ShadowSoftness=0.20000000298023224}  (+11 inside)
+  - Rekvizity [Folder]  (+350 inside)
+  - SvetZakladny [Folder]  (+38 inside)
+  - UpgradeTree [Folder]  (+3 inside)
+  - VelkyStrom [Folder]  (+21 inside)
+  - PredCistymHud [Folder]  (+22 inside)
+  - StojanNaradi [Model] pos(-21.4, 3.6, 47.1) size(16.5, 7.4, 3.7)  (+41 inside)
+  - MistnostStara [Model] pos(579.0, 7.1, -13.0) size(26.0, 14.1, 14.0)  (+20 inside)
+  - TabuleStara [Model] pos(579.0, 9.9, -32.0) size(48.0, 19.7, 5.5)  (+22 inside)
+- LobbyZaloha [Model] pos(579.0, 10.5, -1.5) size(88.0, 39.0, 88.0)
+  - Ground [Folder]  (+6 inside)
+  - LobbySpawn [Part] pos(579.0, 0.2, 12.5) size(16.0, 0.3, 16.0) SmoothPlastic
+  - Board [Model] pos(579.0, 9.9, -32.0) size(48.0, 19.7, 5.5)  (+22 inside)
+  - Fence [Folder]  (+40 inside)
+  - Walls [Folder]  (+4 inside)
+  - Decor [Folder]  (+32 inside)
+- StromySablony [Folder]
+  - smrk_stihly [Model] pos(0.5, 12.9, 0.1) size(10.2, 26.3, 10.1)  (+4 inside)
+  - smrk_kosaty [Model] pos(-0.3, 15.8, -0.5) size(15.8, 32.3, 15.5)  (+4 inside)
+  - dub [Model] pos(-0.3, 12.9, 0.4) size(27.9, 26.3, 27.5)  (+4 inside)
+  - lipa [Model] pos(-0.8, 9.8, 0.8) size(17.0, 20.3, 13.9)  (+4 inside)
+  - briza [Model] pos(-0.2, 11.8, -0.6) size(12.5, 24.3, 11.6)  (+4 inside)
+  - ker [Model] pos(-0.2, 1.8, 0.0) size(6.1, 4.3, 6.1)  (+3 inside)
+  - kapradi [Model] pos(0.0, 1.1, 0.2) size(5.2, 2.8, 5.2)  (+2 inside)
+  - kamen [Model] pos(0.4, 1.3, 0.3) size(5.1, 3.3, 3.5)  (+1 inside)
+- KoleckoSablona [Folder]
+  - vana_kov [MeshPart] pos(0.0, 2.1, -0.1) size(3.4, 1.3, 4.2) SmoothPlastic
+  - ram_mosaz [MeshPart] pos(0.0, 2.2, 2.6) size(2.4, 0.4, 0.4) SmoothPlastic
+  - vana_drevo [MeshPart] pos(0.0, 1.4, 0.0) size(2.6, 0.1, 3.0) WoodPlanks
+  - vana_akcent [MeshPart] pos(0.0, 2.0, -0.1) size(3.3, 1.4, 4.1) SmoothPlastic
+  - ram_tmava [MeshPart] pos(0.0, 1.2, 0.1) size(2.4, 2.4, 5.0) SmoothPlastic
+  - kolo_kov [MeshPart] pos(0.0, 0.8, -2.2) size(0.6, 1.0, 1.0) SmoothPlastic
+  - ram_kov [MeshPart] pos(0.0, 1.3, -0.5) size(2.4, 1.7, 3.7) SmoothPlastic
+  - kolo [MeshPart] pos(0.0, 0.8, -2.2) size(0.4, 1.5, 1.5) SmoothPlastic
+  - vana_tmava [MeshPart] pos(0.0, 1.9, 0.0) size(3.4, 0.7, 1.6) SmoothPlastic
+  - ram_akcent [MeshPart] pos(0.0, 2.2, 3.4) size(2.5, 0.5, 1.1) SmoothPlastic
+  - ram_drevo [MeshPart] pos(0.0, 1.7, 1.2) size(2.3, 1.3, 4.9) Wood
+  - kolo_akcent [MeshPart] pos(0.0, 0.8, -2.2) size(0.2, 0.9, 0.9) SmoothPlastic
+- OstrovNastroje [ModuleScript]
+  - Postav [ModuleScript]
+- ZakladnaZkousky [ModuleScript]
+  - Mistnosti [ModuleScript]
+- UIZaloha_pred_vylepsenim [Folder]
+  - MenuClient [LocalScript]
+  - StromClient [LocalScript]
+  - HudClient [LocalScript]
+  - StromVzhled [ModuleScript]
+  - Ikony [ModuleScript]
+  - Obrazky [ModuleScript]
+  - MenuData [ModuleScript]
+  - StromData [ModuleScript]
+- OdlozenoZeHry [Folder]
+  - stojan [Model] pos(-21.4, 3.6, 46.9) size(16.6, 7.8, 2.5)  (+7 inside)
+  - OhnisteUStolu [Folder]  (+48 inside)
+  - StavenistePlac [Folder]  (+463 inside)
+  - Mistnost [Model] pos(579.0, 4.8, -13.0) size(18.0, 9.5, 18.0)  (+15 inside)
+  - LobbyRostliny [Folder]  (+68 inside)

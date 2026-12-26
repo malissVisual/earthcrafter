@@ -1,0 +1,56 @@
+{
+  "Players": {
+    "RespawnTime": "3",
+    "CharacterAutoLoads": "true",
+    "MaxPlayers": "60"
+  },
+  "StarterPlayer": {
+    "CharacterJumpHeight": "7.199999809265137",
+    "CharacterJumpPower": "50",
+    "CameraMode": "Enum.CameraMode.LockFirstPerson",
+    "CameraMinZoomDistance": "0.5",
+    "CharacterUseJumpPower": "false",
+    "DevComputerMovementMode": "Enum.DevComputerMovementMode.UserChoice",
+    "CharacterWalkSpeed": "16",
+    "EnableMouseLockOption": "false",
+    "CameraMaxZoomDistance": "128"
+  },
+  "Workspace": {
+    "StreamingTargetRadius": "1024",
+    "StreamingMinRadius": "64",
+    "FallenPartsDestroyHeight": "-500",
+    "Gravity": "196.1999969482422",
+    "GlobalWind": "0, 0, 0",
+    "StreamingEnabled": "true"
+  },
+  "MaterialService": [],
+  "Terrain": {
+    "WaterTransparency": "0.30000001192092896",
+    "WaterReflectance": "1",
+    "WaterColor": "0.0470588, 0.329412, 0.360784",
+    "WaterWaveSize": "0.15000000596046448",
+    "Decoration": "true",
+    "WaterWaveSpeed": "10",
+    "GrassLength": "0.699999988079071"
+  },
+  "SoundService": {
+    "DefaultListenerLocation": "Enum.ListenerLocation.Camera",
+    "RespectFilteringEnabled": "true",
+    "AmbientReverb": "Enum.ReverbType.NoReverb"
+  },
+  "Lighting": {
+    "ExposureCompensation": "0.10000000149011612",
+    "ColorShift_Bottom": "0, 0, 0",
+    "LightingStyle": "Enum.LightingStyle.Realistic",
+    "EnvironmentDiffuseScale": "1",
+    "EnvironmentSpecularScale": "1",
+    "ClockTime": "15.399999618530273",
+    "GeographicLatitude": "32",
+    "Ambient": "0.360784, 0.380392, 0.4",
+    "OutdoorAmbient": "0.517647, 0.537255, 0.564706",
+    "GlobalShadows": "true",
+    "Brightness": "2.799999952316284",
+    "ColorShift_Top": "0, 0, 0",
+    "PrioritizeLightingQuality": "true"
+  }
+}
