@@ -278,8 +278,9 @@ RunService.RenderStepped:Connect(function(delta)
 		local out = math.clamp((now - sceneEnd) / Placnuti.OUT, 0, 1)
 		scene.update(now, out)
 		if out >= 1 then
-			dropScene() -- obraz už je tmavý, kamera se vrátí hráči a závěs se otevře
-			zaves.snap()
+			zaves.snap() -- obraz už je tmavý, kamera se vrátí hráči a závěs se otevře
+			zaves.update(0, true)
+			dropScene()
 		end
 	else
 		zaves.update(delta, os.clock() < holdUntil and not joining)

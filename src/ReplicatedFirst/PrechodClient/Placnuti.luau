@@ -337,6 +337,9 @@ function Placnuti.new(make: any, gui: Instance, people: { Player })
 			local side = if i == 1 then -1 else 1
 			local target = Vector3.new(side * 0.08, 0, point.Z) - Vector3.new(reach[i].X, 0, reach[i].Z)
 			local far = 8.5 * (1 - math.clamp((t - 0.1) / 0.78, 0, 1)) ^ 1.2
+			-- při přikrčení drží odstup, ať do sebe nenarazí helmami
+			local apart = math.clamp((HIT - t) / (HIT - 0.84), 0, 1)
+			far = math.max(far, 1.7 * apart * apart * (3 - 2 * apart))
 			local settle = math.clamp((after - 0.16) / 0.4, 0, 1)
 			settle = settle * settle * (3 - 2 * settle)
 			far += settle * 0.7
@@ -376,7 +379,7 @@ function Placnuti.new(make: any, gui: Instance, people: { Player })
 			dust[1].puff:Emit(14)
 			dust[2].puff:Emit(14)
 		end
-		flash.Brightness = if after >= 0 then 9 * math.exp(-after * 9) else 0
+		flash.Brightness = if after >= 0 then 1.6 * math.exp(-after * 9) else 0
 		for i = 3, #workers do -- ostatní vzadu jásají
 			local hop = math.abs(math.sin(t * 7 + i))
 			local cheer = pose(148 + hop * 20, 24, 0, 0, 14 * (1 - hop) + 3, -28 * (1 - hop), 14 * (1 - hop) - 3, -28 * (1 - hop), 0, 0, -6)
@@ -389,7 +392,7 @@ function Placnuti.new(make: any, gui: Instance, people: { Player })
 		local late = math.max(0, after)
 		local kick = if after > 0 then math.exp(-after * 9) * math.sin(after * 60) * 0.12 else 0
 		local eye = Vector3.new(-4.5 * (1 - near) + late * 0.9, 1.9 + near * 1.7 + kick, 14.5 - near * 3.4 - late * 0.5)
-		local look = Vector3.new(0, 3.1 + near * 0.7 + kick * 0.5 - math.min(late, 0.4) * 0.6, 0)
+		local look = Vector3.new(0, 3.1 + near * 1.1 + kick * 0.5 - math.min(late, 0.4) * 0.6, 0)
 		view = STAGE * CFrame.lookAt(eye, look) * CFrame.Angles(0, 0, math.rad(-3 * (1 - near) + kick * 8))
 		fov = 50 - near * 5 - (if after > 0 then 5 * math.exp(-after * 6) else 0)
 

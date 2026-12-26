@@ -310,6 +310,7 @@ local function setOpen(open: boolean)
 		return
 	end
 	isOpen = open
+	player:SetAttribute("VyberOtevren", if open then true else nil) -- MenuClient zatím schová ikonky a peníze
 	if slide then
 		slide:Cancel()
 	end
