@@ -52,6 +52,7 @@ StromData.BRANCHES = {
 StromData.BRANCH_ORDER = { "dig", "carry", "build", "money", "bag" } -- po směru hodinových ručiček
 
 StromData.POINTS_PER_LEVEL = 1 -- kolik bodů dá každý nový level
+StromData.START_POINTS = 1 -- bod do začátku, první vylepšení si hráč vybere hned
 
 -- Místa na větvi: vzdálenost od středu, odklon ve stupních, z čeho vyrůstá, velikost.
 -- t = hlavní větev, a = odbočka doleva, b = odbočka doprava.
@@ -67,57 +68,58 @@ local SLOTS = {
 	{ "b4", 6.8, 24, "b1", 3 },
 }
 
--- Od kterého levelu jde místo na větvi koupit. Celou větev tak může mít hráč až na levelu 50.
-local LEVELS = { t1 = 1, t2 = 5, a1 = 10, t3 = 15, b1 = 20, t4 = 25, a4 = 30, b4 = 40, t7 = 50 }
+-- Od kterého levelu jde místo na větvi koupit. Začátek je rychlý, celou větev může mít hráč až na levelu 50.
+local LEVELS = { t1 = 1, t2 = 3, a1 = 5, t3 = 8, b1 = 12, t4 = 20, a4 = 30, b4 = 40, t7 = 50 }
 
 -- Obsah uzlů: jméno, ikona z ReplicatedStorage.Ikony, věta pro hráče, co přidá, cena v bodech.
 -- Body jsou za levely. Většina věcí stojí 1, lepší 2 a nejlepší na konci větve 4.
+-- První uzly přidávají hodně, aby je hráč hned poznal.
 -- Strom je schválně malý: jen věci, které hráč při práci opravdu pozná.
 local CONTENT: { [string]: { [string]: { any } } } = {
 	dig = {
-		t1 = { "Sharp Blade", "shovel", "A sharp shovel takes a bigger bite.", { lopata = 0.25 }, 1 },
-		t2 = { "Quick Hands", "work_glove", "Dig and work faster.", { rychlost = 0.2 }, 1 },
+		t1 = { "Sharp Blade", "shovel", "A sharp shovel takes a bigger bite.", { lopata = 0.4 }, 1 },
+		t2 = { "Quick Hands", "work_glove", "Dig and work faster.", { rychlost = 0.3 }, 1 },
 		t3 = { "Copper Shovel", "copper_shovel", "Copper cuts deep.", { lopata = 0.4 }, 1 },
-		t4 = { "Strong Back", "strong_arm", "You never get tired of digging.", { rychlost = 0.35 }, 2 },
-		t7 = { "MEGA SHOVEL", "diamond_shovel", "A diamond shovel that eats whole walls.", { lopata = 0.7 }, 4 },
+		t4 = { "Strong Back", "strong_arm", "You never get tired of digging.", { rychlost = 0.25 }, 2 },
+		t7 = { "MEGA SHOVEL", "diamond_shovel", "A diamond shovel that eats whole walls.", { lopata = 0.55 }, 4 },
 		a1 = { "Bigger Bag", "bag", "Your bag holds more.", { batoh = 150 }, 1 },
 		a4 = { "GIANT BACKPACK", "giant_backpack", "A backpack as big as a tent.", { batoh = 500 }, 2 },
 		b1 = { "Hard Tip", "pickaxe", "The pickaxe breaks a wider spot.", { skala = 0.5 }, 1 },
 		b4 = { "ROCK CRUSHER", "rock_crusher", "Rocks break with a single hit.", { uder = 1 }, 2 },
 	},
 	carry = {
-		t1 = { "Strong Arms", "plank_stack", "Carry more pieces at once.", { ruce = 4 }, 1 },
-		t2 = { "Light Shoes", "sneakers", "Walk faster.", { boty = 2 }, 1 },
+		t1 = { "Strong Arms", "plank_stack", "Carry more pieces at once.", { ruce = 8 }, 1 },
+		t2 = { "Light Shoes", "sneakers", "Walk faster.", { boty = 3 }, 1 },
 		t3 = { "Good Grip", "plank_stack", "Nothing falls out of your hands.", { ruce = 8 }, 1 },
-		t4 = { "Running Shoes", "boots", "Made for running back and forth.", { boty = 4 }, 2 },
-		t7 = { "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 20 }, 4 },
+		t4 = { "Running Shoes", "boots", "Made for running back and forth.", { boty = 3 }, 2 },
+		t7 = { "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 16 }, 4 },
 	},
 	build = {
-		t1 = { "Nimble Fingers", "trowel", "Place pieces faster.", { pokladani = 0.25 }, 1 },
+		t1 = { "Nimble Fingers", "trowel", "Place pieces faster.", { pokladani = 0.5 }, 1 },
 		t2 = { "Long Arms", "tape_measure", "Build from farther away.", { dosah = 3 }, 1 },
 		t3 = { "Fast Placer", "trowel", "No more waiting between pieces.", { pokladani = 0.5 }, 1 },
 		t4 = { "Longer Arms", "tape_measure", "Reach the other side of the pool.", { dosah = 5 }, 2 },
-		t7 = { "SPEED BUILDER", "crane", "Place pieces as fast as you can click.", { pokladani = 1 }, 4 },
+		t7 = { "SPEED BUILDER", "crane", "Place pieces as fast as you can click.", { pokladani = 0.75 }, 4 },
 		a1 = { "Sharp Saw", "saw", "Workbench jobs need fewer hits.", { stul = 0.5 }, 1 },
 		a4 = { "MASTER WORKSHOP", "workshop", "Wood and stone almost cut themselves.", { stul = 2.5 }, 2 },
 		b1 = { "Bigger Bucket", "bucket", "One bucket brings as much water as two.", { kbelik = 1 }, 1 },
 	},
 	money = {
-		t1 = { "Clean Dirt", "price_tag", "Dirt and rocks pay more.", { cena = 0.1 }, 1 },
+		t1 = { "Clean Dirt", "price_tag", "Dirt and rocks pay more.", { cena = 0.25 }, 1 },
 		t2 = { "Wide Funnel", "funnel", "The machine empties your bag faster.", { prodej = 0.5 }, 1 },
 		t3 = { "Good Deal", "price_tag", "A better price for everything you dig.", { cena = 0.25 }, 1 },
 		t4 = { "Turbo Machine", "funnel", "Selling takes a second.", { prodej = 1.5 }, 2 },
-		t7 = { "DIRT TYCOON", "dirt_tycoon", "Everyone wants to buy your dirt.", { cena = 0.65 }, 4 },
+		t7 = { "DIRT TYCOON", "dirt_tycoon", "Everyone wants to buy your dirt.", { cena = 0.5 }, 4 },
 		a1 = { "Bonus Pay", "contract", "More coins for every piece you place.", { dilek = 0.25 }, 1 },
 		a4 = { "GOLDEN HAMMER", "golden_hammer", "Every piece is worth much more.", { dilek = 0.75 }, 2 },
 		b1 = { "Big Tipper", "money_sack", "Extra coins when the building is done.", { hotovo = 500 }, 1 },
 	},
 	bag = {
-		t1 = { "Extra Pocket", "bag", "A little more room for dirt.", { batoh = 100 }, 1 },
+		t1 = { "Extra Pocket", "bag", "A lot more room for dirt.", { batoh = 200 }, 1 },
 		t2 = { "Side Pouches", "bag", "Dirt fits on the sides too.", { batoh = 150 }, 1 },
 		t3 = { "Hiking Backpack", "giant_backpack", "Made for long digging trips.", { batoh = 300 }, 1 },
 		t4 = { "Iron Frame", "giant_backpack", "Heavy dirt? No problem.", { batoh = 450 }, 2 },
-		t7 = { "BOTTOMLESS BAG", "giant_backpack", "Nobody has ever seen the bottom.", { batoh = 1000 }, 4 },
+		t7 = { "BOTTOMLESS BAG", "giant_backpack", "Nobody has ever seen the bottom.", { batoh = 900 }, 4 },
 		a1 = { "Quick Zip", "funnel", "Your bag empties faster at the machine.", { prodej = 0.5 }, 1 },
 	},
 }
@@ -280,7 +282,7 @@ end
 -- Kolik bodů hráči zbývá. Nikde se neukládají, počítají se z levelu a z toho, co už za ně koupil.
 -- free = uzly koupené dřív za peníze, ty body nestojí. extra = body vyhrané ve spinu.
 function StromData.pointsLeft(owned: { [string]: boolean }, level: number, free: { [string]: boolean }, extra: number): number
-	local left = (level - 1) * StromData.POINTS_PER_LEVEL + extra
+	local left = StromData.START_POINTS + (level - 1) * StromData.POINTS_PER_LEVEL + extra
 	for id in owned do
 		local node = StromData.BY_ID[id]
 		if node and not free[id] then
