@@ -1,0 +1,378 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, dopredu -Z, pocatek = uchop",
+  "nastroje": {
+    "lopata": [
+      {
+        "jmeno": "lopata_drevo",
+        "material": "wood",
+        "rgb": [
+          176,
+          116,
+          62
+        ],
+        "trojuhelniky": 92,
+        "velikost": [
+          0.33,
+          0.33,
+          2.83
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          -0.435
+        ]
+      },
+      {
+        "jmeno": "lopata_kov",
+        "material": "metal",
+        "rgb": [
+          142,
+          152,
+          166
+        ],
+        "trojuhelniky": 500,
+        "velikost": [
+          1.2002,
+          0.53,
+          1.7005
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          -2.3502
+        ]
+      },
+      {
+        "jmeno": "lopata_akcent",
+        "material": "accent",
+        "rgb": [
+          222,
+          84,
+          44
+        ],
+        "trojuhelniky": 96,
+        "velikost": [
+          0.99,
+          0.25,
+          0.54
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          1.035
+        ]
+      }
+    ],
+    "krumpac": [
+      {
+        "jmeno": "krumpac_drevo",
+        "material": "wood",
+        "rgb": [
+          176,
+          116,
+          62
+        ],
+        "trojuhelniky": 108,
+        "velikost": [
+          0.35,
+          0.41,
+          3.62
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          -1.19
+        ]
+      },
+      {
+        "jmeno": "krumpac_kov",
+        "material": "metal",
+        "rgb": [
+          142,
+          152,
+          166
+        ],
+        "trojuhelniky": 228,
+        "velikost": [
+          0.76,
+          2.6782,
+          0.6717
+        ],
+        "stred": [
+          0.0,
+          -0.0879,
+          -2.5942
+        ]
+      },
+      {
+        "jmeno": "krumpac_akcent",
+        "material": "accent",
+        "rgb": [
+          222,
+          84,
+          44
+        ],
+        "trojuhelniky": 76,
+        "velikost": [
+          0.4,
+          0.47,
+          0.45
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          0.775
+        ]
+      }
+    ],
+    "kladivo": [
+      {
+        "jmeno": "kladivo_drevo",
+        "material": "wood",
+        "rgb": [
+          176,
+          116,
+          62
+        ],
+        "trojuhelniky": 108,
+        "velikost": [
+          0.33,
+          0.38,
+          1.92
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          -0.64
+        ]
+      },
+      {
+        "jmeno": "kladivo_kov",
+        "material": "metal",
+        "rgb": [
+          142,
+          152,
+          166
+        ],
+        "trojuhelniky": 364,
+        "velikost": [
+          0.56,
+          1.3984,
+          0.6482
+        ],
+        "stred": [
+          0.0,
+          0.0192,
+          -1.2459
+        ]
+      },
+      {
+        "jmeno": "kladivo_akcent",
+        "material": "accent",
+        "rgb": [
+          222,
+          84,
+          44
+        ],
+        "trojuhelniky": 76,
+        "velikost": [
+          0.38,
+          0.43,
+          0.34
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          0.43
+        ]
+      }
+    ],
+    "pila": [
+      {
+        "jmeno": "pila_drevo",
+        "material": "wood",
+        "rgb": [
+          176,
+          116,
+          62
+        ],
+        "trojuhelniky": 236,
+        "velikost": [
+          0.3,
+          1.1072,
+          1.3076
+        ],
+        "stred": [
+          0.0,
+          -0.0064,
+          -0.2762
+        ]
+      },
+      {
+        "jmeno": "pila_kov",
+        "material": "metal",
+        "rgb": [
+          142,
+          152,
+          166
+        ],
+        "trojuhelniky": 380,
+        "velikost": [
+          0.41,
+          0.9052,
+          2.18
+        ],
+        "stred": [
+          0.0,
+          -0.0932,
+          -1.51
+        ]
+      },
+      {
+        "jmeno": "pila_akcent",
+        "material": "accent",
+        "rgb": [
+          222,
+          84,
+          44
+        ],
+        "trojuhelniky": 60,
+        "velikost": [
+          0.19,
+          0.2232,
+          1.8633
+        ],
+        "stred": [
+          0.0,
+          0.3275,
+          -1.67
+        ]
+      }
+    ],
+    "zednicka_lzice": [
+      {
+        "jmeno": "zednicka_lzice_drevo",
+        "material": "wood",
+        "rgb": [
+          176,
+          116,
+          62
+        ],
+        "trojuhelniky": 92,
+        "velikost": [
+          0.34,
+          0.34,
+          0.64
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          -0.06
+        ]
+      },
+      {
+        "jmeno": "zednicka_lzice_kov",
+        "material": "metal",
+        "rgb": [
+          142,
+          152,
+          166
+        ],
+        "trojuhelniky": 244,
+        "velikost": [
+          0.92,
+          0.45,
+          1.05
+        ],
+        "stred": [
+          0.0,
+          -0.07,
+          -0.845
+        ]
+      },
+      {
+        "jmeno": "zednicka_lzice_akcent",
+        "material": "accent",
+        "rgb": [
+          222,
+          84,
+          44
+        ],
+        "trojuhelniky": 76,
+        "velikost": [
+          0.36,
+          0.36,
+          0.2
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          0.32
+        ]
+      }
+    ],
+    "kbelik": [
+      {
+        "jmeno": "kbelik_drevo",
+        "material": "wood",
+        "rgb": [
+          176,
+          116,
+          62
+        ],
+        "trojuhelniky": 76,
+        "velikost": [
+          0.26,
+          0.26,
+          0.64
+        ],
+        "stred": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "jmeno": "kbelik_kov",
+        "material": "metal",
+        "rgb": [
+          142,
+          152,
+          166
+        ],
+        "trojuhelniky": 560,
+        "velikost": [
+          1.4418,
+          1.535,
+          1.58
+        ],
+        "stred": [
+          0.0,
+          -0.7125,
+          0.0
+        ]
+      },
+      {
+        "jmeno": "kbelik_akcent",
+        "material": "accent",
+        "rgb": [
+          222,
+          84,
+          44
+        ],
+        "trojuhelniky": 192,
+        "velikost": [
+          1.2085,
+          0.22,
+          1.2085
+        ],
+        "stred": [
+          0.0,
+          -1.07,
+          0.0
+        ]
+      }
+    ]
+  }
+}

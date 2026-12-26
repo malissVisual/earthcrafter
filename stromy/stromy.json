@@ -1,0 +1,670 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, dopredu -Z, pocatek = pata kmene na zemi (geometrie saha 0.3 pod zem)",
+  "stromy": {
+    "smrk_stihly": [
+      {
+        "jmeno": "smrk_stihly_kmen",
+        "material": "wood",
+        "rgb": [
+          108,
+          84,
+          66
+        ],
+        "trojuhelniky": 124,
+        "velikost": [
+          2.1363,
+          25.5261,
+          1.4434
+        ],
+        "stred": [
+          0.0025,
+          12.463,
+          0.0323
+        ],
+        "barvy_bodu": [
+          0.722,
+          0.984
+        ]
+      },
+      {
+        "jmeno": "smrk_stihly_tmava",
+        "material": "foliage",
+        "rgb": [
+          40,
+          86,
+          66
+        ],
+        "trojuhelniky": 824,
+        "velikost": [
+          9.9749,
+          22.6203,
+          10.4433
+        ],
+        "stred": [
+          -0.5932,
+          12.6391,
+          0.1173
+        ],
+        "barvy_bodu": [
+          0.667,
+          0.906
+        ]
+      },
+      {
+        "jmeno": "smrk_stihly_svetla",
+        "material": "foliage",
+        "rgb": [
+          72,
+          126,
+          72
+        ],
+        "trojuhelniky": 844,
+        "velikost": [
+          11.0425,
+          23.0659,
+          9.9933
+        ],
+        "stred": [
+          -0.2127,
+          12.4745,
+          -0.2189
+        ],
+        "barvy_bodu": [
+          0.686,
+          0.961
+        ]
+      },
+      {
+        "jmeno": "smrk_stihly_slunce",
+        "material": "foliage",
+        "rgb": [
+          124,
+          164,
+          78
+        ],
+        "trojuhelniky": 516,
+        "velikost": [
+          5.1991,
+          12.1708,
+          7.2304
+        ],
+        "stred": [
+          1.2353,
+          19.9146,
+          0.3987
+        ],
+        "barvy_bodu": [
+          0.718,
+          1.0
+        ]
+      }
+    ],
+    "smrk_kosaty": [
+      {
+        "jmeno": "smrk_kosaty_kmen",
+        "material": "wood",
+        "rgb": [
+          104,
+          80,
+          62
+        ],
+        "trojuhelniky": 124,
+        "velikost": [
+          2.3494,
+          31.3468,
+          1.8246
+        ],
+        "stred": [
+          -0.2345,
+          15.3734,
+          -0.0112
+        ],
+        "barvy_bodu": [
+          0.722,
+          0.984
+        ]
+      },
+      {
+        "jmeno": "smrk_kosaty_tmava",
+        "material": "foliage",
+        "rgb": [
+          34,
+          78,
+          62
+        ],
+        "trojuhelniky": 872,
+        "velikost": [
+          14.9366,
+          28.8263,
+          16.4972
+        ],
+        "stred": [
+          0.0338,
+          15.1645,
+          0.3519
+        ],
+        "barvy_bodu": [
+          0.667,
+          0.906
+        ]
+      },
+      {
+        "jmeno": "smrk_kosaty_svetla",
+        "material": "foliage",
+        "rgb": [
+          62,
+          114,
+          68
+        ],
+        "trojuhelniky": 806,
+        "velikost": [
+          18.0679,
+          29.4834,
+          20.0488
+        ],
+        "stred": [
+          -0.2612,
+          14.9174,
+          0.0131
+        ],
+        "barvy_bodu": [
+          0.686,
+          0.957
+        ]
+      },
+      {
+        "jmeno": "smrk_kosaty_slunce",
+        "material": "foliage",
+        "rgb": [
+          108,
+          152,
+          74
+        ],
+        "trojuhelniky": 564,
+        "velikost": [
+          11.1429,
+          20.9887,
+          11.4057
+        ],
+        "stred": [
+          1.7356,
+          21.5057,
+          0.681
+        ],
+        "barvy_bodu": [
+          0.702,
+          1.0
+        ]
+      }
+    ],
+    "dub": [
+      {
+        "jmeno": "dub_kmen",
+        "material": "wood",
+        "rgb": [
+          120,
+          96,
+          74
+        ],
+        "trojuhelniky": 452,
+        "velikost": [
+          17.9061,
+          19.9012,
+          14.9047
+        ],
+        "stred": [
+          -0.0964,
+          9.6506,
+          -0.0032
+        ],
+        "barvy_bodu": [
+          0.773,
+          1.0
+        ]
+      },
+      {
+        "jmeno": "dub_tmava",
+        "material": "foliage",
+        "rgb": [
+          66,
+          114,
+          58
+        ],
+        "trojuhelniky": 316,
+        "velikost": [
+          26.0144,
+          11.6839,
+          22.4589
+        ],
+        "stred": [
+          0.3821,
+          16.8421,
+          0.3514
+        ],
+        "barvy_bodu": [
+          0.667,
+          0.902
+        ]
+      },
+      {
+        "jmeno": "dub_svetla",
+        "material": "foliage",
+        "rgb": [
+          102,
+          150,
+          60
+        ],
+        "trojuhelniky": 1264,
+        "velikost": [
+          28.4298,
+          14.5504,
+          24.8323
+        ],
+        "stred": [
+          -0.0397,
+          17.8853,
+          0.1522
+        ],
+        "barvy_bodu": [
+          0.682,
+          0.973
+        ]
+      },
+      {
+        "jmeno": "dub_slunce",
+        "material": "foliage",
+        "rgb": [
+          150,
+          182,
+          70
+        ],
+        "trojuhelniky": 412,
+        "velikost": [
+          25.0957,
+          11.5409,
+          24.6797
+        ],
+        "stred": [
+          0.7144,
+          20.2295,
+          0.2744
+        ],
+        "barvy_bodu": [
+          0.749,
+          1.0
+        ]
+      }
+    ],
+    "lipa": [
+      {
+        "jmeno": "lipa_kmen",
+        "material": "wood",
+        "rgb": [
+          132,
+          106,
+          82
+        ],
+        "trojuhelniky": 308,
+        "velikost": [
+          8.1597,
+          16.0032,
+          8.2605
+        ],
+        "stred": [
+          0.0511,
+          7.7016,
+          -0.1946
+        ],
+        "barvy_bodu": [
+          0.773,
+          1.0
+        ]
+      },
+      {
+        "jmeno": "lipa_tmava",
+        "material": "foliage",
+        "rgb": [
+          78,
+          130,
+          62
+        ],
+        "trojuhelniky": 528,
+        "velikost": [
+          14.8587,
+          10.2701,
+          14.1544
+        ],
+        "stred": [
+          -0.2998,
+          12.737,
+          -0.4786
+        ],
+        "barvy_bodu": [
+          0.667,
+          0.906
+        ]
+      },
+      {
+        "jmeno": "lipa_svetla",
+        "material": "foliage",
+        "rgb": [
+          118,
+          168,
+          66
+        ],
+        "trojuhelniky": 1260,
+        "velikost": [
+          15.1936,
+          12.4448,
+          15.9149
+        ],
+        "stred": [
+          0.0518,
+          13.2545,
+          -0.3822
+        ],
+        "barvy_bodu": [
+          0.678,
+          0.976
+        ]
+      },
+      {
+        "jmeno": "lipa_slunce",
+        "material": "foliage",
+        "rgb": [
+          170,
+          198,
+          82
+        ],
+        "trojuhelniky": 328,
+        "velikost": [
+          13.3707,
+          9.4499,
+          14.688
+        ],
+        "stred": [
+          0.7221,
+          15.275,
+          0.3553
+        ],
+        "barvy_bodu": [
+          0.749,
+          1.0
+        ]
+      }
+    ],
+    "briza": [
+      {
+        "jmeno": "briza_kmen",
+        "material": "wood",
+        "rgb": [
+          232,
+          226,
+          212
+        ],
+        "trojuhelniky": 356,
+        "velikost": [
+          4.8423,
+          22.6641,
+          4.9395
+        ],
+        "stred": [
+          0.1012,
+          11.032,
+          0.0517
+        ],
+        "barvy_bodu": [
+          0.824,
+          1.0
+        ]
+      },
+      {
+        "jmeno": "briza_znaky",
+        "material": "wood_dark",
+        "rgb": [
+          64,
+          58,
+          58
+        ],
+        "trojuhelniky": 324,
+        "velikost": [
+          1.5302,
+          13.8823,
+          1.147
+        ],
+        "stred": [
+          0.0827,
+          7.2716,
+          0.0962
+        ],
+        "barvy_bodu": [
+          0.827,
+          0.969
+        ]
+      },
+      {
+        "jmeno": "briza_tmava",
+        "material": "foliage",
+        "rgb": [
+          104,
+          146,
+          64
+        ],
+        "trojuhelniky": 960,
+        "velikost": [
+          10.014,
+          13.0054,
+          9.3534
+        ],
+        "stred": [
+          0.1398,
+          15.5947,
+          -0.0073
+        ],
+        "barvy_bodu": [
+          0.667,
+          0.925
+        ]
+      },
+      {
+        "jmeno": "briza_svetla",
+        "material": "foliage",
+        "rgb": [
+          172,
+          196,
+          82
+        ],
+        "trojuhelniky": 808,
+        "velikost": [
+          9.5612,
+          12.4789,
+          9.6616
+        ],
+        "stred": [
+          -0.0141,
+          17.7606,
+          0.134
+        ],
+        "barvy_bodu": [
+          0.686,
+          1.0
+        ]
+      }
+    ],
+    "ker": [
+      {
+        "jmeno": "ker_tmava",
+        "material": "foliage",
+        "rgb": [
+          54,
+          104,
+          58
+        ],
+        "trojuhelniky": 272,
+        "velikost": [
+          5.4777,
+          3.1368,
+          4.8401
+        ],
+        "stred": [
+          -0.1432,
+          1.314,
+          0.2302
+        ],
+        "barvy_bodu": [
+          0.671,
+          0.902
+        ]
+      },
+      {
+        "jmeno": "ker_svetla",
+        "material": "foliage",
+        "rgb": [
+          96,
+          146,
+          62
+        ],
+        "trojuhelniky": 388,
+        "velikost": [
+          6.1803,
+          3.578,
+          5.1371
+        ],
+        "stred": [
+          0.0087,
+          1.9502,
+          0.3387
+        ],
+        "barvy_bodu": [
+          0.686,
+          0.965
+        ]
+      },
+      {
+        "jmeno": "ker_slunce",
+        "material": "foliage",
+        "rgb": [
+          152,
+          184,
+          74
+        ],
+        "trojuhelniky": 116,
+        "velikost": [
+          6.086,
+          2.6205,
+          4.4971
+        ],
+        "stred": [
+          0.3204,
+          2.6898,
+          0.3727
+        ],
+        "barvy_bodu": [
+          0.745,
+          1.0
+        ]
+      }
+    ],
+    "kapradi": [
+      {
+        "jmeno": "kapradi_tmava",
+        "material": "foliage",
+        "rgb": [
+          66,
+          116,
+          56
+        ],
+        "trojuhelniky": 276,
+        "velikost": [
+          4.8731,
+          2.6911,
+          4.7572
+        ],
+        "stred": [
+          0.2543,
+          1.0456,
+          0.5175
+        ],
+        "barvy_bodu": [
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "jmeno": "kapradi_svetla",
+        "material": "foliage",
+        "rgb": [
+          128,
+          170,
+          70
+        ],
+        "trojuhelniky": 316,
+        "velikost": [
+          4.0688,
+          2.8,
+          4.5912
+        ],
+        "stred": [
+          -0.2762,
+          1.1,
+          0.1035
+        ],
+        "barvy_bodu": [
+          0.667,
+          1.0
+        ]
+      }
+    ],
+    "kamen": [
+      {
+        "jmeno": "kamen_skala",
+        "material": "rock",
+        "rgb": [
+          146,
+          146,
+          142
+        ],
+        "trojuhelniky": 360,
+        "velikost": [
+          4.94,
+          2.9552,
+          3.4415
+        ],
+        "stred": [
+          0.5045,
+          1.1776,
+          0.0513
+        ],
+        "barvy_bodu": [
+          0.702,
+          1.0
+        ]
+      },
+      {
+        "jmeno": "kamen_mech",
+        "material": "moss",
+        "rgb": [
+          116,
+          152,
+          66
+        ],
+        "trojuhelniky": 288,
+        "velikost": [
+          4.324,
+          2.7155,
+          3.2399
+        ],
+        "stred": [
+          0.4437,
+          1.6422,
+          0.0654
+        ],
+        "barvy_bodu": [
+          0.651,
+          1.0
+        ]
+      }
+    ]
+  }
+}

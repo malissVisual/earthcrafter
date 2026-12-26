@@ -1,0 +1,326 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, predek -Z, pocatek na zemi",
+  "trojuhelniku_celkem": 8924,
+  "kola": {
+    "kolo_1": {
+      "osa_xyz": [
+        -1.72,
+        2.42,
+        -1.4
+      ],
+      "zubu": 12
+    },
+    "kolo_2": {
+      "osa_xyz": [
+        -0.782,
+        3.921,
+        -1.4
+      ],
+      "zubu": 8
+    }
+  },
+  "kola_poznamka": "toci se kolem osy Z proti sobe, rychlost 2 : 3 (kolo_1 : kolo_2)",
+  "dily": [
+    {
+      "jmeno": "plosina",
+      "rgb": [
+        92,
+        98,
+        110
+      ],
+      "material": "DiamondPlate",
+      "trojuhelniky": 80,
+      "velikost": [
+        7.92,
+        0.32,
+        4.32
+      ],
+      "stred": [
+        0.0,
+        0.14,
+        -4.4
+      ]
+    },
+    {
+      "jmeno": "plosina_pruhy",
+      "rgb": [
+        247,
+        190,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 324,
+      "velikost": [
+        8.0,
+        0.27,
+        4.4
+      ],
+      "stred": [
+        0.0,
+        0.165,
+        -4.4
+      ]
+    },
+    {
+      "jmeno": "telo_modra",
+      "rgb": [
+        54,
+        130,
+        178
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 192,
+      "velikost": [
+        6.4,
+        4.3,
+        4.2
+      ],
+      "stred": [
+        0.0,
+        3.1,
+        1.15
+      ]
+    },
+    {
+      "jmeno": "telo_kov",
+      "rgb": [
+        156,
+        166,
+        180
+      ],
+      "material": "Metal",
+      "trojuhelniky": 2004,
+      "velikost": [
+        8.8143,
+        8.41,
+        6.4269
+      ],
+      "stred": [
+        -0.0828,
+        4.215,
+        0.7034
+      ]
+    },
+    {
+      "jmeno": "telo_tmava",
+      "rgb": [
+        58,
+        62,
+        74
+      ],
+      "material": "Metal",
+      "trojuhelniky": 1892,
+      "velikost": [
+        8.8346,
+        9.22,
+        6.4587
+      ],
+      "stred": [
+        0.023,
+        4.83,
+        0.6493
+      ]
+    },
+    {
+      "jmeno": "telo_akcent",
+      "rgb": [
+        222,
+        84,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 564,
+      "velikost": [
+        8.4114,
+        7.62,
+        5.0913
+      ],
+      "stred": [
+        0.0993,
+        5.21,
+        1.1
+      ]
+    },
+    {
+      "jmeno": "telo_drevo",
+      "rgb": [
+        176,
+        116,
+        62
+      ],
+      "material": "Wood",
+      "trojuhelniky": 496,
+      "velikost": [
+        2.0,
+        2.5695,
+        2.2277
+      ],
+      "stred": [
+        2.92,
+        1.3848,
+        -1.3461
+      ]
+    },
+    {
+      "jmeno": "telo_mosaz",
+      "rgb": [
+        214,
+        160,
+        70
+      ],
+      "material": "Metal",
+      "trojuhelniky": 916,
+      "velikost": [
+        7.54,
+        5.7942,
+        6.39
+      ],
+      "stred": [
+        -0.65,
+        3.7071,
+        0.645
+      ]
+    },
+    {
+      "jmeno": "telo_bila",
+      "rgb": [
+        240,
+        236,
+        222
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 60,
+      "velikost": [
+        0.9808,
+        0.9808,
+        0.17
+      ],
+      "stred": [
+        0.86,
+        4.28,
+        -1.115
+      ]
+    },
+    {
+      "jmeno": "telo_hlina",
+      "rgb": [
+        112,
+        74,
+        46
+      ],
+      "material": "Ground",
+      "trojuhelniky": 60,
+      "velikost": [
+        1.14,
+        1.62,
+        0.1828
+      ],
+      "stred": [
+        0.72,
+        2.42,
+        -0.9414
+      ]
+    },
+    {
+      "jmeno": "kolo_1",
+      "rgb": [
+        247,
+        190,
+        44
+      ],
+      "material": "Metal",
+      "trojuhelniky": 636,
+      "velikost": [
+        2.3815,
+        2.3815,
+        0.46
+      ],
+      "stred": [
+        -1.72,
+        2.42,
+        -1.4
+      ]
+    },
+    {
+      "jmeno": "kolo_2",
+      "rgb": [
+        226,
+        232,
+        240
+      ],
+      "material": "Metal",
+      "trojuhelniky": 476,
+      "velikost": [
+        1.6744,
+        1.6744,
+        0.46
+      ],
+      "stred": [
+        -0.782,
+        3.921,
+        -1.4
+      ]
+    },
+    {
+      "jmeno": "svetlo",
+      "rgb": [
+        255,
+        206,
+        96
+      ],
+      "material": "Neon",
+      "trojuhelniky": 116,
+      "velikost": [
+        0.6955,
+        0.67,
+        0.6955
+      ],
+      "stred": [
+        -3.95,
+        8.885,
+        0.25
+      ]
+    },
+    {
+      "jmeno": "hlina",
+      "rgb": [
+        124,
+        82,
+        50
+      ],
+      "material": "Ground",
+      "trojuhelniky": 344,
+      "velikost": [
+        5.9827,
+        1.8331,
+        4.5564
+      ],
+      "stred": [
+        0.0,
+        8.1166,
+        1.1
+      ]
+    },
+    {
+      "jmeno": "mince",
+      "rgb": [
+        255,
+        204,
+        58
+      ],
+      "material": "Metal",
+      "trojuhelniky": 764,
+      "velikost": [
+        1.7178,
+        1.1877,
+        1.2216
+      ],
+      "stred": [
+        2.9221,
+        0.9938,
+        -1.7512
+      ]
+    }
+  ]
+}

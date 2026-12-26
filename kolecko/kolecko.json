@@ -1,0 +1,265 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, predek -Z, pocatek na zemi uprostred",
+  "trojuhelniku_celkem": 4476,
+  "kola": {
+    "kolo": {
+      "osa_xyz": [
+        0,
+        0.75,
+        -2.2
+      ],
+      "polomer": 0.75
+    }
+  },
+  "kola_poznamka": "kolo, kolo_kov a kolo_akcent se toci spolu kolem osy X",
+  "naklad": {
+    "podlaha_y": 1.45,
+    "volno_xz": [
+      2.4,
+      2.9
+    ]
+  },
+  "dily": [
+    {
+      "jmeno": "vana_akcent",
+      "rgb": [
+        222,
+        84,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 140,
+      "velikost": [
+        3.3,
+        1.3675,
+        4.08
+      ],
+      "stred": [
+        0.0,
+        1.9937,
+        -0.05
+      ]
+    },
+    {
+      "jmeno": "vana_kov",
+      "rgb": [
+        156,
+        166,
+        180
+      ],
+      "material": "Metal",
+      "trojuhelniky": 580,
+      "velikost": [
+        3.3999,
+        1.3103,
+        4.1798
+      ],
+      "stred": [
+        0.0,
+        2.1286,
+        -0.05
+      ]
+    },
+    {
+      "jmeno": "vana_drevo",
+      "rgb": [
+        176,
+        116,
+        62
+      ],
+      "material": "WoodPlanks",
+      "trojuhelniky": 220,
+      "velikost": [
+        2.605,
+        0.09,
+        3.02
+      ],
+      "stred": [
+        0.0,
+        1.405,
+        0.0
+      ]
+    },
+    {
+      "jmeno": "vana_tmava",
+      "rgb": [
+        58,
+        62,
+        74
+      ],
+      "material": "Metal",
+      "trojuhelniky": 160,
+      "velikost": [
+        3.3782,
+        0.7216,
+        1.6126
+      ],
+      "stred": [
+        0.0,
+        1.9417,
+        0.0
+      ]
+    },
+    {
+      "jmeno": "ram_drevo",
+      "rgb": [
+        176,
+        116,
+        62
+      ],
+      "material": "Wood",
+      "trojuhelniky": 368,
+      "velikost": [
+        2.33,
+        1.32,
+        4.9464
+      ],
+      "stred": [
+        0.0,
+        1.6809,
+        1.1518
+      ]
+    },
+    {
+      "jmeno": "ram_tmava",
+      "rgb": [
+        58,
+        62,
+        74
+      ],
+      "material": "Metal",
+      "trojuhelniky": 532,
+      "velikost": [
+        2.3826,
+        2.43,
+        4.9572
+      ],
+      "stred": [
+        0.0,
+        1.215,
+        0.1017
+      ]
+    },
+    {
+      "jmeno": "ram_kov",
+      "rgb": [
+        156,
+        166,
+        180
+      ],
+      "material": "Metal",
+      "trojuhelniky": 500,
+      "velikost": [
+        2.38,
+        1.665,
+        3.731
+      ],
+      "stred": [
+        0.0,
+        1.259,
+        -0.4962
+      ]
+    },
+    {
+      "jmeno": "ram_akcent",
+      "rgb": [
+        222,
+        84,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 712,
+      "velikost": [
+        2.509,
+        0.4737,
+        1.1036
+      ],
+      "stred": [
+        0.0,
+        2.2253,
+        3.3607
+      ]
+    },
+    {
+      "jmeno": "ram_mosaz",
+      "rgb": [
+        214,
+        160,
+        70
+      ],
+      "material": "Metal",
+      "trojuhelniky": 188,
+      "velikost": [
+        2.4329,
+        0.4069,
+        0.4446
+      ],
+      "stred": [
+        0.0,
+        2.1915,
+        2.6106
+      ]
+    },
+    {
+      "jmeno": "kolo",
+      "rgb": [
+        58,
+        62,
+        74
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 560,
+      "velikost": [
+        0.42,
+        1.5,
+        1.5
+      ],
+      "stred": [
+        0.0,
+        0.75,
+        -2.2
+      ]
+    },
+    {
+      "jmeno": "kolo_kov",
+      "rgb": [
+        156,
+        166,
+        180
+      ],
+      "material": "Metal",
+      "trojuhelniky": 252,
+      "velikost": [
+        0.6,
+        1.0469,
+        1.0469
+      ],
+      "stred": [
+        0.0,
+        0.75,
+        -2.2
+      ]
+    },
+    {
+      "jmeno": "kolo_akcent",
+      "rgb": [
+        222,
+        84,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "trojuhelniky": 264,
+      "velikost": [
+        0.15,
+        0.8591,
+        0.94
+      ],
+      "stred": [
+        0.0,
+        0.75,
+        -2.2
+      ]
+    }
+  ]
+}

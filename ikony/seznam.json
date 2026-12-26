@@ -1,0 +1,496 @@
+[
+ {
+  "id": "start",
+  "nodes": [
+   "start"
+  ],
+  "what": "hammer and shovel crossed in front of a small wooden house frame: the start of the tree"
+ },
+ {
+  "id": "coins",
+  "nodes": [],
+  "what": "small stack of gold coins (coin counter at the top of the tree)"
+ },
+ {
+  "id": "branch_dig",
+  "nodes": [],
+  "what": "shovel stuck in a heap of brown dirt: badge of the DIG branch"
+ },
+ {
+  "id": "branch_build",
+  "nodes": [],
+  "what": "trowel and a short brick wall: badge of the BUILD branch"
+ },
+ {
+  "id": "branch_carry",
+  "nodes": [],
+  "what": "two hands holding a bundle of planks: badge of the CARRY branch"
+ },
+ {
+  "id": "branch_money",
+  "nodes": [],
+  "what": "open chest full of gold coins: badge of the MONEY branch"
+ },
+ {
+  "id": "branch_wild",
+  "nodes": [],
+  "what": "purple star with small lightning bolts: badge of the WILD branch"
+ },
+ {
+  "id": "shovel",
+  "nodes": [
+   "dig_t1",
+   "dig_t3",
+   "wild_b1"
+  ],
+  "what": "the ordinary game shovel, blade down, diagonal"
+ },
+ {
+  "id": "copper_shovel",
+  "nodes": [
+   "dig_t5"
+  ],
+  "what": "the same shovel with a copper blade"
+ },
+ {
+  "id": "fire_shovel",
+  "nodes": [
+   "dig_d1"
+  ],
+  "what": "the same shovel with a red-orange blade in flames"
+ },
+ {
+  "id": "diamond_shovel",
+  "nodes": [
+   "dig_t7"
+  ],
+  "what": "the same shovel, bigger, with a light blue diamond blade"
+ },
+ {
+  "id": "work_glove",
+  "nodes": [
+   "dig_t2",
+   "dig_t6",
+   "dig_c2"
+  ],
+  "what": "orange work glove with three short speed lines"
+ },
+ {
+  "id": "strong_arm",
+  "nodes": [
+   "dig_t4",
+   "dig_d2"
+  ],
+  "what": "bent arm with a big muscle, rolled-up sleeve"
+ },
+ {
+  "id": "bag",
+  "nodes": [
+   "dig_a1",
+   "dig_a2",
+   "dig_a3",
+   "dig_c1",
+   "wild_b3"
+  ],
+  "what": "the game's dirt bag, half open, dirt on top"
+ },
+ {
+  "id": "giant_backpack",
+  "nodes": [
+   "dig_a4"
+  ],
+  "what": "huge hiking backpack with a rolled mat, bursting with dirt"
+ },
+ {
+  "id": "pickaxe",
+  "nodes": [
+   "dig_b1",
+   "dig_b3"
+  ],
+  "what": "the game pickaxe, diagonal"
+ },
+ {
+  "id": "rock_crusher",
+  "nodes": [
+   "dig_b4"
+  ],
+  "what": "big grey rock split in two by a pickaxe, pieces flying"
+ },
+ {
+  "id": "ore_rock",
+  "nodes": [
+   "dig_b2",
+   "dig_e1",
+   "money_a1"
+  ],
+  "what": "grey rock with shiny gold and blue ore spots"
+ },
+ {
+  "id": "mole",
+  "nodes": [
+   "dig_c3",
+   "dig_d3"
+  ],
+  "what": "cute brown mole with a pink nose and a yellow hard hat, coming out of a dirt hole"
+ },
+ {
+  "id": "trowel",
+  "nodes": [
+   "build_t1",
+   "build_t5",
+   "wild_c2"
+  ],
+  "what": "bricklayer's trowel laying one brick"
+ },
+ {
+  "id": "contract",
+  "nodes": [
+   "build_t2",
+   "build_c1",
+   "money_b2",
+   "money_d1",
+   "wild_c1"
+  ],
+  "what": "rolled paper with a red seal and two coins"
+ },
+ {
+  "id": "tape_measure",
+  "nodes": [
+   "build_t3",
+   "build_c2"
+  ],
+  "what": "yellow tape measure, tape pulled out"
+ },
+ {
+  "id": "workbench",
+  "nodes": [
+   "build_t4",
+   "build_a2"
+  ],
+  "what": "the game's wooden workbench with a vice"
+ },
+ {
+  "id": "hard_hat",
+  "nodes": [
+   "build_t6",
+   "build_d2"
+  ],
+  "what": "yellow builder's hard hat"
+ },
+ {
+  "id": "crane",
+  "nodes": [
+   "build_t7"
+  ],
+  "what": "small orange construction crane with a beam on the hook"
+ },
+ {
+  "id": "saw",
+  "nodes": [
+   "build_a1"
+  ],
+  "what": "hand saw over a plank"
+ },
+ {
+  "id": "hammer",
+  "nodes": [
+   "build_a3"
+  ],
+  "what": "the game hammer, diagonal"
+ },
+ {
+  "id": "workshop",
+  "nodes": [
+   "build_a4"
+  ],
+  "what": "small workshop building with a chimney and a saw blade on the front"
+ },
+ {
+  "id": "gift",
+  "nodes": [
+   "build_b1",
+   "build_b2",
+   "build_d1"
+  ],
+  "what": "present box with a big red ribbon"
+ },
+ {
+  "id": "camera",
+  "nodes": [
+   "build_b3"
+  ],
+  "what": "photo camera with a flash"
+ },
+ {
+  "id": "money_sack",
+  "nodes": [
+   "build_b4",
+   "money_b1"
+  ],
+  "what": "tied cloth sack with coins falling out"
+ },
+ {
+  "id": "builder_drone",
+  "nodes": [
+   "build_c3",
+   "most_dron"
+  ],
+  "what": "small yellow flying drone with two rotors, a blue eye and a brick in its claw"
+ },
+ {
+  "id": "fireworks",
+  "nodes": [
+   "build_d3"
+  ],
+  "what": "two colourful firework bursts over a small finished house"
+ },
+ {
+  "id": "bucket",
+  "nodes": [
+   "build_e1",
+   "carry_e1"
+  ],
+  "what": "the game bucket (kbelik) full of turquoise water"
+ },
+ {
+  "id": "plank_stack",
+  "nodes": [
+   "carry_t1",
+   "carry_t3",
+   "carry_t5",
+   "carry_c2"
+  ],
+  "what": "neat pile of planks tied with a rope"
+ },
+ {
+  "id": "sneakers",
+  "nodes": [
+   "carry_t2",
+   "carry_t4",
+   "wild_a1"
+  ],
+  "what": "pair of red running shoes with speed lines"
+ },
+ {
+  "id": "boots",
+  "nodes": [
+   "carry_t6",
+   "carry_b3",
+   "carry_d2",
+   "wild_d2"
+  ],
+  "what": "pair of sturdy brown work boots"
+ },
+ {
+  "id": "super_strength",
+  "nodes": [
+   "carry_t7"
+  ],
+  "what": "figure in a red cape lifting a huge pile of planks overhead"
+ },
+ {
+  "id": "wheelbarrow",
+  "nodes": [
+   "carry_a1",
+   "carry_a2",
+   "carry_a3",
+   "carry_c1"
+  ],
+  "what": "the game wheelbarrow loaded with bricks"
+ },
+ {
+  "id": "rocket_wheelbarrow",
+  "nodes": [
+   "carry_a4"
+  ],
+  "what": "the game wheelbarrow with a rocket and flames at the back"
+ },
+ {
+  "id": "monster_wheelbarrow",
+  "nodes": [
+   "carry_c3"
+  ],
+  "what": "the game wheelbarrow with giant monster truck wheels"
+ },
+ {
+  "id": "spring",
+  "nodes": [
+   "carry_b1",
+   "carry_b2",
+   "carry_d1",
+   "wild_t2",
+   "wild_a2",
+   "wild_d1"
+  ],
+  "what": "shoe standing on a big steel spring"
+ },
+ {
+  "id": "double_jump",
+  "nodes": [
+   "carry_b4"
+  ],
+  "what": "kangaroo in the air above two white jump rings"
+ },
+ {
+  "id": "supply_drop",
+  "nodes": [
+   "carry_d3"
+  ],
+  "what": "wooden crate hanging on an orange parachute"
+ },
+ {
+  "id": "moon_boots",
+  "nodes": [
+   "most_mesic"
+  ],
+  "what": "white space boots on a yellow crescent moon"
+ },
+ {
+  "id": "price_tag",
+  "nodes": [
+   "money_t1",
+   "money_t3",
+   "money_t5",
+   "money_t6",
+   "wild_t5"
+  ],
+  "what": "green price tag with a gold coin on it"
+ },
+ {
+  "id": "funnel",
+  "nodes": [
+   "money_t2",
+   "money_t4",
+   "money_c1",
+   "money_e1"
+  ],
+  "what": "metal funnel of the Dirt Machine with dirt pouring in"
+ },
+ {
+  "id": "crown",
+  "nodes": [
+   "money_c2",
+   "money_d2"
+  ],
+  "what": "gold crown with red gems"
+ },
+ {
+  "id": "dirt_tycoon",
+  "nodes": [
+   "money_t7"
+  ],
+  "what": "black top hat on a heap of dirt covered with gold coins"
+ },
+ {
+  "id": "gem",
+  "nodes": [
+   "money_a2",
+   "money_a3"
+  ],
+  "what": "big cut blue diamond"
+ },
+ {
+  "id": "magnet",
+  "nodes": [
+   "money_a4",
+   "money_d3"
+  ],
+  "what": "red horseshoe magnet pulling lumps of dirt"
+ },
+ {
+  "id": "golden_hammer",
+  "nodes": [
+   "money_b3"
+  ],
+  "what": "the game hammer made of gold"
+ },
+ {
+  "id": "piggy_bank",
+  "nodes": [
+   "money_b4"
+  ],
+  "what": "pink piggy bank with a coin going in"
+ },
+ {
+  "id": "mother_lode",
+  "nodes": [
+   "money_c3",
+   "most_zlato"
+  ],
+  "what": "cave wall packed with gold nuggets and gems"
+ },
+ {
+  "id": "golden_handshake",
+  "nodes": [
+   "most_ruka"
+  ],
+  "what": "two golden hands shaking"
+ },
+ {
+  "id": "energy_drink",
+  "nodes": [
+   "wild_t1",
+   "wild_t6"
+  ],
+  "what": "green drink can with a lightning bolt"
+ },
+ {
+  "id": "hot_pepper",
+  "nodes": [
+   "wild_t4",
+   "wild_b2"
+  ],
+  "what": "red chili pepper with a small flame"
+ },
+ {
+  "id": "helmet_lamp",
+  "nodes": [
+   "wild_t3"
+  ],
+  "what": "miner's helmet with a shining lamp"
+ },
+ {
+  "id": "time_warp",
+  "nodes": [
+   "wild_t7"
+  ],
+  "what": "hourglass in a purple swirl"
+ },
+ {
+  "id": "lucky_clover",
+  "nodes": [
+   "wild_a3",
+   "wild_a4"
+  ],
+  "what": "green four-leaf clover with a gold coin"
+ },
+ {
+  "id": "dynamite",
+  "nodes": [
+   "wild_b4",
+   "most_bum"
+  ],
+  "what": "three red dynamite sticks with a burning fuse"
+ },
+ {
+  "id": "team_spirit",
+  "nodes": [
+   "wild_c3"
+  ],
+  "what": "three small builders in hard hats with raised hands"
+ },
+ {
+  "id": "earthquake",
+  "nodes": [
+   "wild_d3"
+  ],
+  "what": "cracked ground with orange light coming out of the crack"
+ },
+ {
+  "id": "rainbow",
+  "nodes": [
+   "wild_e1"
+  ],
+  "what": "short rainbow with a small cloud at each end"
+ }
+]

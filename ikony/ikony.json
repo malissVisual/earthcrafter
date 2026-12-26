@@ -1,0 +1,322 @@
+{
+ "start": [
+  1,
+  0,
+  0
+ ],
+ "coins": [
+  1,
+  1,
+  0
+ ],
+ "branch_dig": [
+  1,
+  2,
+  0
+ ],
+ "branch_build": [
+  1,
+  3,
+  0
+ ],
+ "branch_carry": [
+  1,
+  0,
+  1
+ ],
+ "branch_money": [
+  1,
+  1,
+  1
+ ],
+ "branch_wild": [
+  1,
+  2,
+  1
+ ],
+ "shovel": [
+  1,
+  3,
+  1
+ ],
+ "copper_shovel": [
+  1,
+  0,
+  2
+ ],
+ "fire_shovel": [
+  1,
+  1,
+  2
+ ],
+ "diamond_shovel": [
+  1,
+  2,
+  2
+ ],
+ "work_glove": [
+  1,
+  3,
+  2
+ ],
+ "strong_arm": [
+  1,
+  0,
+  3
+ ],
+ "bag": [
+  1,
+  1,
+  3
+ ],
+ "giant_backpack": [
+  1,
+  2,
+  3
+ ],
+ "pickaxe": [
+  1,
+  3,
+  3
+ ],
+ "rock_crusher": [
+  2,
+  0,
+  0
+ ],
+ "ore_rock": [
+  2,
+  1,
+  0
+ ],
+ "mole": [
+  2,
+  2,
+  0
+ ],
+ "trowel": [
+  2,
+  3,
+  0
+ ],
+ "contract": [
+  2,
+  0,
+  1
+ ],
+ "tape_measure": [
+  2,
+  1,
+  1
+ ],
+ "workbench": [
+  2,
+  2,
+  1
+ ],
+ "hard_hat": [
+  2,
+  3,
+  1
+ ],
+ "crane": [
+  2,
+  0,
+  2
+ ],
+ "saw": [
+  2,
+  1,
+  2
+ ],
+ "hammer": [
+  2,
+  2,
+  2
+ ],
+ "workshop": [
+  2,
+  3,
+  2
+ ],
+ "gift": [
+  2,
+  0,
+  3
+ ],
+ "camera": [
+  2,
+  1,
+  3
+ ],
+ "money_sack": [
+  2,
+  2,
+  3
+ ],
+ "builder_drone": [
+  2,
+  3,
+  3
+ ],
+ "fireworks": [
+  3,
+  0,
+  0
+ ],
+ "bucket": [
+  3,
+  1,
+  0
+ ],
+ "plank_stack": [
+  3,
+  2,
+  0
+ ],
+ "sneakers": [
+  3,
+  3,
+  0
+ ],
+ "boots": [
+  3,
+  0,
+  1
+ ],
+ "super_strength": [
+  3,
+  1,
+  1
+ ],
+ "wheelbarrow": [
+  3,
+  2,
+  1
+ ],
+ "rocket_wheelbarrow": [
+  3,
+  3,
+  1
+ ],
+ "monster_wheelbarrow": [
+  3,
+  0,
+  2
+ ],
+ "spring": [
+  3,
+  1,
+  2
+ ],
+ "double_jump": [
+  3,
+  2,
+  2
+ ],
+ "supply_drop": [
+  3,
+  3,
+  2
+ ],
+ "moon_boots": [
+  3,
+  0,
+  3
+ ],
+ "price_tag": [
+  3,
+  1,
+  3
+ ],
+ "funnel": [
+  3,
+  2,
+  3
+ ],
+ "crown": [
+  3,
+  3,
+  3
+ ],
+ "dirt_tycoon": [
+  4,
+  0,
+  0
+ ],
+ "gem": [
+  4,
+  1,
+  0
+ ],
+ "magnet": [
+  4,
+  2,
+  0
+ ],
+ "golden_hammer": [
+  4,
+  3,
+  0
+ ],
+ "piggy_bank": [
+  4,
+  0,
+  1
+ ],
+ "mother_lode": [
+  4,
+  1,
+  1
+ ],
+ "golden_handshake": [
+  4,
+  2,
+  1
+ ],
+ "energy_drink": [
+  4,
+  3,
+  1
+ ],
+ "hot_pepper": [
+  4,
+  0,
+  2
+ ],
+ "helmet_lamp": [
+  4,
+  1,
+  2
+ ],
+ "time_warp": [
+  4,
+  2,
+  2
+ ],
+ "lucky_clover": [
+  4,
+  3,
+  2
+ ],
+ "dynamite": [
+  4,
+  0,
+  3
+ ],
+ "team_spirit": [
+  4,
+  1,
+  3
+ ],
+ "earthquake": [
+  4,
+  2,
+  3
+ ],
+ "rainbow": [
+  4,
+  3,
+  3
+ ]
+}

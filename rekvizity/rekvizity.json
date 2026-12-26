@@ -1,0 +1,2672 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, predek -Z, pocatek na zemi uprostred",
+  "umisteni_poznamka": "dnesni mista ve hre: pozice = pocatek modelu, otoceni_y ve stupnich; stred site = pozice + otoceni * (stred * meritko)",
+  "modely": {
+    "plot_dil": {
+      "soubor": "plot_dil.glb",
+      "poznamka": "Sloupek je na x = -3.6, dalsi dil patri o 7.2 dal po +X. Skutecne rozestupy plotu jsou 6.55-6.95: zmensit jen X (Size.X i odsazeni stredu) na roztec / 7.2, viz umisteni.",
+      "trojuhelniku_celkem": 672,
+      "limit": 700,
+      "velikost": [
+        7.5966,
+        3.4174,
+        0.9049
+      ],
+      "stred": [
+        -0.1983,
+        1.3513,
+        -0.0576
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            -31.15,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.93056,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -24.45,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.93056,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -17.75,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.93056,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -11.05,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.93056,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -4.35,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.93056,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            14.3125,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.92014,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            20.9375,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.92014,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            27.5625,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.92014,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            34.1875,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            0.92014,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            -2.5278
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            4.4167
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            11.3611
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            18.3056
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            25.25
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            32.1944
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            39.1389
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            46.0833
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            37.5,
+            0.0,
+            53.0278
+          ],
+          "otoceni_y": -90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            34.2273,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            27.6818,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            21.1364,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            14.5909,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            8.0455,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            1.5,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -5.0455,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -11.5909,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -18.1364,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -24.6818,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -31.2273,
+            0.0,
+            56.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            0.90909,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            53.0278
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            46.0833
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            39.1389
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            32.1944
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            25.25
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            18.3056
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            11.3611
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            4.4167
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -34.5,
+            0.0,
+            -2.5278
+          ],
+          "otoceni_y": 90,
+          "meritko": [
+            0.96451,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 76,
+          "velikost": [
+            0.6639,
+            3.3997,
+            0.6903
+          ],
+          "stred": [
+            -3.6084,
+            1.3424,
+            0.0015
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 216,
+          "velikost": [
+            7.2,
+            1.5871,
+            0.546
+          ],
+          "stred": [
+            0.0,
+            1.7347,
+            -0.036
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 60,
+          "velikost": [
+            5.4319,
+            1.8547,
+            0.5298
+          ],
+          "stred": [
+            -1.1058,
+            2.1327,
+            -0.0432
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 320,
+          "velikost": [
+            0.7931,
+            2.0024,
+            0.9049
+          ],
+          "stred": [
+            -3.6,
+            1.6084,
+            -0.0576
+          ]
+        }
+      ]
+    },
+    "plot_sloupek": {
+      "soubor": "plot_sloupek.glb",
+      "poznamka": "Koncovy sloupek pro otevreny konec plotu, pocatek ve sloupku.",
+      "trojuhelniku_celkem": 424,
+      "limit": 700,
+      "velikost": [
+        0.7931,
+        3.418,
+        0.9049
+      ],
+      "stred": [
+        0.0,
+        1.351,
+        -0.0576
+      ],
+      "umisteni": [],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 76,
+          "velikost": [
+            0.7002,
+            3.4003,
+            0.6751
+          ],
+          "stred": [
+            -0.0021,
+            1.3422,
+            0.0068
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 28,
+          "velikost": [
+            0.4435,
+            0.07,
+            0.4435
+          ],
+          "stred": [
+            0.0,
+            3.025,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 320,
+          "velikost": [
+            0.7931,
+            2.0024,
+            0.9049
+          ],
+          "stred": [
+            0.0,
+            1.6084,
+            -0.0576
+          ]
+        }
+      ]
+    },
+    "brana": {
+      "soubor": "brana.glb",
+      "poznamka": "Sloupy x = +-6. Sit 'cedule' je rovny kvadr, SurfaceGui na Front (-Z) i Back (+Z) vyplni presne psaci plochu.",
+      "trojuhelniku_celkem": 2428,
+      "limit": 2500,
+      "velikost": [
+        16.084,
+        9.5589,
+        1.9781
+      ],
+      "stred": [
+        0.0,
+        4.3686,
+        -0.0299
+      ],
+      "psaci_plocha": {
+        "predni": {
+          "stred": [
+            0,
+            6.72,
+            -0.1
+          ],
+          "normala": [
+            0,
+            0,
+            -1
+          ],
+          "sirka": 5.5,
+          "vyska": 1.36,
+          "od": [
+            -2.75,
+            6.04,
+            -0.1
+          ],
+          "do": [
+            2.75,
+            7.3999999999999995,
+            -0.1
+          ]
+        },
+        "zadni": {
+          "stred": [
+            0,
+            6.72,
+            0.1
+          ],
+          "normala": [
+            0,
+            0,
+            1
+          ],
+          "sirka": 5.5,
+          "vyska": 1.36,
+          "od": [
+            -2.75,
+            6.04,
+            0.1
+          ],
+          "do": [
+            2.75,
+            7.3999999999999995,
+            0.1
+          ]
+        }
+      },
+      "umisteni": [
+        {
+          "pozice": [
+            5.0,
+            0.0,
+            -6.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 288,
+          "velikost": [
+            16.0079,
+            9.5373,
+            1.1779
+          ],
+          "stred": [
+            -0.0012,
+            4.3577,
+            0.0099
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 64,
+          "velikost": [
+            11.7353,
+            2.751,
+            0.4283
+          ],
+          "stred": [
+            -0.0015,
+            7.1752,
+            -0.0102
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 176,
+          "velikost": [
+            6.24,
+            1.92,
+            0.34
+          ],
+          "stred": [
+            0.0,
+            6.72,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 72,
+          "velikost": [
+            16.06,
+            0.8,
+            0.7608
+          ],
+          "stred": [
+            0.0,
+            8.6,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "letokruhy",
+          "rgb": [
+            164,
+            116,
+            70
+          ],
+          "material": "Wood",
+          "trojuhelniky": 200,
+          "velikost": [
+            16.084,
+            0.496,
+            0.4717
+          ],
+          "stred": [
+            0.0,
+            8.6,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 1392,
+          "velikost": [
+            14.04,
+            3.2532,
+            1.461
+          ],
+          "stred": [
+            0.0,
+            7.5214,
+            -0.0035
+          ]
+        },
+        {
+          "jmeno": "kov_tmavy",
+          "rgb": [
+            58,
+            62,
+            74
+          ],
+          "material": "Metal",
+          "trojuhelniky": 48,
+          "velikost": [
+            5.9638,
+            1.8238,
+            0.42
+          ],
+          "stred": [
+            0.0,
+            6.72,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "kamen",
+          "rgb": [
+            150,
+            146,
+            140
+          ],
+          "material": "Slate",
+          "trojuhelniky": 176,
+          "velikost": [
+            13.0727,
+            0.4942,
+            1.9781
+          ],
+          "stred": [
+            0.0135,
+            0.1271,
+            -0.0299
+          ]
+        },
+        {
+          "jmeno": "cedule",
+          "rgb": [
+            250,
+            241,
+            220
+          ],
+          "material": "Wood",
+          "trojuhelniky": 12,
+          "velikost": [
+            5.5,
+            1.36,
+            0.2
+          ],
+          "stred": [
+            0.0,
+            6.72,
+            0.0
+          ]
+        }
+      ]
+    },
+    "lucerna": {
+      "soubor": "lucerna.glb",
+      "poznamka": "Pocatek ve sloupku, rameno po +X; 'svetlo' = sklo (sem patri PointLight).",
+      "trojuhelniku_celkem": 656,
+      "limit": 900,
+      "velikost": [
+        2.0455,
+        5.923,
+        0.974
+      ],
+      "stred": [
+        0.4373,
+        2.6585,
+        0.027
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            -14.4,
+            0.0,
+            6.6
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            25.0,
+            0.0,
+            6.6
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -14.4,
+            0.0,
+            38.2
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            25.0,
+            0.0,
+            38.2
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            -3.0,
+            0.0,
+            -2.8
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            13.0,
+            0.0,
+            -2.8
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 76,
+          "velikost": [
+            0.5487,
+            5.9049,
+            0.5376
+          ],
+          "stred": [
+            0.007,
+            2.6495,
+            0.0056
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 80,
+          "velikost": [
+            1.7461,
+            1.0522,
+            0.2756
+          ],
+          "stred": [
+            0.4496,
+            4.8894,
+            -0.0018
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 28,
+          "velikost": [
+            0.3234,
+            0.07,
+            0.3234
+          ],
+          "stred": [
+            0.0,
+            5.585,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 152,
+          "velikost": [
+            1.39,
+            0.5867,
+            0.6123
+          ],
+          "stred": [
+            0.385,
+            5.1583,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "kov_tmavy",
+          "rgb": [
+            58,
+            62,
+            74
+          ],
+          "material": "Metal",
+          "trojuhelniky": 128,
+          "velikost": [
+            0.92,
+            1.25,
+            0.92
+          ],
+          "stred": [
+            1.0,
+            4.595,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "kamen",
+          "rgb": [
+            150,
+            146,
+            140
+          ],
+          "material": "Slate",
+          "trojuhelniky": 132,
+          "velikost": [
+            1.1067,
+            0.3591,
+            0.8675
+          ],
+          "stred": [
+            -0.0321,
+            0.0996,
+            0.0802
+          ]
+        },
+        {
+          "jmeno": "svetlo",
+          "rgb": [
+            255,
+            206,
+            120
+          ],
+          "material": "Neon",
+          "trojuhelniky": 60,
+          "velikost": [
+            0.53,
+            0.67,
+            0.53
+          ],
+          "stred": [
+            1.0,
+            4.475,
+            0.0
+          ]
+        }
+      ]
+    },
+    "stul": {
+      "soubor": "stul.glb",
+      "poznamka": "Sit 'deska' = pracovni deska, rovny vrsek 2.94 (stejne jako dil Deska). Sverak je pod rovinou desky.",
+      "trojuhelniku_celkem": 1696,
+      "limit": 2500,
+      "velikost": [
+        7.0,
+        2.95,
+        4.32
+      ],
+      "stred": [
+        0.0,
+        1.465,
+        -0.56
+      ],
+      "pracovni_deska": {
+        "vyska": 2.94,
+        "od": [
+          -3.5,
+          -1.6
+        ],
+        "do": [
+          3.5,
+          1.6
+        ]
+      },
+      "umisteni": [
+        {
+          "pozice": [
+            -1.0,
+            0.0,
+            51.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            9.0,
+            0.0,
+            51.0
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 440,
+          "velikost": [
+            6.72,
+            2.56,
+            3.02
+          ],
+          "stred": [
+            0.0,
+            1.27,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 136,
+          "velikost": [
+            5.9956,
+            1.0678,
+            2.72
+          ],
+          "stred": [
+            0.0,
+            2.0061,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 132,
+          "velikost": [
+            6.0,
+            0.2,
+            2.37
+          ],
+          "stred": [
+            0.0,
+            0.99,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "deska",
+          "rgb": [
+            188,
+            128,
+            72
+          ],
+          "material": "Wood",
+          "trojuhelniky": 176,
+          "velikost": [
+            7.0,
+            0.4,
+            3.2
+          ],
+          "stred": [
+            0.0,
+            2.74,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 276,
+          "velikost": [
+            1.5047,
+            0.49,
+            1.7366
+          ],
+          "stred": [
+            -1.6976,
+            1.3,
+            -0.2683
+          ]
+        },
+        {
+          "jmeno": "kov",
+          "rgb": [
+            156,
+            166,
+            180
+          ],
+          "material": "Metal",
+          "trojuhelniky": 200,
+          "velikost": [
+            0.95,
+            0.76,
+            1.42
+          ],
+          "stred": [
+            2.6,
+            2.53,
+            -2.01
+          ]
+        },
+        {
+          "jmeno": "kov_tmavy",
+          "rgb": [
+            58,
+            62,
+            74
+          ],
+          "material": "Metal",
+          "trojuhelniky": 268,
+          "velikost": [
+            6.3472,
+            2.125,
+            4.2436
+          ],
+          "stred": [
+            0.0,
+            1.8175,
+            -0.5618
+          ]
+        },
+        {
+          "jmeno": "akcent",
+          "rgb": [
+            222,
+            84,
+            44
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 68,
+          "velikost": [
+            0.92,
+            0.78,
+            0.3
+          ],
+          "stred": [
+            2.6,
+            2.51,
+            -2.36
+          ]
+        }
+      ]
+    },
+    "stojan": {
+      "soubor": "stojan.glb",
+      "poznamka": "Predek -Z = strana s naradim; v miste stoji otoceny o 180 stupnu. Lic prken z = -0.15 jako dnes.",
+      "trojuhelniku_celkem": 2184,
+      "limit": 2500,
+      "velikost": [
+        16.5502,
+        7.8028,
+        2.5066
+      ],
+      "stred": [
+        0.0102,
+        3.6014,
+        -0.4456
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            -21.4,
+            0.0,
+            46.5
+          ],
+          "otoceni_y": 180,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 576,
+          "velikost": [
+            15.72,
+            7.8028,
+            2.4277
+          ],
+          "stred": [
+            0.0,
+            3.6014,
+            -0.4771
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 352,
+          "velikost": [
+            16.45,
+            4.5952,
+            2.369
+          ],
+          "stred": [
+            0.0,
+            5.1826,
+            -0.5144
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 88,
+          "velikost": [
+            14.6366,
+            4.11,
+            0.3
+          ],
+          "stred": [
+            0.002,
+            3.54,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 616,
+          "velikost": [
+            11.6149,
+            1.4592,
+            0.9471
+          ],
+          "stred": [
+            -0.8222,
+            5.4047,
+            -0.5193
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 56,
+          "velikost": [
+            0.7502,
+            0.0856,
+            0.3226
+          ],
+          "stred": [
+            4.55,
+            4.78,
+            -0.5893
+          ]
+        },
+        {
+          "jmeno": "kov_tmavy",
+          "rgb": [
+            58,
+            62,
+            74
+          ],
+          "material": "Metal",
+          "trojuhelniky": 320,
+          "velikost": [
+            14.0899,
+            4.99,
+            0.07
+          ],
+          "stred": [
+            0.0,
+            4.24,
+            -0.16
+          ]
+        },
+        {
+          "jmeno": "kamen",
+          "rgb": [
+            150,
+            146,
+            140
+          ],
+          "material": "Slate",
+          "trojuhelniky": 176,
+          "velikost": [
+            16.5502,
+            0.459,
+            1.4193
+          ],
+          "stred": [
+            0.0102,
+            0.1295,
+            0.0981
+          ]
+        }
+      ]
+    },
+    "striska": {
+      "soubor": "striska.glb",
+      "poznamka": "Sloupy x -9.5, 0, 9.5 a z -2.6, 2.6; hreben podel X.",
+      "trojuhelniku_celkem": 3804,
+      "limit": 4000,
+      "velikost": [
+        22.6,
+        11.1767,
+        9.7629
+      ],
+      "stred": [
+        0.0,
+        5.3359,
+        -0.0022
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            4.1,
+            0.0,
+            51.1
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 264,
+          "velikost": [
+            19.6714,
+            8.6044,
+            5.8805
+          ],
+          "stred": [
+            0.003,
+            4.0497,
+            -0.0009
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 828,
+          "velikost": [
+            21.9,
+            3.9511,
+            9.2832
+          ],
+          "stred": [
+            0.0,
+            8.6277,
+            0.0008
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 96,
+          "velikost": [
+            22.1154,
+            2.5436,
+            9.2709
+          ],
+          "stred": [
+            -0.001,
+            9.3688,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 336,
+          "velikost": [
+            21.96,
+            2.6518,
+            7.16
+          ],
+          "stred": [
+            0.0,
+            9.2096,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 648,
+          "velikost": [
+            19.7183,
+            0.448,
+            5.9161
+          ],
+          "stred": [
+            0.0,
+            7.72,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "sindel_1",
+          "rgb": [
+            200,
+            88,
+            60
+          ],
+          "material": "Wood",
+          "trojuhelniky": 888,
+          "velikost": [
+            22.35,
+            2.5399,
+            9.7595
+          ],
+          "stred": [
+            0.0,
+            9.4325,
+            -0.0005
+          ]
+        },
+        {
+          "jmeno": "sindel_2",
+          "rgb": [
+            172,
+            68,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 744,
+          "velikost": [
+            22.6,
+            2.7546,
+            9.7487
+          ],
+          "stred": [
+            0.0,
+            9.547,
+            -0.0093
+          ]
+        }
+      ]
+    },
+    "ohniste": {
+      "soubor": "ohniste.glb",
+      "poznamka": "'uhliky' = zhave uhli (sem patri Fire a PointLight).",
+      "trojuhelniku_celkem": 694,
+      "limit": 700,
+      "velikost": [
+        4.1853,
+        1.6752,
+        4.2808
+      ],
+      "stred": [
+        0.0545,
+        0.7576,
+        0.0199
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            30.0,
+            0.0,
+            47.5
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 100,
+          "velikost": [
+            2.3839,
+            0.7973,
+            2.3171
+          ],
+          "stred": [
+            -0.0107,
+            0.4114,
+            -0.0879
+          ]
+        },
+        {
+          "jmeno": "kamen",
+          "rgb": [
+            150,
+            146,
+            140
+          ],
+          "material": "Slate",
+          "trojuhelniky": 396,
+          "velikost": [
+            4.1853,
+            0.653,
+            4.2808
+          ],
+          "stred": [
+            0.0545,
+            0.2465,
+            0.0199
+          ]
+        },
+        {
+          "jmeno": "uhliky",
+          "rgb": [
+            255,
+            120,
+            40
+          ],
+          "material": "Neon",
+          "trojuhelniky": 48,
+          "velikost": [
+            1.1017,
+            0.3566,
+            1.2282
+          ],
+          "stred": [
+            -0.0077,
+            0.2621,
+            -0.0108
+          ]
+        },
+        {
+          "jmeno": "popel",
+          "rgb": [
+            74,
+            68,
+            64
+          ],
+          "material": "Slate",
+          "trojuhelniky": 50,
+          "velikost": [
+            3.1908,
+            0.22,
+            3.1423
+          ],
+          "stred": [
+            0.0,
+            0.06,
+            0.0488
+          ]
+        },
+        {
+          "jmeno": "ohorele",
+          "rgb": [
+            56,
+            44,
+            38
+          ],
+          "material": "Wood",
+          "trojuhelniky": 100,
+          "velikost": [
+            1.5091,
+            1.1169,
+            1.509
+          ],
+          "stred": [
+            -0.0178,
+            1.0367,
+            -0.037
+          ]
+        }
+      ]
+    },
+    "kladovka": {
+      "soubor": "kladovka.glb",
+      "poznamka": "Kmen na sezeni podel osy X, plocha na sezeni ve vysce 1.05.",
+      "trojuhelniku_celkem": 648,
+      "limit": 700,
+      "velikost": [
+        3.91,
+        1.115,
+        1.5395
+      ],
+      "stred": [
+        0.0,
+        0.4975,
+        -0.0761
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            33.76,
+            0.0,
+            48.87
+          ],
+          "otoceni_y": -109,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            26.94,
+            0.0,
+            50.07
+          ],
+          "otoceni_y": 130,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            29.31,
+            0.0,
+            43.56
+          ],
+          "otoceni_y": 10,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 136,
+          "velikost": [
+            3.8199,
+            1.0616,
+            1.4249
+          ],
+          "stred": [
+            -0.0023,
+            0.4917,
+            -0.1334
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 136,
+          "velikost": [
+            3.87,
+            0.995,
+            1.3128
+          ],
+          "stred": [
+            0.0,
+            0.5575,
+            -0.1809
+          ]
+        },
+        {
+          "jmeno": "letokruhy",
+          "rgb": [
+            164,
+            116,
+            70
+          ],
+          "material": "Wood",
+          "trojuhelniky": 200,
+          "velikost": [
+            3.91,
+            0.66,
+            0.6277
+          ],
+          "stred": [
+            0.0,
+            0.56,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "kamen",
+          "rgb": [
+            150,
+            146,
+            140
+          ],
+          "material": "Slate",
+          "trojuhelniky": 176,
+          "velikost": [
+            3.1234,
+            0.3552,
+            1.3954
+          ],
+          "stred": [
+            -0.0141,
+            0.1176,
+            -0.0041
+          ]
+        }
+      ]
+    },
+    "bedna": {
+      "soubor": "bedna.glb",
+      "poznamka": "Krychle 1.9; mensi bedny = stejny model zmenseny na 1.5 a 1.3.",
+      "trojuhelniku_celkem": 500,
+      "limit": 700,
+      "velikost": [
+        1.9,
+        1.9,
+        1.9
+      ],
+      "stred": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            29.5,
+            0.0,
+            0.0
+          ],
+          "otoceni_y": 12,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            31.8,
+            0.0,
+            0.6
+          ],
+          "otoceni_y": -19,
+          "meritko": [
+            0.78947,
+            0.78947,
+            0.78947
+          ]
+        },
+        {
+          "pozice": [
+            29.9,
+            1.9,
+            0.0
+          ],
+          "otoceni_y": 34,
+          "meritko": [
+            0.68421,
+            0.68421,
+            0.68421
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 12,
+          "velikost": [
+            1.62,
+            1.7,
+            1.62
+          ],
+          "stred": [
+            0.0,
+            0.95,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 320,
+          "velikost": [
+            1.9,
+            1.9,
+            1.9
+          ],
+          "stred": [
+            0.0,
+            0.95,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 168,
+          "velikost": [
+            1.74,
+            1.86,
+            1.74
+          ],
+          "stred": [
+            0.0,
+            0.95,
+            0.0
+          ]
+        }
+      ]
+    },
+    "sud": {
+      "soubor": "sud.glb",
+      "poznamka": "Vyska 2.3.",
+      "trojuhelniku_celkem": 628,
+      "limit": 700,
+      "velikost": [
+        1.7465,
+        2.318,
+        1.8364
+      ],
+      "stred": [
+        0.0,
+        1.159,
+        0.0
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            26.4,
+            0.0,
+            -0.6
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            27.0,
+            0.0,
+            1.9
+          ],
+          "otoceni_y": 70,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 36,
+          "velikost": [
+            0.755,
+            0.02,
+            1.14
+          ],
+          "stred": [
+            0.0,
+            2.308,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 296,
+          "velikost": [
+            1.6613,
+            2.3,
+            1.7052
+          ],
+          "stred": [
+            0.0,
+            1.15,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 56,
+          "velikost": [
+            1.2,
+            0.932,
+            1.4706
+          ],
+          "stred": [
+            0.0,
+            1.846,
+            -0.1647
+          ]
+        },
+        {
+          "jmeno": "kov_tmavy",
+          "rgb": [
+            58,
+            62,
+            74
+          ],
+          "material": "Metal",
+          "trojuhelniky": 240,
+          "velikost": [
+            1.7465,
+            1.68,
+            1.8364
+          ],
+          "stred": [
+            0.0,
+            1.15,
+            0.0
+          ]
+        }
+      ]
+    },
+    "drevnik": {
+      "soubor": "drevnik.glb",
+      "poznamka": "Polena lezi podel osy Z, sirka hranice po X.",
+      "trojuhelniku_celkem": 684,
+      "limit": 700,
+      "velikost": [
+        5.512,
+        2.9502,
+        3.1732
+      ],
+      "stred": [
+        -0.0271,
+        1.4138,
+        0.0102
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            19.9,
+            0.0,
+            50.5
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 420,
+          "velikost": [
+            5.512,
+            2.9502,
+            3.1132
+          ],
+          "stred": [
+            -0.0271,
+            1.4138,
+            0.0102
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 24,
+          "velikost": [
+            5.1,
+            0.16,
+            2.3
+          ],
+          "stred": [
+            0.0,
+            0.05,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 96,
+          "velikost": [
+            4.4695,
+            2.8058,
+            3.1251
+          ],
+          "stred": [
+            0.0014,
+            1.4004,
+            0.0342
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 144,
+          "velikost": [
+            5.4264,
+            2.8154,
+            3.118
+          ],
+          "stred": [
+            -0.0254,
+            1.4225,
+            -0.0174
+          ]
+        }
+      ]
+    },
+    "spalek": {
+      "soubor": "spalek.glb",
+      "poznamka": "Vrsek 1.65 jako dnes, zaseknuta sekera muze zustat.",
+      "trojuhelniku_celkem": 496,
+      "limit": 700,
+      "velikost": [
+        3.0619,
+        1.8722,
+        3.0921
+      ],
+      "stred": [
+        0.2207,
+        0.7339,
+        -0.0862
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            17.0,
+            0.0,
+            45.6
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 236,
+          "velikost": [
+            2.5806,
+            1.8722,
+            2.5771
+          ],
+          "stred": [
+            -0.02,
+            0.7339,
+            0.1713
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 80,
+          "velikost": [
+            2.621,
+            1.65,
+            2.5016
+          ],
+          "stred": [
+            0.4411,
+            0.825,
+            -0.3815
+          ]
+        },
+        {
+          "jmeno": "letokruhy",
+          "rgb": [
+            164,
+            116,
+            70
+          ],
+          "material": "Wood",
+          "trojuhelniky": 180,
+          "velikost": [
+            1.4,
+            0.045,
+            1.3315
+          ],
+          "stred": [
+            0.0,
+            1.6425,
+            0.0
+          ]
+        }
+      ]
+    },
+    "molo_dil": {
+      "soubor": "molo_dil.glb",
+      "poznamka": "POZOR: y = 0 je pochozi plocha (ve hre y = -2.15), sloupky sahaji 7.2 pod ni. Dalsi dil o 6 dal po Z.",
+      "trojuhelniku_celkem": 696,
+      "limit": 700,
+      "velikost": [
+        8.2,
+        8.9225,
+        6.0
+      ],
+      "stred": [
+        0.0,
+        -2.7412,
+        0.0
+      ],
+      "umisteni": [
+        {
+          "pozice": [
+            5.0,
+            -2.15,
+            -84.4
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            5.0,
+            -2.15,
+            -90.4
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            5.0,
+            -2.15,
+            -96.4
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            5.0,
+            -2.15,
+            -102.4
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "pozice": [
+            5.0,
+            -2.15,
+            -108.4
+          ],
+          "otoceni_y": 0,
+          "meritko": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "dily": [
+        {
+          "jmeno": "drevo_tmave",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 204,
+          "velikost": [
+            8.2,
+            8.9062,
+            6.0
+          ],
+          "stred": [
+            0.0,
+            -2.7494,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo_stredni",
+          "rgb": [
+            142,
+            100,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 60,
+          "velikost": [
+            6.9162,
+            0.3,
+            4.7
+          ],
+          "stred": [
+            -0.009,
+            -0.15,
+            0.6
+          ]
+        },
+        {
+          "jmeno": "drevo",
+          "rgb": [
+            176,
+            116,
+            62
+          ],
+          "material": "Wood",
+          "trojuhelniky": 40,
+          "velikost": [
+            6.9635,
+            0.3,
+            4.7
+          ],
+          "stred": [
+            0.006,
+            -0.15,
+            -0.6
+          ]
+        },
+        {
+          "jmeno": "rez",
+          "rgb": [
+            212,
+            170,
+            114
+          ],
+          "material": "Wood",
+          "trojuhelniky": 56,
+          "velikost": [
+            7.5359,
+            0.07,
+            0.5359
+          ],
+          "stred": [
+            0.0,
+            1.685,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "lano",
+          "rgb": [
+            208,
+            178,
+            126
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 216,
+          "velikost": [
+            7.8698,
+            0.5024,
+            0.8648
+          ],
+          "stred": [
+            0.0,
+            1.02,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "kov_tmavy",
+          "rgb": [
+            58,
+            62,
+            74
+          ],
+          "material": "Metal",
+          "trojuhelniky": 120,
+          "velikost": [
+            5.355,
+            0.06,
+            4.9187
+          ],
+          "stred": [
+            0.0,
+            -0.01,
+            -0.0044
+          ]
+        }
+      ]
+    }
+  }
+}

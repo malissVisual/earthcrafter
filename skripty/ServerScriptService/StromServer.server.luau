@@ -1,0 +1,325 @@
+-- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
+-- Strom vylepšení na serveru: nákup uzlů a ukládání peněz, uzlů a naučených věcí (atribut Umi).
+-- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
+-- Uložená data: { v, money, nodes = { id }, free = { id }, umi, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+local DataStoreService = game:GetService("DataStoreService")
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local StromData = require(ReplicatedStorage:WaitForChild("StromData"))
+local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
+local KopaniApi = require(ServerScriptService:WaitForChild("KopaniApi"))
+local buyEvent = ReplicatedStorage:WaitForChild("BuyEvent")
+local powerEvent = ReplicatedStorage:WaitForChild("PowerEvent")
+
+local STORE = "Strom_v1"
+local SAVE_EVERY = 60
+local SAVE_AFTER_BUY = 15
+local LOCK_TIME = 180 -- starší zámek patří serveru, který spadl
+local LOCK_RETRY = 5
+local LOAD_TRIES = 5
+local BUY_COOLDOWN = 0.08
+
+local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
+
+-- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, cart: boolean, saveAt: number, busy: boolean, left: boolean }
+local states: { [Player]: State } = {}
+local lastBuy: { [Player]: number } = {}
+local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
+
+local store: any = nil
+local hasStore, storeError = pcall(function()
+	store = DataStoreService:GetDataStore(STORE)
+end)
+if not hasStore then
+	warn(`[Strom] ukládání není k dispozici: {storeError}`)
+end
+
+local function keyOf(player: Player): string
+	return `User_{player.UserId}`
+end
+
+local function setStatus(player: Player, state: State, status: string)
+	state.status = status
+	player:SetAttribute("StromStav", status)
+end
+
+local function pointsOf(player: Player, state: State): number
+	return if state.status == "loading" then 0 else StromData.pointsLeft(state.owned, player:GetAttribute("Uroven") or 1, state.free, player:GetAttribute("BodyNavic") or 0)
+end
+
+-- Zveřejní, co hráč vlastní a kolik má bodů (atribut Pointy). Up_<id> čte menu (ikonka obchodu).
+local function publish(player: Player, state: State)
+	player:SetAttribute("Strom", StromData.encode(state.owned))
+	player:SetAttribute("Pointy", pointsOf(player, state))
+	for id in Vylepseni.LIST do
+		player:SetAttribute("Up_" .. id, Vylepseni.level(player, id))
+	end
+	if KopaniApi.applySpeed then
+		KopaniApi.applySpeed(player)
+	end
+end
+
+-- Spojí naučené věci z uložení s tím, co se hráč naučil, než se data načetla.
+local function joinLearned(a: string, b: string): string
+	local seen, list = {}, {}
+	for _, text in { a, b } do
+		for _, id in text:split(",") do
+			if id ~= "" and not seen[id] then
+				seen[id] = true
+				table.insert(list, id)
+			end
+		end
+	end
+	return table.concat(list, ",")
+end
+
+-- Ukládání -------------------------------------------------------------------------------
+local function save(player: Player, state: State, release: boolean): boolean
+	if state.status ~= "ok" then
+		return false
+	end
+	while state.busy do
+		task.wait(0.1)
+	end
+	state.busy = true
+	state.saveAt = os.clock() + SAVE_EVERY
+	local lost = false
+	local done = false
+	for try = 1, 3 do
+		local ok, err = pcall(function()
+			store:UpdateAsync(keyOf(player), function(old)
+				local data = if typeof(old) == "table" then old else {}
+				lost = data.lock == nil or data.lock.server ~= SERVER
+				if lost then
+					return nil -- hráč už hraje jinde a tam jsou novější data
+				end
+				data.v = 2
+				data.money = state.money
+				data.nodes = StromData.toList(state.owned)
+				data.free = StromData.toList(state.free)
+				data.umi = state.umi
+				data.kolecko = state.cart or nil
+				data.lock = if release then nil else { server = SERVER, time = os.time() }
+				return data, { player.UserId }
+			end)
+		end)
+		if ok then
+			done = not lost
+			break
+		end
+		warn(`[Strom] uložení {keyOf(player)} se nepovedlo ({try}): {err}`)
+		task.wait(try)
+	end
+	state.busy = false
+	if lost then
+		warn(`[Strom] {keyOf(player)} má zámek jiný server, tady už se neukládá`)
+		setStatus(player, state, "offline")
+	end
+	return done
+end
+
+-- Vrátí data a true, nebo nil a false, když se načíst nedají. Dokud drží zámek jiný server, čeká.
+local function load(player: Player): ({ [string]: any }?, boolean)
+	if not hasStore then
+		return nil, false
+	end
+	local failed = 0
+	while player.Parent == Players and failed < LOAD_TRIES do
+		local locked = false
+		local result: any = nil
+		local ok, err = pcall(function()
+			result = store:UpdateAsync(keyOf(player), function(old)
+				local data = if typeof(old) == "table" then old else {}
+				locked = data.lock ~= nil and data.lock.server ~= SERVER and os.time() - (data.lock.time or 0) < LOCK_TIME
+				if locked then
+					return nil
+				end
+				data.lock = { server = SERVER, time = os.time() }
+				return data, { player.UserId }
+			end)
+		end)
+		if ok and not locked then
+			return result or {}, true
+		elseif ok then
+			task.wait(LOCK_RETRY)
+		else
+			failed += 1
+			warn(`[Strom] načtení {keyOf(player)} se nepovedlo ({failed}): {err}`)
+			if RunService:IsStudio() then
+				break -- ve Studiu bez přístupu k datům nemá cenu čekat
+			end
+			task.wait(2 ^ failed)
+		end
+	end
+	return nil, false
+end
+
+local function onPlayerAdded(player: Player)
+	if states[player] then
+		return
+	end
+	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", cart = false, saveAt = math.huge, busy = false, left = false }
+	states[player] = state
+	setStatus(player, state, "loading")
+	publish(player, state)
+
+	local stats = player:WaitForChild("leaderstats", 30)
+	local money = stats and stats:WaitForChild("Money", 30) :: IntValue?
+	while releasing[player.UserId] do
+		task.wait(0.1) -- vrátil se dřív, než se uložila jeho minulá hra
+	end
+	if not money then
+		setStatus(player, state, "offline")
+		return
+	end
+	local data, ok = load(player)
+	if state.left or player.Parent ~= Players then
+		if ok then
+			-- Odešel dřív, než se data použila: jen pustit zámek a nic neměnit.
+			pcall(function()
+				store:UpdateAsync(keyOf(player), function(old)
+					if typeof(old) ~= "table" or not old.lock or old.lock.server ~= SERVER then
+						return nil
+					end
+					old.lock = nil
+					return old, { player.UserId }
+				end)
+			end)
+		end
+		return
+	end
+
+	if ok and data then
+		state.owned = StromData.fromList(data.nodes)
+		if data.v == 2 then
+			state.free = StromData.fromList(data.free)
+		else
+			-- Větev BAG byla za body už ve verzi 1.
+			for id in state.owned do
+				state.free[id] = StromData.BY_ID[id].branch ~= "bag" or nil
+			end
+		end
+		money.Value += math.max(0, math.floor(tonumber(data.money) or 0)) -- k tomu, co si stihl vydělat
+		state.cart = data.kolecko == true
+		player:SetAttribute("MaKolecko", state.cart or nil)
+		player:SetAttribute("Umi", joinLearned(tostring(data.umi or ""), player:GetAttribute("Umi") or ""))
+	end
+	state.money, state.umi = money.Value, player:GetAttribute("Umi") or ""
+	money.Changed:Connect(function(value)
+		state.money = value
+	end)
+	player:GetAttributeChangedSignal("Umi"):Connect(function()
+		state.umi = player:GetAttribute("Umi") or ""
+	end)
+	for _, name in { "Uroven", "BodyNavic" } do -- obojí drží MenuServer
+		player:GetAttributeChangedSignal(name):Connect(function()
+			player:SetAttribute("Pointy", pointsOf(player, state))
+		end)
+	end
+	state.saveAt = os.clock() + SAVE_EVERY
+	setStatus(player, state, if ok then "ok" else "offline")
+	publish(player, state)
+	if state.cart and KopaniApi.giveCart then
+		KopaniApi.giveCart(player)
+	end
+end
+
+local leaving = 0
+local function onPlayerRemoving(player: Player)
+	local state = states[player]
+	states[player], lastBuy[player] = nil, nil
+	if state then
+		state.left = true
+		leaving += 1
+		releasing[player.UserId] = true
+		save(player, state, true)
+		releasing[player.UserId] = nil
+		leaving -= 1
+	end
+end
+
+-- Nákup --------------------------------------------------------------------------------------
+buyEvent.OnServerEvent:Connect(function(player: Player, id: any)
+	local state = states[player]
+	local now = os.clock()
+	if typeof(id) ~= "string" or not state or now - (lastBuy[player] or 0) < BUY_COOLDOWN then
+		return
+	end
+	lastBuy[player] = now
+	-- Staré menu posílá jméno vlastnosti (třeba "lopata"), to znamená nejlevnější uzel, který ji zlepší.
+	local node = StromData.BY_ID[id] or (Vylepseni.LIST[id] and StromData.cheapest(state.owned, id))
+	if not node then
+		return
+	elseif state.status == "loading" then
+		powerEvent:FireClient(player, "Refused", node.id, "Loading your save, one moment")
+		return
+	elseif state.owned[node.id] then
+		return
+	elseif not StromData.isOpen(state.owned, node) then
+		powerEvent:FireClient(player, "Refused", node.id, "Buy the one next to it first")
+		return
+	elseif (player:GetAttribute("Uroven") or 1) < node.level then
+		powerEvent:FireClient(player, "Refused", node.id, `Unlocks at level {node.level}`)
+		return
+	elseif pointsOf(player, state) < node.price then
+		powerEvent:FireClient(player, "Refused", node.id, "Level up to get more points")
+		return
+	end
+	state.owned[node.id] = true
+	publish(player, state)
+	if node.effects.kolecko and KopaniApi.giveCart then
+		KopaniApi.giveCart(player)
+	end
+	state.saveAt = math.min(state.saveAt, now + SAVE_AFTER_BUY)
+end)
+
+-- Kolečko se kupuje za peníze na podstavci v lobby. Kdo ho nemá, ten na staveništi žádné nedostane.
+task.spawn(function()
+	local prompt = workspace:WaitForChild("ObchodKolecko"):WaitForChild("Podstavec"):WaitForChild("Koupit") :: ProximityPrompt
+	prompt.Triggered:Connect(function(player: Player)
+		local state = states[player]
+		local stats = player:FindFirstChild("leaderstats")
+		local money = stats and stats:FindFirstChild("Money") :: IntValue?
+		if not state or state.status == "loading" or state.cart or not money or money.Value < Vylepseni.CART_PRICE then
+			return
+		end
+		state.cart = true
+		money.Value -= Vylepseni.CART_PRICE
+		player:SetAttribute("MaKolecko", true)
+		state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
+		if KopaniApi.giveCart then
+			KopaniApi.giveCart(player)
+		end
+	end)
+end)
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+Players.PlayerRemoving:Connect(onPlayerRemoving)
+for _, player in Players:GetPlayers() do
+	task.spawn(onPlayerAdded, player)
+end
+
+game:BindToClose(function()
+	for player in table.clone(states) do
+		task.spawn(onPlayerRemoving, player)
+	end
+	local deadline = os.clock() + 25
+	while leaving > 0 and os.clock() < deadline do
+		task.wait(0.1)
+	end
+end)
+
+-- Pravidelné ukládání zároveň obnovuje zámek.
+while true do
+	task.wait(1)
+	for player, state in table.clone(states) do
+		if state.status == "ok" and not state.busy and os.clock() >= state.saveAt then
+			task.spawn(save, player, state, false)
+		end
+	end
+end

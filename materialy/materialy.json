@@ -1,0 +1,696 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, predek -Z, pocatek = STRED krabice def.size",
+  "kusy": {
+    "prkna": {
+      "krabice": [
+        0.7,
+        0.2,
+        2.6
+      ],
+      "trojuhelniku_celkem": 256,
+      "dily": [
+        {
+          "jmeno": "prkna_drevo",
+          "rgb": [
+            190,
+            134,
+            80
+          ],
+          "material": "Wood",
+          "trojuhelniky": 140,
+          "velikost": [
+            0.696,
+            0.1871,
+            2.596
+          ],
+          "stred": [
+            0.0,
+            -0.0044,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "prkna_tmava",
+          "rgb": [
+            112,
+            74,
+            44
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 116,
+          "velikost": [
+            0.491,
+            0.0286,
+            2.1779
+          ],
+          "stred": [
+            0.005,
+            0.0837,
+            0.0032
+          ]
+        }
+      ]
+    },
+    "drevo": {
+      "krabice": [
+        0.5,
+        0.5,
+        2.6
+      ],
+      "trojuhelniku_celkem": 256,
+      "dily": [
+        {
+          "jmeno": "drevo_tram",
+          "rgb": [
+            132,
+            88,
+            52
+          ],
+          "material": "Wood",
+          "trojuhelniky": 92,
+          "velikost": [
+            0.4955,
+            0.4955,
+            2.576
+          ],
+          "stred": [
+            0.0,
+            -0.0002,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drevo_svetla",
+          "rgb": [
+            212,
+            160,
+            104
+          ],
+          "material": "Wood",
+          "trojuhelniky": 164,
+          "velikost": [
+            0.496,
+            0.4368,
+            2.596
+          ],
+          "stred": [
+            0.0,
+            0.0296,
+            0.0
+          ]
+        }
+      ]
+    },
+    "kamen": {
+      "krabice": [
+        0.9,
+        0.6,
+        0.9
+      ],
+      "trojuhelniku_celkem": 168,
+      "dily": [
+        {
+          "jmeno": "kamen_kvadr",
+          "rgb": [
+            150,
+            146,
+            140
+          ],
+          "material": "Slate",
+          "trojuhelniky": 44,
+          "velikost": [
+            0.8898,
+            0.5916,
+            0.8859
+          ],
+          "stred": [
+            -0.0019,
+            -0.0022,
+            -0.0003
+          ]
+        },
+        {
+          "jmeno": "kamen_svetla",
+          "rgb": [
+            188,
+            184,
+            176
+          ],
+          "material": "Slate",
+          "trojuhelniky": 124,
+          "velikost": [
+            0.896,
+            0.5792,
+            0.896
+          ],
+          "stred": [
+            0.0,
+            0.0084,
+            0.0
+          ]
+        }
+      ]
+    },
+    "kachle": {
+      "krabice": [
+        1.1,
+        0.2,
+        1.1
+      ],
+      "trojuhelniku_celkem": 244,
+      "dily": [
+        {
+          "jmeno": "kachle_glazura",
+          "rgb": [
+            120,
+            204,
+            232
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 156,
+          "velikost": [
+            1.096,
+            0.1359,
+            1.096
+          ],
+          "stred": [
+            0.0,
+            0.0241,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "kachle_svetla",
+          "rgb": [
+            240,
+            249,
+            250
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 88,
+          "velikost": [
+            1.0462,
+            0.196,
+            1.0462
+          ],
+          "stred": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "hlina": {
+      "krabice": [
+        0.9,
+        0.7,
+        0.9
+      ],
+      "trojuhelniku_celkem": 260,
+      "dily": [
+        {
+          "jmeno": "hlina_hrouda",
+          "rgb": [
+            196,
+            138,
+            92
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 140,
+          "velikost": [
+            0.8815,
+            0.6813,
+            0.8882
+          ],
+          "stred": [
+            0.0072,
+            -0.0074,
+            -0.0013
+          ]
+        },
+        {
+          "jmeno": "hlina_tahy",
+          "rgb": [
+            222,
+            168,
+            120
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 120,
+          "velikost": [
+            0.8924,
+            0.5913,
+            0.896
+          ],
+          "stred": [
+            -0.0018,
+            0.0523,
+            0.0
+          ]
+        }
+      ]
+    },
+    "drny": {
+      "krabice": [
+        1.2,
+        0.4,
+        1.2
+      ],
+      "trojuhelniku_celkem": 256,
+      "dily": [
+        {
+          "jmeno": "drny_trava",
+          "rgb": [
+            98,
+            150,
+            66
+          ],
+          "material": "Grass",
+          "trojuhelniky": 92,
+          "velikost": [
+            1.196,
+            0.2109,
+            1.196
+          ],
+          "stred": [
+            0.0,
+            0.0183,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drny_hlina",
+          "rgb": [
+            116,
+            80,
+            52
+          ],
+          "material": "Ground",
+          "trojuhelniky": 44,
+          "velikost": [
+            1.1352,
+            0.2574,
+            1.1352
+          ],
+          "stred": [
+            0.0,
+            -0.0693,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "drny_stebla",
+          "rgb": [
+            134,
+            188,
+            80
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 120,
+          "velikost": [
+            1.1667,
+            0.1187,
+            1.1825
+          ],
+          "stred": [
+            0.0057,
+            0.1386,
+            -0.0015
+          ]
+        }
+      ]
+    },
+    "slama": {
+      "krabice": [
+        0.8,
+        0.6,
+        1.8
+      ],
+      "trojuhelniku_celkem": 256,
+      "dily": [
+        {
+          "jmeno": "slama_snop",
+          "rgb": [
+            220,
+            184,
+            98
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 156,
+          "velikost": [
+            0.7928,
+            0.5946,
+            1.796
+          ],
+          "stred": [
+            0.0016,
+            -0.0007,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "slama_provaz",
+          "rgb": [
+            150,
+            98,
+            54
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 100,
+          "velikost": [
+            0.7822,
+            0.5794,
+            0.3408
+          ],
+          "stred": [
+            -0.0069,
+            0.0083,
+            -0.0002
+          ]
+        }
+      ]
+    },
+    "koliky": {
+      "krabice": [
+        0.4,
+        0.4,
+        2.6
+      ],
+      "trojuhelniku_celkem": 248,
+      "dily": [
+        {
+          "jmeno": "koliky_drevo",
+          "rgb": [
+            164,
+            110,
+            64
+          ],
+          "material": "Wood",
+          "trojuhelniky": 76,
+          "velikost": [
+            0.3955,
+            0.396,
+            2.0968
+          ],
+          "stred": [
+            0.0003,
+            0.0,
+            0.2496
+          ]
+        },
+        {
+          "jmeno": "koliky_hrot",
+          "rgb": [
+            54,
+            44,
+            40
+          ],
+          "material": "SmoothPlastic",
+          "trojuhelniky": 60,
+          "velikost": [
+            0.3411,
+            0.3423,
+            0.639
+          ],
+          "stred": [
+            -0.0019,
+            0.0005,
+            -0.9785
+          ]
+        },
+        {
+          "jmeno": "koliky_provaz",
+          "rgb": [
+            226,
+            202,
+            152
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 112,
+          "velikost": [
+            0.3921,
+            0.3934,
+            0.5492
+          ],
+          "stred": [
+            -0.0019,
+            0.0005,
+            0.634
+          ]
+        }
+      ]
+    },
+    "latka": {
+      "krabice": [
+        1.4,
+        0.3,
+        1.1
+      ],
+      "trojuhelniku_celkem": 240,
+      "dily": [
+        {
+          "jmeno": "latka_latka",
+          "rgb": [
+            205,
+            70,
+            62
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 136,
+          "velikost": [
+            1.3821,
+            0.2827,
+            1.096
+          ],
+          "stred": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "latka_pruhy",
+          "rgb": [
+            250,
+            241,
+            220
+          ],
+          "material": "Fabric",
+          "trojuhelniky": 104,
+          "velikost": [
+            1.396,
+            0.296,
+            0.2889
+          ],
+          "stred": [
+            0.0,
+            0.0,
+            -0.2092
+          ]
+        }
+      ]
+    },
+    "raw_prkna": {
+      "krabice": [
+        0.8,
+        0.8,
+        2.6
+      ],
+      "trojuhelniku_celkem": 256,
+      "dily": [
+        {
+          "jmeno": "raw_prkna_kura",
+          "rgb": [
+            134,
+            90,
+            56
+          ],
+          "material": "Wood",
+          "trojuhelniky": 108,
+          "velikost": [
+            0.7652,
+            0.796,
+            2.566
+          ],
+          "stred": [
+            0.0154,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "raw_prkna_rez",
+          "rgb": [
+            228,
+            184,
+            126
+          ],
+          "material": "Wood",
+          "trojuhelniky": 148,
+          "velikost": [
+            0.7871,
+            0.6915,
+            2.596
+          ],
+          "stred": [
+            -0.0044,
+            0.038,
+            0.0
+          ]
+        }
+      ]
+    },
+    "raw_drevo": {
+      "krabice": [
+        0.95,
+        0.95,
+        2.8
+      ],
+      "trojuhelniku_celkem": 254,
+      "dily": [
+        {
+          "jmeno": "raw_drevo_kura",
+          "rgb": [
+            96,
+            66,
+            42
+          ],
+          "material": "Wood",
+          "trojuhelniky": 128,
+          "velikost": [
+            0.946,
+            0.946,
+            2.4116
+          ],
+          "stred": [
+            0.0,
+            0.0,
+            0.1772
+          ]
+        },
+        {
+          "jmeno": "raw_drevo_rez",
+          "rgb": [
+            218,
+            168,
+            108
+          ],
+          "material": "Wood",
+          "trojuhelniky": 126,
+          "velikost": [
+            0.9042,
+            0.8319,
+            2.796
+          ],
+          "stred": [
+            0.0002,
+            0.0362,
+            0.0
+          ]
+        }
+      ]
+    },
+    "raw_kamen": {
+      "krabice": [
+        1.15,
+        0.95,
+        1.1
+      ],
+      "trojuhelniku_celkem": 106,
+      "dily": [
+        {
+          "jmeno": "raw_kamen_balvan",
+          "rgb": [
+            118,
+            116,
+            114
+          ],
+          "material": "Slate",
+          "trojuhelniky": 58,
+          "velikost": [
+            1.146,
+            0.9262,
+            1.096
+          ],
+          "stred": [
+            0.0,
+            -0.0099,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "raw_kamen_mech",
+          "rgb": [
+            108,
+            142,
+            70
+          ],
+          "material": "Grass",
+          "trojuhelniky": 48,
+          "velikost": [
+            0.9869,
+            0.5347,
+            1.0506
+          ],
+          "stred": [
+            -0.0701,
+            0.2056,
+            0.0035
+          ]
+        }
+      ]
+    },
+    "paleta": {
+      "krabice": [
+        4,
+        0.4,
+        3.6
+      ],
+      "trojuhelniku_celkem": 492,
+      "dily": [
+        {
+          "jmeno": "paleta_prkna",
+          "rgb": [
+            172,
+            122,
+            74
+          ],
+          "material": "Wood",
+          "trojuhelniky": 288,
+          "velikost": [
+            3.996,
+            0.3925,
+            3.596
+          ],
+          "stred": [
+            0.0,
+            -0.0017,
+            0.0
+          ]
+        },
+        {
+          "jmeno": "paleta_tmava",
+          "rgb": [
+            110,
+            76,
+            48
+          ],
+          "material": "Wood",
+          "trojuhelniky": 204,
+          "velikost": [
+            3.8748,
+            0.3861,
+            3.5156
+          ],
+          "stred": [
+            0.0113,
+            0.005,
+            0.0055
+          ]
+        }
+      ]
+    }
+  }
+}

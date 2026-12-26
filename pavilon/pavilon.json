@@ -1,0 +1,2817 @@
+{
+ "jednotka": "stud",
+ "osy": "svet Robloxu: Y nahoru, hraci prichazeji od +Z k -Z",
+ "poznamka": "dily = kam patri ktera sit (stred = CFrame.Position MeshPartu, otoceni_y ve stupnich). stred_site = stred site v souboru vuci (579, 0, 0), u opakovanych vuci jejich pocatku.",
+ "trojuhelniku_ve_scene": 22014,
+ "site": {
+  "stavba__drevo_tmave": {
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "velikost": [
+    42.1193,
+    23.369,
+    29.449
+   ],
+   "stred_site": [
+    0.0,
+    11.3845,
+    -19.7645
+   ],
+   "trojuhelniky": 1260,
+   "opakuje_se": 1
+  },
+  "stavba__zluta": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    247,
+    190,
+    44
+   ],
+   "velikost": [
+    37.8606,
+    22.4839,
+    32.9629
+   ],
+   "stred_site": [
+    -0.1034,
+    11.0419,
+    -14.0815
+   ],
+   "trojuhelniky": 1584,
+   "opakuje_se": 1
+  },
+  "stavba__kov_tmavy": {
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "velikost": [
+    41.1379,
+    21.4,
+    25.98
+   ],
+   "stred_site": [
+    0.0,
+    10.5,
+    -17.54
+   ],
+   "trojuhelniky": 856,
+   "opakuje_se": 1
+  },
+  "stavba__drevo_stredni": {
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "velikost": [
+    44.8685,
+    22.8721,
+    27.185
+   ],
+   "stred_site": [
+    0.0,
+    11.6361,
+    -18.5575
+   ],
+   "trojuhelniky": 532,
+   "opakuje_se": 1
+  },
+  "stavba__drevo": {
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "velikost": [
+    39.0319,
+    22.89,
+    26.35
+   ],
+   "stred_site": [
+    0.0,
+    11.495,
+    -18.025
+   ],
+   "trojuhelniky": 488,
+   "opakuje_se": 1
+  },
+  "stavba__modra": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    58,
+    116,
+    190
+   ],
+   "velikost": [
+    38.9118,
+    14.3016,
+    14.6222
+   ],
+   "stred_site": [
+    0.0,
+    7.5508,
+    -17.7778
+   ],
+   "trojuhelniky": 188,
+   "opakuje_se": 1
+  },
+  "stavba__krem": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    250,
+    241,
+    220
+   ],
+   "velikost": [
+    37.216,
+    21.6681,
+    25.0952
+   ],
+   "stred_site": [
+    0.1571,
+    11.234,
+    -17.9676
+   ],
+   "trojuhelniky": 1028,
+   "opakuje_se": 1
+  },
+  "stavba__akcent": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    222,
+    84,
+    44
+   ],
+   "velikost": [
+    40.2847,
+    20.275,
+    25.5541
+   ],
+   "stred_site": [
+    0.0,
+    10.7625,
+    -17.677
+   ],
+   "trojuhelniky": 1052,
+   "opakuje_se": 1
+  },
+  "stavba__kov": {
+   "material": "Metal",
+   "rgb": [
+    156,
+    166,
+    180
+   ],
+   "velikost": [
+    7.9699,
+    21.5681,
+    25.359
+   ],
+   "stred_site": [
+    0.3786,
+    11.409,
+    -17.5405
+   ],
+   "trojuhelniky": 314,
+   "opakuje_se": 1
+  },
+  "stavba__mosaz": {
+   "material": "Metal",
+   "rgb": [
+    214,
+    160,
+    70
+   ],
+   "velikost": [
+    41.7208,
+    20.96,
+    22.7506
+   ],
+   "stred_site": [
+    0.0,
+    11.08,
+    -17.1675
+   ],
+   "trojuhelniky": 368,
+   "opakuje_se": 1
+  },
+  "stavba__kamen": {
+   "material": "Slate",
+   "rgb": [
+    150,
+    146,
+    140
+   ],
+   "velikost": [
+    43.0737,
+    1.35,
+    32.002
+   ],
+   "stred_site": [
+    0.0,
+    0.525,
+    -13.2182
+   ],
+   "trojuhelniky": 376,
+   "opakuje_se": 1
+  },
+  "stavba__kamen_svetly": {
+   "material": "Slate",
+   "rgb": [
+    190,
+    182,
+    166
+   ],
+   "velikost": [
+    24.7714,
+    1.92,
+    12.2151
+   ],
+   "stred_site": [
+    0.0,
+    0.81,
+    -3.3339
+   ],
+   "trojuhelniky": 468,
+   "opakuje_se": 1
+  },
+  "stavba__sindel_1": {
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "velikost": [
+    26.3,
+    8.4579,
+    28.225
+   ],
+   "stred_site": [
+    0.0,
+    18.859,
+    -18.1625
+   ],
+   "trojuhelniky": 488,
+   "opakuje_se": 1
+  },
+  "stavba__sindel_2": {
+   "material": "Wood",
+   "rgb": [
+    172,
+    68,
+    48
+   ],
+   "velikost": [
+    25.24,
+    8.04,
+    27.87
+   ],
+   "stred_site": [
+    0.0,
+    19.45,
+    -18.515
+   ],
+   "trojuhelniky": 324,
+   "opakuje_se": 1
+  },
+  "stavba__list": {
+   "material": "Grass",
+   "rgb": [
+    86,
+    158,
+    62
+   ],
+   "velikost": [
+    38.1695,
+    0.8961,
+    3.7496
+   ],
+   "stred_site": [
+    -0.0869,
+    1.498,
+    -29.0913
+   ],
+   "trojuhelniky": 1188,
+   "opakuje_se": 1
+  },
+  "stavba__lano": {
+   "material": "Fabric",
+   "rgb": [
+    208,
+    178,
+    126
+   ],
+   "velikost": [
+    40.9063,
+    2.777,
+    20.4801
+   ],
+   "stred_site": [
+    0.0,
+    14.2685,
+    -17.0154
+   ],
+   "trojuhelniky": 168,
+   "opakuje_se": 1
+  },
+  "stavba__svetlo": {
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "velikost": [
+    39.5322,
+    0.6517,
+    3.3781
+   ],
+   "stred_site": [
+    0.0,
+    13.3829,
+    -27.2107
+   ],
+   "trojuhelniky": 240,
+   "opakuje_se": 1
+  },
+  "zatisi__drevo_tmave": {
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "velikost": [
+    44.0707,
+    3.75,
+    12.096
+   ],
+   "stred_site": [
+    0.6254,
+    1.825,
+    -14.5332
+   ],
+   "trojuhelniky": 548,
+   "opakuje_se": 1
+  },
+  "zatisi__drevo_stredni": {
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "velikost": [
+    44.0795,
+    3.8,
+    12.5231
+   ],
+   "stred_site": [
+    0.7797,
+    1.9,
+    -14.5934
+   ],
+   "trojuhelniky": 1440,
+   "opakuje_se": 1
+  },
+  "zatisi__drevo": {
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "velikost": [
+    44.5141,
+    9.54,
+    11.2777
+   ],
+   "stred_site": [
+    0.4675,
+    4.79,
+    -14.0611
+   ],
+   "trojuhelniky": 1000,
+   "opakuje_se": 1
+  },
+  "zatisi__lano": {
+   "material": "Fabric",
+   "rgb": [
+    208,
+    178,
+    126
+   ],
+   "velikost": [
+    2.6857,
+    9.831,
+    3.5451
+   ],
+   "stred_site": [
+    -20.3743,
+    5.9705,
+    -15.0733
+   ],
+   "trojuhelniky": 348,
+   "opakuje_se": 1
+  },
+  "zatisi__kov": {
+   "material": "Metal",
+   "rgb": [
+    156,
+    166,
+    180
+   ],
+   "velikost": [
+    2.2985,
+    2.4604,
+    9.94
+   ],
+   "stred_site": [
+    -21.4707,
+    1.6798,
+    -14.305
+   ],
+   "trojuhelniky": 700,
+   "opakuje_se": 1
+  },
+  "zatisi__kov_tmavy": {
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "velikost": [
+    43.5829,
+    20.74,
+    14.7885
+   ],
+   "stred_site": [
+    -1.8005,
+    10.68,
+    -20.4207
+   ],
+   "trojuhelniky": 692,
+   "opakuje_se": 1
+  },
+  "zatisi__akcent": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    222,
+    84,
+    44
+   ],
+   "velikost": [
+    41.91,
+    19.06,
+    16.7617
+   ],
+   "stred_site": [
+    -1.455,
+    9.53,
+    -16.6608
+   ],
+   "trojuhelniky": 732,
+   "opakuje_se": 1
+  },
+  "zatisi__modra": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    58,
+    116,
+    190
+   ],
+   "velikost": [
+    3.3666,
+    15.715,
+    10.9418
+   ],
+   "stred_site": [
+    -20.2666,
+    10.7925,
+    -19.0202
+   ],
+   "trojuhelniky": 52,
+   "opakuje_se": 1
+  },
+  "zatisi__krem": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    250,
+    241,
+    220
+   ],
+   "velikost": [
+    38.6824,
+    2.845,
+    9.5413
+   ],
+   "stred_site": [
+    -1.8086,
+    2.1225,
+    -13.3381
+   ],
+   "trojuhelniky": 284,
+   "opakuje_se": 1
+  },
+  "zatisi__zluta": {
+   "material": "SmoothPlastic",
+   "rgb": [
+    247,
+    190,
+    44
+   ],
+   "velikost": [
+    43.9365,
+    20.2088,
+    15.5239
+   ],
+   "stred_site": [
+    -2.23,
+    10.8044,
+    -20.4584
+   ],
+   "trojuhelniky": 1144,
+   "opakuje_se": 1
+  },
+  "zatisi__rez": {
+   "material": "Wood",
+   "rgb": [
+    212,
+    170,
+    114
+   ],
+   "velikost": [
+    42.0721,
+    9.275,
+    8.9651
+   ],
+   "stred_site": [
+    -0.826,
+    4.9225,
+    -16.2626
+   ],
+   "trojuhelniky": 184,
+   "opakuje_se": 1
+  },
+  "zatisi__sindel_1": {
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "velikost": [
+    1.0,
+    0.47,
+    1.0
+   ],
+   "stred_site": [
+    -20.0,
+    3.725,
+    -14.7
+   ],
+   "trojuhelniky": 8,
+   "opakuje_se": 1
+  },
+  "zatisi__kamen_svetly": {
+   "material": "Slate",
+   "rgb": [
+    190,
+    182,
+    166
+   ],
+   "velikost": [
+    2.9,
+    1.1,
+    2.9
+   ],
+   "stred_site": [
+    -22.6,
+    0.35,
+    -24.0
+   ],
+   "trojuhelniky": 44,
+   "opakuje_se": 1
+  },
+  "zatisi__kamen": {
+   "material": "Slate",
+   "rgb": [
+    150,
+    146,
+    140
+   ],
+   "velikost": [
+    1.6654,
+    1.5,
+    2.0514
+   ],
+   "stred_site": [
+    -23.4407,
+    17.1,
+    -27.3718
+   ],
+   "trojuhelniky": 88,
+   "opakuje_se": 1
+  },
+  "zatisi__pisek": {
+   "material": "Sand",
+   "rgb": [
+    222,
+    178,
+    112
+   ],
+   "velikost": [
+    4.1662,
+    1.5748,
+    3.2688
+   ],
+   "stred_site": [
+    -20.4041,
+    0.6874,
+    -9.5752
+   ],
+   "trojuhelniky": 120,
+   "opakuje_se": 1
+  },
+  "ram__drevo_tmave": {
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "velikost": [
+    13.5,
+    12.22,
+    0.33
+   ],
+   "stred_site": [
+    0.0,
+    7.86,
+    -0.585
+   ],
+   "trojuhelniky": 72,
+   "opakuje_se": 3
+  },
+  "ram__drevo": {
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "velikost": [
+    13.72,
+    12.12,
+    0.84
+   ],
+   "stred_site": [
+    0.0,
+    7.8,
+    -0.03
+   ],
+   "trojuhelniky": 416,
+   "opakuje_se": 3
+  },
+  "ram__mosaz": {
+   "material": "Metal",
+   "rgb": [
+    214,
+    160,
+    70
+   ],
+   "velikost": [
+    13.1389,
+    11.9894,
+    0.59
+   ],
+   "stred_site": [
+    0.0,
+    8.0253,
+    0.265
+   ],
+   "trojuhelniky": 276,
+   "opakuje_se": 3
+  },
+  "striska__sindel_1": {
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "velikost": [
+    13.85,
+    1.1924,
+    2.8534
+   ],
+   "stred_site": [
+    0.0,
+    14.9876,
+    0.4542
+   ],
+   "trojuhelniky": 168,
+   "opakuje_se": 2
+  },
+  "striska__sindel_2": {
+   "material": "Wood",
+   "rgb": [
+    172,
+    68,
+    48
+   ],
+   "velikost": [
+    13.155,
+    1.198,
+    2.8565
+   ],
+   "stred_site": [
+    0.3475,
+    14.9848,
+    0.4557
+   ],
+   "trojuhelniky": 204,
+   "opakuje_se": 2
+  },
+  "striska__drevo_stredni": {
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "velikost": [
+    13.6,
+    1.91,
+    2.6323
+   ],
+   "stred_site": [
+    0.0,
+    14.555,
+    0.3438
+   ],
+   "trojuhelniky": 48,
+   "opakuje_se": 2
+  },
+  "lucerna__kov_tmavy": {
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "velikost": [
+    1.32,
+    2.52,
+    1.32
+   ],
+   "stred_site": [
+    0.0,
+    -1.16,
+    0.0
+   ],
+   "trojuhelniky": 116,
+   "opakuje_se": 4
+  },
+  "lucerna__svetlo": {
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "velikost": [
+    0.72,
+    1.18,
+    0.72
+   ],
+   "stred_site": [
+    0.0,
+    -1.59,
+    0.0
+   ],
+   "trojuhelniky": 28,
+   "opakuje_se": 4
+  }
+ },
+ "dily": [
+  {
+   "jmeno": "stavba__drevo_tmave",
+   "sit": "stavba__drevo_tmave",
+   "stred": [
+    579.0,
+    11.3845,
+    -19.7645
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    42.1193,
+    23.369,
+    29.449
+   ],
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__zluta",
+   "sit": "stavba__zluta",
+   "stred": [
+    578.8966,
+    11.0419,
+    -14.0815
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    37.8606,
+    22.4839,
+    32.9629
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    247,
+    190,
+    44
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__kov_tmavy",
+   "sit": "stavba__kov_tmavy",
+   "stred": [
+    579.0,
+    10.5,
+    -17.54
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    41.1379,
+    21.4,
+    25.98
+   ],
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__drevo_stredni",
+   "sit": "stavba__drevo_stredni",
+   "stred": [
+    579.0,
+    11.6361,
+    -18.5575
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    44.8685,
+    22.8721,
+    27.185
+   ],
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__drevo",
+   "sit": "stavba__drevo",
+   "stred": [
+    579.0,
+    11.495,
+    -18.025
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    39.0319,
+    22.89,
+    26.35
+   ],
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__modra",
+   "sit": "stavba__modra",
+   "stred": [
+    579.0,
+    7.5508,
+    -17.7778
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    38.9118,
+    14.3016,
+    14.6222
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    58,
+    116,
+    190
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__krem",
+   "sit": "stavba__krem",
+   "stred": [
+    579.1571,
+    11.234,
+    -17.9676
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    37.216,
+    21.6681,
+    25.0952
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    250,
+    241,
+    220
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__akcent",
+   "sit": "stavba__akcent",
+   "stred": [
+    579.0,
+    10.7625,
+    -17.677
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    40.2847,
+    20.275,
+    25.5541
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    222,
+    84,
+    44
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__kov",
+   "sit": "stavba__kov",
+   "stred": [
+    579.3786,
+    11.409,
+    -17.5405
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    7.9699,
+    21.5681,
+    25.359
+   ],
+   "material": "Metal",
+   "rgb": [
+    156,
+    166,
+    180
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__mosaz",
+   "sit": "stavba__mosaz",
+   "stred": [
+    579.0,
+    11.08,
+    -17.1675
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    41.7208,
+    20.96,
+    22.7506
+   ],
+   "material": "Metal",
+   "rgb": [
+    214,
+    160,
+    70
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__kamen",
+   "sit": "stavba__kamen",
+   "stred": [
+    579.0,
+    0.525,
+    -13.2182
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    43.0737,
+    1.35,
+    32.002
+   ],
+   "material": "Slate",
+   "rgb": [
+    150,
+    146,
+    140
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__kamen_svetly",
+   "sit": "stavba__kamen_svetly",
+   "stred": [
+    579.0,
+    0.81,
+    -3.3339
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    24.7714,
+    1.92,
+    12.2151
+   ],
+   "material": "Slate",
+   "rgb": [
+    190,
+    182,
+    166
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__sindel_1",
+   "sit": "stavba__sindel_1",
+   "stred": [
+    579.0,
+    18.859,
+    -18.1625
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    26.3,
+    8.4579,
+    28.225
+   ],
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__sindel_2",
+   "sit": "stavba__sindel_2",
+   "stred": [
+    579.0,
+    19.45,
+    -18.515
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    25.24,
+    8.04,
+    27.87
+   ],
+   "material": "Wood",
+   "rgb": [
+    172,
+    68,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__list",
+   "sit": "stavba__list",
+   "stred": [
+    578.9131,
+    1.498,
+    -29.0913
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    38.1695,
+    0.8961,
+    3.7496
+   ],
+   "material": "Grass",
+   "rgb": [
+    86,
+    158,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "stavba__lano",
+   "sit": "stavba__lano",
+   "stred": [
+    579.0,
+    14.2685,
+    -17.0154
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    40.9063,
+    2.777,
+    20.4801
+   ],
+   "material": "Fabric",
+   "rgb": [
+    208,
+    178,
+    126
+   ],
+   "kolize": false,
+   "stin": false
+  },
+  {
+   "jmeno": "stavba__svetlo",
+   "sit": "stavba__svetlo",
+   "stred": [
+    579.0,
+    13.3829,
+    -27.2107
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    39.5322,
+    0.6517,
+    3.3781
+   ],
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "kolize": false,
+   "stin": false
+  },
+  {
+   "jmeno": "zatisi__drevo_tmave",
+   "sit": "zatisi__drevo_tmave",
+   "stred": [
+    579.6254,
+    1.825,
+    -14.5332
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    44.0707,
+    3.75,
+    12.096
+   ],
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__drevo_stredni",
+   "sit": "zatisi__drevo_stredni",
+   "stred": [
+    579.7797,
+    1.9,
+    -14.5934
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    44.0795,
+    3.8,
+    12.5231
+   ],
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__drevo",
+   "sit": "zatisi__drevo",
+   "stred": [
+    579.4675,
+    4.79,
+    -14.0611
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    44.5141,
+    9.54,
+    11.2777
+   ],
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__lano",
+   "sit": "zatisi__lano",
+   "stred": [
+    558.6257,
+    5.9705,
+    -15.0733
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    2.6857,
+    9.831,
+    3.5451
+   ],
+   "material": "Fabric",
+   "rgb": [
+    208,
+    178,
+    126
+   ],
+   "kolize": false,
+   "stin": false
+  },
+  {
+   "jmeno": "zatisi__kov",
+   "sit": "zatisi__kov",
+   "stred": [
+    557.5293,
+    1.6798,
+    -14.305
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    2.2985,
+    2.4604,
+    9.94
+   ],
+   "material": "Metal",
+   "rgb": [
+    156,
+    166,
+    180
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__kov_tmavy",
+   "sit": "zatisi__kov_tmavy",
+   "stred": [
+    577.1995,
+    10.68,
+    -20.4207
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    43.5829,
+    20.74,
+    14.7885
+   ],
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__akcent",
+   "sit": "zatisi__akcent",
+   "stred": [
+    577.545,
+    9.53,
+    -16.6608
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    41.91,
+    19.06,
+    16.7617
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    222,
+    84,
+    44
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__modra",
+   "sit": "zatisi__modra",
+   "stred": [
+    558.7334,
+    10.7925,
+    -19.0202
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    3.3666,
+    15.715,
+    10.9418
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    58,
+    116,
+    190
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__krem",
+   "sit": "zatisi__krem",
+   "stred": [
+    577.1914,
+    2.1225,
+    -13.3381
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    38.6824,
+    2.845,
+    9.5413
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    250,
+    241,
+    220
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__zluta",
+   "sit": "zatisi__zluta",
+   "stred": [
+    576.77,
+    10.8044,
+    -20.4584
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    43.9365,
+    20.2088,
+    15.5239
+   ],
+   "material": "SmoothPlastic",
+   "rgb": [
+    247,
+    190,
+    44
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__rez",
+   "sit": "zatisi__rez",
+   "stred": [
+    578.174,
+    4.9225,
+    -16.2626
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    42.0721,
+    9.275,
+    8.9651
+   ],
+   "material": "Wood",
+   "rgb": [
+    212,
+    170,
+    114
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__sindel_1",
+   "sit": "zatisi__sindel_1",
+   "stred": [
+    559.0,
+    3.725,
+    -14.7
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    1.0,
+    0.47,
+    1.0
+   ],
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__kamen_svetly",
+   "sit": "zatisi__kamen_svetly",
+   "stred": [
+    556.4,
+    0.35,
+    -24.0
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    2.9,
+    1.1,
+    2.9
+   ],
+   "material": "Slate",
+   "rgb": [
+    190,
+    182,
+    166
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__kamen",
+   "sit": "zatisi__kamen",
+   "stred": [
+    555.5593,
+    17.1,
+    -27.3718
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    1.6654,
+    1.5,
+    2.0514
+   ],
+   "material": "Slate",
+   "rgb": [
+    150,
+    146,
+    140
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "zatisi__pisek",
+   "sit": "zatisi__pisek",
+   "stred": [
+    558.5959,
+    0.6874,
+    -9.5752
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    4.1662,
+    1.5748,
+    3.2688
+   ],
+   "material": "Sand",
+   "rgb": [
+    222,
+    178,
+    112
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__drevo_tmave_1",
+   "sit": "ram__drevo_tmave",
+   "stred": [
+    565.2292,
+    7.86,
+    -29.7376
+   ],
+   "otoceni_y": 12.0,
+   "velikost": [
+    13.5,
+    12.22,
+    0.33
+   ],
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__drevo_tmave_2",
+   "sit": "ram__drevo_tmave",
+   "stred": [
+    579.0,
+    7.86,
+    -31.185
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    13.5,
+    12.22,
+    0.33
+   ],
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__drevo_tmave_3",
+   "sit": "ram__drevo_tmave",
+   "stred": [
+    592.7708,
+    7.86,
+    -29.7376
+   ],
+   "otoceni_y": -12.0,
+   "velikost": [
+    13.5,
+    12.22,
+    0.33
+   ],
+   "material": "Wood",
+   "rgb": [
+    110,
+    76,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__drevo_1",
+   "sit": "ram__drevo",
+   "stred": [
+    565.3445,
+    7.8,
+    -29.1948
+   ],
+   "otoceni_y": 12.0,
+   "velikost": [
+    13.72,
+    12.12,
+    0.84
+   ],
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__drevo_2",
+   "sit": "ram__drevo",
+   "stred": [
+    579.0,
+    7.8,
+    -30.63
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    13.72,
+    12.12,
+    0.84
+   ],
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__drevo_3",
+   "sit": "ram__drevo",
+   "stred": [
+    592.6555,
+    7.8,
+    -29.1948
+   ],
+   "otoceni_y": -12.0,
+   "velikost": [
+    13.72,
+    12.12,
+    0.84
+   ],
+   "material": "Wood",
+   "rgb": [
+    176,
+    116,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__mosaz_1",
+   "sit": "ram__mosaz",
+   "stred": [
+    565.4059,
+    8.0253,
+    -28.9062
+   ],
+   "otoceni_y": 12.0,
+   "velikost": [
+    13.1389,
+    11.9894,
+    0.59
+   ],
+   "material": "Metal",
+   "rgb": [
+    214,
+    160,
+    70
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__mosaz_2",
+   "sit": "ram__mosaz",
+   "stred": [
+    579.0,
+    8.0253,
+    -30.335
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    13.1389,
+    11.9894,
+    0.59
+   ],
+   "material": "Metal",
+   "rgb": [
+    214,
+    160,
+    70
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "ram__mosaz_3",
+   "sit": "ram__mosaz",
+   "stred": [
+    592.5941,
+    8.0253,
+    -28.9062
+   ],
+   "otoceni_y": -12.0,
+   "velikost": [
+    13.1389,
+    11.9894,
+    0.59
+   ],
+   "material": "Metal",
+   "rgb": [
+    214,
+    160,
+    70
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "striska__sindel_1_1",
+   "sit": "striska__sindel_1",
+   "stred": [
+    565.4452,
+    14.9876,
+    -28.7211
+   ],
+   "otoceni_y": 12.0,
+   "velikost": [
+    13.85,
+    1.1924,
+    2.8534
+   ],
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "striska__sindel_1_2",
+   "sit": "striska__sindel_1",
+   "stred": [
+    592.5548,
+    14.9876,
+    -28.7211
+   ],
+   "otoceni_y": -12.0,
+   "velikost": [
+    13.85,
+    1.1924,
+    2.8534
+   ],
+   "material": "Wood",
+   "rgb": [
+    200,
+    88,
+    60
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "striska__sindel_2_1",
+   "sit": "striska__sindel_2",
+   "stred": [
+    565.7854,
+    14.9848,
+    -28.7919
+   ],
+   "otoceni_y": 12.0,
+   "velikost": [
+    13.155,
+    1.198,
+    2.8565
+   ],
+   "material": "Wood",
+   "rgb": [
+    172,
+    68,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "striska__sindel_2_2",
+   "sit": "striska__sindel_2",
+   "stred": [
+    592.8944,
+    14.9848,
+    -28.6474
+   ],
+   "otoceni_y": -12.0,
+   "velikost": [
+    13.155,
+    1.198,
+    2.8565
+   ],
+   "material": "Wood",
+   "rgb": [
+    172,
+    68,
+    48
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "striska__drevo_stredni_1",
+   "sit": "striska__drevo_stredni",
+   "stred": [
+    565.4223,
+    14.555,
+    -28.8291
+   ],
+   "otoceni_y": 12.0,
+   "velikost": [
+    13.6,
+    1.91,
+    2.6323
+   ],
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "striska__drevo_stredni_2",
+   "sit": "striska__drevo_stredni",
+   "stred": [
+    592.5777,
+    14.555,
+    -28.8291
+   ],
+   "otoceni_y": -12.0,
+   "velikost": [
+    13.6,
+    1.91,
+    2.6323
+   ],
+   "material": "Wood",
+   "rgb": [
+    142,
+    100,
+    62
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "lucerna__kov_tmavy_1",
+   "sit": "lucerna__kov_tmavy",
+   "stred": [
+    566.22,
+    9.69,
+    -6.0
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    1.32,
+    2.52,
+    1.32
+   ],
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "lucerna__kov_tmavy_2",
+   "sit": "lucerna__kov_tmavy",
+   "stred": [
+    591.78,
+    9.69,
+    -6.0
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    1.32,
+    2.52,
+    1.32
+   ],
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "lucerna__kov_tmavy_3",
+   "sit": "lucerna__kov_tmavy",
+   "stred": [
+    556.8516,
+    11.04,
+    -27.6308
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    1.32,
+    2.52,
+    1.32
+   ],
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "lucerna__kov_tmavy_4",
+   "sit": "lucerna__kov_tmavy",
+   "stred": [
+    601.1484,
+    11.04,
+    -27.6308
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    1.32,
+    2.52,
+    1.32
+   ],
+   "material": "Metal",
+   "rgb": [
+    58,
+    62,
+    74
+   ],
+   "kolize": false,
+   "stin": true
+  },
+  {
+   "jmeno": "lucerna__svetlo_1",
+   "sit": "lucerna__svetlo",
+   "stred": [
+    566.22,
+    9.26,
+    -6.0
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    0.72,
+    1.18,
+    0.72
+   ],
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "kolize": false,
+   "stin": false
+  },
+  {
+   "jmeno": "lucerna__svetlo_2",
+   "sit": "lucerna__svetlo",
+   "stred": [
+    591.78,
+    9.26,
+    -6.0
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    0.72,
+    1.18,
+    0.72
+   ],
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "kolize": false,
+   "stin": false
+  },
+  {
+   "jmeno": "lucerna__svetlo_3",
+   "sit": "lucerna__svetlo",
+   "stred": [
+    556.8516,
+    10.61,
+    -27.6308
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    0.72,
+    1.18,
+    0.72
+   ],
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "kolize": false,
+   "stin": false
+  },
+  {
+   "jmeno": "lucerna__svetlo_4",
+   "sit": "lucerna__svetlo",
+   "stred": [
+    601.1484,
+    10.61,
+    -27.6308
+   ],
+   "otoceni_y": 0,
+   "velikost": [
+    0.72,
+    1.18,
+    0.72
+   ],
+   "material": "Neon",
+   "rgb": [
+    255,
+    206,
+    120
+   ],
+   "kolize": false,
+   "stin": false
+  }
+ ],
+ "hlasovaci_zona": {
+  "dil": "Podlaha",
+  "stred": [
+   579.0,
+   0.3,
+   -17.85
+  ],
+  "velikost": [
+   30,
+   0.6,
+   16.3
+  ],
+  "otoceni_y": 0,
+  "kolize": true,
+  "pruhlednost": 1
+ },
+ "karty": {
+  "Slot1": {
+   "stred": [
+    565.3092,
+    7.8,
+    -29.361
+   ],
+   "otoceni_y": -168.0,
+   "velikost": [
+    11.8,
+    10.2,
+    0.4
+   ],
+   "celo": "Front (-Z dilu), diva se k hracum"
+  },
+  "Slot2": {
+   "stred": [
+    579.0,
+    7.8,
+    -30.8
+   ],
+   "otoceni_y": -180,
+   "velikost": [
+    11.8,
+    10.2,
+    0.4
+   ],
+   "celo": "Front (-Z dilu), diva se k hracum"
+  },
+  "Slot3": {
+   "stred": [
+    592.6908,
+    7.8,
+    -29.361
+   ],
+   "otoceni_y": 168.0,
+   "velikost": [
+    11.8,
+    10.2,
+    0.4
+   ],
+   "celo": "Front (-Z dilu), diva se k hracum"
+  }
+ },
+ "cedule": {
+  "Start": {
+   "stred": [
+    579.0,
+    13.6,
+    -4.92
+   ],
+   "otoceni_y": 180.0,
+   "velikost": [
+    14.0,
+    3.0,
+    0.2
+   ],
+   "celo": "Front",
+   "rgb": [
+    222,
+    84,
+    44
+   ],
+   "text": "START HERE"
+  },
+  "Header": {
+   "stred": [
+    579.0,
+    17.6,
+    -30.28
+   ],
+   "otoceni_y": 180.0,
+   "velikost": [
+    19.4,
+    2.7,
+    0.2
+   ],
+   "celo": "Front",
+   "rgb": [
+    28,
+    34,
+    54
+   ],
+   "text": "CHOOSE A BUILD"
+  },
+  "Status": {
+   "stred": [
+    579.0,
+    14.98,
+    -30.28
+   ],
+   "otoceni_y": 180.0,
+   "velikost": [
+    12.4,
+    1.36,
+    0.2
+   ],
+   "celo": "Front",
+   "rgb": [
+    250,
+    241,
+    220
+   ],
+   "text": "Players 1/4 - waiting for friends"
+  }
+ },
+ "kolize": [
+  {
+   "jmeno": "prichod",
+   "stred": [
+    579.0,
+    0.03,
+    -3.45
+   ],
+   "velikost": [
+    15.8,
+    0.46,
+    12.5
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "sloup_brany",
+   "stred": [
+    567.8,
+    7.5,
+    -6.0
+   ],
+   "velikost": [
+    2.4,
+    15.0,
+    2.4
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "sloup_brany",
+   "stred": [
+    590.2,
+    7.5,
+    -6.0
+   ],
+   "velikost": [
+    2.4,
+    15.0,
+    2.4
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "tabule",
+   "stred": [
+    565.3196,
+    0.85,
+    -29.1871
+   ],
+   "velikost": [
+    13.8,
+    1.7,
+    1.75
+   ],
+   "otoceni_y": 12.0
+  },
+  {
+   "jmeno": "tabule_zada",
+   "stred": [
+    565.2219,
+    8.35,
+    -29.7719
+   ],
+   "velikost": [
+    13.8,
+    13.3,
+    0.4
+   ],
+   "otoceni_y": 12.0
+  },
+  {
+   "jmeno": "tabule",
+   "stred": [
+    579.0,
+    0.85,
+    -30.625
+   ],
+   "velikost": [
+    13.8,
+    1.7,
+    1.75
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "tabule_zada",
+   "stred": [
+    579.0,
+    8.35,
+    -31.22
+   ],
+   "velikost": [
+    13.8,
+    13.3,
+    0.4
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "tabule",
+   "stred": [
+    592.6804,
+    0.85,
+    -29.1871
+   ],
+   "velikost": [
+    13.8,
+    1.7,
+    1.75
+   ],
+   "otoceni_y": -12.0
+  },
+  {
+   "jmeno": "tabule_zada",
+   "stred": [
+    592.7781,
+    8.35,
+    -29.7719
+   ],
+   "velikost": [
+    13.8,
+    13.3,
+    0.4
+   ],
+   "otoceni_y": -12.0
+  },
+  {
+   "jmeno": "stul",
+   "stred": [
+    559.1,
+    1.47,
+    -16.2
+   ],
+   "velikost": [
+    3.2,
+    2.94,
+    7.0
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "jerab",
+   "stred": [
+    556.4,
+    0.5,
+    -24.0
+   ],
+   "velikost": [
+    2.8,
+    1.0,
+    2.8
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "jerab_stozar",
+   "stred": [
+    556.4,
+    9.15,
+    -24.0
+   ],
+   "velikost": [
+    1.5,
+    16.3,
+    1.5
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "prkna",
+   "stred": [
+    598.0,
+    0.75,
+    -15.0
+   ],
+   "velikost": [
+    2.5,
+    1.5,
+    6.2
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "bedny",
+   "stred": [
+    599.7,
+    0.95,
+    -9.65
+   ],
+   "velikost": [
+    4.0,
+    1.9,
+    2.5
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "bedna_nahore",
+   "stred": [
+    599.6,
+    2.85,
+    -9.7
+   ],
+   "velikost": [
+    1.9,
+    1.9,
+    1.9
+   ],
+   "otoceni_y": 24
+  },
+  {
+   "jmeno": "sud",
+   "stred": [
+    598.1,
+    1.15,
+    -20.0
+   ],
+   "velikost": [
+    1.6,
+    2.3,
+    1.6
+   ],
+   "otoceni_y": 0
+  },
+  {
+   "jmeno": "pisek",
+   "stred": [
+    558.45,
+    0.5,
+    -9.6
+   ],
+   "velikost": [
+    2.3,
+    1.0,
+    2.4
+   ],
+   "otoceni_y": 0
+  }
+ ],
+ "svetla": [
+  {
+   "druh": "PointLight",
+   "kde": "lampa",
+   "stred": [
+    572.1,
+    12.85,
+    -28.68
+   ],
+   "rgb": [
+    255,
+    206,
+    140
+   ],
+   "jas": 1.2,
+   "dosah": 16,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lampa",
+   "stred": [
+    585.9,
+    12.85,
+    -28.68
+   ],
+   "rgb": [
+    255,
+    206,
+    140
+   ],
+   "jas": 1.2,
+   "dosah": 16,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lampa",
+   "stred": [
+    559.5019,
+    12.8,
+    -25.8685
+   ],
+   "rgb": [
+    255,
+    206,
+    140
+   ],
+   "jas": 1.2,
+   "dosah": 16,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lampa",
+   "stred": [
+    598.4981,
+    12.8,
+    -25.8685
+   ],
+   "rgb": [
+    255,
+    206,
+    140
+   ],
+   "jas": 1.2,
+   "dosah": 16,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lucerna",
+   "stred": [
+    566.22,
+    9.25,
+    -6.0
+   ],
+   "rgb": [
+    255,
+    196,
+    120
+   ],
+   "jas": 1.0,
+   "dosah": 14,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lucerna",
+   "stred": [
+    591.78,
+    9.25,
+    -6.0
+   ],
+   "rgb": [
+    255,
+    196,
+    120
+   ],
+   "jas": 1.0,
+   "dosah": 14,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lucerna",
+   "stred": [
+    556.8516,
+    10.6,
+    -27.6308
+   ],
+   "rgb": [
+    255,
+    196,
+    120
+   ],
+   "jas": 1.0,
+   "dosah": 14,
+   "stiny": false
+  },
+  {
+   "druh": "PointLight",
+   "kde": "lucerna",
+   "stred": [
+    601.1484,
+    10.6,
+    -27.6308
+   ],
+   "rgb": [
+    255,
+    196,
+    120
+   ],
+   "jas": 1.0,
+   "dosah": 14,
+   "stiny": false
+  }
+ ],
+ "rostliny_v_podiu": [
+  {
+   "cesta": "Workspace.Lobby.Kytky.slunecnice.petal",
+   "stred": [
+    585.56,
+    3.09,
+    -16.77
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.slunecnice.stem",
+   "stred": [
+    585.76,
+    1.66,
+    -17.27
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.slunecnice.mid",
+   "stred": [
+    585.56,
+    3.08,
+    -16.76
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.tulipany.petal",
+   "stred": [
+    568.57,
+    1.91,
+    -19.33
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.tulipany.stem",
+   "stred": [
+    568.69,
+    0.92,
+    -19.52
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.tulipany.petal2",
+   "stred": [
+    568.73,
+    2.12,
+    -19.68
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.tulipany.petal2",
+   "stred": [
+    572.02,
+    1.7,
+    -17.52
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.tulipany.stem",
+   "stred": [
+    572.1,
+    0.74,
+    -17.41
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Kytky.tulipany.petal",
+   "stred": [
+    572.16,
+    1.53,
+    -17.24
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.kytky_b.stem",
+   "stred": [
+    587.53,
+    0.56,
+    -17.27
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.kytky_b.petal",
+   "stred": [
+    587.53,
+    1.02,
+    -17.25
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.kytky_b.mid",
+   "stred": [
+    587.53,
+    1.04,
+    -17.27
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    593.12,
+    0.75,
+    -16.37
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    593.17,
+    0.83,
+    -16.28
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    590.03,
+    0.8,
+    -23.13
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    589.94,
+    0.73,
+    -23.09
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    591.69,
+    0.83,
+    -24.7
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    591.8,
+    0.92,
+    -24.74
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_b.g2",
+   "stred": [
+    594.27,
+    1.36,
+    -17.68
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_b.g1",
+   "stred": [
+    593.86,
+    1.29,
+    -17.91
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    566.11,
+    0.79,
+    -23.55
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    566.05,
+    0.88,
+    -23.46
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_b.g1",
+   "stred": [
+    568.88,
+    1.15,
+    -15.16
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_b.g2",
+   "stred": [
+    568.65,
+    1.21,
+    -14.81
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    562.8,
+    0.9,
+    -11.0
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    562.72,
+    1.0,
+    -11.1
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    571.43,
+    0.84,
+    -20.95
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    571.55,
+    0.92,
+    -20.96
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g2",
+   "stred": [
+    588.3,
+    1.07,
+    -21.85
+   ]
+  },
+  {
+   "cesta": "Workspace.Lobby.Trava.trava_a.g1",
+   "stred": [
+    588.27,
+    0.97,
+    -21.98
+   ]
+  }
+ ]
+}

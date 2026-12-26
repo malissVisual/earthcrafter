@@ -1,0 +1,247 @@
+{
+  "jednotka": "stud",
+  "osy": "Roblox: Y nahoru, dopredu -Z, pocatek = pata kmene na zemi (geometrie saha 0.3 pod zem)",
+  "nastaveni": "alfa = true: MeshPart.DoubleSided = true, SurfaceAppearance.AlphaMode = Transparency, MeshPart.Transparency = 0, barva dilu bila",
+  "stromy": {
+    "smrk_stihly": [
+      {
+        "jmeno": "smrk_stihly_kmen",
+        "trojuhelniky": 488,
+        "velikost": [
+          5.2184,
+          25.2632,
+          4.8446
+        ],
+        "stred": [
+          0.4024,
+          12.3316,
+          0.0013
+        ],
+        "textura": "textury/kura_smrk.png",
+        "alfa": false
+      },
+      {
+        "jmeno": "smrk_stihly_listi",
+        "trojuhelniky": 2166,
+        "velikost": [
+          10.2086,
+          26.3,
+          10.0554
+        ],
+        "stred": [
+          0.4743,
+          12.85,
+          0.1227
+        ],
+        "textura": "textury/jehlici.png",
+        "alfa": true
+      }
+    ],
+    "smrk_kosaty": [
+      {
+        "jmeno": "smrk_kosaty_kmen",
+        "trojuhelniky": 500,
+        "velikost": [
+          7.0583,
+          31.0224,
+          7.181
+        ],
+        "stred": [
+          -0.3516,
+          15.2112,
+          -0.0352
+        ],
+        "textura": "textury/kura_smrk.png",
+        "alfa": false
+      },
+      {
+        "jmeno": "smrk_kosaty_listi",
+        "trojuhelniky": 2334,
+        "velikost": [
+          15.7966,
+          32.3,
+          15.5335
+        ],
+        "stred": [
+          -0.297,
+          15.85,
+          -0.4648
+        ],
+        "textura": "textury/jehlici.png",
+        "alfa": true
+      }
+    ],
+    "dub": [
+      {
+        "jmeno": "dub_kmen",
+        "trojuhelniky": 1070,
+        "velikost": [
+          20.2569,
+          23.8952,
+          20.6749
+        ],
+        "stred": [
+          -0.6368,
+          11.6476,
+          0.3201
+        ],
+        "textura": "textury/kura_dub.png",
+        "alfa": false
+      },
+      {
+        "jmeno": "dub_listi",
+        "trojuhelniky": 1890,
+        "velikost": [
+          27.8684,
+          17.134,
+          27.4861
+        ],
+        "stred": [
+          -0.327,
+          17.433,
+          0.4299
+        ],
+        "textura": "textury/list_dub.png",
+        "alfa": true
+      }
+    ],
+    "lipa": [
+      {
+        "jmeno": "lipa_kmen",
+        "trojuhelniky": 824,
+        "velikost": [
+          10.6942,
+          18.1697,
+          8.82
+        ],
+        "stred": [
+          -0.3166,
+          8.7849,
+          0.5258
+        ],
+        "textura": "textury/kura_dub.png",
+        "alfa": false
+      },
+      {
+        "jmeno": "lipa_listi",
+        "trojuhelniky": 2144,
+        "velikost": [
+          16.958,
+          15.1583,
+          13.8841
+        ],
+        "stred": [
+          -0.845,
+          12.4209,
+          0.7887
+        ],
+        "textura": "textury/list_lipa.png",
+        "alfa": true
+      }
+    ],
+    "briza": [
+      {
+        "jmeno": "briza_kmen",
+        "trojuhelniky": 886,
+        "velikost": [
+          7.7489,
+          23.8097,
+          6.8659
+        ],
+        "stred": [
+          0.2576,
+          11.6049,
+          -0.4968
+        ],
+        "textura": "textury/kura_briza.png",
+        "alfa": false
+      },
+      {
+        "jmeno": "briza_listi",
+        "trojuhelniky": 2036,
+        "velikost": [
+          12.54,
+          15.7673,
+          11.5923
+        ],
+        "stred": [
+          -0.2138,
+          16.1164,
+          -0.6421
+        ],
+        "textura": "textury/list_briza.png",
+        "alfa": true
+      }
+    ],
+    "ker": [
+      {
+        "jmeno": "ker_kmen",
+        "trojuhelniky": 96,
+        "velikost": [
+          2.6897,
+          2.977,
+          2.8851
+        ],
+        "stred": [
+          0.0238,
+          1.1885,
+          -0.0743
+        ],
+        "textura": "textury/kura_dub.png",
+        "alfa": false
+      },
+      {
+        "jmeno": "ker_listi",
+        "trojuhelniky": 624,
+        "velikost": [
+          6.0828,
+          4.3,
+          6.0653
+        ],
+        "stred": [
+          -0.184,
+          1.85,
+          0.0202
+        ],
+        "textura": "textury/list_lipa.png",
+        "alfa": true
+      }
+    ],
+    "kapradi": [
+      {
+        "jmeno": "kapradi_listi",
+        "trojuhelniky": 464,
+        "velikost": [
+          5.1721,
+          2.8,
+          5.2101
+        ],
+        "stred": [
+          0.0083,
+          1.1,
+          0.2037
+        ],
+        "textura": "textury/kapradi.png",
+        "alfa": true
+      }
+    ],
+    "kamen": [
+      {
+        "jmeno": "kamen_skala",
+        "trojuhelniky": 480,
+        "velikost": [
+          5.14,
+          3.3,
+          3.488
+        ],
+        "stred": [
+          0.3527,
+          1.35,
+          0.265
+        ],
+        "textura": "textury/kamen.png",
+        "alfa": false
+      }
+    ]
+  }
+}

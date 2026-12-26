@@ -1,0 +1,673 @@
+-- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
+-- Strom vylepšení na obrazovce: otevírání, posouvání, přibližování, karta uzlu a nákup. Kreslí ho modul StromVzhled.
+-- Otevírá a zavírá ho MenuClient: strom je vidět právě když je v menu otevřená stránka Obchod (B, Y, peníze, ikonka UPGRADE TREE).
+local ContentProvider = game:GetService("ContentProvider")
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local StromData = require(ReplicatedStorage:WaitForChild("StromData"))
+local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
+local Ikony = require(ReplicatedStorage:WaitForChild("Ikony"))
+local Vzhled = require(ReplicatedStorage:WaitForChild("StromVzhled"))
+local buyEvent = ReplicatedStorage:WaitForChild("BuyEvent")
+local powerEvent = ReplicatedStorage:WaitForChild("PowerEvent")
+local inputs = ReplicatedStorage:WaitForChild("Inputs")
+local closeAction = inputs:WaitForChild("MenuContext"):WaitForChild("Zavrit")
+local shopAction = inputs:WaitForChild("PlayContext"):WaitForChild("Obchod")
+
+local ZOOM_MIN, ZOOM_MAX = 0.24, 1.5
+local PAN_LIMIT = 950
+local DRAG_START = 10 -- o kolik bodů se musí prst pohnout, aby to nebylo klepnutí
+
+local new, round, stroke, tween = Vzhled.new, Vzhled.round, Vzhled.stroke, Vzhled.tween
+local FONT, DARK, CREAM, GREEN, GRAY = Vzhled.FONT, Vzhled.DARK, Vzhled.CREAM, Vzhled.GREEN, Vzhled.GRAY
+local WHITE = Color3.new(1, 1, 1)
+
+local gui = new("ScreenGui", { Name = "StromGui", Enabled = false, ResetOnSpawn = false, DisplayOrder = 10, ScreenInsets = Enum.ScreenInsets.None, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, playerGui)
+local hud = new("ScreenGui", { Name = "StromHud", Enabled = false, ResetOnSpawn = false, DisplayOrder = 11, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, playerGui)
+for _, side in { "Up", "Down", "Left", "Right" } do
+	gui["SelectionBehavior" .. side] = Enum.SelectionBehavior.Stop -- ovladač nesmí utect do menu pod stromem
+end
+gui.SelectionGroup = true
+local view = Vzhled.create(gui)
+
+-- Zvuky --------------------------------------------------------------------------------------
+local output = new("AudioDeviceOutput", { Name = "StromZvuky" }, SoundService)
+local function newSound(id: string, volume: number, speed: number): AudioPlayer
+	local audio = new("AudioPlayer", { Asset = "rbxassetid://" .. id, Volume = volume, PlaybackSpeed = speed }, output)
+	new("Wire", { SourceInstance = audio, TargetInstance = output }, audio)
+	return audio
+end
+local SOUNDS = {
+	tap = newSound("122966251252708", 0.3, 1),
+	click = newSound("111764646352235", 0.5, 1),
+	refuse = newSound("111764646352235", 0.5, 0.6),
+	coins = newSound("9113849583", 0.6, 1),
+	big = newSound("72113358333237", 0.7, 1),
+}
+local function play(name: string)
+	if player:GetAttribute("Nast_zvuky") ~= 2 then
+		SOUNDS[name].TimePosition = 0
+		SOUNDS[name]:Play()
+	end
+end
+
+-- Lišty a karta ---------------------------------------------------------------------------------
+local hudScales: { UIScale } = {}
+local hudParts: { GuiObject } = {} -- přes tyhle věci se strom netáhne
+-- Plastický vzhled jako v MenuClient: nahoře světlejší, dole tmavší hrana. Jen násobí barvu, ta se dá dál měnit.
+local function gloss(frame: GuiObject, height: number, edge: number)
+	local lip = 1 - edge / height
+	new("UIGradient", {
+		Rotation = 90,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, WHITE),
+			ColorSequenceKeypoint.new(lip - 0.01, Color3.fromRGB(232, 226, 220)),
+			ColorSequenceKeypoint.new(lip, Color3.fromRGB(176, 160, 150)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(176, 160, 150)),
+		}),
+	}, frame)
+end
+local function plate(class: string, anchor: Vector2, position: UDim2, size: Vector2, color: Color3, radius: number): any
+	local frame = new(class, { AnchorPoint = anchor, Position = position, Size = UDim2.fromOffset(size.X, size.Y), BackgroundColor3 = color, BorderSizePixel = 0 }, hud)
+	round(frame, UDim.new(0, radius))
+	stroke(frame, 4, DARK)
+	gloss(frame, size.Y, 5)
+	table.insert(hudScales, new("UIScale", {}, frame))
+	table.insert(hudParts, frame)
+	if frame:IsA("TextButton") then
+		frame.AutoButtonColor, frame.Selectable = true, false
+		frame.FontFace, frame.TextColor3 = FONT, WHITE
+	else
+		frame.Active = true
+	end
+	return frame
+end
+local function label(parent: Instance, position: UDim2, size: UDim2, textSize: number, color: Color3, align: Enum.TextXAlignment?): TextLabel
+	return new("TextLabel", {
+		Position = position,
+		Size = size,
+		BackgroundTransparency = 1,
+		FontFace = FONT,
+		TextSize = textSize,
+		TextColor3 = color,
+		TextXAlignment = align or Enum.TextXAlignment.Left,
+		Text = "",
+	}, parent)
+end
+
+local titlePlate = plate("Frame", Vector2.zero, UDim2.fromOffset(16, 10), Vector2.new(270, 66), GREEN, 18)
+local titleText = label(titlePlate, UDim2.fromOffset(18, 4), UDim2.new(1, -30, 0, 32), 32, WHITE)
+titleText.Text = "UPGRADE TREE"
+stroke(titleText, 3, DARK)
+local countText = label(titlePlate, UDim2.fromOffset(18, 36), UDim2.new(1, -30, 0, 20), 18, WHITE)
+stroke(countText, 2, DARK)
+
+-- body za levely (atribut Pointy)
+-- vlevo pod nadpisem: zlaté kolečko s počtem, šedé, když žádný bod není. Místo podle měřítka nastavuje onFrame.
+local GOLD = Color3.fromRGB(255, 196, 60)
+local pointsPlate = plate("Frame", Vector2.zero, UDim2.fromOffset(16, 90), Vector2.new(270, 84), CREAM, 42)
+local pointsDisc = new("Frame", { Position = UDim2.fromOffset(9, 9), Size = UDim2.fromOffset(66, 66), BackgroundColor3 = GOLD, BorderSizePixel = 0 }, pointsPlate)
+round(pointsDisc, UDim.new(1, 0))
+stroke(pointsDisc, 4, DARK)
+local pointsText = label(pointsDisc, UDim2.new(), UDim2.fromScale(1, 1), 38, WHITE, Enum.TextXAlignment.Center)
+stroke(pointsText, 3, DARK)
+local pointsPop = new("UIScale", {}, pointsText)
+local pointsName = label(pointsPlate, UDim2.fromOffset(90, 15), UDim2.new(1, -106, 0, 28), 25, DARK)
+local pointsInfo = label(pointsPlate, UDim2.fromOffset(90, 43), UDim2.new(1, -106, 0, 22), 17, Color3.fromRGB(150, 92, 52))
+
+local closeButton = plate("TextButton", Vector2.new(1, 0), UDim2.new(1, -16, 0, 10), Vector2.new(62, 62), Color3.fromRGB(214, 66, 58), 18) -- stejná červená jako křížek v menu
+closeButton.Text, closeButton.TextSize = "X", 34
+stroke(closeButton, 2, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+closeButton.Modal = true -- uvolní myš zamčenou pohledem z první osoby
+
+local jumpButton = plate("TextButton", Vector2.new(0, 1), UDim2.new(0, 16, 1, -16), Vector2.new(200, 60), GREEN, 18)
+jumpButton.TextSize = 26
+stroke(jumpButton, 2, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+local zoomIn = plate("TextButton", Vector2.new(1, 1), UDim2.new(1, -16, 1, -86), Vector2.new(60, 60), CREAM, 16)
+local zoomOut = plate("TextButton", Vector2.new(1, 1), UDim2.new(1, -16, 1, -16), Vector2.new(60, 60), CREAM, 16)
+for button, text in { [zoomIn] = "+", [zoomOut] = "–" } do
+	button.Text, button.TextSize, button.TextColor3 = text, 44, DARK
+end
+
+local card = plate("Frame", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -16), Vector2.new(560, 164), CREAM, 20)
+local badge = new("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 16, 0.5, 0), Size = UDim2.fromOffset(112, 112), BorderSizePixel = 0 }, card)
+round(badge, UDim.new(1, 0))
+stroke(badge, 5, DARK)
+local cardName = label(card, UDim2.fromOffset(146, 14), UDim2.fromOffset(240, 30), 28, DARK)
+cardName.TextScaled = true
+new("UITextSizeConstraint", { MaxTextSize = 28 }, cardName)
+local cardText = label(card, UDim2.fromOffset(146, 46), UDim2.fromOffset(238, 44), 18, Color3.fromRGB(110, 78, 56))
+cardText.TextWrapped, cardText.TextYAlignment = true, Enum.TextYAlignment.Top
+local cardValue = label(card, UDim2.fromOffset(146, 94), UDim2.fromOffset(250, 58), 20, Color3.fromRGB(204, 82, 28))
+cardValue.TextWrapped, cardValue.RichText, cardValue.TextYAlignment = true, true, Enum.TextYAlignment.Top
+local buyButton = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -16, 0.5, -12), Size = UDim2.fromOffset(144, 76), BorderSizePixel = 0, FontFace = FONT, TextSize = 25, TextColor3 = WHITE, Selectable = false }, card)
+round(buyButton, UDim.new(0, 18))
+stroke(buyButton, 4, DARK)
+stroke(buyButton, 2, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+gloss(buyButton, 76, 6)
+local buyHint = label(card, UDim2.new(1, -170, 0.5, 34), UDim2.fromOffset(164, 36), 15, Color3.fromRGB(120, 84, 60), Enum.TextXAlignment.Center)
+buyHint.TextWrapped, buyHint.TextYAlignment = true, Enum.TextYAlignment.Top
+
+local toast = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -196), Size = UDim2.fromOffset(0, 46), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = DARK, FontFace = FONT, TextSize = 24, TextColor3 = CREAM, Visible = false }, hud)
+round(toast, UDim.new(1, 0))
+new("UIPadding", { PaddingLeft = UDim.new(0, 22), PaddingRight = UDim.new(0, 22) }, toast)
+local toastCount = 0
+local function say(text: string)
+	toastCount += 1
+	local mine = toastCount
+	toast.Text, toast.Visible = text, true
+	task.delay(1.8, function()
+		if toastCount == mine then
+			toast.Visible = false
+		end
+	end)
+end
+
+-- Velký záblesk přes celou obrazovku pro velké uzly
+local flash = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 9, Visible = false }, gui)
+local flashIcon = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromOffset(180, 180), BackgroundTransparency = 1 }, flash)
+local flashText = label(flash, UDim2.fromScale(0, 0.56), UDim2.fromScale(1, 0.14), 80, WHITE, Enum.TextXAlignment.Center)
+flashText.TextScaled = true
+local flashStroke = stroke(flashText, 5, DARK)
+local flashCount = 0
+local function bigFlash(node: StromData.Node)
+	flashCount += 1
+	local mine = flashCount
+	flashIcon:ClearAllChildren()
+	local scale = new("UIScale", { Scale = 0.2 }, flashIcon)
+	Vzhled.icon(flashIcon, node.icon, node.name, 180, node.color)
+	flashText.Text = node.name
+	flash.BackgroundColor3, flash.BackgroundTransparency = node.color, 0.15
+	flashText.TextTransparency, flashStroke.Transparency = 0, 0
+	flash.Visible = true
+	tween(flash, 0.9, { BackgroundTransparency = 0.6 })
+	tween(scale, 0.6, { Scale = 1.2 }, Enum.EasingStyle.Back)
+	task.wait(1.1)
+	if mine ~= flashCount then
+		return
+	end
+	tween(flash, 0.35, { BackgroundTransparency = 1 })
+	tween(flashText, 0.3, { TextTransparency = 1 })
+	tween(flashStroke, 0.3, { Transparency = 1 })
+	tween(scale, 0.3, { Scale = 0 })
+	task.wait(0.36)
+	if mine == flashCount then
+		flash.Visible = false
+	end
+end
+
+-- Stav stromu -------------------------------------------------------------------------------------
+local isOpen = false
+local shownOwned: { [string]: boolean } = table.clone(Vylepseni.owned(player)) -- co už strom ukazuje jako koupené
+local states: { [string]: string } = {}
+local selected: StromData.Node = StromData.BY_ID.start
+local affordable: { StromData.Node } = {}
+
+local function points(): number
+	return player:GetAttribute("Pointy") or 0
+end
+
+local function level(): number
+	return player:GetAttribute("Uroven") or 1
+end
+
+-- Vše, co uzel zlepší, jako „Dig size 2.00 -> 2.15“.
+local function describe(node: StromData.Node, owned: boolean): string
+	local lines = {}
+	for id, amount in node.effects do
+		local stat = StromData.STATS[id]
+		local now = Vylepseni.value(player, id)
+		table.insert(lines, if owned then `{stat.name}: {stat.show(now)}` else `{stat.name}: {stat.show(now)} → <font color="#3c9628">{stat.show(now + amount)}</font>`)
+	end
+	return table.concat(lines, "\n")
+end
+
+local function refreshCard()
+	local node = selected
+	local state = states[node.id]
+	local owned = Vylepseni.owned(player)[node.id] == true
+	card.Visible = node.id ~= "start" -- na STARTu není co kupovat, ať je vidět celý strom
+	cardName.Text, cardText.Text, cardValue.Text = node.name, node.text, describe(node, owned)
+	local missing = node.price - points()
+	local price = `{node.price} {if node.price == 1 then "POINT" else "POINTS"}`
+	if owned then
+		buyButton.Text, buyButton.BackgroundColor3, buyHint.Text = "OWNED", node.color, ""
+	elseif state == "buy" or state == "poor" then
+		buyButton.Text = `BUY\n{price}`
+		buyButton.BackgroundColor3 = if missing <= 0 then GREEN else GRAY
+		local input = UserInputService.PreferredInput
+		buyHint.Text = if missing > 0 then "Level up to get points" elseif input == Enum.PreferredInput.Gamepad then "Press A" elseif input == Enum.PreferredInput.Touch then "Tap to buy" else "Click to buy"
+	else
+		buyButton.Text, buyButton.BackgroundColor3 = `LOCKED\n{price}`, GRAY
+		buyHint.Text = if level() < node.level then `Unlocks at level {node.level}` else "Buy the one next to it first"
+	end
+end
+
+local function select(node: StromData.Node)
+	if selected ~= node or not badge:FindFirstChild("Ikona") then
+		selected = node
+		local old = badge:FindFirstChild("Ikona")
+		if old then
+			old:Destroy()
+		end
+		badge.BackgroundColor3 = node.color
+		Vzhled.icon(badge, node.icon, node.name, 112, node.color)
+	end
+	refreshCard()
+end
+
+-- Přepočítá stavy uzlů. animated = právě koupený uzel.
+local function refresh(animated: string?)
+	local owned = 0
+	affordable = {}
+	for _, node in StromData.NODES do
+		local state = "locked"
+		if shownOwned[node.id] then
+			state = "owned"
+			owned += 1
+		elseif StromData.isOpen(shownOwned, node) then
+			state = if level() < node.level then "level" elseif points() >= node.price then "buy" else "poor"
+			if state == "buy" then
+				table.insert(affordable, node)
+			end
+		end
+		states[node.id] = state
+	end
+	table.sort(affordable, function(a, b)
+		return a.price < b.price
+	end)
+	countText.Text = `{owned - 1} / {#StromData.NODES - 1} upgrades`
+	jumpButton.Text = `CAN BUY  {#affordable}`
+	jumpButton.Visible = #affordable > 0
+	if view.built then
+		view.paint(states, animated)
+	end
+	refreshCard()
+end
+
+-- Kamera ---------------------------------------------------------------------------------------------
+local goalPan, goalZoom = Vector2.zero, 0.9
+local function clampPan(pan: Vector2): Vector2
+	return Vector2.new(math.clamp(pan.X, -PAN_LIMIT, PAN_LIMIT), math.clamp(pan.Y, -PAN_LIMIT, PAN_LIMIT))
+end
+local function lookAt(node: StromData.Node, zoom: number?)
+	goalZoom = zoom or goalZoom
+	goalPan = node.position + Vector2.new(0, 60 / goalZoom) -- karta dole nesmí uzel zakrýt
+end
+local function screenCenter(): Vector2
+	return view.back.AbsolutePosition + view.back.AbsoluteSize / 2
+end
+local function zoomAt(point: Vector2, factor: number)
+	local offset = point - screenCenter()
+	local place = goalPan + offset / goalZoom
+	goalZoom = math.clamp(goalZoom * factor, ZOOM_MIN, ZOOM_MAX)
+	goalPan = clampPan(place - offset / goalZoom)
+end
+
+-- Nákup ------------------------------------------------------------------------------------------------
+local function tryBuy(node: StromData.Node)
+	local state = states[node.id]
+	if state == "buy" then
+		buyEvent:FireServer(node.id)
+		play("click")
+	elseif state ~= "owned" then
+		play("refuse")
+		say(if state == "level" then `Unlocks at level {node.level}` elseif state == "poor" then "Level up to get more points" else "Buy the one next to it first")
+		task.spawn(view.shake, node.id)
+	end
+end
+
+-- Cesta koupenými uzly od STARTu k uzlu, po ní běží jiskra.
+local function pathTo(id: string): { StromData.Node }
+	local from: { [string]: string } = { start = "start" }
+	local queue = { "start" }
+	local head = 1
+	while queue[head] and not from[id] do
+		local current = queue[head]
+		head += 1
+		for _, following in StromData.BY_ID[current].links do
+			if not from[following] and (shownOwned[following] or following == id) then
+				from[following] = current
+				table.insert(queue, following)
+			end
+		end
+	end
+	local path = {}
+	local step = if from[id] then id else "start"
+	while step ~= "start" do
+		table.insert(path, 1, StromData.BY_ID[step])
+		step = from[step]
+	end
+	table.insert(path, 1, StromData.BY_ID.start)
+	return path
+end
+
+local function celebrate(node: StromData.Node)
+	play("coins")
+	view.runSpark(pathTo(node.id), 0.3)
+	shownOwned[node.id] = true
+	refresh(node.id)
+	view.pop(node)
+	if node.size >= 3 then
+		play("big")
+		task.spawn(bigFlash, node)
+	else
+		play("tap")
+	end
+end
+
+player:GetAttributeChangedSignal("Strom"):Connect(function()
+	local owned = Vylepseni.owned(player)
+	local fresh = {}
+	for id in owned do
+		if not shownOwned[id] then
+			table.insert(fresh, StromData.BY_ID[id])
+		end
+	end
+	if isOpen and view.built and #fresh >= 1 and #fresh <= 3 then
+		for _, node in fresh do
+			task.spawn(celebrate, node)
+		end
+	else
+		shownOwned = table.clone(owned) -- načtení uložené hry, nebo zavřený strom
+		if isOpen then
+			refresh()
+		end
+	end
+end)
+
+powerEvent.OnClientEvent:Connect(function(kind: string, id: any, reason: any)
+	if kind == "Refused" and isOpen then
+		play("refuse")
+		say(reason)
+		task.spawn(view.shake, id)
+	end
+end)
+
+-- Ovládání -----------------------------------------------------------------------------------------------
+local touches: { [InputObject]: Vector2 } = {}
+local dragInput: InputObject? = nil
+local dragStart, dragLast = Vector2.zero, Vector2.zero
+local dragged = false -- po tažení se puštění nepočítá jako klepnutí
+local velocity = Vector2.zero
+local stick = Vector2.zero
+
+local function overHud(point: Vector2): boolean
+	for _, part in hudParts do
+		local offset = point - part.AbsolutePosition
+		if part.Visible and offset.X >= 0 and offset.Y >= 0 and offset.X <= part.AbsoluteSize.X and offset.Y <= part.AbsoluteSize.Y then
+			return true
+		end
+	end
+	return false
+end
+local function pointOf(input: InputObject): Vector2
+	return Vector2.new(input.Position.X, input.Position.Y)
+end
+local function otherTouch(input: InputObject): Vector2?
+	for touch, point in touches do
+		if touch ~= input then
+			return point
+		end
+	end
+	return nil
+end
+
+UserInputService.InputBegan:Connect(function(input)
+	local isTouch = input.UserInputType == Enum.UserInputType.Touch
+	if not isOpen or not (isTouch or input.UserInputType == Enum.UserInputType.MouseButton1) then
+		return
+	end
+	local point = pointOf(input)
+	if overHud(point) then
+		return
+	end
+	if isTouch then
+		touches[input] = point
+	end
+	if not dragInput then
+		dragInput, dragStart, dragLast = input, point, point
+		dragged, velocity = false, Vector2.zero
+	end
+end)
+UserInputService.InputChanged:Connect(function(input)
+	if not isOpen then
+		return
+	end
+	local point = pointOf(input)
+	if input.UserInputType == Enum.UserInputType.MouseWheel then
+		zoomAt(point, 1.18 ^ math.clamp(input.Position.Z, -3, 3))
+	elseif input.KeyCode == Enum.KeyCode.Thumbstick2 then
+		stick = if point.Magnitude > 0.2 then Vector2.new(point.X, -point.Y) else Vector2.zero
+	elseif touches[input] and otherTouch(input) then
+		-- dva prsty: přiblížení kolem jejich středu
+		local other = otherTouch(input) :: Vector2
+		local before, now = (touches[input] - other).Magnitude, (point - other).Magnitude
+		if before > 5 and now > 5 then
+			zoomAt((point + other) / 2, now / before)
+		end
+		goalPan = clampPan(goalPan - (point - touches[input]) / 2 / goalZoom)
+		touches[input] = point
+		dragged, dragLast = true, point
+	elseif dragInput and (input == dragInput or (input.UserInputType == Enum.UserInputType.MouseMovement and dragInput.UserInputType == Enum.UserInputType.MouseButton1)) then
+		if touches[input] then
+			touches[input] = point
+		end
+		if not dragged and (point - dragStart).Magnitude > DRAG_START then
+			dragged, dragLast = true, point
+		end
+		if dragged then
+			local move = (point - dragLast) / goalZoom
+			goalPan = clampPan(goalPan - move)
+			view.pan = goalPan
+			velocity = velocity * 0.6 + move * 0.4
+			dragLast = point
+		end
+	end
+end)
+UserInputService.InputEnded:Connect(function(input)
+	touches[input] = nil
+	if input == dragInput then
+		dragInput = nil
+		if dragged and isOpen then
+			goalPan = clampPan(goalPan - velocity * 7) -- strom ještě chvíli dojede
+		end
+		-- druhý prst, který zůstal na obrazovce, táhne dál
+		local other = next(touches)
+		if other then
+			dragInput, dragStart, dragLast = other, touches[other], touches[other]
+		end
+	end
+	if input.KeyCode == Enum.KeyCode.Thumbstick2 then
+		stick = Vector2.zero
+	end
+end)
+
+local function connectNodes()
+	for _, item in view.nodes do
+		local node = item.node
+		item.button.Activated:Connect(function(input)
+			if not isOpen or dragged then
+				return
+			end
+			local pad = input.UserInputType.Name:sub(1, 7) == "Gamepad"
+			-- první klepnutí uzel ukáže, druhé ho koupí
+			if (selected == node or pad) and node.id ~= "start" then
+				tryBuy(node)
+			else
+				play("tap")
+				select(node)
+			end
+		end)
+		item.button.SelectionGained:Connect(function()
+			if isOpen then
+				dragged = false
+				play("tap")
+				select(node)
+				lookAt(node)
+			end
+		end)
+		local ring = new("Frame", { Size = UDim2.new(1, 18, 1, 18), Position = UDim2.fromOffset(-9, -9), BackgroundTransparency = 1 })
+		round(ring, UDim.new(1, 0))
+		stroke(ring, 6, WHITE)
+		item.button.SelectionImageObject = ring
+	end
+end
+
+buyButton.Activated:Connect(function()
+	tryBuy(selected)
+end)
+zoomIn.Activated:Connect(function()
+	zoomAt(screenCenter(), 1.35)
+end)
+zoomOut.Activated:Connect(function()
+	zoomAt(screenCenter(), 1 / 1.35)
+end)
+local jumpIndex = 0
+jumpButton.Activated:Connect(function()
+	if #affordable > 0 then
+		jumpIndex = jumpIndex % #affordable + 1
+		local node = affordable[jumpIndex]
+		play("tap")
+		select(node)
+		lookAt(node, math.max(goalZoom, 0.8))
+	end
+end)
+
+-- Otevření a zavření ----------------------------------------------------------------------------------------
+local pointsSeen = -1
+local lastCamera, lastScreen = Vector3.zero, Vector2.zero
+local function onFrame(step: number)
+	if stick ~= Vector2.zero then
+		goalPan = clampPan(goalPan + stick * step * 900 / goalZoom)
+	end
+	local blend = 1 - math.exp(-12 * step)
+	view.pan = view.pan:Lerp(goalPan, blend)
+	view.zoom += (goalZoom - view.zoom) * blend
+	local camera, screen = Vector3.new(view.pan.X, view.pan.Y, view.zoom * 1000), gui.AbsoluteSize
+	if (camera - lastCamera).Magnitude > 0.2 or screen ~= lastScreen then
+		lastCamera, lastScreen = camera, screen
+		local scale = math.clamp(math.min(screen.Y / 720, (screen.X - 48) / 1070), 0.5, 1.15)
+		for _, item in hudScales do
+			item.Scale = scale
+		end
+		pointsPlate.Position = UDim2.fromOffset(16, 10 + 80 * scale)
+		zoomIn.Position = UDim2.new(1, -16, 1, -16 - 70 * scale)
+		toast.Position = UDim2.new(0.5, 0, 1, -34 - 164 * scale)
+		view.applyCamera()
+	end
+	view.animate(os.clock())
+
+	local left = points()
+	if left ~= pointsSeen then
+		if pointsSeen >= 0 then -- změna při otevřeném stromu: číslo poskočí
+			pointsPop.Scale = 1.5
+			tween(pointsPop, 0.4, { Scale = 1 }, Enum.EasingStyle.Back)
+		end
+		pointsSeen = left
+		pointsText.Text = tostring(left)
+		pointsName.Text = if left == 1 then "SKILL POINT" else "SKILL POINTS"
+		pointsInfo.Text = if left > 0 then "Ready to spend!" else "Level up to get more"
+		pointsDisc.BackgroundColor3 = if left > 0 then GOLD else GRAY
+		refresh()
+	end
+end
+
+local frameConnection: RBXScriptConnection? = nil
+local opened = false
+local function setOpen(open: boolean)
+	if open == isOpen then
+		return
+	end
+	isOpen = open
+	gui.Enabled, hud.Enabled = open, open
+	table.clear(touches)
+	dragInput, dragged, stick, flash.Visible, toast.Visible = nil, false, Vector2.zero, false, false
+	if not open then
+		if frameConnection then
+			frameConnection:Disconnect()
+			frameConnection = nil
+		end
+		local object = GuiService.SelectedObject
+		if object and object:IsDescendantOf(gui) then
+			GuiService.SelectedObject = nil
+		end
+		return
+	end
+	while not view.built do
+		view.build(60)
+	end
+	if not opened then
+		opened = true
+		goalPan, goalZoom = Vector2.new(0, 40), math.clamp(gui.AbsoluteSize.Y / 850, 0.5, 0.95)
+	end
+	view.pan, view.zoom = goalPan, goalZoom * 0.45 -- přiletí se zdálky
+	pointsSeen = -1
+	shownOwned = table.clone(Vylepseni.owned(player))
+	select(selected)
+	refresh()
+	frameConnection = RunService.RenderStepped:Connect(onFrame)
+	if player:GetAttribute("StromStav") == "offline" then
+		say("Saving is off right now")
+	end
+	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
+		task.delay(0.06, function() -- až po MenuClient, který vybírá svou záložku
+			if isOpen then
+				GuiService.SelectedObject = view.nodes[selected.id].button
+			end
+		end)
+	end
+end
+
+-- Postaví strom po kouscích na pozadí, aby se první otevření nezaseklo.
+task.spawn(function()
+	task.wait(4)
+	while not view.built do
+		view.build(4)
+		task.wait()
+	end
+	pcall(ContentProvider.PreloadAsync, ContentProvider, Ikony.SHEETS)
+end)
+
+local menu = playerGui:WaitForChild("MenuHud", 15)
+local window = menu and menu:WaitForChild("Okno", 5)
+local page = window and window:WaitForChild("Obchod", 5)
+if window and page then
+	local function sync()
+		setOpen(window.Visible and page.Visible)
+	end
+	window:GetPropertyChangedSignal("Visible"):Connect(sync)
+	page:GetPropertyChangedSignal("Visible"):Connect(sync)
+	-- Křížek drží stejnou akci jako B na ovladači, takže menu zavře MenuClient.
+	new("InputBinding", { Name = "StromKrizek", UIButton = closeButton }, closeAction)
+	closeButton.Activated:Connect(function()
+		task.wait(0.1)
+		if isOpen then
+			window.Visible = false
+		end
+	end)
+	sync()
+else
+	-- Bez menu si strom otevírání hlídá sám.
+	shopAction.Pressed:Connect(function()
+		setOpen(not isOpen)
+	end)
+	closeAction.Pressed:Connect(function()
+		setOpen(false)
+	end)
+	closeButton.Activated:Connect(function()
+		setOpen(false)
+	end)
+end
+
+while not view.built do
+	task.wait()
+end
+connectNodes()
