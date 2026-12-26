@@ -1,6 +1,13 @@
 # malis
 Doing now: nothing
 
+## 2026-12-26 Everything by click, things stay on the ground, no wheelbarrow, higher prices
+- Done: piles, workbenches, well and ladders are used with a left click (new module Klikani, no E key in the rounds). Right-click puts the carried material on the ground, it stays there and anybody can pick it up. The wheelbarrow is gone (code, lobby stand, two tree nodes; points spent on them come back). Build prices are 5x higher ($2,500 to $300,000).
+- Changed: Klikani (new), KopaniServer, KopaniClient, HudClient, StromServer, StromData, Vylepseni, Stavby, KopaniApi, Jadro, BatohClient, BehClient, VodaClient, NapovedaClient, IkonkyClient, InventarClient, ZakladnaClient, MenuData, README_FOR_CLAUDE. KoleckoClient removed.
+- Studio: yes. The old wheelbarrow things are in ServerStorage.OdlozenoZeHry. The place snapshot in this repo still has them.
+- In Studio there is also a tutorial and a skin shop made by others, not exported here (Stavby in Studio has the tutorial lines on top of this version).
+- Not tested / next: nothing of this was played yet (the owner was playing the older version), phone and tablet.
+
 ## 2026-12-26 Builds are unlocked with money, bag not visible
 - Done: the first three builds are free, the others are bought in the picker ($500 to $60,000, table PRICES in Stavby). Bought builds are saved in Strom_v1 with the money. Only the host needs to own the build. The dirt bag still works but is no longer drawn on the character.
 - Changed: Stavby, StromServer, KopaniServer, VyberClient, KopaniClient, README_FOR_CLAUDE

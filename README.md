@@ -26,13 +26,13 @@ AI assistants and new contributors: read [AGENTS.md](AGENTS.md) first, then the 
 | `ServerScriptService/MenuServer`, `StromServer` | Levels, XP, money and saving; upgrade tree |
 | `ReplicatedStorage/Stavby`, `StavbyPlany`, `Zakladna/Plany/*` | Definitions of all builds, materials and pieces |
 | `StarterPlayerScripts/KopaniClient` | First person view, tools, digging and placing |
-| `StarterPlayerScripts/BatohClient` | Dirt bag, carried material, wheelbarrow |
+| `StarterPlayerScripts/BatohClient` | Dirt bag, carried material |
 | `StarterPlayerScripts/HudClient` | Task text, goal arrow, progress |
 | `StarterPlayerScripts/VyberClient` | Lobby room window (pick a build, player count, START) |
 | `StarterPlayerScripts/KonecClient` | End of a build, leaving a build |
 | `ReplicatedFirst/PrechodClient` | Loading screen and transitions |
 | `Zakladna*` | Separate jungle base mode, hidden in the menu |
 
-Names in code are mostly Czech: stavba = build, kopání = digging, lopata = shovel, krumpáč = pickaxe, kolečko = wheelbarrow, stroj = machine, studna = well, batoh = bag, strom = (upgrade) tree, místnost / pole = room / pad, základna = base.
+Names in code are mostly Czech: stavba = build, kopání = digging, lopata = shovel, krumpáč = pickaxe, stroj = machine, studna = well, batoh = bag, strom = (upgrade) tree, místnost / pole = room / pad, základna = base.
 
 File endings: `.server.luau` = Script, `.client.luau` = LocalScript, `.luau` = ModuleScript, `init.*` = a script that has children, `*.meta.json` = extra settings such as a disabled script.

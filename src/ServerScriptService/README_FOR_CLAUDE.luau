@@ -26,19 +26,23 @@
 	7. Workspace.PracovniStoly = workbenches. Planks, Wood and Stone come raw ("raw_<id>" in Stavby.MATERIALS),
 	   are put on a bench and worked with the right tool. The tool comes to the hand
 	   by itself, see 10.
+	37. Owner's wish: EVERYTHING IN THE WORLD IS DONE WITH A CLICK, no E key and no ProximityPrompt. The server registers a thing with Klikani.add
+	   (tag "Klik", attributes Klik = kind, KlikDosah, KlikStred, KlikVelikost). KopaniClient (findUse, offer) finds what the crosshair points at, writes what the click
+	   does and fires UseEvent(part, what). Right-click puts the carried material ON THE GROUND (Site.Odlozeno, table Zem in KopaniServer): it stays there and anybody
+	   can pick it up. It goes back to the pile only when it is put down right next to it. KopaniServer is close to the limit of 200 local variables, use tables or modules.
 	8. After a build: Back to Lobby = instant, only for that player. Play Again = vote, then a NEW build is picked.
 
 	9. The build site is an island now: Terrain (sea level y = -4), Workspace.OstrovDekorace, StavenisteDekorace, Les.
 	   Site.Ground parts were cut to the area under the fence.
 	10. Owner's wish: everybody owns all tools from the start and the right one is equipped automatically (pickTool in
 	   KopaniClient, by what the player aims at; attribute Tool, RemoteEvent ToolEvent: id = take it, "" = put the tool away,
-	   nil = also drop the material / park the cart, key Q). There is no tool rack and no inventory column any more.
+	   nil = put the material on the ground, right-click). There is no tool rack and no inventory column any more.
 	   Material bulk, placeTool and the clay/turf animations: see Stavby, KopaniClient and BatohClient.
 	11. The bag is just a bag (attribute Dirt): it fills up and must be emptied at the Dirt Machine. Ores exist only as
 	   prettier, more valuable rocks (ReplicatedStorage.Mineraly). They are NOT counted or shown to the player.
 	   The bag is not visible on the character (owner's wish), only the bar shows it.
 	12. Placing: one click = the one part the player looks at, nothing is placed automatically. Piles hold the exact amount
-	   needed; what is loaded in the wheelbarrow or carried is missing from the pile. Pools are filled by players with the
+	   needed; what is carried or lies on the ground is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
 	13. Owner's wish: Keep white guidance text with a soft stroke and smooth fades. The task card is the exception.
 	   Its timber plate shows the percentage beside the step above a slim bar. The hint wraps between controls or moves above them on narrow desktop windows. HudClient draws
@@ -54,9 +58,8 @@
 	   Photos on the cards: VyberClient. The MY BASE button and its key are hidden, do not bring them back.
 	   Owner's wish: builds are UNLOCKED WITH MONEY. Prices are in Stavby (PRICES, 0 = free, the first three are free). Bought in the picker (VyberClient -> RoomEvent
 	   "buy" -> StromServer), kept in the player attribute "Stavby" and saved in Strom_v1 together with the money. Only the host needs to own the build.
-	20. The wheelbarrow is BOUGHT in the lobby (workspace.ObchodKolecko, Vylepseni.CART_PRICE, player attribute MaKolecko, saved by StromServer).
-	   It is solid (parts "Telo"): it hangs on the pusher by the Weld "Drzeni", hands sit on the attachments Uchop1 / Uchop-1, and every client
-	   leans it to the ground (BatohClient.holdCart). Dig marks are thin white outlines only, no yellow and no visible ores.
+	20. The WHEELBARROW WAS REMOVED (owner's wish), do not bring it back. Its model, lobby stand and client script lie in ServerStorage.OdlozenoZeHry.
+	   Dig marks are thin white outlines only, no yellow and no visible ores.
 	15. The jungle base (MY BASE), ask the owner before editing. ReplicatedStorage.Zakladna (kit Dily, plans in Plany), Workspace.Ostrov,
 	   scripts Zakladna* on server and client. Players there have the attribute NaZakladne = true, and the round game must
 	   leave them alone (use inRound() in KopaniServer instead of Players:GetPlayers()).
@@ -90,7 +93,7 @@
 	   of the pit and click. Stavby.ladderSpot finds the place for both server and client, Site.Zebriky holds the standing ones. The old notice
 	   board is in ServerStorage.OdlozenoZeHry.
 	24. Outlines (Site.Ghosts) are visible ONLY for the material the player holds (tintGhosts in KopaniClient), the arrow leads to the nearest one.
-	25. The pile in the hands shows the REAL number of pieces (Kousky.pile lays them out: hands, workbench and wheelbarrow). In the Build phase soft dots on the
+	25. The pile in the hands shows the REAL number of pieces (Kousky.pile lays them out: hands, workbench and ground). In the Build phase soft dots on the
 	   ground lead to the goal (HudClient: goal.walk, moveDots) and the target glows (goal.cell). Owner's wish: guide gently, do not cover the view.
 	26. Furniture and fires are ASSEMBLED by the players, nothing big comes ready made (owner's wish). RECIPES in StavbyPlany split a kit item into steps
 	   (bed = planks frame, then fabric), piece.waits = the part that has to stand first. Campfires are stones + logs (layCampfire). All flames wait for the
@@ -119,5 +122,11 @@
 	   The old DONE text in HudClient is switched off, the end of a build is shown by KonecClient (window + wooden button "V WHAT'S NEXT?").
 	33. KrokyClient = footstep sounds by surface (grass, stone, sand, dirt, wood), the default Roblox running sound is muted. The table SURFACE maps materials.
 	   The lobby path stones are one big mesh that rays cannot hit, KrokyClient.Kameny is a map of them: remake it when the paths in Lobby.Priroda.cesty change.
+	34. TUTORIAL = the Campfire (owner's wish). Stavby.LIST.campfire.tutorial = true: it is not in Stavby.ORDER, cannot be bought and is open only until the
+	   tutorial is done ("tutorial" in the attribute Umi, saved by StromServer; Stavby.tutorialDone). TutorialClient asks a new player (start or skip), TutorialServer
+	   puts them on a free circle, then the client creates a normal room for 1, so KopaniServer knows nothing about it. TutorialStart (local attribute) keeps VyberClient quiet.
+	   The lesson card is at the top, HudClient still tells what to do now. In the tutorial HudClient sends the player to sell the dirt after digging.
+	35. LUCKY SPIN is switched off for now (owner's wish): MenuData.SPIN_ON = false. The game is called EarthCrafter.
+	36. Skin shop (Robux, by Claude 3): ReplicatedStorage.Skiny = colours, prices, game pass ids (PASSES) and dress(); Menu.SkinyStranka = the SKIN SHOP page (key J, SHOP stall in the lobby); SkinyServer = ownership, equipping, saving (Skiny_v1); SkinyClient = first person view. Skins only change looks. No id in PASSES = COMING SOON. Worker skins go through Oblek.wear(character, index, skin).
 ]]
 return {}

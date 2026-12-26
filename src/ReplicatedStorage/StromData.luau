@@ -31,7 +31,6 @@ StromData.STATS = {
 	ruda_sance = { name = "Ore chance", base = 1, show = percent },
 	ruda_cena = { name = "Ore price", base = 1, show = percent },
 	ruce = { name = "Hands carry", base = 12, show = whole },
-	kolecko = { name = "Wheelbarrow holds", base = 25, show = whole },
 	pokladani = { name = "Placing speed", base = 1, show = percent },
 	dosah = { name = "Building reach", base = 15, show = whole },
 	stul = { name = "Workbench power", base = 1, show = percent },
@@ -92,8 +91,6 @@ local CONTENT: { [string]: { [string]: { any } } } = {
 		t3 = { "Good Grip", "plank_stack", "Nothing falls out of your hands.", { ruce = 8 }, 1 },
 		t4 = { "Running Shoes", "boots", "Made for running back and forth.", { boty = 4 }, 2 },
 		t7 = { "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 20 }, 4 },
-		a1 = { "Higher Sides", "wheelbarrow", "The wheelbarrow takes more.", { kolecko = 25 }, 1 },
-		a4 = { "MONSTER WHEELBARROW", "monster_wheelbarrow", "One ride and the pile is gone.", { kolecko = 75 }, 2 },
 	},
 	build = {
 		t1 = { "Nimble Fingers", "trowel", "Place pieces faster.", { pokladani = 0.25 }, 1 },

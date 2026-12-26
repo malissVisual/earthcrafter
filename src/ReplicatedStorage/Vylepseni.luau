@@ -9,18 +9,16 @@ Vylepseni.CELL_MONEY = 1 -- za kostku hlíny vysypanou do stroje
 Vylepseni.PIECE_MONEY = 20 -- za každých PIECE_PARTS položených dílků
 Vylepseni.PIECE_PARTS = 5
 Vylepseni.ROCK_VALUE = 4 -- kámen má cenu tolika kostek hlíny
-Vylepseni.CART_PRICE = 25000 -- kolečko v lobby (atribut hráče MaKolecko), schválně drahé
 
 local MAX_WALK = 55 -- rychleji by hráč prolétával zdmi
 
--- Čtyři hlavní vlastnosti pro ikonku obchodu v menu. prices = ceny všech uzlů, které vlastnost zlepšují.
-Vylepseni.ORDER = { "lopata", "ruce", "boty", "kolecko" }
+-- Hlavní vlastnosti pro ikonku obchodu v menu. prices = ceny všech uzlů, které vlastnost zlepšují.
+Vylepseni.ORDER = { "lopata", "ruce", "boty" }
 Vylepseni.LIST = {
 	lopata = { name = "Better Shovel", info = "Dig more dirt at once", prices = {} },
 	batoh = { name = "Bigger Bag", info = "Carry more dirt before you empty it", prices = {} },
 	ruce = { name = "Stronger Arms", info = "Carry more pieces at once", prices = {} },
 	boty = { name = "Fast Boots", info = "Run faster", prices = {} },
-	kolecko = { name = "Bigger Wheelbarrow", info = "Move more material at once", prices = {} },
 } :: { [string]: { name: string, info: string, prices: { number } } }
 for id, def in Vylepseni.LIST do
 	for _, node in StromData.NODES do
