@@ -74,7 +74,8 @@
 	   space free. The money display uses the same wood tones as the task. XP gains appear below XP on touch and above XP on desktop. Holding Left Ctrl frees the mouse during the round (no hint on screen, owner's wish). XP and levels: MenuData + MenuServer (attributes Uroven, XP).
 	18. Owner's wish: EVERYTHING in the tree is paid with level points (1 per level, node.price), not coins. StromServer publishes them as
 	   the attribute Pointy; they are not saved, they are counted from the level + points won in the spin (attribute BodyNavic, saved by MenuServer). Nodes bought earlier for coins are in data.free and cost
-	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (LEVELS in StromData). The SHOP icon is now UPGRADE TREE.
+	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (LEVELS in StromData).
+	   The start is quick on purpose (owner was bored): one free point (START_POINTS), fast first levels (FIRST_LEVELS in MenuData), strong first nodes. Locked nodes are hidden, the tree grows as the player buys. The SHOP icon is now UPGRADE TREE.
 	   GEAR page is gone (owner's wish), shovels come only from levels (not from the spin) and equip themselves. The XP bar and the bag bar are THICK on purpose,
 	   the owner did not like the thin lines.
 	   The bag bar sits bottom right above the held tool. The task card shows only the percent, no "Left: Dirt / Rocks" (owner's wish).

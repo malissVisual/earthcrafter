@@ -182,7 +182,7 @@ function Vzhled.create(gui: ScreenGui)
 	view.canvas, view.nodeLayer = canvas, nodeLayer
 
 	-- Velká jména větví, vidět jsou hlavně při oddálení.
-	local titles: { { text: TextLabel, outline: UIStroke, icon: ImageLabel? } } = {}
+	local titles: { { id: string, text: TextLabel, outline: UIStroke, icon: ImageLabel? } } = {}
 	for _, id in StromData.BRANCH_ORDER do
 		local branch = StromData.BRANCHES[id]
 		local distance = 8.7 * StromData.UNIT
@@ -203,7 +203,7 @@ function Vzhled.create(gui: ScreenGui)
 			icon = Vzhled.icon(effectLayer, branch.icon, branch.name, 230, branch.color) :: ImageLabel
 			(icon :: ImageLabel).Position = text.Position + UDim2.fromOffset(0, if math.sin(direction) > 0 then 130 else -130) -- vždycky směrem ven ze stromu
 		end
-		table.insert(titles, { text = text, outline = stroke(text, 7, DARK, 100), icon = icon })
+		table.insert(titles, { id = id, text = text, outline = stroke(text, 7, DARK, 100), icon = icon })
 	end
 
 	-- Větve --------------------------------------------------------------------------------
@@ -376,6 +376,10 @@ function Vzhled.create(gui: ScreenGui)
 		if item.state == state then
 			return
 		end
+		if item.state == "locked" then
+			item.scale.Scale = 0.2 -- nový uzel na stromu vyroste
+			tween(item.scale, 0.4, { Scale = 1 }, Enum.EasingStyle.Back)
+		end
 		item.state = state
 		local color = item.node.color
 		local owned, buy, poor = state == "owned", state == "buy", state == "poor"
@@ -400,6 +404,7 @@ function Vzhled.create(gui: ScreenGui)
 		item.button.Visible = false
 	end
 
+	-- Strom roste s hráčem: zamčené uzly a větve k nim nejsou vidět, dokud na ně nepřijde řada.
 	-- Přebarví strom. states: id -> stav. animated = uzel, ke kterému právě teče světlo.
 	function view.paint(states: { [string]: string }, animated: string?)
 		for id, item in view.nodes do
@@ -419,6 +424,13 @@ function Vzhled.create(gui: ScreenGui)
 						part.BackgroundColor3 = edge.color:Lerp(NIGHT, if state == "next" then 0.5 else 0.82)
 					end
 				end
+			end
+		end
+		for _, title in titles do
+			local grown = states[title.id .. "_t4"] ~= "locked"
+			title.text.Visible = grown
+			if title.icon then
+				title.icon.Visible = grown
 			end
 		end
 		view.applyCamera()
@@ -441,7 +453,7 @@ function Vzhled.create(gui: ScreenGui)
 		detail = newDetail
 		for _, item in view.nodes do
 			local offset = item.node.position - pan
-			local shown = math.abs(offset.X) < half.X + 110 and math.abs(offset.Y) < half.Y + 110
+			local shown = item.state ~= "locked" and math.abs(offset.X) < half.X + 110 and math.abs(offset.Y) < half.Y + 110
 			if shown ~= item.shown or (shown and changedDetail) then
 				item.shown = shown
 				item.button.Visible = shown
@@ -452,7 +464,8 @@ function Vzhled.create(gui: ScreenGui)
 		end
 		for _, edge in view.edges do
 			local a, b = edge.from.position - pan, edge.to.position - pan
-			local shown = math.min(a.X, b.X) < half.X + 40
+			local shown = edge.state ~= "dark"
+				and math.min(a.X, b.X) < half.X + 40
 				and math.max(a.X, b.X) > -half.X - 40
 				and math.min(a.Y, b.Y) < half.Y + 40
 				and math.max(a.Y, b.Y) > -half.Y - 40
