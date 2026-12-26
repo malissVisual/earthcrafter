@@ -341,7 +341,9 @@ end
 -- Hráči ----------------------------------------------------------------------------------
 local function onPlayerAdded(player: Player)
 	local saved, loaded = nil, false
-	if store then
+	-- Zkouška ve Studiu od nuly, stejný přepínač má StromServer.
+	local fresh = RunService:IsStudio() and game:GetService("ServerStorage"):GetAttribute("NovyHrac") == player.UserId
+	if store and not fresh then
 		for attempt = 1, 3 do
 			local ok, result = pcall(function()
 				return store:GetAsync("User_" .. player.UserId)
