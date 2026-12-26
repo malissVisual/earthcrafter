@@ -663,7 +663,7 @@ xpButton.Size = UDim2.fromOffset(240, 50)
 xpButton.Parent = gui
 local xpScale = Instance.new("UIScale")
 xpScale.Parent = xpButton
-local xpTrack = box(xpButton, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 39, 40), 1, 14)
+local xpTrack = box(xpButton, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(52, 31, 21), 2, 14)
 xpTrack.BackgroundTransparency = 0.15
 local xpFill = box(xpTrack, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0, 14)
 do
@@ -1380,9 +1380,8 @@ local function refresh()
 			dot.BackgroundColor3 = if index <= level then GREEN else CREAM
 		end
 	end
-	local owned = Vylepseni.owned(player)
 	for _, node in StromData.NODES do
-		canBuy = canBuy or (node.price <= points and node.level <= (player:GetAttribute("Uroven") or 1) and StromData.isOpen(owned, node))
+		canBuy = canBuy or Vylepseni.canBuy(player, node)
 	end
 	badges.Obchod.Visible = canBuy
 	gui:SetAttribute("JdeKoupit", canBuy) -- HudClient podle toho v lobby připomene body

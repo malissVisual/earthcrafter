@@ -131,13 +131,21 @@ local function swing(state: State, now: number)
 	work(state, now)
 end
 
+-- Práce do stromu vylepšení (úkoly uzlů, viz StromData.WORK). Sčítá a ukládá ji StromServer.
+local function count(player: Player, branch: string, amount: number)
+	if amount > 0 and KopaniApi.work then
+		KopaniApi.work(player, branch, amount)
+	end
+end
+
 -- Co volá KopaniServer ------------------------------------------------------------------
--- Hráč kopnul. count = kolik kostek ubylo (0 = kámen jen naťuknul).
-function Buffy.dug(player: Player, count: number)
+-- Hráč kopnul. blocks = kolik kostek ubylo (0 = kámen jen naťuknul).
+function Buffy.dug(player: Player, blocks: number)
 	local state = stateOf(player)
 	swing(state, os.clock())
+	count(player, "dig", blocks)
 	local big = player:GetAttribute("BuffSilny") == true
-	if not big or count > 0 then -- velké kopnutí, které nic nevzalo, zůstane na příště
+	if not big or blocks > 0 then -- velké kopnutí, které nic nevzalo, zůstane na příště
 		state.since = if big then 0 else state.since + 1
 		local every = Vylepseni.value(player, "velky")
 		set(player, "BuffSilny", if every > 0 and state.since >= every - 1 then true else nil)
@@ -168,6 +176,7 @@ function Buffy.placed(player: Player)
 	state.placed = if now - state.placeAt > PLACE.pause then 1 else math.min(state.placed + 1, PLACE.steps)
 	state.placeAt = now
 	work(state, now)
+	count(player, "build", 1)
 	if (player:GetAttribute("CarryCount") or 0) <= 0 then
 		run(player, "zpet")
 	end
@@ -215,6 +224,7 @@ local function onPlayerAdded(player: Player)
 			state.peak, state.full = 0, false
 		elseif dirt < state.dirt then
 			state.peak = math.max(state.peak, state.dirt)
+			count(player, "bag", state.dirt - dirt) -- hlína z batohu ubývá jen u stroje
 		end
 		state.dirt = dirt
 		if dirt <= 0 then
@@ -272,6 +282,21 @@ local function crewBonus(player: Player, now: number): number
 	return if together then math.max(best, Vylepseni.value(player, "aura")) else 0
 end
 
+-- Kolik hráč ušel s materiálem v rukou. Skok přes půl mapy (teleport) se nepočítá.
+local MAX_STEP = 16
+local lastPlace: { [Player]: Vector3 } = setmetatable({}, { __mode = "k" }) :: any
+local function countCarry(player: Player)
+	local place = placeOf(player)
+	local before = lastPlace[player]
+	lastPlace[player] = place :: any
+	if place and before and player:GetAttribute("Carry") then
+		local walked = ((place - before) * Vector3.new(1, 0, 1)).Magnitude
+		if walked > 0.5 and walked < MAX_STEP then
+			count(player, "carry", walked)
+		end
+	end
+end
+
 -- Vyprší, co má vypršet.
 task.spawn(function()
 	while true do
@@ -301,6 +326,7 @@ task.spawn(function()
 			end
 			state.crew = crewBonus(player, now)
 			publish(player)
+			countCarry(player)
 		end
 		task.wait(TICK)
 	end

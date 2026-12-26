@@ -1,6 +1,14 @@
 # malis
 Doing now: nothing
 
+## 2026-12-26 Upgrades are a grind, a harder start, one wooden look for the UI
+- Done: every upgrade now also needs a finished job of its branch: dig blocks, carry pieces for some steps, place pieces, earn money or empty dirt at the machine. The card shows a job bar, the node shows percent. Jobs grow with the level (StromData.WORK). A bought upgrade uses its work up. Saved in Strom_v1 as data.prace, old saves start with the work of the upgrades they own.
+- Done: harder start. Smaller shovel (1.7), bag (180) and hands (8), no free point, slower levels, the first pits are 3 deep instead of 2. The first upgrades are stronger, a full tree gives the same totals as before.
+- Done: new look of the upgrade tree: blueprint background with a grid, wooden plates, paper card, the whole tree is drawn as dots and the ends of the branches are visible from the start. The end window, the leave window and the XP and bag bars are wooden now like the rest.
+- Changed: StromData, StromVzhled, StromClient, StromServer, Vylepseni, Buffy, MenuData (only xpNeeded), StavbyPlany (depths), MenuClient, KonecClient, BatohClient, README_FOR_CLAUDE, docs/tree-check
+- Studio: yes. A computer model of a solo player gives about one upgrade per round, 26 of 62 after 160 minutes.
+- Not played yet: the look on a real screen, phone and tablet, the feel of the harder start.
+
 ## 2026-12-26 Big upgrade tree with buffs you can feel, clearer start and end of a round
 - Done: the tree has 62 upgrades in 5 branches with side paths. New invisible buffs: digging or placing without a break gets faster, every 8th dig is a double bite, a short run after emptying the bag or finishing a step, a bonus for working next to a friend, a coin streak and more. The new module Buffy decides on the server, BuffyClient shows a tiny white text. All old node ids are kept. The full tree costs 75 points, a level 50 player has 50.
 - Done: placing upgrades now also work while holding the button. The bigger bucket no longer halves the pay for water.

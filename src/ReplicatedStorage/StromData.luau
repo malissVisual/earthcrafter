@@ -28,16 +28,16 @@ local function minusPercent(value: number): string
 end
 
 StromData.STATS = {
-	lopata = { name = "Dig size", base = 2, show = function(v) return string.format("%.2f", v) end },
+	lopata = { name = "Dig size", base = 1.7, show = function(v) return string.format("%.2f", v) end },
 	rychlost = { name = "Work speed", base = 1, show = percent },
 	skala = { name = "Pickaxe size", base = 1.6, show = one },
 	uder = { name = "Pickaxe power", base = 1, show = whole },
-	batoh = { name = "Bag size", base = 250, show = whole },
+	batoh = { name = "Bag size", base = 180, show = whole },
 	cena = { name = "Dirt price", base = 1, show = percent },
 	prodej = { name = "Selling speed", base = 1, show = percent },
 	ruda_sance = { name = "Ore chance", base = 1, show = percent },
 	ruda_cena = { name = "Ore price", base = 1, show = percent },
-	ruce = { name = "Hands carry", base = 12, show = whole },
+	ruce = { name = "Hands carry", base = 8, show = whole },
 	pokladani = { name = "Placing speed", base = 1, show = percent },
 	dosah = { name = "Building reach", base = 15, show = whole },
 	stul = { name = "Workbench power", base = 1, show = percent },
@@ -78,7 +78,31 @@ StromData.BRANCHES = {
 StromData.BRANCH_ORDER = { "dig", "carry", "build", "money", "bag" } -- po směru hodinových ručiček
 
 StromData.POINTS_PER_LEVEL = 1 -- kolik bodů dá každý nový level
-StromData.START_POINTS = 1 -- bod do začátku, první vylepšení si hráč vybere hned
+StromData.START_POINTS = 0 -- body do začátku. První vylepšení si hráč musí odpracovat (přání majitele: ať je to grind)
+
+-- Práce: ke každému uzlu patří kromě levelu a bodů ještě úkol jeho větve (přání majitele). Počítá ji Buffy na serveru, ukládá StromServer
+-- a hráč ji má v atributech Prace_<větev>. Koupený uzel svou práci spotřebuje, na další se počítá znovu od nuly.
+-- first a grow = kolik toho hráč zhruba udělá za jedno kolo na levelu 1 a o kolik víc s každým dalším levelem.
+StromData.WORK = {
+	dig = { text = "Dig %s blocks", first = 250, grow = 90 },
+	carry = { text = "Carry pieces for %s steps", first = 220, grow = 45 },
+	build = { text = "Place %s pieces", first = 45, grow = 9 },
+	money = { text = "Earn $%s", first = 500, grow = 800 },
+	bag = { text = "Empty %s dirt at the machine", first = 220, grow = 80 },
+} :: { [string]: { text: string, first: number, grow: number } }
+local WORK_CAP = 28 -- na tomhle levelu se otevírá poslední stavba, dál už kola větší nejsou
+
+-- Kolik práce stojí uzel: na levelu 1 asi jedno kolo, pak čím dál víc. Velké uzly na konci větví ještě o polovinu víc.
+local function workFor(branch: string?, level: number, size: number): number
+	local def = branch and StromData.WORK[branch]
+	if not def then
+		return 0
+	end
+	local round = def.first + def.grow * (math.min(level, WORK_CAP) - 1)
+	local exact = round * (1 + 1.5 * math.sqrt(level - 1)) * (if size >= 3 then 1.5 else 1)
+	local step = if exact >= 10000 then 1000 elseif exact >= 1000 then 100 elseif exact >= 200 then 50 else 5
+	return math.round(exact / step) * step
+end
 
 -- Místa na větvi: vzdálenost od středu, odklon ve stupních, z čeho vyrůstá, velikost. Všechny větve mají stejná místa.
 -- L = vlevo, M = uprostřed, R = vpravo, s5 = vrchol větve. Kdo má víc rodičů, k tomu vede víc cest a stačí jedna z nich.
@@ -106,18 +130,18 @@ local SLOTS: { { any } } = {
 -- Jen věci, které hráč při práci opravdu pozná, žádné zvláštní schopnosti (přání majitele).
 local CONTENT: { [string]: { [string]: { any } } } = {
 	dig = {
-		s1 = { "t1", 1, 1, "Sharp Blade", "shovel", "A sharp shovel takes a bigger bite.", { lopata = 0.4 } },
+		s1 = { "t1", 1, 1, "Sharp Blade", "shovel", "A sharp shovel takes a bigger bite.", { lopata = 0.5 } },
 		s2L = { "t2", 2, 1, "Quick Hands", "work_glove", "Dig and work faster.", { rychlost = 0.3 } },
 		s2R = { "serie1", 3, 1, "Warm Up", "hot_pepper", "Keep digging and you get faster and faster.", { serie = 0.15 } },
 		s3L = { "a1", 5, 1, "Bigger Bag", "bag", "Your bag holds more.", { batoh = 150 } },
-		s3M = { "t3", 7, 1, "Copper Shovel", "copper_shovel", "Copper cuts deep.", { lopata = 0.4 } },
+		s3M = { "t3", 7, 1, "Copper Shovel", "copper_shovel", "Copper cuts deep.", { lopata = 0.5 } },
 		s3R = { "velky1", 6, 1, "Power Dig", "branch_dig", "Every 8th dig takes a double bite.", { velky = 8 } },
 		s4A = { "a4", 16, 1, "Giant Backpack", "giant_backpack", "A backpack as big as a tent.", { batoh = 500 } },
 		s4B = { "t4", 20, 1, "Strong Back", "strong_arm", "You never get tired of digging.", { rychlost = 0.25 } },
 		s4C = { "b1", 11, 1, "Hard Tip", "pickaxe", "The pickaxe breaks a wider spot.", { skala = 0.5 } },
 		s4D = { "odpocinek", 12, 1, "Fresh Start", "energy_drink", "A big dig is ready after every short break.", { odpocinek = 1, velky = -2 } },
 		s5L = { "serie2", 26, 1, "In the Zone", "hot_pepper", "A long streak makes you even faster.", { serie = 0.1 } },
-		s5 = { "t7", 30, 3, "MEGA SHOVEL", "diamond_shovel", "A diamond shovel that eats whole walls.", { lopata = 0.65 } },
+		s5 = { "t7", 30, 3, "MEGA SHOVEL", "diamond_shovel", "A diamond shovel that eats whole walls.", { lopata = 0.75 } },
 		s5R = { "b4", 24, 2, "Rock Crusher", "rock_crusher", "Rocks break with a single hit.", { uder = 1 } },
 	},
 	carry = {
@@ -132,7 +156,7 @@ local CONTENT: { [string]: { [string]: { any } } } = {
 		s4C = { "ruce4", 21, 1, "Pack Mule", "plank_stack", "One more bundle under your arm.", { ruce = 8 } },
 		s4D = { "nesu2", 22, 1, "Perfect Balance", "branch_carry", "A full load feels like nothing.", { nesu = 0.1 } },
 		s5L = { "beh2", 28, 1, "Marathon Legs", "boots", "An even faster sprint.", { sprint = 0.1 } },
-		s5 = { "t7", 35, 3, "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 16 } },
+		s5 = { "t7", 35, 3, "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 20 } },
 	},
 	build = {
 		s1 = { "t1", 1, 1, "Nimble Fingers", "trowel", "Place pieces faster.", { pokladani = 0.5 } },
@@ -165,7 +189,7 @@ local CONTENT: { [string]: { [string]: { any } } } = {
 		s5R = { "ruda", 33, 1, "Gem Buyer", "gem", "Shiny rocks pay more.", { ruda_cena = 0.5 } },
 	},
 	bag = {
-		s1 = { "t1", 1, 1, "Extra Pocket", "bag", "A lot more room for dirt.", { batoh = 200 } },
+		s1 = { "t1", 1, 1, "Extra Pocket", "bag", "A lot more room for dirt.", { batoh = 170 } },
 		s2L = { "t2", 2, 1, "Side Pouches", "bag", "Dirt fits on the sides too.", { batoh = 150 } },
 		s2R = { "a1", 5, 1, "Quick Zip", "funnel", "Your bag empties faster at the machine.", { prodej = 0.5 } },
 		s3L = { "dovoz1", 10, 1, "Rush Delivery", "boots", "Run faster when your bag is almost full.", { dovoz = 0.15 } },
@@ -175,7 +199,7 @@ local CONTENT: { [string]: { [string]: { any } } } = {
 		s4B = { "t4", 20, 1, "Iron Frame", "giant_backpack", "Heavy dirt? No problem.", { batoh = 450 } },
 		s4C = { "udusat", 18, 1, "Packed Dirt", "branch_dig", "On a full streak, dirt takes less room.", { udusat = 0.2 } },
 		s4D = { "hadice", 15, 1, "Long Hose", "funnel", "The machine empties your bag from farther away.", { hadice = 6 } },
-		s5 = { "t7", 45, 3, "BOTTOMLESS BAG", "giant_backpack", "Nobody has ever seen the bottom.", { batoh = 900 } },
+		s5 = { "t7", 45, 3, "BOTTOMLESS BAG", "giant_backpack", "Nobody has ever seen the bottom.", { batoh = 1000 } },
 	},
 }
 
@@ -189,6 +213,7 @@ export type Node = {
 	text: string,
 	effects: { [string]: number },
 	price: number, -- v bodech z levelů
+	work: number, -- kolik práce ve své větvi, viz StromData.WORK
 	level: number, -- od kterého levelu jde koupit
 	size: number, -- 0 = START, 1 malý, 2 střední, 3 velký
 	position: Vector2,
@@ -213,6 +238,7 @@ local function add(id: string, branch: string?, content: { any }, distance: numb
 		effects = content[7],
 		price = content[3],
 		level = content[2],
+		work = workFor(branch, content[2], size),
 		size = size,
 		position = Vector2.new(math.cos(direction), math.sin(direction)) * distance * StromData.UNIT,
 		color = color,
@@ -337,6 +363,35 @@ function StromData.unlocksAt(level: number): boolean
 		end
 	end
 	return false
+end
+
+-- 12500 -> "12,500"
+local function commas(value: number): string
+	local text = tostring(math.floor(value))
+	return (string.gsub(string.reverse((string.gsub(string.reverse(text), "(%d%d%d)", "%1,"))), "^,", ""))
+end
+StromData.commas = commas
+
+-- Úkol uzlu pro hráče: "Dig 1,200 blocks"
+function StromData.workText(node: Node): string
+	return if node.branch then string.format(StromData.WORK[node.branch].text, commas(node.work)) else ""
+end
+
+-- Kolik práce už spotřebovaly koupené uzly větve.
+function StromData.workSpent(owned: { [string]: boolean }, branch: string): number
+	local spent = 0
+	for id in owned do
+		local node = StromData.BY_ID[id]
+		if node and node.branch == branch then
+			spent += node.work
+		end
+	end
+	return spent
+end
+
+-- Kolik z úkolu uzlu je hotovo. done = všechno, co hráč v téhle větvi kdy udělal.
+function StromData.workOn(owned: { [string]: boolean }, node: Node, done: number): number
+	return if node.branch then math.clamp(math.floor(done - StromData.workSpent(owned, node.branch)), 0, node.work) else 0
 end
 
 -- Kolik bodů hráči zbývá. Nikde se neukládají, počítají se z levelu a z toho, co už za ně koupil.
