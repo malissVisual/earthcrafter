@@ -39,8 +39,9 @@
 	12. Placing: one click = the one part the player looks at, nothing is placed automatically. Piles hold the exact amount
 	   needed; what is loaded in the wheelbarrow or carried is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
-	13. Owner's wish: ALL text on screen is minimal, clean, WHITE, no boxes or cards, soft thin stroke, smooth fades. HudClient draws
-	   the task, one line "what to do now", the held thing and the white arrow to the next goal. IkonkyClient, NapovedaClient
+	13. Owner's wish: Keep white guidance text with a soft stroke and smooth fades. The task card is the exception.
+	   Its percentage sits beside the step above a slim bar. The hint wraps between controls or moves above them on narrow desktop windows. HudClient draws
+	   the task, one instruction "what to do now", the held thing and the white arrow to the next goal. IkonkyClient, NapovedaClient
 	   and InventarClient are replaced and disabled. New on-screen text should use the same style.
 	   The view (hands, run bob, landing, FOV kick) is in KopaniClient (moveView); MenuClient only publishes the attribute Fov.
 	14. Models from Blender: ReplicatedStorage.Kousky (material pieces), StavenisteDekorace.Rekvizity (fence, gate, benches...).
@@ -101,7 +102,9 @@
 	30. The site is a forest clearing (owner's wish: it must blend with nature, no prepared rectangle): Terrain grass and trampled earth around the pit,
 	   LeafyGrass parts only in and right next to the pit. No roof over the workbenches, no plank floor, no fence around, no stone ring. No BUILD SITE gate on the site either (the owner did not like it). The well stands aside at
 	   (-15, -9.5). Old things are in ServerStorage.OdlozenoZeHry.StavenistePlac (also the old terrain as a TerrainRegion).
-	31. LOBBY ROOMS: Workspace.Mistnosti.Pole1..5 (5 circles). First player on a circle = host, picks the build and the number of players (VyberClient),
+	31. VyberClient shows one card in portrait or two in landscape. Gold marks the selected build, green confirms the room.
+	   MenuClient reserves space for the task on touch devices. Keep its task scale in sync with HudClient.
+	   LOBBY ROOMS: Workspace.Mistnosti.Pole1..5 (5 circles). First player on a circle = host, picks the build and the number of players (VyberClient),
 	   CREATE ROOM, then START at once or wait for friends (a full room starts itself). KopaniServer ("Políčka v lobby") owns the state, RoomEvent sends
 	   create / edit / start / join. Circle attributes: Stav, Host, HostName, Build, Max, Count, Names. Player attributes: Pole, VPoli, StartAt, Parta.
 	   VLobby = true for EVERYBODY who is not building now (also new players). Only one crew fits on the site: in the live game the next crew goes to its own

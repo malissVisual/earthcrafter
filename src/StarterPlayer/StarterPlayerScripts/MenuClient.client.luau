@@ -247,9 +247,9 @@ local function button(parent: Instance, position: UDim2, size: UDim2, color: Col
 	result.TextColor3 = WHITE
 	result.Text = text
 	round(result, UDim.new(0, 12))
-	outline(result, 3)
-	outline(result, 2, true)
-	gloss(result, 6)
+	outline(result, 2)
+	outline(result, 1.5, true)
+	gloss(result, 3)
 	local scale = Instance.new("UIScale")
 	scale.Parent = result
 	result.MouseEnter:Connect(function()
@@ -491,7 +491,7 @@ for index, page in PAGES do
 	press.Parent = inner
 
 	-- barevná dlaždice: nahoře světlá, dole tmavší hrana
-	local back = box(inner, UDim2.fromOffset(10, 4), UDim2.fromOffset(96, 96), WHITE, 0, 24)
+	local back = box(inner, UDim2.fromOffset(13, 5), UDim2.fromOffset(90, 86), WHITE, 0, 19)
 	local shade = Instance.new("UIGradient")
 	shade.Rotation = 90
 	shade.Color = ColorSequence.new({
@@ -502,31 +502,31 @@ for index, page in PAGES do
 	})
 	shade.Parent = back
 	local edge = Instance.new("UIStroke")
-	edge.Thickness = 4
-	edge.Color = DARK
+	edge.Thickness = 2
+	edge.Color = Color3.fromRGB(22, 28, 29)
 	edge.Parent = back
 	local shine = box(back, UDim2.fromOffset(7, 6), UDim2.new(1, -14, 0, 34), WHITE, 0, 17) -- lesk nahoře
 	local shineFade = Instance.new("UIGradient")
 	shineFade.Rotation = 90
-	shineFade.Transparency = NumberSequence.new(0.45, 1)
+	shineFade.Transparency = NumberSequence.new(0.76, 1)
 	shineFade.Parent = shine
 
 	local holder = Instance.new("Frame")
 	holder.AnchorPoint = Vector2.new(0.5, 0.5)
-	holder.Position = UDim2.fromOffset(58, 46)
-	holder.Size = UDim2.fromOffset(94, 94)
+	holder.Position = UDim2.fromOffset(58, 48)
+	holder.Size = UDim2.fromOffset(78, 78)
 	holder.BackgroundTransparency = 1
 	holder.ZIndex = 2
 	holder.Parent = inner
 	addIcon(holder, page.icon, 1)
-	local title = label(inner, UDim2.fromOffset(-12, 92), UDim2.fromOffset(140, 26), 18, WHITE, page.title, 3)
+	local title = label(inner, UDim2.fromOffset(-12, 92), UDim2.fromOffset(140, 26), 17, WHITE, page.title, 2)
 	title.ZIndex = 3
 	local chip = label(inner, UDim2.fromOffset(1, -3), UDim2.fromOffset(28, 28), 17, DARK, page.key)
 	chip.BackgroundTransparency = 0
 	chip.BackgroundColor3 = CREAM
 	chip.ZIndex = 20
 	round(chip, UDim.new(0, 9))
-	outline(chip, 3)
+	outline(chip, 1.5)
 	table.insert(keyChips, chip)
 	local badge = label(inner, UDim2.fromOffset(101, 9), UDim2.fromOffset(30, 30), 19, WHITE, "!")
 	badge.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -536,7 +536,7 @@ for index, page in PAGES do
 	badge.Visible = false
 	badge.ZIndex = 20
 	round(badge, UDim.new(1, 0))
-	outline(badge, 3)
+	outline(badge, 2)
 	local badgeSpace = Instance.new("UIPadding")
 	badgeSpace.PaddingLeft, badgeSpace.PaddingRight = UDim.new(0, 7), UDim.new(0, 7)
 	badgeSpace.Parent = badge
@@ -648,13 +648,13 @@ xpButton.Size = UDim2.fromOffset(240, 50)
 xpButton.Parent = gui
 local xpScale = Instance.new("UIScale")
 xpScale.Parent = xpButton
-local xpTrack = box(xpButton, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(44, 32, 24), 3, 14)
+local xpTrack = box(xpButton, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 39, 40), 1, 14)
 xpTrack.BackgroundTransparency = 0.15
 local xpFill = box(xpTrack, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0, 14)
 do
 	local shade = Instance.new("UIGradient")
 	shade.Rotation = 90
-	shade.Color = ColorSequence.new(Color3.fromRGB(128, 210, 255), Color3.fromRGB(46, 130, 235))
+	shade.Color = ColorSequence.new(Color3.fromRGB(75, 182, 183), Color3.fromRGB(29, 122, 134))
 	shade.Parent = xpFill
 end
 local xpText = label(xpTrack, UDim2.fromOffset(24, 0), UDim2.new(1, -40, 1, 0), 17, WHITE, "", 2)
@@ -1256,16 +1256,17 @@ menuContext:WaitForChild("Zavrit").Pressed:Connect(function()
 end)
 
 -- Všechny ikonky jsou vpravo pod sebou, na mobilu v řadě nahoře (vpravo dole má tlačítka).
-local function placeSides(touch: boolean, fit: number, wanted: number, size: Vector2)
+local function placeSides(touch: boolean, fit: number, wanted: number, size: Vector2, inLobby: boolean)
 	local right = sides.right
-	local room = size.Y - 50 - 172 * fit * wanted -- dole je batoh a nástroj v ruce
+	local taskScale = math.min(math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted, math.max(0.01, (size.X - 32) / 610))
+	local room = math.max(1, size.Y - 50 - 172 * fit * wanted) -- dole je batoh a nástroj v ruce
 	right.UIListLayout.FillDirection = if touch then Enum.FillDirection.Horizontal else Enum.FillDirection.Vertical
 	right.AutomaticSize = if touch then Enum.AutomaticSize.XY else Enum.AutomaticSize.Y
 	right.Size = UDim2.fromOffset(if touch then 0 else 116, 0)
 	right.AnchorPoint = Vector2.new(1, if touch then 0 else 0.5)
 	right.Position = if touch then UDim2.new(1, -8, 0, 6) else UDim2.new(1, -14, 0, 50 + room / 2)
 	for _, scale in sideScales do
-		scale.Scale = if touch then math.max(0.35, math.min(fit * wanted * 0.85, (size.X / 2 - 180 * fit - 20) / 500))
+		scale.Scale = if touch then math.max(0.01, math.min(fit * wanted * 0.88, (size.X - 32 - (if inLobby then 0 else 284 * taskScale)) / 520))
 			else math.min(fit * wanted * 0.92, room / 540) -- čtyři tlačítka po 122 a mezery mají 512
 	end
 end
@@ -1304,11 +1305,11 @@ local function refresh()
 	local wanted = setting("velikost")
 	local fit = math.clamp(math.min(size.X / 1150, size.Y / 640), 0.55, 1.25)
 	if not away then
-		placeSides(touch, fit, wanted, size)
+		placeSides(touch, fit, wanted, size, inLobby)
 	end
-	moneyScale.Scale = fit * wanted
+	moneyScale.Scale = if touch then math.max(0.01, math.min(fit * wanted, (size.X - 28) / 480)) else fit * wanted
 	moneyButton.AnchorPoint = if touch then Vector2.new(0, 0) else Vector2.new(0, 1)
-	moneyButton.Position = if touch then UDim2.new(0, 14, 0, if inLobby then 4 else 126 * fit) else UDim2.new(0, 14, 1, -14)
+	moneyButton.Position = if touch then UDim2.new(0, 14, 0, if inLobby then (if size.X < 1020 * fit * wanted + 36 then 14 + 116 * fit * wanted else 4) else 18 + 86 * math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted) else UDim2.new(0, 14, 1, -14)
 	windowScale.Scale = math.min(1.25 * wanted, size.X / 690, size.Y / 500)
 	-- XP je nad penězi, na mobilu vedle nich.
 	local zoom = moneyScale.Scale
