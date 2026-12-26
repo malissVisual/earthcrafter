@@ -36,6 +36,7 @@
 	   Material bulk, placeTool and the clay/turf animations: see Stavby, KopaniClient and BatohClient.
 	11. The bag is just a bag (attribute Dirt): it fills up and must be emptied at the Dirt Machine. Ores exist only as
 	   prettier, more valuable rocks (ReplicatedStorage.Mineraly). They are NOT counted or shown to the player.
+	   The bag is not visible on the character (owner's wish), only the bar shows it.
 	12. Placing: one click = the one part the player looks at, nothing is placed automatically. Piles hold the exact amount
 	   needed; what is loaded in the wheelbarrow or carried is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
@@ -51,6 +52,8 @@
 	   inside). The pit is 11 deep now, they have no carved stairs (step "Carve the Stairs" is skipped, a ladder stands in the pit instead), and
 	   height does not count for the building reach. New materials: bambus, rostliny, vybava. The old Baseplate was split into 4 parts around the pit.
 	   Photos on the cards: VyberClient. The MY BASE button and its key are hidden, do not bring them back.
+	   Owner's wish: builds are UNLOCKED WITH MONEY. Prices are in Stavby (PRICES, 0 = free, the first three are free). Bought in the picker (VyberClient -> RoomEvent
+	   "buy" -> StromServer), kept in the player attribute "Stavby" and saved in Strom_v1 together with the money. Only the host needs to own the build.
 	20. The wheelbarrow is BOUGHT in the lobby (workspace.ObchodKolecko, Vylepseni.CART_PRICE, player attribute MaKolecko, saved by StromServer).
 	   It is solid (parts "Telo"): it hangs on the pusher by the Weld "Drzeni", hands sit on the attachments Uchop1 / Uchop-1, and every client
 	   leans it to the ground (BatohClient.holdCart). Dig marks are thin white outlines only, no yellow and no visible ores.

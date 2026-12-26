@@ -1,6 +1,7 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Políčka v lobby (Workspace.Mistnosti). Hostitel (první na políčku) tu vybere stavbu a počet lidí, dole je panel jeho party:
 -- START hned, nebo počkat na další. Kdo stoupne na políčko party, která už staví, může se přidat.
+-- Zamčené stavby se tu kupují za peníze (cena je v Stavby, odečítá StromServer). Partě stačí, když ji má hostitel.
 -- Karty se berou ze Stavby.ORDER, nová stavba se tu ukáže sama. Fotku přidej do PHOTOS. O startu rozhoduje KopaniServer.
 local ContentProvider = game:GetService("ContentProvider")
 local GuiService = game:GetService("GuiService")
@@ -18,6 +19,17 @@ local rooms = workspace:WaitForChild("Mistnosti")
 local MAX_PLAYERS = 8 -- stejně jako ROOM_MAX v KopaniServer
 local picked: string? = nil -- vybraná karta
 local amount = 4 -- kolik lidí se vejde do party
+
+-- Peníze hráče a jejich zápis, třeba $25,000.
+local function money(): number
+	local stats = player:FindFirstChild("leaderstats")
+	local value = stats and stats:FindFirstChild("Money")
+	return if value then (value :: IntValue).Value else 0
+end
+local function dollars(value: number): string
+	local text = tostring(value):reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	return "$" .. (text:gsub("^,", ""))
+end
 
 local PHOTOS = { bazen = "rbxassetid://137152408981308", podzemni = "rbxassetid://132300697307983", tajny = "rbxassetid://138843307442963" }
 -- Fotky velkých staveb jsou po čtyřech na jednom obrázku (1024 x 648): vlevo nahoře, vpravo nahoře, vlevo dole, vpravo dole.
@@ -229,7 +241,7 @@ for index, way in { -1, 1 } do
 end
 
 -- Karty -------------------------------------------------------------------------------------------
-type Card = { button: TextButton, stroke: UIStroke, choose: TextLabel }
+type Card = { button: TextButton, stroke: UIStroke, choose: TextLabel, photo: ImageLabel, lock: Frame }
 local cards: { [string]: Card } = {}
 local images = {}
 for index, id in Stavby.ORDER do
@@ -258,6 +270,23 @@ for index, id in Stavby.ORDER do
 	showPhoto(photo, id)
 	table.insert(images, photo)
 
+	-- zámek přes fotku, dokud stavba není koupená
+	local lock = Instance.new("Frame")
+	lock.Name = "Zamek"
+	lock.AnchorPoint, lock.Position, lock.Size = Vector2.new(0.5, 0.5), UDim2.fromOffset(CARD_WIDTH / 2, 130), UDim2.fromOffset(64, 80)
+	lock.BackgroundTransparency = 1
+	lock.Visible = false
+	lock.Parent = card
+	local shackle = detail(lock, UDim2.fromOffset(15, 6), UDim2.fromOffset(34, 50), OUTLINE)
+	shackle.BackgroundTransparency = 1
+	round(shackle, 17, 9, CREAM)
+	local body = detail(lock, UDim2.fromOffset(0, 32), UDim2.fromOffset(64, 48), GOLD)
+	body.ZIndex = 2
+	round(body, 11, 3)
+	bevel(body)
+	local hole = detail(body, UDim2.fromOffset(28, 15), UDim2.fromOffset(8, 18), OUTLINE)
+	round(hole, 4, 0)
+
 	-- obtížnost: 1 až 5 hvězd
 	local chip = write(card, UDim2.fromOffset(20, 20), UDim2.fromOffset(132, 32), 25, HEAVY, GOLD, Enum.TextXAlignment.Center)
 	chip.RichText = true
@@ -285,7 +314,7 @@ for index, id in Stavby.ORDER do
 	card.Activated:Connect(function()
 		picked = id
 	end)
-	cards[id] = { button = card, stroke = stroke, choose = choose }
+	cards[id] = { button = card, stroke = stroke, choose = choose, photo = photo, lock = lock }
 end
 -- Tři průhledné mřížky stačí i při posunu mezi dvěma dvojicemi plánů.
 local grids = {}
@@ -537,7 +566,11 @@ plus.Activated:Connect(function()
 	amount = math.min(MAX_PLAYERS, amount + 1)
 end)
 createButton.Activated:Connect(function()
-	if picked then
+	if picked and not Stavby.isUnlocked(player, picked) then
+		if money() >= Stavby.LIST[picked].price then
+			roomEvent:FireServer("buy", picked)
+		end
+	elseif picked then
 		roomEvent:FireServer("create", picked, math.max(amount, read().count))
 	end
 end)
@@ -603,7 +636,7 @@ local function refreshPanel(now: State)
 end
 
 local lastStars: number? = nil
-local lastPicked: string? = nil
+local lastCards = "" -- podle čeho se karty naposledy vybarvily
 local lastRoom: Instance?, lastState = nil, ""
 while true do
 	local now = read()
@@ -625,14 +658,20 @@ while true do
 	if isOpen then
 		amount = math.max(amount, now.count)
 		local crew = if now.count > 1 then `In your room: {(now.room :: Instance):GetAttribute("Names") or ""}` else ""
-		statusText.Text = if picked then "Selected: " .. Stavby.LIST[picked].name .. (if crew ~= "" then "   •   " .. crew else "")
-			elseif crew ~= "" then crew else "Stars show difficulty. Select a build to begin."
+		local coins = money()
+		local locked = picked ~= nil and not Stavby.isUnlocked(player, picked)
+		local missing = if locked then Stavby.LIST[picked :: string].price - coins else 0
+		statusText.Text = "Your money: " .. dollars(coins) .. (if crew ~= "" then "   •   " .. crew else "")
 		amountText.Text = tostring(amount)
 		minus.BackgroundColor3 = if amount > math.max(1, now.count) then GOLD else CARD
 		plus.BackgroundColor3 = if amount < MAX_PLAYERS then GOLD else CARD
 		amountInfo.Text = if amount == 1 then "Solo game" else "Friends can join your circle."
-		createButton.Text = if not picked then "PICK A BUILD" elseif amount == 1 then "START" else "CREATE ROOM"
-		createButton.BackgroundColor3 = if picked then GREEN else GREY
+		createButton.Text = if not picked then "PICK A BUILD"
+			elseif missing > 0 then `NEED {dollars(missing)} MORE`
+			elseif locked then `BUY FOR {dollars(Stavby.LIST[picked :: string].price)}`
+			elseif amount == 1 then "START" else "CREATE ROOM"
+		createButton.TextSize = if missing > 0 then 22 else 26
+		createButton.BackgroundColor3 = if picked and missing <= 0 then GREEN else GREY
 		local stars = Stavby.LIST[Stavby.ORDER[firstVisible()]].stars
 		if stars ~= lastStars then
 			for i, jump in jumps do
@@ -641,16 +680,19 @@ while true do
 			end
 			lastStars = stars
 		end
-		if lastPicked ~= picked then
+		local look = `{picked}|{coins}|{player:GetAttribute("Stavby")}`
+		if lastCards ~= look then
 			for id, card in cards do
-				local mine = picked == id
-				card.choose.Text = if mine then "SELECTED" else "SELECT"
-				card.choose.BackgroundColor3 = if mine then GOLD else TEAL
+				local mine, open, price = picked == id, Stavby.isUnlocked(player, id), Stavby.LIST[id].price
+				card.lock.Visible = not open
+				card.photo.ImageColor3 = if open then WHITE else Color3.fromRGB(110, 104, 98)
+				card.choose.Text = if not open then dollars(price) elseif mine then "SELECTED" else "SELECT"
+				card.choose.BackgroundColor3 = if mine then GOLD elseif open then TEAL elseif coins >= price then GREEN else GREY
 				card.choose.TextColor3 = if mine then OUTLINE else WHITE
 				card.stroke.Color = if mine then GOLD else OUTLINE
 				card.stroke.Thickness = if mine then 5 else 2
 			end
-			lastPicked = picked
+			lastCards = look
 		end
 		local limit = list.AbsoluteCanvasSize.X - list.AbsoluteWindowSize.X
 		arrows[1].Visible = list.CanvasPosition.X > 4
