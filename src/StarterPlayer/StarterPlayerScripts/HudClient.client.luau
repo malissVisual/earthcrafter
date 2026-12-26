@@ -350,7 +350,7 @@ local function buildGoal(from: Vector3, press: string, drop: string): Goal
 		local item = nearest(from, list)
 		if item then
 			local burns = carry == "pochoden"
-			return { at = item.at, name = if burns then "Light it" else `{materialName(carry)} here`, text = if burns then `Look at the fireplace and {press} to light it` else `Place the {materialName(carry)} on the outline, hold to keep placing`, cell = item.what, walk = below(item.at, from) }
+			return { at = item.at, name = if burns then "Light it" else `{materialName(carry)} here`, text = if burns then `Look at the fireplace and {press} to light it` else `Place the {materialName(carry)} on the outline, hold and aim to place more`, cell = item.what, walk = below(item.at, from) }
 		end
 		return { name = "", text = `No more {materialName(carry)} needed now. {drop} to put it down` }
 	end

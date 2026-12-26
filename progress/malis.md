@@ -3,10 +3,10 @@ Doing now: nothing
 
 ## 2026-12-26 Money in small bits for every piece of work
 - Done: every dig pays at once (80 % of the dirt price, the rest at the machine), every placed part, workbench hit and bucket pays too. "+$" pops at the crosshair with a quiet coin sound. Placed parts pay 6 instead of 4.
-- Done: holding the left button after the first part keeps placing everything in the hands.
+- Done: holding the left button after the first part places every outline the crosshair sweeps over (no autopilot).
 - Changed: MinceClient (new), KopaniClient, HudClient, KopaniServer, Vylepseni, StromData (texts), README_FOR_CLAUDE
 - Studio: yes
-- Not tested / next: not played yet. TutorialClient still says that money comes from the machine, its author should change the two sentences.
+- Seen while the owner played a round: digging, placing, workbench and money work, no errors. Not tested: phone and tablet. TutorialClient still says that money comes from the machine, its author should change the two sentences.
 
 ## 2026-12-26 Everything by click, things stay on the ground, no wheelbarrow, higher prices
 - Done: piles, workbenches, well and ladders are used with a left click (new module Klikani, no E key in the rounds). Right-click puts the carried material on the ground, it stays there and anybody can pick it up. The wheelbarrow is gone (code, lobby stand, two tree nodes; points spent on them come back). Build prices are 5x higher ($2,500 to $300,000).
