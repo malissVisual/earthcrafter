@@ -57,12 +57,12 @@ local function showPhoto(photo: ImageLabel, id: string)
 end
 
 local WHITE, GOLD = Color3.new(1, 1, 1), Color3.fromRGB(255, 206, 84)
-local OUTLINE, PLATE, CARD = Color3.fromRGB(52, 36, 26), Color3.fromRGB(44, 32, 24), Color3.fromRGB(74, 54, 40)
-local GREEN, BLUE = Color3.fromRGB(92, 190, 72), Color3.fromRGB(64, 150, 220)
+local OUTLINE, PLATE, CARD = Color3.fromRGB(22, 28, 29), Color3.fromRGB(30, 39, 40), Color3.fromRGB(47, 60, 61)
+local GREEN, BLUE = Color3.fromRGB(25, 122, 91), Color3.fromRGB(63, 81, 82)
 local FAMILY = "rbxasset://fonts/families/BuilderSans.json"
 local HEAVY, MEDIUM = Font.new(FAMILY, Enum.FontWeight.ExtraBold), Font.new(FAMILY, Enum.FontWeight.Medium)
 local WIDTH, HEIGHT = 920, 576
-local CARD_WIDTH, CARD_GAP = 380, 18
+local CARD_WIDTH, CARD_GAP = 420, 20
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "VyberHud"
@@ -100,7 +100,7 @@ local function button(parent: Instance, position: UDim2, size: UDim2, color: Col
 	new.BackgroundColor3 = color
 	new.FontFace, new.TextSize, new.TextColor3, new.Text = HEAVY, textSize, WHITE, text
 	new.Parent = parent
-	round(new, 14, 3)
+	round(new, 12, 1)
 	return new
 end
 
@@ -114,12 +114,14 @@ window.BackgroundTransparency = 0.06
 window.Active = true
 window.Visible = false
 window.Parent = gui
-round(window, 24, 4)
+round(window, 20, 2)
 local scale = Instance.new("UIScale")
 scale.Parent = window
 
-write(window, UDim2.fromOffset(28, 14), UDim2.fromOffset(500, 40), 34, HEAVY, WHITE).Text = "Pick a build"
+local heading = write(window, UDim2.fromOffset(28, 14), UDim2.fromOffset(350, 40), 32, HEAVY, WHITE)
+heading.Text = "Choose a build"
 local statusText = write(window, UDim2.fromOffset(28, 52), UDim2.fromOffset(500, 24), 19, MEDIUM, GOLD)
+statusText.TextTruncate = Enum.TextTruncate.AtEnd
 local closeButton = button(window, UDim2.new(1, -66, 0, 18), UDim2.fromOffset(46, 46), Color3.fromRGB(214, 74, 60), "X", 24)
 
 local list = Instance.new("ScrollingFrame")
@@ -127,7 +129,7 @@ list.Name = "Stavby"
 list.Position, list.Size = UDim2.fromOffset(16, 88), UDim2.new(1, -32, 0, 392)
 list.BackgroundTransparency, list.BorderSizePixel = 1, 0
 list.ScrollingDirection = Enum.ScrollingDirection.X
-list.ScrollBarThickness = 8
+list.ScrollBarThickness = 5
 list.ScrollBarImageColor3 = GOLD
 list.CanvasSize = UDim2.new()
 list.AutomaticCanvasSize = Enum.AutomaticSize.X
@@ -141,6 +143,7 @@ layout.Padding = UDim.new(0, CARD_GAP)
 layout.SortOrder = Enum.SortOrder.LayoutOrder
 layout.Parent = list
 
+local compact = false
 local function scrollBy(cards: number)
 	local limit = math.max(0, list.AbsoluteCanvasSize.X - list.AbsoluteWindowSize.X)
 	local x = math.clamp(list.CanvasPosition.X + cards * (CARD_WIDTH + CARD_GAP) * scale.Scale, 0, limit)
@@ -154,7 +157,7 @@ for index, way in { -1, 1 } do
 	arrow.ZIndex = 5
 	arrow.Selectable = false
 	arrow.Activated:Connect(function()
-		scrollBy(way * 2)
+		scrollBy(way * (if compact then 1 else 2))
 	end)
 	arrows[index] = arrow
 end
@@ -174,7 +177,7 @@ for index, id in Stavby.ORDER do
 	card.AutoButtonColor = false
 	card.Text = ""
 	card.Parent = list
-	local stroke = round(card, 20, 3)
+	local stroke = round(card, 16, 1)
 
 	local frame = Instance.new("CanvasGroup") -- ořízne přiblíženou fotku do kulatých rohů
 	frame.Position, frame.Size = UDim2.fromOffset(10, 10), UDim2.fromOffset(CARD_WIDTH - 20, 228)
@@ -192,20 +195,20 @@ for index, id in Stavby.ORDER do
 	-- obtížnost: 1 až 5 hvězd
 	local chip = write(card, UDim2.fromOffset(20, 20), UDim2.fromOffset(132, 32), 25, HEAVY, GOLD, Enum.TextXAlignment.Center)
 	chip.RichText = true
-	chip.Text = string.rep("★", def.stars) .. `<font color="#6e5746">{string.rep("★", 5 - def.stars)}</font>`
+	chip.Text = string.rep("★", def.stars) .. `<font color="#657475">{string.rep("★", 5 - def.stars)}</font>`
 	chip.BackgroundTransparency, chip.BackgroundColor3 = 0, PLATE
-	round(chip, 14, 2)
+	round(chip, 10, 1)
 
 	write(card, UDim2.fromOffset(16, 244), UDim2.new(1, -32, 0, 32), 27, HEAVY, WHITE).Text = def.name
-	local info = write(card, UDim2.fromOffset(16, 275), UDim2.new(1, -32, 0, 24), 17, MEDIUM, Color3.fromRGB(236, 222, 204))
+	local info = write(card, UDim2.fromOffset(16, 275), UDim2.new(1, -32, 0, 24), 17, MEDIUM, Color3.fromRGB(208, 221, 218))
 	info.Text = def.info
 	info.TextTruncate = Enum.TextTruncate.AtEnd
 	local choose = write(card, UDim2.fromOffset(14, 308), UDim2.new(1, -28, 0, 46), 22, HEAVY, WHITE, Enum.TextXAlignment.Center)
 	choose.BackgroundTransparency, choose.BackgroundColor3 = 0, GREEN
-	round(choose, 14, 3)
+	round(choose, 10, 0)
 
 	local function zoom(on: boolean)
-		TweenService:Create(photo, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Size = UDim2.fromScale(if on then 1.08 else 1, if on then 1.08 else 1) }):Play()
+		TweenService:Create(photo, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Size = UDim2.fromScale(if on then 1.035 else 1, if on then 1.035 else 1) }):Play()
 	end
 	card.MouseEnter:Connect(function() zoom(true) end)
 	card.MouseLeave:Connect(function() zoom(false) end)
@@ -217,8 +220,10 @@ for index, id in Stavby.ORDER do
 	cards[id] = { button = card, stroke = stroke, choose = choose }
 end
 -- Hvězdy nahoře: skok na první stavbu s takovou obtížností.
+local jumps = {}
 for stars = 1, 5 do
 	local jump = button(window, UDim2.new(1, -388 + (stars - 1) * 62, 0, 20), UDim2.fromOffset(56, 42), CARD, `{stars}★`, 21)
+	jumps[stars] = jump
 	jump.TextColor3 = GOLD
 	jump.Activated:Connect(function()
 		for index, id in Stavby.ORDER do
@@ -236,16 +241,17 @@ task.spawn(function()
 end)
 
 -- Spodek okna: kolik lidí a potvrzení --------------------------------------------------------------
-write(window, UDim2.fromOffset(28, 496), UDim2.fromOffset(110, 58), 26, HEAVY, WHITE).Text = "Players"
+local playerLabel = write(window, UDim2.fromOffset(28, 496), UDim2.fromOffset(110, 58), 24, HEAVY, WHITE)
+playerLabel.Text = "Players"
 local minus = button(window, UDim2.fromOffset(140, 497), UDim2.fromOffset(56, 56), CARD, "-", 34)
 local amountText = write(window, UDim2.fromOffset(200, 496), UDim2.fromOffset(60, 58), 34, HEAVY, GOLD, Enum.TextXAlignment.Center)
 local plus = button(window, UDim2.fromOffset(264, 497), UDim2.fromOffset(56, 56), CARD, "+", 34)
-local amountInfo = write(window, UDim2.fromOffset(338, 496), UDim2.fromOffset(250, 58), 18, MEDIUM, Color3.fromRGB(236, 222, 204))
+local amountInfo = write(window, UDim2.fromOffset(338, 496), UDim2.fromOffset(250, 58), 18, MEDIUM, Color3.fromRGB(208, 221, 218))
 amountInfo.TextWrapped = true
 local createButton = button(window, UDim2.new(1, -308, 0, 495), UDim2.fromOffset(280, 60), GREEN, "", 26)
 
 -- Panel party dole na obrazovce ---------------------------------------------------------------------
-local GREY = Color3.fromRGB(120, 110, 102)
+local GREY = Color3.fromRGB(77, 91, 93)
 local panel = Instance.new("Frame")
 panel.Name = "Parta"
 panel.AnchorPoint, panel.Position = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -24)
@@ -254,7 +260,7 @@ panel.BackgroundColor3, panel.BackgroundTransparency = PLATE, 0.06
 panel.Active = true
 panel.Visible = false
 panel.Parent = gui
-round(panel, 22, 4)
+round(panel, 18, 2)
 local panelScale = Instance.new("UIScale")
 panelScale.Parent = panel
 local photoFrame = Instance.new("CanvasGroup")
@@ -268,7 +274,7 @@ local titleText = write(panel, UDim2.fromOffset(196, 14), UDim2.fromOffset(244, 
 titleText.TextTruncate = Enum.TextTruncate.AtEnd
 local peopleText = write(panel, UDim2.fromOffset(196, 47), UDim2.fromOffset(244, 42), 18, HEAVY, GOLD)
 peopleText.TextWrapped = true
-local namesText = write(panel, UDim2.fromOffset(196, 92), UDim2.fromOffset(244, 28), 17, MEDIUM, Color3.fromRGB(236, 222, 204))
+local namesText = write(panel, UDim2.fromOffset(196, 92), UDim2.fromOffset(244, 28), 17, MEDIUM, Color3.fromRGB(208, 221, 218))
 namesText.TextTruncate = Enum.TextTruncate.AtEnd
 local mainButton = button(panel, UDim2.new(1, -192, 0, 14), UDim2.fromOffset(176, 60), GREEN, "START", 28)
 local sideButton = button(panel, UDim2.new(1, -192, 0, 84), UDim2.fromOffset(176, 38), CARD, "CHANGE", 19)
@@ -298,7 +304,7 @@ end
 -- Otevírání -----------------------------------------------------------------------------------------
 local isOpen = false
 local slide: Tween? = nil
-local PLACE = UDim2.new(0.5, 0, 0.5, 14)
+local PLACE = UDim2.fromScale(0.5, 0.5)
 local function setOpen(open: boolean)
 	if open == isOpen then
 		return
@@ -312,7 +318,7 @@ local function setOpen(open: boolean)
 		window.Position = below
 		window.Visible = true
 	end
-	local info = if open then TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out) else TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	local info = if open then TweenInfo.new(0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.Out) else TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 	local tween = TweenService:Create(window, info, { Position = if open then PLACE else below })
 	slide = tween
 	tween.Completed:Connect(function(state)
@@ -342,6 +348,38 @@ local function read(): State
 		count = room:GetAttribute("Count") or 0,
 	}
 end
+
+-- One complete build on portrait screens, two in landscape.
+local function layoutPicker()
+	local size = gui.AbsoluteSize
+	compact = size.X < size.Y * 1.08
+	local w, h = if compact then 476 else WIDTH, if compact then 714 else HEIGHT
+	scale.Scale = math.max(0.01, math.min(1.25, size.X / (w + 64), (size.Y - 24) / h))
+	window.Size = UDim2.fromOffset(w, h)
+	statusText.Size = UDim2.fromOffset(if compact then 412 else 490, 24)
+	for i, jump in jumps do
+		jump.Position = if compact then UDim2.fromOffset(28 + (i - 1) * 86, 88)
+			else UDim2.new(1, -388 + (i - 1) * 62, 0, 20)
+		jump.Size = UDim2.fromOffset(if compact then 76 else 56, 42)
+	end
+	list.Position = UDim2.fromOffset(16, if compact then 136 else 88)
+	for _, arrow in arrows do
+		arrow.Position = UDim2.new(arrow.Position.X.Scale, 0, 0, if compact then 318 else 270)
+	end
+	local y = if compact then 538 else 496
+	local x = if compact then 72 else 28
+	playerLabel.Position = UDim2.fromOffset(x, y)
+	minus.Position = UDim2.fromOffset(x + 112, y)
+	amountText.Position = UDim2.fromOffset(x + 172, y)
+	plus.Position = UDim2.fromOffset(x + 236, y)
+	amountInfo.Position = if compact then UDim2.fromOffset(20, 597) else UDim2.fromOffset(338, 496)
+	amountInfo.Size = if compact then UDim2.fromOffset(436, 32) else UDim2.fromOffset(250, 58)
+	amountInfo.TextXAlignment = if compact then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
+	createButton.Position = if compact then UDim2.fromOffset(28, 636) else UDim2.new(1, -308, 0, 495)
+	createButton.Size = UDim2.fromOffset(if compact then 420 else 280, 60)
+end
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutPicker)
+layoutPicker()
 
 local dismissed = false -- hostitel si okno zavřel křížkem
 closeButton.Activated:Connect(function()
@@ -428,23 +466,25 @@ while true do
 	setOpen(now.host and now.state == "Setup" and not dismissed)
 	panel.Visible = now.room ~= nil and now.state ~= "Empty" and not isOpen
 	if panel.Visible then
-		panelScale.Scale = math.clamp(math.min(gui.AbsoluteSize.X / 700, gui.AbsoluteSize.Y / 620), 0.5, 1.2)
+		panelScale.Scale = math.max(0.01, math.min(1.2, gui.AbsoluteSize.X / 680, gui.AbsoluteSize.Y / 480))
 		refreshPanel(now)
 	end
 	if isOpen then
-		scale.Scale = math.min(1.25, gui.AbsoluteSize.X / (WIDTH + 90), (gui.AbsoluteSize.Y - 70) / HEIGHT)
 		amount = math.max(amount, now.count)
-		statusText.Text = if now.count > 1 then `In your room: {(now.room :: Instance):GetAttribute("Names") or ""}` else "Then choose how many players can join"
+		local crew = if now.count > 1 then `In your room: {(now.room :: Instance):GetAttribute("Names") or ""}` else ""
+		statusText.Text = if picked then "Selected: " .. Stavby.LIST[picked].name .. (if crew ~= "" then "   •   " .. crew else "")
+			elseif crew ~= "" then crew else "Stars show difficulty. Select a build to begin."
 		amountText.Text = tostring(amount)
-		amountInfo.Text = if amount == 1 then "Just you, starts right away" else "Friends step into your circle. You can start any time"
+		amountInfo.Text = if amount == 1 then "Solo game" else "Friends can join your circle."
 		createButton.Text = if not picked then "PICK A BUILD" elseif amount == 1 then "START" else "CREATE ROOM"
 		createButton.BackgroundColor3 = if picked then GREEN else GREY
 		for id, card in cards do
 			local mine = picked == id
 			card.choose.Text = if mine then "SELECTED" else "SELECT"
-			card.choose.BackgroundColor3 = if mine then BLUE else GREEN
+			card.choose.BackgroundColor3 = if mine then GOLD else BLUE
+			card.choose.TextColor3 = if mine then OUTLINE else WHITE
 			card.stroke.Color = if mine then GOLD else OUTLINE
-			card.stroke.Thickness = if mine then 5 else 3
+			card.stroke.Thickness = if mine then 3 else 1
 		end
 		local limit = list.AbsoluteCanvasSize.X - list.AbsoluteWindowSize.X
 		arrows[1].Visible = list.CanvasPosition.X > 4

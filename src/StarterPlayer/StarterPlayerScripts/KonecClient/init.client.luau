@@ -75,7 +75,7 @@ end
 
 -- Okno ve stylu menu: dřevěný rám a krémová deska, dole na obrazovce, aby za ním byla vidět stavba.
 local HEAVY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
-local INK, CREAM = Color3.fromRGB(52, 36, 26), Color3.fromRGB(250, 241, 220)
+local INK, CREAM = Color3.fromRGB(22, 28, 29), Color3.fromRGB(47, 60, 61)
 local Obrazky = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Obrazky")) :: any
 
 local function plate(parent: Instance, class: string, position: UDim2, size: UDim2, color: Color3, radius: number, border: number): any
@@ -112,7 +112,7 @@ local function words(parent: Instance, position: UDim2, size: UDim2, color: Colo
 	return label
 end
 
-local window = plate(gui, "Frame", UDim2.fromScale(0.5, 0.96), UDim2.fromOffset(660, 236), Color3.fromRGB(150, 96, 56), 20, 4)
+local window = plate(gui, "Frame", UDim2.fromScale(0.5, 0.96), UDim2.fromOffset(660, 236), Color3.fromRGB(30, 39, 40), 20, 2)
 window.Name = "Okno"
 window.AnchorPoint = Vector2.new(0.5, 1)
 window.Visible = false
@@ -123,17 +123,17 @@ words(window, UDim2.fromOffset(24, 10), UDim2.new(1, -110, 0, 36), WHITE, "WHAT'
 local closeButton = plate(window, "TextButton", UDim2.new(1, -54, 0, 9), UDim2.fromOffset(42, 38), Color3.fromRGB(214, 66, 58), 10, 3)
 closeButton.FontFace, closeButton.TextSize, closeButton.TextColor3, closeButton.Text = HEAVY, 22, WHITE, "X"
 closeButton.Modal = true -- uvolní myš zamčenou pohledem z první osoby
-local board = plate(window, "Frame", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 1, -68), CREAM, 14, 3)
+local board = plate(window, "Frame", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 1, -68), CREAM, 14, 0)
 
 local choices = {}
 for index, id in { "again", "lobby" } do
-	local new = plate(board, "TextButton", UDim2.new(if index == 1 then 0.25 else 0.75, if index == 1 then 4 else -4, 0, 62), UDim2.new(0.5, -28, 0, 92), if index == 1 then Color3.fromRGB(112, 204, 88) else Color3.fromRGB(255, 184, 64), 14, 3)
+	local new = plate(board, "TextButton", UDim2.new(if index == 1 then 0.25 else 0.75, if index == 1 then 4 else -4, 0, 62), UDim2.new(0.5, -28, 0, 92), if index == 1 then Color3.fromRGB(25, 122, 91) else Color3.fromRGB(73, 94, 96), 12, 1)
 	new.Name, new.Text, new.AutoButtonColor, new.AnchorPoint = id, "", false, Vector2.new(0.5, 0.5)
 	shade(new, 0.84)
 	local pop = Instance.new("UIScale")
 	pop.Parent = new
 	local function hover(on: boolean)
-		TweenService:Create(pop, TweenInfo.new(0.16, if on then Enum.EasingStyle.Back else Enum.EasingStyle.Quad), { Scale = if on then 1.05 else 1 }):Play()
+		TweenService:Create(pop, TweenInfo.new(0.16, if on then Enum.EasingStyle.Back else Enum.EasingStyle.Quad), { Scale = if on then 1.025 else 1 }):Play()
 	end
 	for _, event in { new.MouseEnter, new.SelectionGained } do
 		event:Connect(function()
@@ -150,8 +150,8 @@ for index, id in { "again", "lobby" } do
 	picture.ScaleType = Enum.ScaleType.Fit
 	picture.Image = (if id == "again" then Obrazky.stavet else Obrazky.hotovo) or ""
 	picture.Parent = new
-	words(new, UDim2.fromOffset(84, 14), UDim2.new(1, -96, 0, 32), WHITE, if id == "again" then "PLAY AGAIN" else "BACK TO LOBBY", 3, true)
-	local info = words(new, UDim2.fromOffset(84, 52), UDim2.new(1, -96, 0, 21), INK, "", 0, true)
+	words(new, UDim2.fromOffset(84, 14), UDim2.new(1, -96, 0, 32), WHITE, if id == "again" then "PLAY AGAIN" else "BACK TO LOBBY", 1, true)
+	local info = words(new, UDim2.fromOffset(84, 52), UDim2.new(1, -96, 0, 21), WHITE, "", 0, true)
 	choices[id] = { button = new, info = info, stroke = new:FindFirstChildOfClass("UIStroke") }
 end
 -- ubývající čas hlasování
@@ -179,7 +179,7 @@ end)
 openButton.MouseLeave:Connect(function()
 	openHover(false)
 end)
-local openKey = plate(openButton, "Frame", UDim2.fromOffset(11, 11), UDim2.fromOffset(40, 40), CREAM, 10, 3)
+local openKey = plate(openButton, "Frame", UDim2.fromOffset(11, 11), UDim2.fromOffset(40, 40), Color3.fromRGB(250, 241, 220), 10, 2)
 local openKeyText = words(openKey, UDim2.fromOffset(3, 6), UDim2.new(1, -6, 1, -12), INK, "V", 0)
 words(openButton, UDim2.fromOffset(64, 8), UDim2.new(1, -78, 0, 28), WHITE, "WHAT'S NEXT?", 3, true)
 local openTime = words(openButton, UDim2.fromOffset(64, 37), UDim2.new(1, -78, 0, 17), Color3.fromRGB(255, 214, 120), "", 2, true)
@@ -401,7 +401,8 @@ while true do
 		local votes = `{site:GetAttribute("EndVotes_again") or 0}/{site:GetAttribute("EndVotes_needed") or 1} votes`
 		choices.again.info.Text = if myChoice == "again" then `Voted!  {votes}` else `New build  {votes}`
 		choices.lobby.info.Text = "Leave right now"
-		choices.again.stroke.Thickness = if myChoice == "again" then 6 else 3
+		choices.again.stroke.Thickness = if myChoice == "again" then 3 else 1
+		choices.again.stroke.Color = if myChoice == "again" then Color3.fromRGB(255, 206, 84) else INK
 		local input = UserInputService.PreferredInput
 		openKeyText.Text = if input == Enum.PreferredInput.Touch then "!" elseif input == Enum.PreferredInput.Gamepad then "UP" else "V"
 		openTime.Text = `Vote ends in {left}s`

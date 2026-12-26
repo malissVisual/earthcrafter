@@ -1,6 +1,6 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Obrazovka během stavby: úkol vlevo nahoře, jedna věta dole, co držím vpravo dole a šipka k dalšímu cíli.
--- Styl: jen bílá, žádné pozadí ani rámečky, jemný stín kvůli čitelnosti, všechno se plynule prolíná.
+-- Styl: výrazný úkol, bílá rada bez rámečku, vše se plynule prolíná.
 -- Nic nerozhoduje, jen čte workspace.Site a atributy hráče (Carry, Pushing, Voda, Dirt, Drzim, StartAt).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -66,8 +66,8 @@ end
 
 local LEFT, CENTER, RIGHT = Enum.TextXAlignment.Left, Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
 
--- úkol: tmavá kartička s ikonkou kroku, názvem a tlustým ukazatelem (přání majitele, má být vidět)
-local OUTLINE, PLATE = Color3.fromRGB(52, 36, 26), Color3.fromRGB(44, 32, 24)
+-- úkol: tmavá kartička s ikonkou kroku, názvem a ukazatelem (přání majitele, má být vidět)
+local OUTLINE, PLATE = Color3.fromRGB(22, 28, 29), Color3.fromRGB(30, 39, 40)
 local HEAVY = Font.new(FAMILY, Enum.FontWeight.ExtraBold)
 local function plate(parent: Instance, position: UDim2, size: UDim2, color: Color3, radius: UDim, border: number): Frame
 	local frame = Instance.new("Frame")
@@ -96,27 +96,25 @@ local function bold(label: TextLabel)
 end
 
 local task_ = group("Ukol", Vector2.zero, UDim2.fromOffset(14, 10), UDim2.fromOffset(284, 82))
-plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), PLATE, UDim.new(0, 18), 3).BackgroundTransparency = 0.2
-local taskCircle = plate(task_, UDim2.fromOffset(13, 13), UDim2.fromOffset(54, 54), WHITE, UDim.new(1, 0), 3)
+plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), PLATE, UDim.new(0, 14), 1).BackgroundTransparency = 0.16
+local taskCircle = plate(task_, UDim2.fromOffset(13, 13), UDim2.fromOffset(54, 54), WHITE, UDim.new(1, 0), 1)
 shade(taskCircle, Color3.fromRGB(255, 214, 96), Color3.fromRGB(240, 150, 44))
 local taskIcon = Instance.new("ImageLabel")
 taskIcon.AnchorPoint, taskIcon.Position, taskIcon.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.84, 0.84)
 taskIcon.BackgroundTransparency, taskIcon.ScaleType = 1, Enum.ScaleType.Fit
 taskIcon.Parent = taskCircle
-local stepText = write(task_, UDim2.fromOffset(79, 9), UDim2.fromOffset(188, 14), 13, HEAVY, LEFT)
+local stepText = write(task_, UDim2.fromOffset(79, 10), UDim2.fromOffset(124, 18), 15, HEAVY, LEFT)
 stepText.TextColor3 = Color3.fromRGB(255, 206, 84)
-local taskText = write(task_, UDim2.fromOffset(79, 23), UDim2.fromOffset(188, 25), 22, HEAVY, LEFT)
+local taskText = write(task_, UDim2.fromOffset(79, 28), UDim2.fromOffset(188, 25), 22, HEAVY, LEFT)
 taskText.TextScaled = true
 local taskTextLimit = Instance.new("UITextSizeConstraint")
 taskTextLimit.MaxTextSize = 22
 taskTextLimit.Parent = taskText
 bold(taskText)
-local taskBar = plate(task_, UDim2.fromOffset(81, 52), UDim2.fromOffset(182, 15), Color3.fromRGB(24, 17, 13), UDim.new(1, 0), 3)
+local taskBar = plate(task_, UDim2.fromOffset(79, 58), UDim2.fromOffset(186, 8), Color3.fromRGB(24, 17, 13), UDim.new(1, 0), 0)
 local taskFill = plate(taskBar, UDim2.new(), UDim2.fromScale(0, 1), WHITE, UDim.new(1, 0), 0)
-shade(taskFill, Color3.fromRGB(160, 238, 116), Color3.fromRGB(72, 170, 60))
-local taskPercent = write(taskBar, UDim2.new(), UDim2.fromScale(1, 1), 13, HEAVY, CENTER)
-taskPercent.ZIndex = 2
-bold(taskPercent)
+shade(taskFill, Color3.fromRGB(112, 225, 174), Color3.fromRGB(43, 175, 130))
+local taskPercent = write(task_, UDim2.fromOffset(205, 10), UDim2.fromOffset(60, 18), 16, BOLD, RIGHT)
 
 -- velký text uprostřed nahoře (odpočet) a DONE
 local top = group("Odpocet", Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 16), UDim2.fromOffset(500, 44))
@@ -127,21 +125,16 @@ local doneName = write(done, UDim2.fromOffset(0, 84), UDim2.new(1, 0, 0, 32), 26
 local doneBest = write(done, UDim2.fromOffset(0, 126), UDim2.new(1, 0, 0, 50), 18, MEDIUM, CENTER)
 
 -- jedna věta: co mám teď udělat
-local hint = group("Rada", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -34), UDim2.fromOffset(900, 50))
-local hintText = write(hint, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(0, 42), 23, HEAVY, CENTER)
-hintText.AnchorPoint, hintText.AutomaticSize = Vector2.new(0.5, 0.5), Enum.AutomaticSize.X
-hintText.BackgroundColor3, hintText.BackgroundTransparency = PLATE, 0.2
-do
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(1, 0)
-	corner.Parent = hintText
-	local padding = Instance.new("UIPadding")
-	padding.PaddingLeft, padding.PaddingRight = UDim.new(0, 24), UDim.new(0, 24)
-	padding.Parent = hintText
-	local edge = Instance.new("UIStroke")
-	edge.Thickness, edge.Color, edge.ApplyStrokeMode = 3, OUTLINE, Enum.ApplyStrokeMode.Border
-	edge.Parent = hintText
-end
+local hint = group("Rada", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -24), UDim2.fromOffset(560, 60))
+local hintText = write(hint, UDim2.fromOffset(4, 3), UDim2.new(1, -8, 1, -6), 21, BOLD, CENTER)
+hintText.TextWrapped = true
+hintText.TextScaled = true
+local hintLimit = Instance.new("UITextSizeConstraint")
+hintLimit.MaxTextSize = 21
+hintLimit.Parent = hintText
+local hintStroke = hintText:FindFirstChildOfClass("UIStroke") :: UIStroke
+hintStroke.Transparency = 0.28
+hintStroke.Thickness = 1.5
 
 -- co držím (na mobilu se klepnutím odloží)
 local held = group("Drzim", Vector2.new(1, 1), UDim2.new(1, -20, 1, -18), UDim2.fromOffset(320, 84))
@@ -572,9 +565,20 @@ local function refresh()
 	local sizes = MenuData.SETTINGS.velikost
 	local wanted = sizes.values[player:GetAttribute("Nast_velikost") or sizes.default]
 	local zoom = math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted
+	if touch then zoom = math.min(zoom, math.max(0.01, (size.X - 32) / 610)) end
 	for _, scale in scales do
 		scale.Scale = zoom
 	end
+	-- Na PC necháme místo pro peníze vlevo a předmět vpravo.
+	-- Na telefonu je předmět výš, dole jsou dotykové ovladače.
+	local margin = if touch then math.min(134, size.X * 0.21) else 32 + 320 * zoom
+	local available = size.X - 2 * margin
+	local stacked = not touch and available < 300 * zoom
+	if stacked then
+		available = size.X - 32
+	end
+	hint.Size = UDim2.fromOffset(math.clamp(available / zoom, 1, 620), 60)
+	hint.Position = UDim2.new(0.5, 0, 1, if stacked then -32 - 150 * zoom else -24)
 	gui:SetAttribute("Meritko", zoom) -- čte BatohClient
 end
 
@@ -699,15 +703,16 @@ RunService.PreRender:Connect(function(delta)
 		if point.Z < 0 then
 			x, y = -x, math.abs(y) + size.Y -- cíl je za zády
 		end
-		local limitX, limitY = size.X / 2 - 210, size.Y / 2 - 120
+		local limitX = math.max(1, size.X / 2 - math.min(210, size.X * 0.30))
+		local limitY = math.max(1, size.Y / 2 - math.min(120, size.Y * 0.26))
 		local over = math.max(math.abs(x) / limitX, math.abs(y) / limitY)
 		local angle = 90
 		if over > 1 then
-			x, y = x / over, math.min(y / over, size.Y / 2 - 210) -- dole je místo pro radu
+			x, y = x / over, math.min(y / over, size.Y / 2 - math.min(210, size.Y * 0.43)) -- dole je místo pro radu
 			angle = math.deg(math.atan2(y, x))
 		end
 		local bob = if over > 1 then 0 else math.sin(os.clock() * 3.5) * 4
-		local target = UDim2.fromOffset(size.X / 2 + x - offset.X, math.min(size.Y / 2 + y - offset.Y - 30, size.Y - offset.Y - 150) + bob)
+		local target = UDim2.fromOffset(size.X / 2 + x - offset.X, math.min(size.Y / 2 + y - offset.Y - 30, size.Y - offset.Y - math.min(150, size.Y * 0.34)) + bob)
 		marker.Position = if marker.GroupTransparency > 0.95 then target else marker.Position:Lerp(target, math.min(1, delta * 25))
 		arrow.Rotation = angle
 	end

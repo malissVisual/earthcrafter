@@ -351,19 +351,19 @@ local function pill(parent: Instance, position: UDim2, size: UDim2, color: Color
 	frame.Parent = parent
 	return frame
 end
-local bar = pill(card, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(44, 32, 24), 3)
+local bar = pill(card, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 39, 40), 1)
 bar.BackgroundTransparency = 0.15
 local fill = pill(bar, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0)
 local fillColor = Instance.new("UIGradient")
 fillColor.Rotation = 90
 fillColor.Parent = fill
-local DIRT_COLOR = ColorSequence.new(Color3.fromRGB(236, 176, 104), Color3.fromRGB(186, 112, 52))
+local DIRT_COLOR = ColorSequence.new(Color3.fromRGB(244, 186, 84), Color3.fromRGB(194, 124, 46))
 local FULL_COLOR = ColorSequence.new(Color3.fromRGB(255, 128, 96), Color3.fromRGB(214, 58, 46))
 local amountText = text(bar, UDim2.fromOffset(24, 0), UDim2.new(1, -30, 1, 0), 17, WHITE, Enum.TextXAlignment.Center)
 amountText.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 amountText.UIStroke.Thickness, amountText.UIStroke.Color, amountText.UIStroke.Transparency = 2, OUTLINE, 0
 amountText.ZIndex = 2
-local badge = pill(card, UDim2.fromOffset(11, 2), UDim2.fromOffset(46, 46), Color3.fromRGB(250, 241, 220), 3)
+local badge = pill(card, UDim2.fromOffset(11, 2), UDim2.fromOffset(46, 46), Color3.fromRGB(250, 241, 220), 2)
 badge.ZIndex = 3
 local bagIcon = Instance.new("ImageLabel")
 bagIcon.AnchorPoint, bagIcon.Position, bagIcon.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.86, 0.86)
