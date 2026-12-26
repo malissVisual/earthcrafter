@@ -5,6 +5,7 @@
 -- postavy, takže sedí na každou a hýbou se s jejími animacemi. takeOff() vrátí všechno, jak bylo. Kdy, rozhoduje StavarServer.
 -- Modul i Kusy jsou v ReplicatedStorage, protože si je bere i klient (ReplicatedFirst.PrechodClient.Placnuti).
 local pieces = script.Parent:WaitForChild("Kusy")
+local Skiny = require(game:GetService("ReplicatedStorage"):WaitForChild("Skiny")) -- barvy a ozdoby koupených skinů
 
 local Oblek = {}
 
@@ -43,7 +44,7 @@ local MIN, MAX = 0.85, 1.35 -- o kolik se smí postava zúžit a rozšířit
 local HELMET_UP = 0.17 -- o kolik je přilba výš na vlastní hlavě, jinak by kšilt zakryl oči
 local HEAD = 1.2 -- velikost hlavy, na kterou je modelovaná
 
-type Look = { hidden: { [Instance]: number }, added: RBXScriptConnection }
+type Look = { skin: string?, hidden: { [Instance]: number }, added: RBXScriptConnection }
 local looks: { [Model]: Look } = {}
 
 local function attach(part: BasePart, body: BasePart, offset: CFrame, model: Model)
@@ -110,12 +111,20 @@ function Oblek.isWorn(character: Model): boolean
 	return looks[character] ~= nil
 end
 
-function Oblek.wear(character: Model, index: number)
+-- Který koupený skin má postava na sobě (nil = obyčejný stavař).
+function Oblek.skinOf(character: Model): string?
+	local look = looks[character]
+	return if look then look.skin else nil
+end
+
+-- skin = styl z ReplicatedStorage.Skiny, nil = obyčejný stavař s číslem index.
+function Oblek.wear(character: Model, index: number, skin: string?)
 	if looks[character] or not character:FindFirstChild("Head") or not character:FindFirstChild("UpperTorso") then
 		return
 	end
 	local style: { [string]: any } = Oblek.STYLES[(index - 1) % #Oblek.STYLES + 1]
-	local look: Look = { hidden = {} } :: any
+	local paints = if skin and Skiny.STYLES[skin] then Skiny.STYLES[skin].body else {}
+	local look: Look = { skin = skin, hidden = {} } :: any
 	looks[character] = look
 	for _, item in character:GetChildren() do
 		hide(look, item)
@@ -129,7 +138,7 @@ function Oblek.wear(character: Model, index: number)
 	end)
 
 	local arm = character:FindFirstChild("RightLowerArm") or character:FindFirstChild("Head")
-	local skin = if OWN_HEAD and arm then (arm :: BasePart).Color else style.pokozka
+	local bodyColor = if OWN_HEAD and arm then (arm :: BasePart).Color else style.pokozka
 	local model = Instance.new("Model")
 	model.Name = "Stavar"
 	local measured: { [BasePart]: { Vector3 } } = {}
@@ -156,10 +165,23 @@ function Oblek.wear(character: Model, index: number)
 					end
 					local copy = piece:Clone()
 					copy.Size = piece.Size * fit[1]
-					copy.Color = if color == "pokozka" then skin else style[color] or piece.Color
+					local paint = paints[color]
+					copy.Color = if color == "pokozka" then bodyColor elseif paint then paint[1] else style[color] or piece.Color
+					if paint then
+						copy.Material = paint[2]
+					end
 					attach(copy, body, CFrame.new(piece.Position * fit[1] + fit[2]) * piece.CFrame.Rotation, model)
 				end
 			end
+		end
+	end
+	local head = character:FindFirstChild("Head") :: BasePart
+	if skin then -- ozdoby na přilbě
+		local scale, shift = fitting(character, head, "Head", "")
+		for _, copy in Skiny.ornaments("pracovnik", skin) do
+			local at = copy.CFrame
+			copy.Size *= scale
+			attach(copy, head, CFrame.new(at.Position * scale + shift) * at.Rotation, model)
 		end
 	end
 	model.Parent = character

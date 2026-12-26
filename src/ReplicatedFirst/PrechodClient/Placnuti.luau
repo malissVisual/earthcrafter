@@ -103,7 +103,7 @@ local function newWorker(player: Player, world: Instance): any
 	end
 	if not model:FindFirstChild("Stavar") then
 		local Oblek = require(ReplicatedStorage:WaitForChild("Stavar"):WaitForChild("Oblek")) :: any
-		Oblek.wear(model, player:GetAttribute("StavarStyl") or 1)
+		Oblek.wear(model, player:GetAttribute("StavarStyl") or 1, player:GetAttribute("Skin_pracovnik"))
 		Oblek.forget(model)
 	end
 	local worker = { parts = {}, extras = {}, joints = {}, model = model }
