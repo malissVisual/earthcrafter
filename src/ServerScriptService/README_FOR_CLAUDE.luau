@@ -77,7 +77,10 @@
 	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (level of each node in StromData). All of them cost 75 points, a level 50 player has 50, so everybody has to choose.
 	   INVISIBLE BUFFS (owner's wish: no object, no button, you just feel it): module ServerScriptService.Buffy decides, writes the player attributes Buff*,
 	   Vylepseni turns them into speeds for server and client, BuffyClient shows the tiny white text. Positions in the tree: run overlap_check.js after a change.
-	   The start is quick on purpose (owner was bored): one free point (START_POINTS), fast first levels (FIRST_LEVELS in MenuData), strong first nodes. Locked nodes are hidden, the tree grows as the player buys.
+	   Owner's wish: UPGRADES ARE A GRIND and the start is hard. Every node also needs a finished JOB of its branch (StromData.WORK: dig blocks, carry steps, place pieces,
+	   earn money, empty dirt). Buffy counts the work, StromServer saves it (data.prace, attributes Prace_<branch>), a bought node uses its work up. No free point,
+	   small starting stats (STATS base), slow first levels (FIRST_LEVELS), first pits are 3 deep. The first nodes are strong, so the player feels each one.
+	   LOOK of the tree: blueprint background, wooden plates, paper card with the job bar. Nodes that are not next yet are only dots on the plan.
 	   To test as a new player in Studio: ServerStorage attribute NovyHrac = your UserId. Nothing is loaded or saved then, delete the attribute to get your progress back. The SHOP icon is now UPGRADE TREE.
 	   GEAR page is gone (owner's wish), shovels come only from levels (not from the spin) and equip themselves. The XP bar and the bag bar are THICK on purpose,
 	   the owner did not like the thin lines.

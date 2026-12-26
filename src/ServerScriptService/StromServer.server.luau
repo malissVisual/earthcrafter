@@ -2,7 +2,8 @@
 -- Strom vylepšení na serveru: nákup uzlů a ukládání peněz, uzlů a naučených věcí (atribut Umi).
 -- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
 -- Stavby odemčené za peníze jsou v atributu Stavby.
--- Uložená data: { v, money, nodes = { id }, free = { id }, umi, stavby = { id }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+-- Kromě bodů chce každý uzel odpracovat úkol své větve (StromData.WORK). prace = co hráč v které větvi kdy udělal, atributy Prace_<větev>.
+-- Uložená data: { v, prace = { [větev] = číslo }, money, nodes = { id }, free = { id }, umi, stavby = { id }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -28,7 +29,7 @@ local BUY_COOLDOWN = 0.08
 local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 
 -- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
-type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, saveAt: number, busy: boolean, left: boolean }
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, prace: { [string]: number }, saveAt: number, busy: boolean, left: boolean }
 local states: { [Player]: State } = {}
 local lastBuy: { [Player]: number } = {}
 local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
@@ -63,6 +64,20 @@ local function publish(player: Player, state: State)
 	end
 	if KopaniApi.applySpeed then
 		KopaniApi.applySpeed(player)
+	end
+end
+
+local function publishWork(player: Player, state: State)
+	for branch in StromData.WORK do
+		player:SetAttribute("Prace_" .. branch, math.floor(state.prace[branch] or 0))
+	end
+end
+
+-- Volá Buffy za každou práci, kterou hráč udělá. Atributy se posílají jednou za vteřinu.
+function KopaniApi.work(player: Player, branch: string, amount: number)
+	local state = states[player]
+	if state then
+		state.prace[branch] = (state.prace[branch] or 0) + amount
 	end
 end
 
@@ -105,6 +120,7 @@ local function save(player: Player, state: State, release: boolean): boolean
 				data.nodes = StromData.toList(state.owned)
 				data.free = StromData.toList(state.free)
 				data.umi = state.umi
+				data.prace = table.clone(state.prace)
 				data.stavby = state.stavby
 				data.lock = if release then nil else { server = SERVER, time = os.time() }
 				return data, { player.UserId }
@@ -166,7 +182,7 @@ local function onPlayerAdded(player: Player)
 	if states[player] then
 		return
 	end
-	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, saveAt = math.huge, busy = false, left = false }
+	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, prace = {}, saveAt = math.huge, busy = false, left = false }
 	states[player] = state
 	setStatus(player, state, "loading")
 	publish(player, state)
@@ -207,6 +223,12 @@ local function onPlayerAdded(player: Player)
 				state.free[id] = StromData.BY_ID[id].branch ~= "bag" or nil
 			end
 		end
+		-- Kdo hrál, než přibyly úkoly, má za koupené uzly odpracováno.
+		local worked = if typeof(data.prace) == "table" then data.prace else nil
+		for branch in StromData.WORK do
+			local before = if worked then math.max(0, tonumber(worked[branch]) or 0) else StromData.workSpent(state.owned, branch)
+			state.prace[branch] = (state.prace[branch] or 0) + before
+		end
 		money.Value += math.max(0, math.floor(tonumber(data.money) or 0)) -- k tomu, co si stihl vydělat
 		for _, id in if typeof(data.stavby) == "table" then data.stavby else {} do
 			if typeof(id) == "string" then
@@ -218,6 +240,7 @@ local function onPlayerAdded(player: Player)
 	end
 	state.money, state.umi = money.Value, player:GetAttribute("Umi") or ""
 	money.Changed:Connect(function(value)
+		KopaniApi.work(player, "money", math.max(0, value - state.money))
 		state.money = value
 	end)
 	player:GetAttributeChangedSignal("Umi"):Connect(function()
@@ -230,6 +253,7 @@ local function onPlayerAdded(player: Player)
 	end
 	state.saveAt = os.clock() + SAVE_EVERY
 	setStatus(player, state, if ok then "ok" else "offline")
+	publishWork(player, state)
 	publish(player, state)
 end
 
@@ -269,6 +293,9 @@ buyEvent.OnServerEvent:Connect(function(player: Player, id: any)
 		return
 	elseif (player:GetAttribute("Uroven") or 1) < node.level then
 		powerEvent:FireClient(player, "Refused", node.id, `Unlocks at level {node.level}`)
+		return
+	elseif StromData.workOn(state.owned, node, state.prace[node.branch or ""] or 0) < node.work then
+		powerEvent:FireClient(player, "Refused", node.id, `Job first: {StromData.workText(node)}`)
 		return
 	elseif pointsOf(player, state) < node.price then
 		powerEvent:FireClient(player, "Refused", node.id, "Level up to get more points")
@@ -314,6 +341,7 @@ end)
 while true do
 	task.wait(1)
 	for player, state in table.clone(states) do
+		publishWork(player, state)
 		if state.status == "ok" and not state.busy and os.clock() >= state.saveAt then
 			task.spawn(save, player, state, false)
 		end

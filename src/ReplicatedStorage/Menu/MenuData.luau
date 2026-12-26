@@ -32,10 +32,10 @@ MenuData.GEAR = {
 MenuData.XP = { dig = 1, piece = 15, finish = 300 } -- za kostku, za položený kus, za dostavění (kdo v kole pracoval)
 MenuData.LEVELS_SHOWN = 50
 
--- Kolik XP je potřeba z levelu na další. První levely jsou rychlé, ať hráč hned něco dostane.
-local FIRST_LEVELS = { 60, 120, 250, 450, 700, 1000 }
+-- Kolik XP je potřeba z levelu na další. První level přijde hned po tutoriálu, pak je to čím dál větší grind (přání majitele).
+local FIRST_LEVELS = { 200, 400, 650, 950, 1250, 1500 }
 function MenuData.xpNeeded(level: number): number
-	return FIRST_LEVELS[level] or 300 + 200 * (level - 1)
+	return FIRST_LEVELS[level] or 300 + 250 * (level - 1)
 end
 
 -- Kolik XP má hráč celkem od začátku.

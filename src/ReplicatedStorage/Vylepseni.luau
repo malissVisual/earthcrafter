@@ -79,6 +79,19 @@ function Vylepseni.nextPrice(player: Player, id: string): number?
 	return if node then node.price else nil
 end
 
+-- Kolik z práce pro uzel má hráč hotovo.
+function Vylepseni.workOn(player: Player, node: any): number
+	return StromData.workOn(treeOf(player).owned, node, player:GetAttribute("Prace_" .. (node.branch or "")) or 0)
+end
+
+-- Jde uzel hned koupit?
+function Vylepseni.canBuy(player: Player, node: any): boolean
+	return node.price <= (player:GetAttribute("Pointy") or 0)
+		and node.level <= (player:GetAttribute("Uroven") or 1)
+		and StromData.isOpen(treeOf(player).owned, node)
+		and Vylepseni.workOn(player, node) >= node.work
+end
+
 function Vylepseni.workSpeed(player: Player): number
 	return Vylepseni.value(player, "rychlost") * (player:GetAttribute("BuffPrace") or 1) -- série a parta, viz modul Buffy
 end

@@ -1,5 +1,5 @@
 // Kontrola stromu: node docs/tree-check/overlap_check.js   (čte src/ReplicatedStorage/StromData.luau, spustí ho a změří skutečné pozice)
-// Uzel = kruh s obrysem, pod ním pilulka s cenou (120 px) a jméno (190 px, u vrcholu 205 px) ve všech polohách, které mu dává StromVzhled.
+// Uzel = kruh s obrysem, pod ním pilulka s cenou (120 px) a jméno (190 px, u vrcholu 222 px) ve všech polohách, které mu dává StromVzhled.
 "use strict";
 const fs = require("fs"), path = require("path"), L = require("./mini_luau.js");
 const src = f => fs.readFileSync(path.join(__dirname, "../../src/ReplicatedStorage", f), "utf8");
@@ -7,7 +7,7 @@ const D = L.run(src("StromData.luau"), "StromData").value, g = L.R.get, call = (
 const arr = t => { const r = []; for (let i = 1; i <= L.R.len(t); i++) r.push(t.m.get(i)); return r; };
 const PAN = 950, GAP = 4, UNIT = g(D, "UNIT"), START = g(D, "START_POINTS");
 let bad = 0; const say = m => { bad++; console.log("CHYBA:", m); };
-const nodes = arr(g(D, "NODES")).map(n => { const s = g(n, "size"), d = g(g(D, "SIZES"), s), R = d / 2, x = g(n, "position").x, y = g(n, "position").y, w = s === 3 ? 205 : 190; return { id: g(n, "id"), branch: g(n, "branch"), name: g(n, "name"), icon: g(n, "icon"), text: g(n, "text"), price: g(n, "price"), level: g(n, "level"), size: s, x, y, r: R + (s >= 3 ? 8 : 6), links: arr(g(n, "links")), effects: g(n, "effects").m, raw: n, boxes: s === 0 ? [] : [[x - w / 2, x + w / 2, y + R + 8, y + R + 41], [x - 60, x + 60, y + R - 11, y + R + 15]] }; });
+const nodes = arr(g(D, "NODES")).map(n => { const s = g(n, "size"), d = g(g(D, "SIZES"), s), R = d / 2, x = g(n, "position").x, y = g(n, "position").y, w = s === 3 ? 222 : 190; return { id: g(n, "id"), branch: g(n, "branch"), name: g(n, "name"), icon: g(n, "icon"), text: g(n, "text"), price: g(n, "price"), level: g(n, "level"), size: s, x, y, r: R + (s >= 3 ? 8 : 6), links: arr(g(n, "links")), effects: g(n, "effects").m, raw: n, boxes: s === 0 ? [] : [[x - w / 2, x + w / 2, y + R + 8, y + R + 41], [x - 60, x + 60, y + R - 11, y + R + 15]] }; });
 const by = Object.fromEntries(nodes.map(n => [n.id, n]));
 const rr = (a, b) => Math.max(Math.max(a[0], b[0]) - Math.min(a[1], b[1]), Math.max(a[2], b[2]) - Math.min(a[3], b[3])); // mezera
 const cr = (c, b) => Math.hypot(c.x - Math.max(b[0], Math.min(b[1], c.x)), c.y - Math.max(b[2], Math.min(b[3], c.y))) - c.r;

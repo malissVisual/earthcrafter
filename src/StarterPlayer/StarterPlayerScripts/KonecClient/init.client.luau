@@ -76,7 +76,7 @@ end
 
 -- Okno ve stylu menu: dřevěný rám a krémová deska, dole na obrazovce, aby za ním byla vidět stavba.
 local HEAVY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
-local INK, CREAM = Color3.fromRGB(22, 28, 29), Color3.fromRGB(47, 60, 61)
+local INK, BOARD = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24) -- stejné dřevo jako úkol v HudClient
 local Obrazky = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Obrazky")) :: any
 
 local function plate(parent: Instance, class: string, position: UDim2, size: UDim2, color: Color3, radius: number, border: number): any
@@ -113,22 +113,22 @@ local function words(parent: Instance, position: UDim2, size: UDim2, color: Colo
 	return label
 end
 
-local window = plate(gui, "Frame", UDim2.fromScale(0.5, 0.96), UDim2.fromOffset(660, 236), Color3.fromRGB(30, 39, 40), 20, 2)
+local window = plate(gui, "Frame", UDim2.fromScale(0.5, 0.96), UDim2.fromOffset(660, 236), Color3.fromRGB(158, 92, 47), 20, 3)
 window.Name = "Okno"
 window.AnchorPoint = Vector2.new(0.5, 1)
 window.Visible = false
-shade(window, 0.78)
+shade(window, 0.62)
 local scale = Instance.new("UIScale")
 scale.Parent = window
 local heading = words(window, UDim2.fromOffset(24, 10), UDim2.new(1, -110, 0, 36), WHITE, "WHAT'S NEXT?", 3, true)
 local closeButton = plate(window, "TextButton", UDim2.new(1, -54, 0, 9), UDim2.fromOffset(42, 38), Color3.fromRGB(214, 66, 58), 10, 3)
 closeButton.FontFace, closeButton.TextSize, closeButton.TextColor3, closeButton.Text = HEAVY, 22, WHITE, "X"
 closeButton.Modal = true -- uvolní myš zamčenou pohledem z první osoby
-local board = plate(window, "Frame", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 1, -68), CREAM, 14, 0)
+local board = plate(window, "Frame", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 1, -68), BOARD, 14, 0)
 
 local choices = {}
 for index, id in { "again", "lobby" } do
-	local new = plate(board, "TextButton", UDim2.new(if index == 1 then 0.25 else 0.75, if index == 1 then 4 else -4, 0, 62), UDim2.new(0.5, -28, 0, 92), if index == 1 then Color3.fromRGB(25, 122, 91) else Color3.fromRGB(73, 94, 96), 12, 1)
+	local new = plate(board, "TextButton", UDim2.new(if index == 1 then 0.25 else 0.75, if index == 1 then 4 else -4, 0, 62), UDim2.new(0.5, -28, 0, 92), if index == 1 then Color3.fromRGB(84, 168, 66) else Color3.fromRGB(164, 106, 62), 12, 3)
 	new.Name, new.Text, new.AutoButtonColor, new.AnchorPoint = id, "", false, Vector2.new(0.5, 0.5)
 	shade(new, 0.84)
 	local pop = Instance.new("UIScale")
@@ -262,7 +262,7 @@ local leaveWindow = Instance.new("Frame")
 leaveWindow.Name = "OknoOdejit"
 leaveWindow.AnchorPoint = Vector2.new(0.5, 0.5)
 leaveWindow.Size = UDim2.fromOffset(440, 200)
-leaveWindow.BackgroundColor3, leaveWindow.BackgroundTransparency = Color3.fromRGB(22, 28, 29), 0.04
+leaveWindow.BackgroundColor3, leaveWindow.BackgroundTransparency = Color3.fromRGB(104, 60, 33), 0
 leaveWindow.Visible = false
 leaveWindow.Parent = gui
 style(leaveWindow, 18, 1.5)

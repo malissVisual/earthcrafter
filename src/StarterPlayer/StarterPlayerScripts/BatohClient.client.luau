@@ -351,7 +351,7 @@ local function pill(parent: Instance, position: UDim2, size: UDim2, color: Color
 	frame.Parent = parent
 	return frame
 end
-local bar = pill(card, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 39, 40), 1)
+local bar = pill(card, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(52, 31, 21), 2)
 bar.BackgroundTransparency = 0.15
 local fill = pill(bar, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0)
 local fillColor = Instance.new("UIGradient")
