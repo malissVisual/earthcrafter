@@ -7,7 +7,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local SPRINT = 1.35 -- kolikrát rychlejší je sprint s prázdnýma rukama (nástroj v ruce se nepočítá)
-local CART = 1.12 -- s kolečkem
 local MAX_SPEED = 55 -- stejný strop jako ve Vylepseni, rychleji by hráč prolétával zdmi
 local SPRINT_FOV = 9 -- o kolik stupňů se rozšíří pohled při plném sprintu
 -- Násobek při sprintu podle toho, co hráč nese. Čím těžší, tím pomaleji.
@@ -42,9 +41,6 @@ if player.Character then
 end
 
 local function sprintFactor(): number
-	if player:GetAttribute("Pushing") then
-		return CART
-	end
 	local carry = player:GetAttribute("Carry")
 	return if carry then WEIGHT[carry] or OTHER else SPRINT
 end

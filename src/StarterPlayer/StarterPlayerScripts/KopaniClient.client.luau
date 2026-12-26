@@ -1,6 +1,7 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Tabule v lobby, kopání, nošení materiálu, míření a nástroj, který se bere sám podle toho, co hráč dělá.
 -- Texty na obrazovce (úkol, šipka, co držím) kreslí HudClient. Všechno je bílé, bez pozadí.
+local CollectionService = game:GetService("CollectionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,7 +11,6 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local DIG_REACH = 12
-local PLACE_REACH = 15
 local ACTION_INTERVAL = 0.28
 local PLACE_INTERVAL = 0.09 -- nejkratší pauza mezi dvěma dílky
 local CLICK_MEMORY = 0.4 -- rychlý klik během pokládání se neztratí, položí se hned potom
@@ -24,14 +24,12 @@ local Kousky = require(ReplicatedStorage:WaitForChild("Kousky"))
 local site = workspace:WaitForChild("Site")
 local cells = site:WaitForChild("Cells")
 local ghosts = site:WaitForChild("Ghosts")
-local depot = site:WaitForChild("Depot")
 local digEvent = ReplicatedStorage:WaitForChild("DigEvent")
 local placeEvent = ReplicatedStorage:WaitForChild("PlaceEvent")
-local cartEvent = ReplicatedStorage:WaitForChild("CartEvent")
+local useEvent = ReplicatedStorage:WaitForChild("UseEvent")
 local workEvent = ReplicatedStorage:WaitForChild("WorkEvent")
 local waterEvent = ReplicatedStorage:WaitForChild("WaterEvent")
 local toolEvent = ReplicatedStorage:WaitForChild("ToolEvent")
-local benchFolder = workspace:WaitForChild("PracovniStoly")
 local action = ReplicatedStorage:WaitForChild("Inputs"):WaitForChild("PlayContext"):WaitForChild("Dig")
 
 StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
@@ -156,6 +154,7 @@ end
 
 local lookedAt: string? = nil -- materiál obrysu, na který hráč míří
 local atBench = false -- hráč míří na pracovní stůl
+local useKind: string? = nil -- druh věci, na kterou teď jde kliknout
 
 local function refresh()
 	local phase = site:GetAttribute("Phase")
@@ -163,40 +162,7 @@ local function refresh()
 	touchButton.Visible = touch and not player:GetAttribute("VLobby") and (phase == "Dig" or phase == "Build" or phase == "Water")
 	-- Na tabletu je skok od Robloxu větší, tlačítko je vedle něj.
 	touchButton.Position = if math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) > 500 then UDim2.new(1, -190, 1, -90) else UDim2.new(1, -130, 1, -40)
-	touchButton.Text = if phase == "Dig" then "DIG" elseif phase == "Water" then "POUR" elseif atBench then "WORK" else "PLACE"
-
-	local pushing = player:GetAttribute("Pushing")
-	for _, pile in depot:GetChildren() do
-		local pallet = pile:FindFirstChild("Paleta")
-		local prompt = pallet and pallet:FindFirstChild("Prompt")
-		if prompt then
-			prompt.MaxActivationDistance = if pushing then 14 else 9 -- přes kolečko se blíž nedá dojít
-			prompt.ActionText = if pushing then "Load" else "Take"
-		end
-	end
-	for _, ladder in site:FindFirstChild("Zebriky") and site.Zebriky:GetChildren() or {} do
-		local prompt = ladder:FindFirstChild("Zvednout", true)
-		if prompt then
-			prompt.Enabled = not pushing and not player:GetAttribute("Carry")
-		end
-	end
-	-- Nabídka u stolu podle toho, co hráč zrovna má.
-	local carried: string? = player:GetAttribute("Carry")
-	local carriesRaw = carried ~= nil and Stavby.MATERIALS[carried].makes ~= nil
-	for _, bench in benchFolder:GetChildren() do
-		local top = bench:FindFirstChild("Deska")
-		local prompt = top and top:FindFirstChild("Prompt")
-		if prompt then
-			prompt.MaxActivationDistance = if pushing then 14 else 9
-			local onBench = bench:GetAttribute("Material")
-			local isDone = onBench ~= nil and Stavby.MATERIALS[onBench].makes == nil
-			local canPut = pushing or (carriesRaw and (onBench == nil or onBench == carried))
-			local canTake = isDone and (pushing or carried == nil or carried == onBench)
-			prompt.Enabled = phase == "Build" and (canPut or canTake) == true
-			prompt.ActionText = if isDone then "Take" else "Put on bench"
-			prompt.ObjectText = if isDone then materialName(onBench) else "Workbench"
-		end
-	end
+	touchButton.Text = if useKind == "studna" then "FILL" elseif useKind and useKind ~= "stul" then "TAKE" elseif useKind then "USE" elseif phase == "Dig" then "DIG" elseif phase == "Water" then "POUR" elseif atBench then "WORK" else "PLACE"
 end
 
 task.spawn(function()
@@ -267,7 +233,7 @@ local pendingTool: string?, pendingAt = nil, 0
 local sentTool: string?, sentToolAt = nil, 0
 
 local function handTool(): string?
-	if player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+	if player:GetAttribute("Carry") then
 		return nil
 	end
 	return chosen
@@ -284,7 +250,7 @@ local function pickTool(wanted: string?)
 	if chosen ~= wanted and now - pendingAt >= (if wanted then TOOL_DELAY else HANDS_DELAY) then
 		chosen = wanted
 	end
-	if player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+	if player:GetAttribute("Carry") then
 		return
 	end
 	local missed = player:GetAttribute("Tool") ~= chosen and now - sentToolAt > 0.6
@@ -294,9 +260,14 @@ local function pickTool(wanted: string?)
 	end
 end
 
--- Q: odložit materiál nebo zaparkovat kolečko
-ReplicatedStorage.Inputs.PlayContext:WaitForChild("VolneRuce").Pressed:Connect(function()
-	if player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+-- Pravý klik: položit materiál na zem (Q dělá totéž)
+local dropAction = ReplicatedStorage.Inputs.PlayContext:WaitForChild("VolneRuce")
+local rightClick = Instance.new("InputBinding")
+rightClick.Name = "PravyKlik"
+rightClick.KeyCode = Enum.KeyCode.MouseRightButton
+rightClick.Parent = dropAction
+dropAction.Pressed:Connect(function()
+	if player:GetAttribute("Carry") then
 		toolEvent:FireServer(nil)
 	end
 end)
@@ -368,24 +339,8 @@ local viewBase, viewBorn = "", 0 -- nová věc v ruce vyjede zdola
 local heldView: Model? = nil -- materiál v levé ruce, když je v pravé nástroj
 local workAt, workKind, workBlend = -1, "", 0 -- co se právě pokládá, kvůli pohybu rukou
 local HELD_REST = CFrame.new(-1.35, -1.15, -2.5) * CFrame.Angles(math.rad(10), math.rad(-14), 0)
--- Prázdné ruce: pravá je ve view, levá v heldView. Při tlačení kolečka jsou blíž u sebe.
+-- Prázdné ruce: pravá je ve view, levá v heldView.
 local HAND_REST = Vector3.new(1.35, -1.5, -1.8)
-local pushBlend = 0
-local pushedRoot: BasePart? = nil
--- Kolečko, které tenhle hráč zrovna tlačí.
-local function myCart(character: Model?): BasePart?
-	if not player:GetAttribute("Pushing") or not character then
-		return nil
-	end
-	for _, cart in site.Carts:GetChildren() do
-		local root = cart:FindFirstChild("Korba")
-		local hold = root and root:FindFirstChild("Drzeni")
-		if hold and hold.Part0 and hold.Part0.Parent == character then
-			return root
-		end
-	end
-	return nil
-end
 
 -- Pohyb pohledu: houpání při běhu, náklon do strany, dopad ze skoku a ruce, které se za pohledem lehce opožďují.
 local RUN_FOV = 7 -- o kolik se při běhu rozšíří pohled
@@ -715,27 +670,15 @@ RunService:BindToRenderStep("PohledRuce", Enum.RenderPriority.Camera.Value + 1, 
 		local hidden = (1 - math.clamp((os.clock() - viewBorn) / 0.24, 0, 1)) ^ 3
 		local raise = CFrame.new(0, -1.5 * hidden, 0.3 * hidden)
 		if bare and heldView then
-			-- Prázdné ruce se při běhu střídají, u kolečka drží rukojeti.
-			local cart = myCart(character)
-			pushedRoot = cart or pushedRoot
-			pushBlend += ((if cart then 1 else 0) - pushBlend) * math.min(1, delta * 12)
+			-- Prázdné ruce se při běhu střídají.
 			local rest = HAND_REST
-			local pump = math.sin(motion.walk) * math.min(motion.speed, 1.2) * (1 - pushBlend)
+			local pump = math.sin(motion.walk) * math.min(motion.speed, 1.2)
 			for side, hand in { [1] = view, [-1] = heldView } do
 				local swingBy = pump * side
 				local reach = if side == 1 then push else 0
-				local free = camera.CFrame * raise * sway
+				hand:PivotTo(camera.CFrame * raise * sway
 					* CFrame.new(rest.X * side - 0.12 * swingBy * side, rest.Y + 0.22 * swingBy + 0.25 * reach, rest.Z - 0.5 * swingBy - 0.9 * reach)
-					* CFrame.Angles(math.rad(12 + 14 * swingBy), math.rad(side * 10), 0)
-				-- U kolečka leží dlaně přímo na jeho rukojetích.
-				local handle = pushBlend > 0.01 and pushedRoot and pushedRoot:FindFirstChild("Uchop" .. side)
-				local trunk = character and character:FindFirstChild("HumanoidRootPart")
-				if handle and trunk then
-					local at = handle.WorldPosition
-					local from = (trunk.CFrame * CFrame.new(side * 1.3, 0.7, 0.2)).Position
-					free = free:Lerp(CFrame.lookAt(at - (at - from).Unit * 0.85, at), pushBlend)
-				end
-				hand:PivotTo(free)
+					* CFrame.Angles(math.rad(12 + 14 * swingBy), math.rad(side * 10), 0))
 			end
 			return
 		end
@@ -778,21 +721,25 @@ local onlyGhosts = RaycastParams.new()
 onlyGhosts.FilterType = Enum.RaycastFilterType.Include
 onlyGhosts.FilterDescendantsInstances = { ghosts }
 
-local function ray(length: number, params: RaycastParams): RaycastResult?
+-- Odkud a kam hráč míří. V lobby je myš volná, míří se kurzorem (přes tlačítka na obrazovce ne).
+local function aimLine(): (Vector3?, Vector3)
 	local camera = workspace.CurrentCamera
 	if inLobby and UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
-		-- V lobby je myš volná, míří se tam, kde je kurzor. Přes tlačítka na obrazovce se nehlasuje.
 		local mouse = UserInputService:GetMouseLocation()
 		local inset = GuiService:GetGuiInset()
 		for _, object in player.PlayerGui:GetGuiObjectsAtPosition(mouse.X - inset.X, mouse.Y - inset.Y) do
 			if object:IsA("GuiButton") then
-				return nil
+				return nil, Vector3.zAxis
 			end
 		end
 		local through = camera:ViewportPointToRay(mouse.X, mouse.Y)
-		return workspace:Raycast(through.Origin, through.Direction * (length + 24), params)
+		return through.Origin, through.Direction
 	end
-	return workspace:Raycast(camera.CFrame.Position, camera.CFrame.LookVector * length, params)
+	return camera.CFrame.Position, camera.CFrame.LookVector
+end
+local function ray(length: number, params: RaycastParams): RaycastResult?
+	local from, way = aimLine()
+	return if from then workspace:Raycast(from, way * (length + (if inLobby then 24 else 0)), params) else nil
 end
 
 -- Označení toho, na co hráč míří: jen tenký bílý obrys, nic nezakrývá (přání majitele). Kámen má studenou bílou, hlína teplou.
@@ -1098,11 +1045,121 @@ ladders.ChildAdded:Connect(function(model)
 	end
 end)
 
+-- Všechno na klik ------------------------------------------------------------------
+-- Věci se štítkem "Klik" přihlašuje server (modul Klikani). Tady se najde ta, na kterou hráč míří,
+-- a řekne se, co s ní klik udělá. Míří se na krabici kolem věci, trefit se je proto snadné.
+local USE_PAD = Vector3.one * 0.3
+type Use = { part: BasePart, kind: string, far: number, at: Vector3 } -- at = zásah v souřadnicích věci
+
+local function hitBox(from: Vector3, way: Vector3, half: Vector3): number?
+	local near, far = 0, math.huge
+	for _, axis in { "X", "Y", "Z" } do
+		local o, d, h = (from :: any)[axis], (way :: any)[axis], (half :: any)[axis]
+		if math.abs(d) < 1e-6 then
+			if math.abs(o) > h then
+				return nil
+			end
+		else
+			local a, b = (-h - o) / d, (h - o) / d
+			near, far = math.max(near, math.min(a, b)), math.min(far, math.max(a, b))
+		end
+	end
+	return if near > 0 and near <= far then near else nil
+end
+
+local function findUse(character: Model?): Use?
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local from, way = aimLine()
+	if not root or not from or shop.Visible then
+		return nil
+	end
+	local wall = workspace:Raycast(from, way * 60, excludeSelf)
+	local limit = if wall then wall.Distance + 0.4 else 60
+	local best: Use? = nil
+	for _, part in CollectionService:GetTagged("Klik") do
+		if not part:IsA("BasePart") or not part:IsDescendantOf(workspace) then
+			continue
+		end
+		local box: CFrame = part.CFrame * part:GetAttribute("KlikStred")
+		local half: Vector3 = part:GetAttribute("KlikVelikost") / 2
+		local stand = box:PointToObjectSpace(root.Position)
+		if (stand - stand:Max(-half):Min(half)).Magnitude > part:GetAttribute("KlikDosah") then
+			continue
+		end
+		local far = hitBox(box:PointToObjectSpace(from), box:VectorToObjectSpace(way), half + USE_PAD)
+		if far and far <= limit then
+			limit = far
+			best = { part = part, kind = part:GetAttribute("Klik"), far = far, at = part.CFrame:PointToObjectSpace(from + way * far) }
+		end
+	end
+	return best
+end
+
+local FULL_HANDS = "Your hands are full"
+local function handsFull(material: string): boolean
+	return (player:GetAttribute("CarryCount") or 0) >= Vylepseni.value(player, "ruce") * (Stavby.MATERIALS[material].bulk or 1)
+end
+
+-- Vrátí text pod zaměřovač a co poslat serveru (nil = klik nic neudělá).
+local function offer(use: Use, phase: string?): (string, string?)
+	local part, kind = use.part, use.kind
+	local carry: string? = player:GetAttribute("Carry")
+	if kind == "studna" then
+		if phase ~= "Water" or player:GetAttribute("Voda") then
+			return "", nil
+		end
+		return "Fill the bucket", "use"
+	elseif kind == "stojan" or kind == "zebrik" then
+		if (phase ~= "Dig" and phase ~= "Build") or not site:GetAttribute("Zebriky") or carry then
+			return "", nil
+		end
+		return if kind == "stojan" then "Take a ladder" else "Pick up the ladder", "use"
+	elseif kind == "zeme" then
+		local material: string = part:GetAttribute("Material")
+		if carry == material and (material == "zebrik" or handsFull(material)) then
+			return FULL_HANDS, nil
+		end
+		return `Pick up the {materialName(material)}`, "use"
+	elseif phase ~= "Build" then
+		return "", nil
+	elseif kind == "hromada" then
+		local pile = part.Parent :: Instance
+		local raw = Stavby.rawOf(pile.Name)
+		if not pile:GetAttribute("Needed") or (raw ~= pile.Name and carry == pile.Name) then
+			return "", nil
+		elseif carry == raw and handsFull(raw) then
+			return FULL_HANDS, nil
+		end
+		return `Take the {materialName(raw)}`, "use"
+	elseif kind == "stul" then
+		local bench = part.Parent :: Instance
+		local onBench: string? = bench:GetAttribute("Material")
+		if carry and Stavby.MATERIALS[carry].makes and (onBench == nil or onBench == carry) then
+			return `Put the {materialName(carry)} on the workbench`, "use"
+		elseif onBench and not Stavby.MATERIALS[onBench].makes then
+			if carry and carry ~= onBench then
+				return FULL_HANDS, nil
+			end
+			return `Take the {materialName(onBench)}`, "use"
+		end
+	end
+	return "", nil
+end
+
+-- Tenký bílý obrys věci, na kterou jde kliknout.
+local useOutline = Instance.new("Highlight")
+useOutline.Name = "NaKlik"
+useOutline.FillColor, useOutline.OutlineColor = WHITE, WHITE
+useOutline.FillTransparency, useOutline.OutlineTransparency = 0.92, 0.2
+useOutline.DepthMode = Enum.HighlightDepthMode.Occluded
+useOutline.Enabled = false
+useOutline.Parent = gui
+
 RunService.Heartbeat:Connect(function()
 	local phase = site:GetAttribute("Phase")
 	updateTool()
 	local character = player.Character
-	excludeSelf.FilterDescendantsInstances = { character, site:FindFirstChild("Carts"), ladders } -- přes žebřík se dá kopat
+	excludeSelf.FilterDescendantsInstances = { character, ladders } -- přes žebřík se dá kopat
 	local ready = action:GetState() and os.clock() >= nextAction and not shop.Visible
 	local canAct = false
 	local digCenter: Vector3? = nil
@@ -1112,6 +1169,25 @@ RunService.Heartbeat:Connect(function()
 	local wanted: string? = nil -- nástroj, který se teď hodí
 	lookedAt = nil
 	atBench = false
+	local use = if inLobby then nil else findUse(character)
+	local useText, useWhat = "", nil :: string?
+	if use then
+		useText, useWhat = offer(use, phase)
+	end
+	-- Klik na věc: jen nové stisknutí, držení tlačítka nic nebere pořád dokola.
+	local function tryUse(): boolean
+		if not use or not useWhat then
+			return false
+		end
+		text, canAct = useText, true
+		if clickedAt and os.clock() - clickedAt < CLICK_MEMORY and os.clock() >= nextAction then
+			clickedAt, nextAction = nil, os.clock() + 0.3
+			useEvent:FireServer(use.part, useWhat)
+			swing(nil)
+		end
+		return true
+	end
+	local usable = false
 
 	local holdsLadder = player:GetAttribute("Carry") == "zebrik" and (phase == "Dig" or phase == "Build")
 	if holdsLadder then
@@ -1139,7 +1215,9 @@ RunService.Heartbeat:Connect(function()
 		showLadder(nil, false)
 	end
 
-	if holdsLadder then
+	if inLobby then
+		clickedAt = nil
+	elseif holdsLadder then
 		aimsAtRock = false
 	elseif phase == "Dig" then
 		local result = ray(LOOK_LENGTH, excludeSelf)
@@ -1151,8 +1229,14 @@ RunService.Heartbeat:Connect(function()
 		wanted = if isRock and not wrongPart then "krumpac" elseif (isCell and isNear) or (chosen ~= "lopata" and chosen ~= "krumpac") then "lopata" else chosen
 		local wrongTool = isCell and isNear and isRock ~= (handTool() == "krumpac") -- jen chviličku, než se nástroj vymění
 		canAct = isCell and isNear and not wrongPart and not bagFull and not wrongTool
+		-- Přes postavený žebřík se kope dál, zvedne se jen tam, kde za ním není co kopat.
+		if use and useWhat and not (use.kind == "zebrik" and isCell and isNear) and tryUse() then
+			usable, canAct = true, false
+		end
 		aimsAtRock = isRock and not wrongTool
-		if bagFull then
+		if usable then
+			text = useText
+		elseif bagFull then
 			text = "Bag full! Empty it at the machine"
 		elseif wrongPart and isNear then
 			badSpot = result
@@ -1166,7 +1250,8 @@ RunService.Heartbeat:Connect(function()
 			text = "Can't dig here"
 		end
 		local shovel = character and character:FindFirstChild("Lopata")
-		if ready and shovel and not bagFull then
+		if ready and shovel and not bagFull and not usable then
+			clickedAt = nil
 			nextAction = os.clock() + ACTION_INTERVAL / Vylepseni.workSpeed(player)
 			swing(shovel)
 			if result and digCenter then
@@ -1188,19 +1273,21 @@ RunService.Heartbeat:Connect(function()
 				swing(nil)
 				waterEvent:FireServer(point)
 			end
+		else
+			usable = tryUse()
 		end
 	elseif phase == "Build" then
 		local carry = player:GetAttribute("Carry")
-		local pushing = player:GetAttribute("Pushing")
 		local building = Stavby.LIST[site:GetAttribute("Building") or ""]
 		local tall = building ~= nil and building.plan and (site:GetAttribute("Step") or 1) > 1 -- velké stavby jdou skládat i vysoko nad hlavou
 		local result = ray(if tall then 90 else LOOK_LENGTH, onlyGhosts)
 		local ghost = result and result.Instance.Parent
-		local front = ray(LOOK_LENGTH, excludeSelf)
-		local bench = if front and front.Instance:IsDescendantOf(benchFolder) then front.Instance:FindFirstAncestorOfClass("Model") else nil
-		if bench then
+		-- Obrys, který je blíž než věc na kliknutí, má přednost.
+		local thing = if use and not (result and result.Distance < use.far) then use else nil
+		local bench = if thing and thing.kind == "stul" then thing.part.Parent else nil
+		if thing and (bench or useWhat) then
 			result, ghost = nil, nil
-			atBench = true
+			atBench = bench ~= nil
 		end
 		local isNear = result ~= nil and result.Distance <= Vylepseni.value(player, "dosah")
 		if tall and result then
@@ -1212,38 +1299,29 @@ RunService.Heartbeat:Connect(function()
 		local target: BasePart? = if canAct and result then result.Instance :: BasePart else nil
 		local lowest = if target and carry == "hlina" then lowestPart(target, carry) else target
 		local tooHigh = lowest ~= target
-		-- Kdo tlačí kolečko, vidí, kam patří to, co veze.
-		local cart = if pushing then myCart(character) else nil
-		local cartModel = cart and cart:FindFirstAncestorOfClass("Model")
-		tintGhosts(if pushing then cartModel and cartModel:GetAttribute("Veze") else carry, lowest or (result and result.Instance)) -- u hlíny se rozsvítí plát, kterým se má začít
+		tintGhosts(carry, lowest or (result and result.Instance)) -- u hlíny se rozsvítí plát, kterým se má začít
 		if tooHigh then
 			target, canAct = nil, false
 		end
 		local clicked = clickedAt ~= nil and os.clock() - clickedAt < CLICK_MEMORY and not shop.Visible
-		if not target or pushing then
+		if thing and tryUse() then
+			usable, clicked, target = true, false, nil
+		elseif not target then
 			clicked, clickedAt = false, nil -- klik vedle se nepamatuje
 		end
 		local raw = bench and bench:GetAttribute("Material")
-		if raw and Stavby.MATERIALS[raw].makes and not carry and front and front.Distance <= PLACE_REACH then
+		if raw and Stavby.MATERIALS[raw].makes and not carry then
 			wanted = Stavby.MATERIALS[raw].tool
 		end
-		if pushing then
-			text = "Park wheelbarrow"
-			if ready then
-				nextAction = os.clock() + ACTION_INTERVAL
-				cartEvent:FireServer()
-			end
-		elseif bench and front then
+		if usable then
+			text = useText
+		elseif bench and thing then
 			local onBench = bench:GetAttribute("Material")
 			local def = onBench and Stavby.MATERIALS[onBench]
 			if not def then
-				text = if carry and Stavby.MATERIALS[carry].makes then `Put the {materialName(carry)} here` else "Workbench"
-			elseif not def.makes then
-				text = def.name .. " are ready"
-			elseif carry then
-				text = "Your hands are full"
-			elseif front.Distance > PLACE_REACH - 4 then
-				text = "Get closer"
+				text = "Workbench"
+			elseif not def.makes or carry then
+				text = FULL_HANDS
 			elseif handTool() ~= def.tool then
 				text = "" -- nástroj se právě bere do ruky
 			else
@@ -1252,12 +1330,14 @@ RunService.Heartbeat:Connect(function()
 				if ready then
 					nextAction = os.clock() + ACTION_INTERVAL / Vylepseni.workSpeed(player)
 					swing(character and character:FindFirstChild("Naradi"))
-					dustPoint.WorldPosition = front.Position
+					dustPoint.WorldPosition = thing.part.CFrame:PointToWorldSpace(thing.at)
 					dust.Color = WORK_DUST
 					dust:Emit(12)
 					workEvent:FireServer(bench:GetAttribute("Index"))
 				end
 			end
+		elseif thing and not result and useText ~= "" then
+			text = useText
 		elseif lookedAt and carry and Stavby.MATERIALS[carry].makes == lookedAt then
 			text = `Work the {materialName(carry)} on a workbench first`
 		elseif tooHigh then
@@ -1288,6 +1368,10 @@ RunService.Heartbeat:Connect(function()
 		end
 	end
 
+	useKind = if usable and use then use.kind else nil
+	useOutline.Adornee = if usable and use then use.part:FindFirstAncestorOfClass("Model") else nil
+	useOutline.Enabled = usable
+	canAct = canAct or usable
 	markCells(digCenter, aimsAtRock, digNormal)
 	noMark.Transparency = if badSpot then 0.75 else 1
 	if badSpot then

@@ -156,7 +156,7 @@ local function onPlace()
 			Efekty.ruka(nil)
 			Hud.rada(nil)
 			aimed.model, aimed.canWork, finished = nil, false, nil
-		elseif player:GetAttribute("Tool") or player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+		elseif player:GetAttribute("Tool") or player:GetAttribute("Carry") then
 			local toolEvent = ReplicatedStorage:FindFirstChild("ToolEvent")
 			if toolEvent then
 				toolEvent:FireServer(nil) -- odložit, co drží z kola

@@ -10,6 +10,7 @@ local TeleportService = game:GetService("TeleportService")
 local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local KopaniApi = require(game:GetService("ServerScriptService"):WaitForChild("KopaniApi"))
+local Klikani = require(game:GetService("ServerScriptService"):WaitForChild("Klikani"))
 
 local WIDTH, LENGTH, DEPTH = Stavby.WIDTH, Stavby.LENGTH, Stavby.DEPTH
 
@@ -39,7 +40,6 @@ local depotSpot = site:WaitForChild("DepotMisto")
 local digEvent = ReplicatedStorage:WaitForChild("DigEvent")
 local roomEvent = ReplicatedStorage:WaitForChild("RoomEvent")
 local placeEvent = ReplicatedStorage:WaitForChild("PlaceEvent")
-local cartEvent = ReplicatedStorage:WaitForChild("CartEvent")
 local endVoteEvent = ReplicatedStorage:WaitForChild("EndVoteEvent")
 local workEvent = ReplicatedStorage:WaitForChild("WorkEvent")
 local toolEvent = ReplicatedStorage:WaitForChild("ToolEvent")
@@ -62,7 +62,6 @@ local markFolder = newFolder("Marks") -- kolíky a provázek
 local buildingFolder = newFolder("Building")
 local ghostFolder = newFolder("Ghosts") -- modré obrysy, kam se má co položit
 local depotFolder = newFolder("Depot") -- hromady materiálu
-local cartFolder = newFolder("Carts") -- kolečka hráčů
 
 local depths: { [number]: number } = {}
 local solid: { [number]: number } = {} -- DIRT nebo ROCK
@@ -650,7 +649,7 @@ local function liftPlayers()
 end
 
 -- Nošení materiálu -------------------------------------------------------------------
--- Kolik dílků materiálu uneseš v rukou / uveze kolečko.
+-- Kolik dílků materiálu uneseš v rukou.
 local function capacity(owner: Player, upgrade: string, material: string): number
 	return Vylepseni.value(owner, upgrade) * (Stavby.MATERIALS[material].bulk or 1)
 end
@@ -780,9 +779,8 @@ end
 local pileOf: { [string]: Model } = {}
 local leftOf: { [string]: number } = {}
 local startOf: { [string]: number } = {}
-local refreshCarts: () -> ()
 
--- Kolik materiálu mají hráči v rukou, v kolečkách a na stolech (doplní se níž, až budou stoly).
+-- Kolik materiálu mají hráči v rukou, na zemi a na stolech (doplní se níž, až budou stoly).
 local inUse: (material: string) -> number
 
 -- Na hromadě leží přesně to, co na stavbě ještě chybí a co si nikdo neodnesl.
@@ -807,13 +805,7 @@ local function showStock(material: string)
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.TextTransparency = if needed > 0 then 0 else 0.5
 	pile.Paleta.Popis.Enabled = leftOf[material] > 0
-	pile.Paleta.Prompt.Enabled = needed > 0
 	pile:SetAttribute("Needed", needed > 0)
-end
-
-local function updatePile(material: string)
-	showStock(material)
-	refreshCarts()
 end
 
 local touching = false
@@ -829,205 +821,178 @@ touchPiles = function()
 	end
 end
 
--- Kolečko -----------------------------------------------------------------------------
--- Každý majitel má jedno. Tlačit ho a brát z něj může kdokoli.
-type Cart = { owner: Player, model: Model, root: BasePart, load: Folder, take: ProximityPrompt, push: ProximityPrompt, material: string?, count: number, pusher: Player?, weld: Weld?, drop: Tween? }
-local carts: { [Player]: Cart } = {}
+-- Věci odložené na zem ----------------------------------------------------------------
+-- Pravým klikem hráč položí, co nese, na zem a tam to zůstane, dokud to někdo nezvedne (přání majitele).
+-- Na hromadu se materiál vrátí, jen když ho hráč odloží přímo u ní. Bez vlastních local, skript jich má skoro plný počet.
+type Drop = { material: string, count: number, at: CFrame, model: Model }
+local Zem = { folder = newFolder("Odlozeno"), drops = {} :: { [BasePart]: Drop } }
 
-local function pushedCart(player: Player): Cart?
-	for _, cart in carts do
-		if cart.pusher == player then
-			return cart
-		end
-	end
-	return nil
-end
-
-local function cartPart(cart: Cart, size: Vector3, offset: CFrame, color: Color3, material: Enum.Material, parent: Instance): BasePart
-	local part = Instance.new("Part")
-	part.Size = size
-	part.CFrame = cart.root.CFrame * offset
-	part.Color = color
-	part.Material = material
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.Massless = true
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.BottomSurface = Enum.SurfaceType.Smooth
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = cart.root
-	weld.Part1 = part
-	weld.Parent = part
-	part.Parent = parent
-	return part
-end
-
-local function refreshCart(cart: Cart)
-	touchPiles()
-	local material = cart.material
-	if material then
-		cart.count = math.min(cart.count, leftOf[Stavby.madeOf(material)] or 0)
-	end
-	if not material or cart.count <= 0 then
-		cart.material, cart.count, material = nil, 0, nil
-	end
-	cart.model:SetAttribute("Veze", if material then Stavby.madeOf(material) else nil) -- KopaniClient podle toho ukáže obrysy
-	cart.load:ClearAllChildren()
-	if material then
-		local def = Stavby.MATERIALS[material]
-		local shown = math.min(cart.count, 24)
-		local scale, places = Kousky.pile(def.size, if shown <= 4 then 4 elseif shown <= 12 then 12 else 24, Vector3.new(2.9, 1.3, 2.2))
-		for i = 1, shown do
-			local offset = CFrame.new(0, 0.12, 0) * CFrame.Angles(0, math.pi / 2, 0) * places[i]
-			Kousky.dress(cartPart(cart, def.size * scale, offset, def.color, def.material, cart.load), material)
-		end
-	end
-	local text = if material then `{Stavby.MATERIALS[material].name} {cart.count}×` else "Empty wheelbarrow"
-	cart.take.ObjectText = text
-	cart.push.ObjectText = text
-	cart.push.Enabled = cart.pusher == nil
-	cart.take.Enabled = cart.pusher == nil and material ~= nil and countActive(Stavby.madeOf(material)) > 0
-end
-
-refreshCarts = function()
-	for _, cart in carts do
-		refreshCart(cart)
-	end
-end
-
--- Ruce na rukojetích vidí i ostatní hráči. Úchopy (Uchop1, Uchop-1) jsou body na kolečku.
-local function clearGrip(player: Player)
-	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-	if humanoid then
-		for _, old in humanoid:GetChildren() do
-			if old.Name == "KoleckoRuka" then
-				old:Destroy()
-			end
-		end
-	end
-end
-local function addGrip(character: Model, humanoid: Humanoid, cart: Cart)
-	for side, name in { [-1] = "Left", [1] = "Right" } do
-		local hand, arm = character:FindFirstChild(name .. "Hand"), character:FindFirstChild(name .. "UpperArm")
-		if hand and arm then
-			local control = Instance.new("IKControl")
-			control.Name = "KoleckoRuka"
-			control.Type = Enum.IKControlType.Position
-			control.EndEffector = hand
-			control.ChainRoot = arm
-			control.Target = cart.root:FindFirstChild("Uchop" .. side)
-			control.SmoothTime = 0
-			control.Priority = 5
-			control.Parent = humanoid
-		end
-	end
-end
-
-local function putDown(cart: Cart?)
-	if not cart or not cart.pusher then
-		return
-	end
-	cart.pusher:SetAttribute("Pushing", nil)
-	clearGrip(cart.pusher)
-	cart.pusher = nil
-	if cart.weld then
-		cart.weld:Destroy()
-		cart.weld = nil
-	end
-	if not cart.root.Parent then
-		return
-	end
-	local pivot = cart.model:GetPivot()
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	local ignored: { Instance } = { cartFolder, ghostFolder }
+function Zem.ray(from: Vector3, way: Vector3): RaycastResult?
+	local ignored: { Instance } = { ghostFolder, ladderFolder, Zem.folder }
 	for _, player in Players:GetPlayers() do
 		if player.Character then
 			table.insert(ignored, player.Character)
 		end
 	end
-	params.FilterDescendantsInstances = ignored
-	local hit = workspace:Raycast(pivot.Position + Vector3.new(0, 3, 0), Vector3.new(0, -40, 0), params)
-	local _, yaw = pivot:ToOrientation()
-	local y = if hit then hit.Position.Y else pivot.Position.Y
-	cart.root.Anchored = true
-	local rest = CFrame.new(pivot.Position.X, y, pivot.Position.Z) * CFrame.Angles(0, yaw, 0) * CFrame.new(0, 1.35, 0)
-	cart.drop = game:GetService("TweenService"):Create(cart.root, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { CFrame = rest })
-	cart.drop:Play()
-	refreshCart(cart)
-end
-
--- Kolečko je pevná věc: naráží do zdí i do hráčů. Drží se kousek před tělem a opřené je o přední kolo.
-local HOLD_DISTANCE = 4.8
-local AXLE = CFrame.new(0, 0.75, -2.2)
-local HOLD = CFrame.new(0, 0, -HOLD_DISTANCE) * AXLE * CFrame.Angles(math.rad(-6), 0, 0) * AXLE:Inverse() * CFrame.new(0, 1.35, 0)
-
-local function hasRoom(cart: Cart, character: Model, at: CFrame): boolean
-	local params = OverlapParams.new()
+	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { cart.model, character, ghostFolder }
-	params.RespectCanCollide = true
-	return #workspace:GetPartBoundsInBox(at * CFrame.new(0, 0.7, -0.05), Vector3.new(2.8, 0.9, 3.6), params) == 0
+	params.FilterDescendantsInstances = ignored
+	params.RespectCanCollide, params.IgnoreWater = true, true
+	return workspace:Raycast(from, way, params)
 end
 
-local function startPush(player: Player, cart: Cart)
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if cart.pusher or pushedCart(player) or not root or not humanoid or humanoid.Health <= 0 or site:GetAttribute("Phase") ~= "Build" then
+function Zem.remove(root: BasePart)
+	local drop = Zem.drops[root]
+	if drop then
+		Zem.drops[root] = nil
+		drop.model:Destroy()
+		touchPiles()
+	end
+end
+
+function Zem.clear(which: (Drop) -> boolean)
+	for root, drop in table.clone(Zem.drops) do
+		if which(drop) then
+			Zem.remove(root)
+		end
+	end
+end
+
+function Zem.show(at: CFrame, material: string, count: number)
+	local def = Stavby.MATERIALS[material]
+	local shown = math.min(count, 24)
+	local scale, places, pile = Kousky.pile(def.size, shown, Vector3.new(3, 1.6, 2.4))
+	local model = Instance.new("Model")
+	model.Name = material
+	local root = Instance.new("Part")
+	root.Name = "Vec"
+	root.Anchored, root.CanCollide, root.CanQuery, root.CanTouch, root.CastShadow = true, false, false, false, false
+	root.Transparency = 1
+	root.Size = pile:Max(Vector3.new(1.4, 0.8, 1.4))
+	root.CFrame = at * CFrame.new(0, root.Size.Y / 2, 0)
+	root:SetAttribute("Material", material)
+	root:SetAttribute("Pocet", count)
+	root.Parent = model
+	model.PrimaryPart = root
+	for i = 1, shown do
+		local part = Instance.new("Part")
+		part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
+		part.Size, part.Color, part.Material = def.size * scale, def.color, def.material
+		part.CFrame = at * places[i]
+		Kousky.dress(part, material)
+		part.Parent = model
+	end
+	local sign = Instance.new("BillboardGui")
+	sign.Name = "Popis"
+	sign.Size = UDim2.fromScale(4, 0.7)
+	sign.StudsOffsetWorldSpace = Vector3.new(0, root.Size.Y / 2 + 0.8, 0)
+	sign.MaxDistance = 60
+	sign.Parent = root
+	local text = Instance.new("TextLabel")
+	text.Name = "Text"
+	text.Size, text.BackgroundTransparency, text.TextScaled = UDim2.fromScale(1, 1), 1, true
+	text.TextColor3 = Color3.new(1, 1, 1)
+	text.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+	text.Text = `{def.name} {count}×`
+	text.Parent = sign
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness, stroke.Color, stroke.Transparency = 1, Color3.new(0, 0, 0), 0.6
+	stroke.Parent = text
+	Zem.drops[root] = { material = material, count = count, at = at, model = model }
+	Klikani.add(root, "zeme", 8, function(player)
+		Zem.take(player, root)
+	end)
+	model.Parent = Zem.folder
+	touchPiles()
+end
+
+-- Položí na zem, co hráč nese.
+function Zem.put(player: Player)
+	local material: string?, count = player:GetAttribute("Carry"), player:GetAttribute("CarryCount") or 0
+	if not material then
 		return
 	end
 	setCarry(player, nil, 0)
-	player:SetAttribute("Tool", nil)
-	local feet = humanoid.HipHeight + root.Size.Y / 2
-	local hold = CFrame.new(0, -feet, 0) * HOLD
-	-- Kam se kolečko před hráče nevejde, tam se hráč natočí ke kolečku, a když ani to nejde, stoupne si za něj.
-	local body = root.CFrame
-	if not hasRoom(cart, character, body * hold) then
-		local toCart = (cart.root.Position - body.Position) * Vector3.new(1, 0, 1)
-		if toCart.Magnitude > 0.5 then
-			body = CFrame.lookAlong(body.Position, toCart.Unit)
-		end
-		if not hasRoom(cart, character, body * hold) then
-			local ground = cart.root.CFrame * CFrame.new(0, -1.35, HOLD_DISTANCE)
-			body = ground + Vector3.new(0, feet + 0.1, 0)
-		end
-		character:PivotTo(body * root.CFrame:ToObjectSpace(character:GetPivot()))
-	end
-	if cart.drop then
-		cart.drop:Cancel()
-		cart.drop = nil
-	end
-	local weld = Instance.new("Weld")
-	weld.Name = "Drzeni"
-	weld.C0 = hold
-	weld:SetAttribute("Od", body:ToObjectSpace(cart.root.CFrame)) -- odkud kolečko do rukou plynule dojede (BatohClient)
-	weld:SetAttribute("Nohy", feet)
-	cart.root.Anchored = false
-	weld.Part0, weld.Part1 = root, cart.root
-	weld.Parent = cart.root
-	cart.weld = weld
-	cart.pusher = player
-	addGrip(character, humanoid, cart)
-	player:SetAttribute("Pushing", true)
-	refreshCart(cart)
-end
-
-local function takeFrom(player: Player, cart: Cart)
-	local material = cart.material
-	if not material or cart.pusher or pushedCart(player) then
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local phase = site:GetAttribute("Phase")
+	if not root or leftShow[player] or player:GetAttribute("NaZakladne") or (phase ~= "Build" and phase ~= "Dig") then
 		return
 	end
-	local has = if player:GetAttribute("Carry") == material then player:GetAttribute("CarryCount") else 0
-	local wanted = math.min(capacity(player, "ruce", material), countActive(Stavby.madeOf(material))) - has
-	local amount = math.min(wanted, cart.count)
-	if amount > 0 then
-		cart.count -= amount
-		setCarry(player, material, has + amount)
-		refreshCart(cart)
+	-- u vlastní hromady (nebo u stojanu na žebříky) se vrátí tam
+	local pile = pileOf[material] or pileOf[Stavby.madeOf(material)]
+	local home: BasePart? = if material == "zebrik" then workspace.StojanZebriku.Podstavec
+		elseif pile and Stavby.rawOf(pile.Name) == material then pile:FindFirstChild("Paleta") :: BasePart else nil
+	if home and ((home.Position - root.Position) * Vector3.new(1, 0, 1)).Magnitude < 8 then
+		return
+	end
+	local way = root.CFrame.LookVector * Vector3.new(1, 0, 1)
+	way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis
+	local ground = nil
+	for _, far in { 3.2, 0 } do -- před sebe, a když je tam zeď, pod sebe
+		if not ground and (far == 0 or not Zem.ray(root.Position, way * (far + 1))) then
+			ground = Zem.ray(root.Position + way * far, Vector3.new(0, -60, 0))
+		end
+	end
+	if not ground then
+		return
+	end
+	local at = CFrame.lookAlong(ground.Position, way)
+	for other, drop in table.clone(Zem.drops) do
+		if drop.material == material and material ~= "zebrik" and (drop.at.Position - at.Position).Magnitude < 3.5 then
+			at, count = drop.at, count + drop.count -- přisype se na stejnou hromádku
+			Zem.remove(other)
+			break
+		end
+	end
+	Zem.show(at, material, count)
+end
+
+-- Zvedne věc ze země. Zvednout ji může kdokoli, co se nevejde do rukou, zůstane ležet.
+function Zem.take(player: Player, root: BasePart)
+	local drop = Zem.drops[root]
+	if not drop or leftShow[player] then
+		return
+	end
+	local material, carry = drop.material, player:GetAttribute("Carry")
+	local has = if carry == material then player:GetAttribute("CarryCount") or 0 else 0
+	local room = if material == "zebrik" then 1 else capacity(player, "ruce", material)
+	local amount = math.min(room - has, drop.count)
+	if amount <= 0 then
+		return
+	end
+	Zem.remove(root)
+	if carry and carry ~= material then
+		Zem.put(player)
+	end
+	setCarry(player, material, has + amount)
+	if drop.count > amount then
+		Zem.show(drop.at, material, drop.count - amount)
 	end
 end
+
+-- Hromádka spadne, když se pod ní vykope, a vyleze nahoru, když se na jejím místě staví.
+function Zem.tend()
+	for root, drop in table.clone(Zem.drops) do
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = { buildingFolder }
+		params.RespectCanCollide = true
+		local buried = #workspace:GetPartBoundsInBox(root.CFrame, root.Size * 0.6, params) > 0
+		local ground = Zem.ray(root.Position + Vector3.new(0, if buried then 4 else 0, 0), Vector3.new(0, -60, 0))
+		if not ground or (drop.material ~= "zebrik" and (leftOf[Stavby.madeOf(drop.material)] or 0) <= 0) then
+			Zem.remove(root)
+		elseif math.abs(ground.Position.Y - drop.at.Position.Y) > 0.3 then
+			drop.at += Vector3.new(0, ground.Position.Y - drop.at.Position.Y, 0)
+			drop.model:PivotTo(drop.at * CFrame.new(0, root.Size.Y / 2, 0))
+		end
+	end
+end
+task.spawn(function()
+	while true do
+		task.wait(1)
+		Zem.tend()
+	end
+end)
 
 -- Pracovní stoly ------------------------------------------------------------------------
 -- Surový materiál se položí na stůl, správným nástrojem se opracuje a pak se odnese hotový.
@@ -1044,14 +1009,14 @@ inUse = function(material: string): number
 			sum += player:GetAttribute("CarryCount") or 0
 		end
 	end
-	for _, cart in carts do
-		if cart.material and Stavby.madeOf(cart.material) == material then
-			sum += cart.count
-		end
-	end
 	for _, bench in benches do
 		if bench.material and Stavby.madeOf(bench.material) == material then
 			sum += bench.count
+		end
+	end
+	for _, drop in Zem.drops do
+		if Stavby.madeOf(drop.material) == material then
+			sum += drop.count
 		end
 	end
 	return sum
@@ -1117,9 +1082,7 @@ local function useBench(player: Player, bench: Bench)
 	if site:GetAttribute("Phase") ~= "Build" then
 		return
 	end
-	local cart = pushedCart(player)
-	local carry: string? = if cart then cart.material else player:GetAttribute("Carry")
-	local has = if cart then cart.count else player:GetAttribute("CarryCount") or 0
+	local carry: string?, has = player:GetAttribute("Carry"), player:GetAttribute("CarryCount") or 0
 	local onBench = bench.material
 	if carry and Stavby.MATERIALS[carry].makes then
 		-- položit surový materiál
@@ -1129,32 +1092,20 @@ local function useBench(player: Player, bench: Bench)
 		end
 		bench.material = carry
 		bench.count += amount
-		if cart then
-			cart.count -= amount
-		else
-			setCarry(player, carry, has - amount)
-		end
+		setCarry(player, carry, has - amount)
 	elseif onBench and not Stavby.MATERIALS[onBench].makes and (not carry or carry == onBench) then
 		-- vzít hotový materiál
-		local room = if cart then capacity(cart.owner, "kolecko", onBench) else math.min(capacity(player, "ruce", onBench), countActive(onBench))
+		local room = math.min(capacity(player, "ruce", onBench), countActive(onBench))
 		local amount = math.min(room - has, bench.count)
 		if amount <= 0 then
 			return
 		end
 		bench.count -= amount
-		if cart then
-			cart.material = onBench
-			cart.count = has + amount
-		else
-			setCarry(player, onBench, has + amount)
-		end
+		setCarry(player, onBench, has + amount)
 	else
 		return
 	end
 	refreshBench(bench)
-	if cart then
-		refreshCart(cart)
-	end
 end
 
 for index, model in workspace:WaitForChild("PracovniStoly"):GetChildren() do
@@ -1163,9 +1114,11 @@ for index, model in workspace:WaitForChild("PracovniStoly"):GetChildren() do
 	model:SetAttribute("Index", index)
 	benches[index] = bench
 	refreshBench(bench)
-	top:WaitForChild("Prompt").Triggered:Connect(function(player)
+	top:WaitForChild("Prompt").Enabled = false
+	local frame, size = model:GetBoundingBox()
+	Klikani.add(top, "stul", 9, function(player)
 		useBench(player, bench)
-	end)
+	end, top.CFrame:ToObjectSpace(frame) * CFrame.new(0, 0.6, 0), size + Vector3.new(0, 1.2, 0))
 end
 
 -- Nástroje ------------------------------------------------------------------------------
@@ -1174,16 +1127,13 @@ end
 
 toolEvent.OnServerEvent:Connect(function(player: Player, id: any)
 	if id == nil then
-		-- volné ruce: schovat nástroj, odložit materiál i kolečko
+		-- pravý klik: položit na zem, co hráč nese
 		player:SetAttribute("Tool", nil)
-		putDown(pushedCart(player))
-		if player:GetAttribute("Carry") then
-			setCarry(player, nil, 0)
-		end
+		Zem.put(player)
 	elseif id == "" then
-		player:SetAttribute("Tool", nil) -- jen schovat nástroj, materiál ani kolečko se neodkládá
+		player:SetAttribute("Tool", nil) -- jen schovat nástroj, materiál se neodkládá
 	elseif typeof(id) == "string" and (Stavby.TOOLS[id] or (id == "kbelik" and site:GetAttribute("Phase") == "Water")) then
-		if not player:GetAttribute("Carry") and not player:GetAttribute("Pushing") then
+		if not player:GetAttribute("Carry") then
 			player:SetAttribute("Tool", id)
 		end
 	end
@@ -1245,7 +1195,7 @@ task.spawn(function()
 			end
 			local phase = site:GetAttribute("Phase")
 			local wanted: string? = player:GetAttribute("Tool")
-			if leftShow[player] or player:GetAttribute("Carry") or player:GetAttribute("Pushing") or (phase ~= "Build" and phase ~= "Dig" and phase ~= "Water") then
+			if leftShow[player] or player:GetAttribute("Carry") or (phase ~= "Build" and phase ~= "Dig" and phase ~= "Water") then
 				wanted = nil
 			elseif phase == "Dig" and (wanted == "lopata" or wanted == "krumpac") then
 				wanted = nil -- při kopání drží Tool Lopata, má v sobě lopatu i krumpáč
@@ -1271,111 +1221,6 @@ task.spawn(function()
 		task.wait(0.15)
 	end
 end)
-
-local function removeCart(owner: Player)
-	local cart = carts[owner]
-	if cart then
-		if cart.pusher then
-			clearGrip(cart.pusher)
-			cart.pusher:SetAttribute("Pushing", nil)
-		end
-		carts[owner] = nil
-		cart.model:Destroy()
-		touchPiles()
-	end
-end
-
--- Postaví majiteli prázdné kolečko vedle hromad. Jen tomu, kdo si ho v lobby koupil (MaKolecko, prodává StromServer).
-local function resetCart(owner: Player)
-	removeCart(owner)
-	if not owner:GetAttribute("MaKolecko") then
-		return
-	end
-	local wood, metal = Color3.fromRGB(176, 116, 62), Color3.fromRGB(142, 152, 166)
-	local slot = table.find(Players:GetPlayers(), owner) or 1
-	local home = depotSpot.CFrame * CFrame.new(7, depotSpot.Size.Y / 2, -11 + (slot - 1) % 7 * 4) * CFrame.Angles(0, -math.pi / 2, 0)
-
-	local model = Instance.new("Model")
-	model.Name = "Kolecko"
-	local root = Instance.new("Part")
-	root.Name = "Korba"
-	root.Anchored = true
-	root.CanCollide = false
-	root.CanQuery = false
-	root.CanTouch = false
-	root.Massless = true
-	root.Size = Vector3.new(2.5, 0.24, 3.3)
-	root.PivotOffset = CFrame.new(0, -1.35, 0)
-	root.CFrame = home * CFrame.new(0, 1.35, 0)
-	root.Color = wood
-	root.Transparency = 1
-	root.Parent = model
-	model.PrimaryPart = root
-	local load = Instance.new("Folder")
-	load.Name = "Naklad"
-	load.Parent = model
-
-	local function prompt(name: string, text: string, key: Enum.KeyCode, pad: Enum.KeyCode, offset: number): ProximityPrompt
-		local new = Instance.new("ProximityPrompt")
-		new.Name = name
-		new.ActionText = text
-		new.KeyboardKeyCode = key
-		new.GamepadKeyCode = pad
-		new.HoldDuration = 0.15
-		new.MaxActivationDistance = 8
-		new.RequiresLineOfSight = false
-		new.UIOffset = Vector2.new(0, offset)
-		new.Parent = root
-		return new
-	end
-	local cart: Cart = {
-		owner = owner, model = model, root = root, load = load, count = 0,
-		take = prompt("Vzit", "Take", Enum.KeyCode.E, Enum.KeyCode.ButtonX, 0),
-		push = prompt("Tlacit", "Push", Enum.KeyCode.F, Enum.KeyCode.ButtonL1, 76),
-	}
-	-- Model z Blenderu, počátek má na zemi. Kola drží Weld, kterým je BatohClient točí.
-	for _, template in game:GetService("ServerStorage").KoleckoSablona:GetChildren() do
-		local part = template:Clone()
-		local offset = CFrame.new(0, -1.35, 0) * template.CFrame
-		part.CFrame = root.CFrame * offset
-		local weld = Instance.new("Weld")
-		weld.Name = if part.Name:sub(1, 4) == "kolo" then "Toceni" else "Drzi"
-		weld.Part0, weld.Part1, weld.C0 = root, part, offset
-		weld.Parent = part
-		part.Parent = model
-	end
-	-- Pevná těla: korba a přední kolo. Bez tření, aby se kolečko o nic nezaseklo.
-	local slick = PhysicalProperties.new(0.01, 0, 0, 100, 1)
-	for index, body in { { Vector3.new(3.2, 1.3, 4), CFrame.new(0, 0.6, -0.05) }, { Vector3.new(0.4, 1.1, 1.1), CFrame.new(0, -0.45, -2.3) } } do
-		local solid = cartPart(cart, body[1], body[2], wood, Enum.Material.SmoothPlastic, model)
-		solid.Name = "Telo"
-		solid.Shape = if index == 2 then Enum.PartType.Cylinder else Enum.PartType.Block
-		solid.Transparency, solid.CastShadow = 1, false
-		solid.CustomPhysicalProperties = slick
-		solid.CanCollide = true
-	end
-	for _, side in { -1, 1 } do
-		local handle = Instance.new("Attachment")
-		handle.Name = "Uchop" .. side
-		handle.CFrame = CFrame.new(side * 1.1, 0.98, 3.35)
-		handle.Parent = root
-	end
-	cart.take.Triggered:Connect(function(player)
-		takeFrom(player, cart)
-	end)
-	cart.push.Triggered:Connect(function(player)
-		startPush(player, cart)
-	end)
-	carts[owner] = cart
-	refreshCart(cart)
-	model.Parent = cartFolder
-end
-
-local function resetCarts()
-	for _, player in Players:GetPlayers() do
-		resetCart(player)
-	end
-end
 
 local PILE_SHOWN = 30
 local function makePile(material: string, offset: number, side: number)
@@ -1433,27 +1278,8 @@ local function makePile(material: string, offset: number, side: number)
 	stroke.Transparency = 0.6
 	stroke.Parent = text
 
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "Prompt"
-	prompt.ActionText = "Take"
-	prompt.ObjectText = def.name
-	prompt.HoldDuration = 0.15
-	prompt.MaxActivationDistance = 9
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = pallet
-	prompt.Triggered:Connect(function(player)
-		local cart = pushedCart(player)
-		if cart then
-			-- Co se naloží, to z hromady ubude. Hotové kusy se za surové nevymění.
-			if raw ~= material and cart.material == material then
-				return
-			end
-			local has = if cart.material == raw then cart.count else 0
-			local amount = math.min(capacity(cart.owner, "kolecko", raw) - has, pileStock(material))
-			if amount > 0 then
-				cart.material, cart.count = raw, has + amount
-				refreshCart(cart)
-			end
+	Klikani.add(pallet, "hromada", 8, function(player)
+		if countActive(material) <= 0 then
 			return
 		end
 		if raw ~= material and player:GetAttribute("Carry") == material then
@@ -1462,9 +1288,12 @@ local function makePile(material: string, offset: number, side: number)
 		local has = if player:GetAttribute("Carry") == raw then player:GetAttribute("CarryCount") or 0 else 0
 		local amount = math.min(math.min(capacity(player, "ruce", material), countActive(material)) - has, pileStock(material))
 		if amount > 0 then
+			if has == 0 then
+				Zem.put(player) -- jiný materiál, který nesl, položí na zem
+			end
 			setCarry(player, raw, has + amount)
 		end
-	end)
+	end, CFrame.new(0, 1.4, 0), Vector3.new(4, 3.2, 3.8))
 
 	pile.Parent = depotFolder
 	pileOf[material] = pile
@@ -1473,6 +1302,9 @@ end
 -- Přiveze na začátku všechen materiál, který je na tyhle kusy potřeba.
 local function stockDepot(pieces: { Stavby.Piece })
 	depotFolder:ClearAllChildren()
+	Zem.clear(function(drop)
+		return drop.material ~= "zebrik"
+	end)
 	table.clear(pileOf)
 	table.clear(leftOf)
 	table.clear(startOf)
@@ -1493,20 +1325,18 @@ local function stockDepot(pieces: { Stavby.Piece })
 			local rows = math.ceil(#order / 2)
 			makePile(material, ((index - 1) // 2 + 1 - (rows + 1) / 2) * 5.4, if index % 2 == 1 then 1 else -4.6)
 		end
-		updatePile(material)
+		showStock(material)
 	end
-	resetCarts()
 end
 
--- Materiálu je přesně na stavbu. Kdo s posledními kusy minutu stojí, ten je vrátí, ať ostatní nečekají.
+-- Materiálu je přesně na stavbu. Kdo s posledními kusy minutu stojí, ten je položí na zem, ať je může vzít někdo jiný.
 local IDLE_TIME = 60
 local idleSince: { [Player]: { at: number, place: Vector3 } } = {}
 local function releaseIdle()
 	for _, player in Players:GetPlayers() do
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		local carry = player:GetAttribute("Carry")
-		local cart = pushedCart(player)
-		local blocks = cart ~= nil or (carry ~= nil and carry ~= "zebrik" and pileStock(Stavby.madeOf(carry)) == 0)
+		local blocks = carry ~= nil and carry ~= "zebrik" and pileStock(Stavby.madeOf(carry)) == 0
 		local state = idleSince[player]
 		if not root or not blocks then
 			idleSince[player] = nil
@@ -1514,8 +1344,7 @@ local function releaseIdle()
 			idleSince[player] = { at = os.clock(), place = root.Position }
 		elseif os.clock() - state.at > IDLE_TIME then
 			idleSince[player] = nil
-			putDown(cart)
-			setCarry(player, nil, 0)
+			Zem.put(player)
 		end
 	end
 end
@@ -1566,7 +1395,7 @@ local function runPieces(pieces: { Stavby.Piece }, stages: { string }, firstStep
 		end
 		setStep(firstStep + stage - 1, stageName)
 		for material in leftOf do
-			updatePile(material)
+			showStock(material)
 		end
 		for _, player in Players:GetPlayers() do
 			local carry = player:GetAttribute("Carry")
@@ -1600,29 +1429,26 @@ end
 local MAX_LADDERS = 6
 local LADDER_REACH = 26
 local STUCK_TIME = 10
-local ladderPrompt = Instance.new("ProximityPrompt")
-ladderPrompt.Name = "Prompt"
-ladderPrompt.ActionText, ladderPrompt.ObjectText = "Take", "Ladder"
-ladderPrompt.HoldDuration, ladderPrompt.MaxActivationDistance = 0.15, 10
-ladderPrompt.RequiresLineOfSight = false
-ladderPrompt.Enabled = false
-ladderPrompt.Parent = workspace:WaitForChild("StojanZebriku"):WaitForChild("Podstavec")
+local laddersOpen = false
 
 local function needsLadders(): boolean
 	local def = Stavby.LIST[site:GetAttribute("Building") or ""]
 	local phase = site:GetAttribute("Phase")
-	return def ~= nil and (phase == "Dig" or phase == "Build") and ladderPrompt.Enabled
+	return def ~= nil and (phase == "Dig" or phase == "Build") and laddersOpen
 end
 
 local function openLadders(id: string)
-	ladderPrompt.Enabled = Stavby.ladderSpot(id, 0, 0, 60) ~= nil
-	site:SetAttribute("Zebriky", ladderPrompt.Enabled) -- čte HudClient
+	laddersOpen = Stavby.ladderSpot(id, 0, 0, 60) ~= nil
+	site:SetAttribute("Zebriky", laddersOpen) -- čte HudClient a KopaniClient
 end
 
 local function removeLadders()
-	ladderPrompt.Enabled = false
+	laddersOpen = false
 	site:SetAttribute("Zebriky", nil)
 	ladderFolder:ClearAllChildren()
+	Zem.clear(function(drop)
+		return drop.material == "zebrik"
+	end)
 	for _, player in Players:GetPlayers() do
 		if player:GetAttribute("Carry") == "zebrik" then
 			setCarry(player, nil, 0)
@@ -1630,17 +1456,22 @@ local function removeLadders()
 	end
 end
 
-ladderPrompt.Triggered:Connect(function(player)
+Klikani.add(workspace:WaitForChild("StojanZebriku"):WaitForChild("Podstavec"), "stojan", 9, function(player)
 	local count = #ladderFolder:GetChildren()
+	for _, drop in Zem.drops do
+		if drop.material == "zebrik" then
+			count += 1
+		end
+	end
 	for _, other in Players:GetPlayers() do
 		if other:GetAttribute("Carry") == "zebrik" then
 			count += 1
 		end
 	end
-	if needsLadders() and count < MAX_LADDERS and not pushedCart(player) and not player:GetAttribute("Carry") then
+	if needsLadders() and count < MAX_LADDERS and not player:GetAttribute("Carry") then
 		setCarry(player, "zebrik", 1)
 	end
-end)
+end, CFrame.new(0, 1.4, -0.3), Vector3.new(8.4, 6.2, 2.4))
 
 local function placeLadder(player: Player, root: BasePart, point: Vector3)
 	if player:GetAttribute("Carry") ~= "zebrik" or not needsLadders() or point ~= point then
@@ -1668,14 +1499,8 @@ local function placeLadder(player: Player, root: BasePart, point: Vector3)
 			return
 		end
 	end
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "Zvednout"
-	prompt.ActionText, prompt.ObjectText = "Pick up", "Ladder"
-	prompt.HoldDuration, prompt.MaxActivationDistance = 0.5, 8
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = truss
-	prompt.Triggered:Connect(function(who)
-		if model.Parent == ladderFolder and not who:GetAttribute("Carry") and not pushedCart(who) then
+	Klikani.add(truss, "zebrik", 8, function(who)
+		if model.Parent == ladderFolder and not who:GetAttribute("Carry") then
 			model:Destroy()
 			setCarry(who, "zebrik", 1)
 		end
@@ -1758,6 +1583,9 @@ local function clearSite()
 	for _, folder in { markFolder, buildingFolder, ghostFolder, depotFolder } do
 		folder:ClearAllChildren()
 	end
+	Zem.clear(function()
+		return true
+	end)
 	table.clear(activePieces)
 	table.clear(pileOf)
 	clearBenches(false)
@@ -1767,7 +1595,6 @@ local function clearSite()
 	for _, player in Players:GetPlayers() do
 		setCarry(player, nil, 0)
 	end
-	resetCarts()
 end
 
 local function addStat(player: Player, name: string, amount: number)
@@ -1781,19 +1608,18 @@ end
 local BUCKETS = { bazen = 8, tajny = 16 } -- pro jednoho hráče, za každého dalšího o polovinu víc
 local BUCKET_REACH = 20
 local poured = 0 -- kolik kbelíků už je v bazénu
-local wellPrompt = workspace:WaitForChild("Studna"):WaitForChild("Kolize"):WaitForChild("Nabrat")
-
-wellPrompt.Triggered:Connect(function(player)
-	if site:GetAttribute("Phase") ~= "Water" then
+Klikani.add(workspace:WaitForChild("Studna"):WaitForChild("Kolize"), "studna", 9, function(player)
+	if site:GetAttribute("Phase") ~= "Water" or leftShow[player] then
 		return
 	elseif player:GetAttribute("Tool") ~= "kbelik" then
 		player:SetAttribute("Voda", nil)
 		player:SetAttribute("Tool", "kbelik")
-	elseif not player:GetAttribute("Voda") then
-		player:SetAttribute("Voda", true)
-		waterEvent:FireAllClients(player, "fill", wellPrompt.Parent.Position)
 	end
-end)
+	if not player:GetAttribute("Voda") then
+		player:SetAttribute("Voda", true)
+		waterEvent:FireAllClients(player, "fill", workspace.Studna.Kolize.Position)
+	end
+end, CFrame.new(0, 0.6, 0), Vector3.new(6.6, 4.6, 6.6))
 
 -- Je bod nad bazénem? U velkého bazénu je uprostřed ostrov, na ten se nelije.
 local function overPool(id: string, point: Vector3): boolean
@@ -2229,7 +2055,6 @@ endVoteEvent.OnServerEvent:Connect(function(player: Player, choice: any)
 	if choice == "leave" and (phase == "Dig" or phase == "Build" or phase == "Water") and not leftShow[player] and not player:GetAttribute("NaZakladne") then
 		-- Odchod uprostřed stavby. Co nesl, se vrátí na hromadu. Když odejdou všichni, stavbu zruší hlavní smyčka.
 		setLeft(player, true)
-		putDown(pushedCart(player))
 		setCarry(player, nil, 0)
 		player:SetAttribute("Tool", nil)
 		teleport(player, lobbyPlace())
@@ -2394,7 +2219,7 @@ workEvent.OnServerEvent:Connect(function(player: Player, index: any)
 	local def = bench and bench.material and Stavby.MATERIALS[bench.material]
 	if not bench or not def or not def.makes or site:GetAttribute("Phase") ~= "Build" then
 		return
-	elseif player:GetAttribute("Carry") or player:GetAttribute("Pushing") or player:GetAttribute("Tool") ~= def.tool then
+	elseif player:GetAttribute("Carry") or player:GetAttribute("Tool") ~= def.tool then
 		return
 	end
 	local root = readyRoot(player)
@@ -2448,10 +2273,10 @@ local function putPiece(player: Player, id: number, piece: ActivePiece)
 	piece.part.Parent = piece.target
 	leftOf[piece.material] -= 1
 	for material in freed do
-		updatePile(material)
+		showStock(material)
 	end
 	if leftOf[piece.material] % 5 == 0 or countActive(piece.material) == 0 then
-		updatePile(piece.material)
+		showStock(piece.material)
 	end
 	placedParts[player] = (placedParts[player] or 0) + 1
 	if placedParts[player] >= Vylepseni.PIECE_PARTS then
@@ -2515,16 +2340,7 @@ KopaniApi.applySpeed = applySpeed
 function KopaniApi.addMoney(player: Player, amount: number)
 	addStat(player, "Money", amount)
 end
-function KopaniApi.giveCart(player: Player)
-	if not carts[player] then
-		resetCart(player)
-	end
-end
 KopaniApi.ready = true
-
-cartEvent.OnServerEvent:Connect(function(player: Player)
-	putDown(pushedCart(player))
-end)
 
 local function onCharacterAdded(player: Player, character: Model)
 	setCarry(player, nil, 0)
@@ -2532,9 +2348,6 @@ local function onCharacterAdded(player: Player, character: Model)
 	local humanoid = character:WaitForChild("Humanoid", 10)
 	if humanoid then
 		applySpeed(player)
-		humanoid.Died:Connect(function()
-			putDown(pushedCart(player))
-		end)
 	end
 	task.wait(0.1)
 	-- SpawnLocation leží v lobby. Kdo umře během stavby, jde rovnou na staveniště. Kdo se připojí, čeká v lobby.
@@ -2566,17 +2379,12 @@ local function onPlayerAdded(player: Player)
 	player.CharacterAdded:Connect(function(character)
 		onCharacterAdded(player, character)
 	end)
-	player.CharacterRemoving:Connect(function()
-		putDown(pushedCart(player))
-	end)
 	if player.Character then
 		onCharacterAdded(player, player.Character)
 	end
 end
 
 Players.PlayerRemoving:Connect(function(player)
-	putDown(pushedCart(player))
-	removeCart(player)
 	lastAction[player] = nil
 	endVotes[player], leftShow[player] = nil, nil
 	placeBudget[player], placedParts[player] = nil, nil
@@ -2614,7 +2422,6 @@ local function playRound(id: string)
 	task.wait(0.5)
 
 	-- 2. kopání
-	resetCarts()
 	liftPlayers()
 	shapeGround(id)
 	fillCells()
@@ -2649,9 +2456,6 @@ local function playRound(id: string)
 	removeLadders()
 
 	if def.water then
-		for _, player in Players:GetPlayers() do
-			putDown(pushedCart(player))
-		end
 		setStep(2 + digSteps + #stages, "Fill the Pool")
 		setPhase("Water")
 		for _, player in atSite() do

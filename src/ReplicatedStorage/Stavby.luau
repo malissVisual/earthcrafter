@@ -102,14 +102,14 @@ for _, id in Plany.ORDER do
 end
 -- Za kolik peněz se stavba odemkne (přání majitele). 0 = zdarma od začátku. Kupuje se v okně VyberClient, ukládá StromServer.
 local PRICES = {
-	campfire = 0, primitive_shelter = 0, rainwater_collector = 0, hammock_grove = 500, wooden_storage = 800, outdoor_kitchen = 1200,
-	bazen = 1500, fruit_stall = 1800, clay_furnace = 2200, bamboo_hut = 2600, bamboo_bridge = 3000, small_farm = 3500, underground_house = 4000,
-	podzemni = 5000, fishing_dock = 6000, watchtower = 7000, tree_house = 8000, water_wheel = 9000, underground_pool = 10000,
-	tajny = 13000, waterfall_house = 15000, underground_villa = 17000, bamboo_mansion = 20000, hidden_base = 23000,
-	jungle_villa = 30000, sky_pagoda = 35000, tropical_resort = 40000, massive_pool = 45000, underground_temple = 50000, underground_mansion = 60000,
+	campfire = 0, primitive_shelter = 0, rainwater_collector = 0, hammock_grove = 2500, wooden_storage = 4000, outdoor_kitchen = 6000,
+	bazen = 7500, fruit_stall = 9000, clay_furnace = 11000, bamboo_hut = 13000, bamboo_bridge = 15000, small_farm = 17500, underground_house = 20000,
+	podzemni = 25000, fishing_dock = 30000, watchtower = 35000, tree_house = 40000, water_wheel = 45000, underground_pool = 50000,
+	tajny = 65000, waterfall_house = 75000, underground_villa = 85000, bamboo_mansion = 100000, hidden_base = 115000,
+	jungle_villa = 150000, sky_pagoda = 175000, tropical_resort = 200000, massive_pool = 225000, underground_temple = 250000, underground_mansion = 300000,
 }
 for id, def in Stavby.LIST do
-	def.price = PRICES[id] or def.stars * 4000 -- nová stavba bez ceny
+	def.price = PRICES[id] or def.stars * 20000 -- nová stavba bez ceny
 end
 -- Koupené stavby má hráč v atributu "Stavby" (id oddělená čárkou).
 function Stavby.isUnlocked(player: Player, id: string): boolean

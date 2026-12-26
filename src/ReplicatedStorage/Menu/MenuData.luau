@@ -1,6 +1,6 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Spiny, vybavení, denní odměny a nastavení. Ceny a výhry se mění tady.
--- Vylepšení (lopata, ruce, boty, kolečko) jsou v ReplicatedStorage.Vylepseni.
+-- Vylepšení (lopata, ruce, boty) jsou v ReplicatedStorage.Vylepseni.
 local MenuData = {}
 
 -- Spin se platí jen penězi vydělanými ve hře. Kdyby šly peníze nebo spiny kupovat za Robuxy,

@@ -1,7 +1,7 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Obrazovka během stavby: úkol vlevo nahoře, jedna věta dole, co držím vpravo dole a šipka k dalšímu cíli.
 -- Styl: výrazný úkol, bílá rada bez rámečku, vše se plynule prolíná.
--- Nic nerozhoduje, jen čte workspace.Site a atributy hráče (Carry, Pushing, Voda, Dirt, Drzim, StartAt).
+-- Nic nerozhoduje, jen čte workspace.Site a atributy hráče (Carry, Voda, Dirt, Drzim, StartAt).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -155,7 +155,7 @@ local dropButton = Instance.new("TextButton")
 dropButton.Text, dropButton.BackgroundTransparency, dropButton.Size = "", 1, UDim2.fromScale(1, 1)
 dropButton.Parent = held
 dropButton.Activated:Connect(function()
-	if player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+	if player:GetAttribute("Carry") then
 		toolEvent:FireServer(nil)
 	end
 end)
@@ -312,10 +312,7 @@ local function below(at: Vector3, from: Vector3): { Vector3 }
 	return list
 end
 
-local function buildGoal(from: Vector3, press: string): Goal
-	if player:GetAttribute("Pushing") then
-		return { name = "", text = `Fill the wheelbarrow at a pile, then {press} to park it` }
-	end
+local function buildGoal(from: Vector3, press: string, drop: string): Goal
 	local carry: string? = player:GetAttribute("Carry")
 	if carry then
 		local list = {}
@@ -327,7 +324,7 @@ local function buildGoal(from: Vector3, press: string): Goal
 				end
 			end
 			local item = nearest(from, list)
-			return { at = item and item.at, name = "Workbench", text = `Put the {materialName(carry)} on the workbench`, cell = item and item.what, walk = item and inFront(item.at) }
+			return { at = item and item.at, name = "Workbench", text = `Look at the workbench and {press} to put the {materialName(carry)} on it`, cell = item and item.what, walk = item and inFront(item.at) }
 		end
 		for _, ghost in ghosts:GetChildren() do
 			if ghost:GetAttribute("Material") == carry then
@@ -355,7 +352,7 @@ local function buildGoal(from: Vector3, press: string): Goal
 			local burns = carry == "pochoden"
 			return { at = item.at, name = if burns then "Light it" else `{materialName(carry)} here`, text = if burns then `Look at the fireplace and {press} to light it` else `Place the {materialName(carry)} on the outline`, cell = item.what, walk = below(item.at, from) }
 		end
-		return { name = "", text = `No more {materialName(carry)} needed. Drop it` }
+		return { name = "", text = `No more {materialName(carry)} needed now. {drop} to put it down` }
 	end
 
 	-- Prázdné ruce: nejdřív rozdělaná práce na stole, pak hromada.
@@ -368,7 +365,7 @@ local function buildGoal(from: Vector3, press: string): Goal
 	end
 	local item = nearest(from, list)
 	if item then
-		local text = if Stavby.MATERIALS[item.id].makes then `Look at the workbench and {press} to work the {materialName(item.id)}` else `Take the {materialName(item.id)} from the workbench`
+		local text = if Stavby.MATERIALS[item.id].makes then `Look at the workbench and {press} to work the {materialName(item.id)}` else `Look at the workbench and {press} to take the {materialName(item.id)}`
 		return { at = item.at, name = "Workbench", text = text, cell = item.what, walk = inFront(item.at) }
 	end
 	for _, pile in depot:GetChildren() do
@@ -376,12 +373,25 @@ local function buildGoal(from: Vector3, press: string): Goal
 			table.insert(list, { at = pile:GetPivot().Position + Vector3.new(0, 7.5, 0), id = pile.Name, what = pile })
 		end
 	end
-	item = nearest(from, list)
-	if item then
-		local name = materialName(Stavby.rawOf(item.id))
-		return { at = item.at, name = name, text = `Get {name} from the pile`, cell = item.what, walk = inFront(item.at) }
+	-- Co leží na zemi a dá se teď položit na stavbu.
+	local needed = {}
+	for _, ghost in ghosts:GetChildren() do
+		needed[ghost:GetAttribute("Material") or ""] = true
 	end
-	return { name = "", text = if #ghosts:GetChildren() > 0 then "Take the rest from a wheelbarrow or help a friend" else "" }
+	local ground = site:FindFirstChild("Odlozeno")
+	for _, thing in if ground then ground:GetChildren() else {} do
+		if thing.Name ~= "zebrik" and needed[Stavby.madeOf(thing.Name)] then
+			table.insert(list, { at = thing:GetPivot().Position + Vector3.new(0, 2.5, 0), id = thing.Name, what = thing, lies = true })
+		end
+	end
+	item = nearest(from, list)
+	if item and item.lies then
+		return { at = item.at, name = materialName(item.id), text = `Look at the {materialName(item.id)} on the ground and {press} to pick it up`, cell = item.what, walk = { item.at - Vector3.new(0, 2, 0) } }
+	elseif item then
+		local name = materialName(Stavby.rawOf(item.id))
+		return { at = item.at, name = name, text = `Look at the pile and {press} to take {name}`, cell = item.what, walk = inFront(item.at) }
+	end
+	return { name = "", text = if #ghosts:GetChildren() > 0 then "Your friends carry the rest, give them a hand" else "" }
 end
 
 -- Žebřík: kdo ho nese, tomu šipka ukáže nejbližší stěnu. Když v hluboké jámě žádný není, pošle hráče ke stojanu.
@@ -399,7 +409,7 @@ local function ladderGoal(phase: string?, from: Vector3, press: string): Goal?
 	end
 	local folder = site:FindFirstChild("Zebriky")
 	local deep = phase == "Build" or (site:GetAttribute("Progress") or 0) > 0.2
-	local free = not player:GetAttribute("Carry") and not player:GetAttribute("Pushing")
+	local free = not player:GetAttribute("Carry")
 	if not def.plan or not site:GetAttribute("Zebriky") or not deep or not free or at.Y < 1 or not folder or #folder:GetChildren() > 0 then
 		return nil
 	end
@@ -408,7 +418,7 @@ local function ladderGoal(phase: string?, from: Vector3, press: string): Goal?
 			return nil -- kamarád už ho nese
 		end
 	end
-	return { at = ladderStand.Position + Vector3.new(0, 6, 0), name = "Ladders", text = "Take a ladder and put it in the pit" }
+	return { at = ladderStand.Position + Vector3.new(0, 6, 0), name = "Ladders", text = `Look at the ladders and {press} to take one` }
 end
 
 -- Nejbližší políčko v lobby, na které se dá stoupnout. Napřed volné a čekající, pak to, kde se už staví.
@@ -445,12 +455,17 @@ local function findGoal(phase: string?, from: Vector3): Goal
 	if phase == "Dig" then
 		return digGoal(from, if press == "tap the button" then "Hold the button" else `Hold {press}`)
 	elseif phase == "Build" then
-		return buildGoal(from, press)
+		-- V tutoriálu se hráč po kopání naučí prodat hlínu, i když batoh ještě není plný.
+		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
+		if def and def.tutorial and (site:GetAttribute("Step") or 1) > 1 and (player:GetAttribute("Dirt") or 0) > 0 and not player:GetAttribute("Carry") then
+			return { at = machinePad.Position + Vector3.new(0, 5, 0), name = "Dirt Machine", text = "Stand by the Dirt Machine to sell your dirt", walk = { machinePad.Position + Vector3.new(0, 1, 0) } }
+		end
+		return buildGoal(from, press, if input == Enum.PreferredInput.Touch then "Tap the item" elseif input == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Right-click")
 	elseif phase == "Water" then
 		if player:GetAttribute("Voda") then
 			return { at = (site:GetAttribute("Jama") :: CFrame):PointToWorldSpace(Stavby.poolSpot(site:GetAttribute("Building"))), name = "Pool", text = `Look at the pool and {press} to pour` }
 		end
-		return { at = well.Position + Vector3.new(0, 5, 0), name = "Well", text = "Fill your bucket at the well" }
+		return { at = well.Position + Vector3.new(0, 5, 0), name = "Well", text = `Look at the well and {press} to fill your bucket` }
 	end
 	return { name = "", text = "" }
 end
@@ -533,13 +548,11 @@ local function refresh()
 	end
 
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-	local key = if touch then "Tap to" elseif UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Q"
+	local key = if touch then "Tap to" elseif UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Right-click"
 	local carry: string? = player:GetAttribute("Carry")
 	local tool: string? = player:GetAttribute("Drzim")
 	local item, name, info, model = "", "", "", nil
-	if player:GetAttribute("Pushing") then
-		item, name, info = "kolecko", "Wheelbarrow", `{key}  park`
-	elseif carry then
+	if carry then
 		item, name, info = "m_" .. carry, `{materialName(carry)}  {player:GetAttribute("CarryCount") or 0}`, `{key}  drop`
 	elseif tool and working then
 		item, model = "t_" .. tool, toolModels:FindFirstChild(tool)
@@ -620,7 +633,7 @@ task.spawn(function()
 		task.wait(0.6)
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-		floorRay.FilterDescendantsInstances = { character, site:FindFirstChild("Carts"), ghosts }
+		floorRay.FilterDescendantsInstances = { character, ghosts }
 		local points = {}
 		if root and goal.walk and site:GetAttribute("Phase") == "Build" then
 			for _, target in goal.walk do

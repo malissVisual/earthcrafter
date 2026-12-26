@@ -2,7 +2,7 @@
 -- Strom vylepšení na serveru: nákup uzlů a ukládání peněz, uzlů a naučených věcí (atribut Umi).
 -- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
 -- Stavby odemčené za peníze jsou v atributu Stavby.
--- Uložená data: { v, money, nodes = { id }, free = { id }, umi, kolecko, stavby = { id }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+-- Uložená data: { v, money, nodes = { id }, free = { id }, umi, stavby = { id }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -28,7 +28,7 @@ local BUY_COOLDOWN = 0.08
 local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 
 -- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
-type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, cart: boolean, stavby: { string }, saveAt: number, busy: boolean, left: boolean }
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, saveAt: number, busy: boolean, left: boolean }
 local states: { [Player]: State } = {}
 local lastBuy: { [Player]: number } = {}
 local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
@@ -105,7 +105,6 @@ local function save(player: Player, state: State, release: boolean): boolean
 				data.nodes = StromData.toList(state.owned)
 				data.free = StromData.toList(state.free)
 				data.umi = state.umi
-				data.kolecko = state.cart or nil
 				data.stavby = state.stavby
 				data.lock = if release then nil else { server = SERVER, time = os.time() }
 				return data, { player.UserId }
@@ -166,7 +165,7 @@ local function onPlayerAdded(player: Player)
 	if states[player] then
 		return
 	end
-	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", cart = false, stavby = {}, saveAt = math.huge, busy = false, left = false }
+	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, saveAt = math.huge, busy = false, left = false }
 	states[player] = state
 	setStatus(player, state, "loading")
 	publish(player, state)
@@ -208,8 +207,6 @@ local function onPlayerAdded(player: Player)
 			end
 		end
 		money.Value += math.max(0, math.floor(tonumber(data.money) or 0)) -- k tomu, co si stihl vydělat
-		state.cart = data.kolecko == true
-		player:SetAttribute("MaKolecko", state.cart or nil)
 		for _, id in if typeof(data.stavby) == "table" then data.stavby else {} do
 			if typeof(id) == "string" then
 				table.insert(state.stavby, id)
@@ -233,9 +230,6 @@ local function onPlayerAdded(player: Player)
 	state.saveAt = os.clock() + SAVE_EVERY
 	setStatus(player, state, if ok then "ok" else "offline")
 	publish(player, state)
-	if state.cart and KopaniApi.giveCart then
-		KopaniApi.giveCart(player)
-	end
 end
 
 local leaving = 0
@@ -281,30 +275,7 @@ buyEvent.OnServerEvent:Connect(function(player: Player, id: any)
 	end
 	state.owned[node.id] = true
 	publish(player, state)
-	if node.effects.kolecko and KopaniApi.giveCart then
-		KopaniApi.giveCart(player)
-	end
 	state.saveAt = math.min(state.saveAt, now + SAVE_AFTER_BUY)
-end)
-
--- Kolečko se kupuje za peníze na podstavci v lobby. Kdo ho nemá, ten na staveništi žádné nedostane.
-task.spawn(function()
-	local prompt = workspace:WaitForChild("ObchodKolecko"):WaitForChild("Podstavec"):WaitForChild("Koupit") :: ProximityPrompt
-	prompt.Triggered:Connect(function(player: Player)
-		local state = states[player]
-		local stats = player:FindFirstChild("leaderstats")
-		local money = stats and stats:FindFirstChild("Money") :: IntValue?
-		if not state or state.status == "loading" or state.cart or not money or money.Value < Vylepseni.CART_PRICE then
-			return
-		end
-		state.cart = true
-		money.Value -= Vylepseni.CART_PRICE
-		player:SetAttribute("MaKolecko", true)
-		state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
-		if KopaniApi.giveCart then
-			KopaniApi.giveCart(player)
-		end
-	end)
 end)
 
 -- Stavby se odemykají za peníze v okně s výběrem (VyberClient). Peníze i stavba se ukládají najednou.
