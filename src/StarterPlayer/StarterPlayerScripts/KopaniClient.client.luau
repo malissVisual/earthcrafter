@@ -936,6 +936,32 @@ local function lowestPart(aimed: BasePart, carry: string): BasePart
 	return best
 end
 
+-- Kdo po prvním dílku drží tlačítko dál, pokládá plynule všechno, co nese (přání majitele).
+-- flow = kde ležel poslední dílek. Když hráč na žádný obrys nemíří, bere se nejbližší další, na který dosáhne.
+local flow: Vector3? = nil
+local function nextPart(last: Vector3, carry: string, tall: boolean): BasePart?
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not root then
+		return nil
+	end
+	local reach = Vylepseni.value(player, "dosah") + (if tall then 8 else 0)
+	local best: BasePart?, bestFar = nil, math.huge
+	for _, ghost in ghosts:GetChildren() do
+		if ghost:GetAttribute("Material") == carry then
+			for _, part in ghost:GetChildren() do
+				if part:IsA("BasePart") and not sent[part] then
+					local away = part.Position - root.Position
+					local far = (part.Position - last).Magnitude
+					if far < bestFar and (if tall then away * Vector3.new(1, 0, 1) else away).Magnitude <= reach then
+						best, bestFar = part, far
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
 -- Kam do bazénu se hráč dívá (nil = mimo bazén nebo moc daleko).
 local POUR_REACH = 17
 local function poolPoint(): Vector3?
@@ -1297,13 +1323,29 @@ RunService.Heartbeat:Connect(function()
 		lookedAt = ghost and ghost:GetAttribute("Material")
 		canAct = carry ~= nil and lookedAt == carry and isNear
 		local target: BasePart? = if canAct and result then result.Instance :: BasePart else nil
+		if not carry or shop.Visible or not action:GetState() then
+			flow = nil
+		end
+		local flowing = false
+		if flow and carry then
+			local onWay = 0 -- odeslané dílky, které server ještě nepoložil
+			for part in sent do
+				onWay += if part.Parent then 1 else 0
+			end
+			target = if onWay < (player:GetAttribute("CarryCount") or 0) then target or nextPart(flow, carry, tall == true) else nil
+			if target and carry == "hlina" then
+				target = lowestPart(target, carry)
+			end
+			flowing = target ~= nil
+			canAct = flowing
+		end
 		local lowest = if target and carry == "hlina" then lowestPart(target, carry) else target
 		local tooHigh = lowest ~= target
 		tintGhosts(carry, lowest or (result and result.Instance)) -- u hlíny se rozsvítí plát, kterým se má začít
 		if tooHigh then
 			target, canAct = nil, false
 		end
-		local clicked = clickedAt ~= nil and os.clock() - clickedAt < CLICK_MEMORY and not shop.Visible
+		local clicked = flowing or (clickedAt ~= nil and os.clock() - clickedAt < CLICK_MEMORY and not shop.Visible)
 		if thing and tryUse() then
 			usable, clicked, target = true, false, nil
 		elseif not target then
@@ -1356,6 +1398,7 @@ RunService.Heartbeat:Connect(function()
 			nextAction = os.clock() + (PLACE_SLOWER[carry] or PLACE_INTERVAL) / Vylepseni.placeSpeed(player)
 			workAt, workKind = os.clock(), carry
 			sent[target] = os.clock()
+			flow = target.Position
 			target.CanQuery = false
 			target.Transparency = 1
 			if carry ~= "hlina" and carry ~= "kachle" and carry ~= "drny" and os.clock() - swingStart > SWING_TIME then

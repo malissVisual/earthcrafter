@@ -26,7 +26,7 @@ StromData.STATS = {
 	skala = { name = "Pickaxe size", base = 1.6, show = one },
 	uder = { name = "Pickaxe power", base = 1, show = whole },
 	batoh = { name = "Bag size", base = 250, show = whole },
-	cena = { name = "Sell price", base = 1, show = percent },
+	cena = { name = "Dirt price", base = 1, show = percent },
 	prodej = { name = "Selling speed", base = 1, show = percent },
 	ruda_sance = { name = "Ore chance", base = 1, show = percent },
 	ruda_cena = { name = "Ore price", base = 1, show = percent },
@@ -103,7 +103,7 @@ local CONTENT: { [string]: { [string]: { any } } } = {
 		b1 = { "Bigger Bucket", "bucket", "One bucket brings as much water as two.", { kbelik = 1 }, 1 },
 	},
 	money = {
-		t1 = { "Clean Dirt", "price_tag", "The machine pays more.", { cena = 0.1 }, 1 },
+		t1 = { "Clean Dirt", "price_tag", "Dirt and rocks pay more.", { cena = 0.1 }, 1 },
 		t2 = { "Wide Funnel", "funnel", "The machine empties your bag faster.", { prodej = 0.5 }, 1 },
 		t3 = { "Good Deal", "price_tag", "A better price for everything you dig.", { cena = 0.25 }, 1 },
 		t4 = { "Turbo Machine", "funnel", "Selling takes a second.", { prodej = 1.5 }, 2 },

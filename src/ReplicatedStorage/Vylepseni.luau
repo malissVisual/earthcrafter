@@ -5,8 +5,10 @@ local StromData = require(script.Parent:WaitForChild("StromData"))
 
 local Vylepseni = {}
 
-Vylepseni.CELL_MONEY = 1 -- za kostku hlíny vysypanou do stroje
-Vylepseni.PIECE_MONEY = 20 -- za každých PIECE_PARTS položených dílků
+Vylepseni.CELL_MONEY = 1 -- za kostku hlíny dohromady
+Vylepseni.DIG_SHARE = 0.8 -- tolik z toho hráč dostane hned při kopání, zbytek až u stroje (přání majitele)
+Vylepseni.WORK_MONEY = 2 -- za úder na pracovním stole
+Vylepseni.PIECE_MONEY = 30 -- za PIECE_PARTS položených dílků, vyplácí se po jednom. Tolik je i za kbelík vody
 Vylepseni.PIECE_PARTS = 5
 Vylepseni.ROCK_VALUE = 4 -- kámen má cenu tolika kostek hlíny
 
