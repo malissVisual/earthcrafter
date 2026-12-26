@@ -1,6 +1,13 @@
 # malis
 Doing now: nothing
 
+## 2026-12-26 New UI (PR #1) in Studio, overlap fixes
+- Done: the five scripts from PR #1 are in Studio. Fixed on phone and tablet: Leave covered the money, the hint and the goal arrow covered PLACE, PLACE covered the jump button on tablets, menu icons showed behind the build picker, the Leave window was see-through.
+- Changed: HudClient, MenuClient, VyberClient, BatohClient, KonecClient, KopaniClient. PrechodClient and Placnuti: newer versions made by others in Studio, only exported.
+- Studio: yes, all 109 scripts match
+- Tested in the device simulator: 1366x768, 640x480, iPhone 17 Pro, Galaxy A06, iPad (picker, room panel, build HUD, Leave window, end window; not every window on every device). The bag, carried item and end window were shown by setting attributes, not by playing a whole round.
+- Not tested / next: a real phone, rooms with two or more players
+
 ## 2026-12-26 Lobby rooms, natural build site
 - Done: 5 lobby rooms instead of voting, meadow instead of the sand plot, BUILD SITE gate on the site removed, spinning wheelbarrow in the lobby fixed.
 - Changed: KopaniServer, VyberClient, PrechodClient, HudClient, KonecClient, MenuServer, MenuClient, BatohClient, KopaniClient, map

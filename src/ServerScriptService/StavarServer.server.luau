@@ -51,8 +51,10 @@ while true do
 			local works = root.Position.X < LOBBY_X and not player:GetAttribute("NaZakladne")
 			if not works then
 				Oblek.takeOff(character)
+			elseif Oblek.isWorn(character) and Oblek.skinOf(character) ~= player:GetAttribute("Skin_pracovnik") then
+				Oblek.takeOff(character) -- hráč si vyměnil skin, za okamžik se oblékne znovu
 			elseif not Oblek.isWorn(character) and (player:HasAppearanceLoaded() or os.clock() - since[character] > APPEARANCE_WAIT) then
-				Oblek.wear(character, styleOf(player))
+				Oblek.wear(character, styleOf(player), player:GetAttribute("Skin_pracovnik")) -- skin nastavuje SkinyServer
 			end
 		end
 	end
