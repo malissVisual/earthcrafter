@@ -490,20 +490,22 @@ for index, page in PAGES do
 	local press = Instance.new("UIScale")
 	press.Parent = inner
 
-	-- barevná dlaždice: nahoře světlá, dole tmavší hrana
+	-- Dřevěný podklad jako u úkolu, původní barvy stránek při výběru.
 	local back = box(inner, UDim2.fromOffset(13, 5), UDim2.fromOffset(90, 86), WHITE, 0, 19)
 	local shade = Instance.new("UIGradient")
 	shade.Rotation = 90
-	shade.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, page.top),
-		ColorSequenceKeypoint.new(0.9, page.bottom),
-		ColorSequenceKeypoint.new(0.91, page.bottom:Lerp(DARK, 0.35)),
-		ColorSequenceKeypoint.new(1, page.bottom:Lerp(DARK, 0.35)),
+	local woodTone = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(155, 94, 51)),
+		ColorSequenceKeypoint.new(0.9, Color3.fromRGB(91, 52, 31)),
+		ColorSequenceKeypoint.new(0.91, DARK),
+		ColorSequenceKeypoint.new(1, DARK),
 	})
+	local highlight = ColorSequence.new(page.top, page.bottom)
+	shade.Color = woodTone
 	shade.Parent = back
 	local edge = Instance.new("UIStroke")
 	edge.Thickness = 2
-	edge.Color = Color3.fromRGB(22, 28, 29)
+	edge.Color = DARK
 	edge.Parent = back
 	local shine = box(back, UDim2.fromOffset(7, 6), UDim2.new(1, -14, 0, 34), WHITE, 0, 17) -- lesk nahoře
 	local shineFade = Instance.new("UIGradient")
@@ -550,14 +552,15 @@ for index, page in PAGES do
 	local over = false
 	local function hover(on: boolean)
 		over = on
+		shade.Color = if on then highlight else woodTone
 		if on then
 			playSound("hover")
 			tween(press, 0.25, Enum.EasingStyle.Back, { Scale = 1.07 })
-			tween(holder, 0.32, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(104, 104), Rotation = -6 })
+			tween(holder, 0.32, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(86, 86), Rotation = -6 })
 			tween(edge, 0.15, Enum.EasingStyle.Quad, { Color = CREAM })
 		else
 			tween(press, 0.18, Enum.EasingStyle.Quad, { Scale = 1 })
-			tween(holder, 0.2, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(94, 94), Rotation = 0 })
+			tween(holder, 0.2, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(78, 78), Rotation = 0 })
 			tween(edge, 0.2, Enum.EasingStyle.Quad, { Color = DARK })
 		end
 	end
@@ -619,11 +622,12 @@ moneyButton.Parent = gui
 local moneyScale = Instance.new("UIScale")
 moneyScale.Parent = moneyButton
 local moneyBack = box(moneyButton, UDim2.fromOffset(20, 9), UDim2.fromOffset(200, 52), WHITE, 0, 26)
-moneyBack.BackgroundTransparency = 1 -- čistý styl: jen ikonka a bílé číslo (viz HudClient)
+moneyBack.BackgroundTransparency = 0.1
+outline(moneyBack, 2)
 do
 	local shade = Instance.new("UIGradient")
 	shade.Rotation = 90
-	shade.Color = ColorSequence.new(Color3.fromRGB(104, 78, 58), Color3.fromRGB(34, 24, 18))
+	shade.Color = ColorSequence.new(Color3.fromRGB(146, 83, 41), Color3.fromRGB(65, 38, 24))
 	shade.Parent = moneyBack
 end
 local moneyIcon = Instance.new("Frame")
@@ -632,7 +636,16 @@ moneyIcon.Size = UDim2.fromOffset(70, 70)
 moneyIcon.BackgroundTransparency = 1
 moneyIcon.Parent = moneyButton
 addIcon(moneyIcon, "penize", 1)
-local moneyText = left(label(moneyButton, UDim2.fromOffset(82, 0), UDim2.fromOffset(130, 70), 32, WHITE, "0", 1))
+local moneyText = left(label(moneyButton, UDim2.fromOffset(74, 14), UDim2.fromOffset(132, 42), 30, GOLD, "0", 2))
+local function fitNumber(text: TextLabel)
+	text.TextScaled = true
+	text.TextWrapped = false
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MaxTextSize = text.TextSize
+	cap.Parent = text
+end
+fitNumber(moneyText)
+fitNumber(windowMoney)
 moneyText.ZIndex = 2
 moneyButton.Activated:Connect(function()
 	openMenu("Obchod")
@@ -658,6 +671,7 @@ do
 	shade.Parent = xpFill
 end
 local xpText = label(xpTrack, UDim2.fromOffset(24, 0), UDim2.new(1, -40, 1, 0), 17, WHITE, "", 2)
+fitNumber(xpText)
 xpText.ZIndex = 2
 local xpLevel = xpBadge(xpButton, UDim2.fromOffset(34, 25), 46, 24)
 do
@@ -670,6 +684,7 @@ do
 	table.insert(keyChips, chip)
 end
 local xpGain = left(label(xpButton, UDim2.fromOffset(240, 8), UDim2.fromOffset(140, 34), 24, BLUE:Lerp(WHITE, 0.35), "", 3))
+fitNumber(xpGain)
 xpButton.Activated:Connect(function()
 	openMenu("Urovne")
 end)
@@ -1319,6 +1334,8 @@ local function refresh()
 	xpScale.Scale = zoom
 	xpButton.AnchorPoint = moneyButton.AnchorPoint
 	xpButton.Position = moneyButton.Position + (if touch then UDim2.fromOffset(232 * zoom, 10 * zoom) else UDim2.fromOffset(0, -66 * zoom))
+	-- Přírůstek XP držíme v šířce ukazatele, mimo nápovědu a tlačítko Leave.
+	xpGain.Position = UDim2.fromOffset(62, if touch then 48 else -32)
 	refreshXp()
 
 	-- spin

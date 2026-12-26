@@ -40,7 +40,7 @@
 	   needed; what is loaded in the wheelbarrow or carried is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
 	13. Owner's wish: Keep white guidance text with a soft stroke and smooth fades. The task card is the exception.
-	   Its percentage sits beside the step above a slim bar. The hint wraps between controls or moves above them on narrow desktop windows. HudClient draws
+	   Its timber plate shows the percentage beside the step above a slim bar. The hint wraps between controls or moves above them on narrow desktop windows. HudClient draws
 	   the task, one instruction "what to do now", the held thing and the white arrow to the next goal. IkonkyClient, NapovedaClient
 	   and InventarClient are replaced and disabled. New on-screen text should use the same style.
 	   The view (hands, run bob, landing, FOV kick) is in KopaniClient (moveView); MenuClient only publishes the attribute Fov.
@@ -62,7 +62,7 @@
 	   in "Strom_v1"), StromClient, SilyServer / SilyClient (only the FINISH BONUS). Node ids are saved, do not rename them.
 	   Icons come from ReplicatedStorage.Ikony (our own Blender icons), no emoji or store images.
 	17. Menu icons (MenuHud) show during the round too: all of them on the right edge (in the lobby too), on touch in a row at the top right. Keep that
-	   space free. Holding Left Ctrl frees the mouse during the round (no hint on screen, owner's wish). XP and levels: MenuData + MenuServer (attributes Uroven, XP).
+	   space free. The money display uses the same wood tones as the task. XP gains appear below XP on touch and above XP on desktop. Holding Left Ctrl frees the mouse during the round (no hint on screen, owner's wish). XP and levels: MenuData + MenuServer (attributes Uroven, XP).
 	18. Owner's wish: EVERYTHING in the tree is paid with level points (1 per level, node.price), not coins. StromServer publishes them as
 	   the attribute Pointy; they are not saved, they are counted from the level + points won in the spin (attribute BodyNavic, saved by MenuServer). Nodes bought earlier for coins are in data.free and cost
 	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (LEVELS in StromData). The SHOP icon is now UPGRADE TREE.
@@ -102,7 +102,9 @@
 	30. The site is a forest clearing (owner's wish: it must blend with nature, no prepared rectangle): Terrain grass and trampled earth around the pit,
 	   LeafyGrass parts only in and right next to the pit. No roof over the workbenches, no plank floor, no fence around, no stone ring. No BUILD SITE gate on the site either (the owner did not like it). The well stands aside at
 	   (-15, -9.5). Old things are in ServerStorage.OdlozenoZeHry.StavenistePlac (also the old terrain as a TerrainRegion).
-	31. VyberClient shows one card in portrait or two in landscape. Gold marks the selected build, green confirms the room.
+	31. VyberClient shows one card in portrait or two in landscape. The wooden board holds paper plans.
+	   Gold marks the selected build and the difficulty of the first visible card. Green confirms the room.
+	   On narrow portrait screens the crew actions move below the photo and title. VyberOtevren hides the side icons and money during selection.
 	   MenuClient reserves space for the task on touch devices. Keep its task scale in sync with HudClient.
 	   LOBBY ROOMS: Workspace.Mistnosti.Pole1..5 (5 circles). First player on a circle = host, picks the build and the number of players (VyberClient),
 	   CREATE ROOM, then START at once or wait for friends (a full room starts itself). KopaniServer ("Políčka v lobby") owns the state, RoomEvent sends

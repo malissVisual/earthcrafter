@@ -67,7 +67,7 @@ end
 local LEFT, CENTER, RIGHT = Enum.TextXAlignment.Left, Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
 
 -- úkol: tmavá kartička s ikonkou kroku, názvem a ukazatelem (přání majitele, má být vidět)
-local OUTLINE, PLATE = Color3.fromRGB(22, 28, 29), Color3.fromRGB(30, 39, 40)
+local OUTLINE, PLATE = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24)
 local HEAVY = Font.new(FAMILY, Enum.FontWeight.ExtraBold)
 local function plate(parent: Instance, position: UDim2, size: UDim2, color: Color3, radius: UDim, border: number): Frame
 	local frame = Instance.new("Frame")
@@ -96,7 +96,10 @@ local function bold(label: TextLabel)
 end
 
 local task_ = group("Ukol", Vector2.zero, UDim2.fromOffset(14, 10), UDim2.fromOffset(284, 82))
-plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), PLATE, UDim.new(0, 14), 1).BackgroundTransparency = 0.16
+local board = plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), WHITE, UDim.new(0, 14), 2)
+shade(board, Color3.fromRGB(146, 83, 41), PLATE)
+plate(board, UDim2.fromOffset(12, 1), UDim2.new(1, -24, 0, 2), Color3.fromRGB(223, 157, 85), UDim.new(1, 0), 0)
+plate(board, UDim2.fromOffset(12, 68), UDim2.new(1, -24, 0, 3), OUTLINE, UDim.new(1, 0), 0)
 local taskCircle = plate(task_, UDim2.fromOffset(13, 13), UDim2.fromOffset(54, 54), WHITE, UDim.new(1, 0), 1)
 shade(taskCircle, Color3.fromRGB(255, 214, 96), Color3.fromRGB(240, 150, 44))
 local taskIcon = Instance.new("ImageLabel")
@@ -104,7 +107,8 @@ taskIcon.AnchorPoint, taskIcon.Position, taskIcon.Size = Vector2.new(0.5, 0.5), 
 taskIcon.BackgroundTransparency, taskIcon.ScaleType = 1, Enum.ScaleType.Fit
 taskIcon.Parent = taskCircle
 local stepText = write(task_, UDim2.fromOffset(79, 10), UDim2.fromOffset(124, 18), 15, HEAVY, LEFT)
-stepText.TextColor3 = Color3.fromRGB(255, 206, 84)
+stepText.TextColor3 = Color3.fromRGB(255, 220, 102)
+bold(stepText)
 local taskText = write(task_, UDim2.fromOffset(79, 28), UDim2.fromOffset(188, 25), 22, HEAVY, LEFT)
 taskText.TextScaled = true
 local taskTextLimit = Instance.new("UITextSizeConstraint")
@@ -114,7 +118,8 @@ bold(taskText)
 local taskBar = plate(task_, UDim2.fromOffset(79, 58), UDim2.fromOffset(186, 8), Color3.fromRGB(24, 17, 13), UDim.new(1, 0), 0)
 local taskFill = plate(taskBar, UDim2.new(), UDim2.fromScale(0, 1), WHITE, UDim.new(1, 0), 0)
 shade(taskFill, Color3.fromRGB(112, 225, 174), Color3.fromRGB(43, 175, 130))
-local taskPercent = write(task_, UDim2.fromOffset(205, 10), UDim2.fromOffset(60, 18), 16, BOLD, RIGHT)
+local taskPercent = write(task_, UDim2.fromOffset(205, 10), UDim2.fromOffset(60, 18), 16, HEAVY, RIGHT)
+bold(taskPercent)
 
 -- velký text uprostřed nahoře (odpočet) a DONE
 local top = group("Odpocet", Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 16), UDim2.fromOffset(500, 44))
@@ -681,7 +686,7 @@ RunService.PreRender:Connect(function(delta)
 	local progress = math.clamp(site:GetAttribute("Progress") or 0, 0, 1)
 	shownProgress += (progress - shownProgress) * math.min(1, delta * 8)
 	taskFill.Size = UDim2.fromScale(shownProgress, 1)
-	taskFill.Visible = shownProgress > 0.05
+	taskFill.Visible = shownProgress >= 0.005
 	taskPercent.Text = `{math.floor(shownProgress * 100 + 0.5)}%`
 	-- Kostka, kterou se má začít, jemně bliká.
 	startMark.Adornee = goal.cell
