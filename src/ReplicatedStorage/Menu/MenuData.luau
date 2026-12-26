@@ -5,6 +5,7 @@ local MenuData = {}
 
 -- Spin se platí jen penězi vydělanými ve hře. Kdyby šly peníze nebo spiny kupovat za Robuxy,
 -- musí se nejdřív hlídat PolicyService (ArePaidRandomItemsRestricted).
+MenuData.SPIN_ON = false -- Lucky Spin je dočasně vypnutý (přání uživatele), true = zase zapnout
 MenuData.SPIN_PRICE = 750
 MenuData.SPIN_TIME = 3.6 -- jak dlouho se točí
 -- chance jsou procenta a dohromady dávají 100

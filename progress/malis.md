@@ -1,6 +1,12 @@
 # malis
 Doing now: nothing
 
+## 2026-12-26 Timber UI from Codex in Studio
+- Done: merged codex/hud-and-rooms and claude3/transitions-fire, wrote VyberClient, MenuClient, HudClient and README_FOR_CLAUDE to Studio. Lucky Spin switch (MenuData.SPIN_ON, off for now) was made by somebody else in Studio; it is kept and exported here.
+- Changed: MenuClient (merge), MenuData, MenuServer (export only)
+- Studio: yes
+- Seen in a live test with 3 players on desktop: crew panel, task card, money, menu icons. Not tested / next: the new timber picker, phone and tablet, end window.
+
 ## 2026-12-26 New UI (PR #1) in Studio, overlap fixes
 - Done: the five scripts from PR #1 are in Studio. Fixed on phone and tablet: Leave covered the money, the hint and the goal arrow covered PLACE, PLACE covered the jump button on tablets, menu icons showed behind the build picker, the Leave window was see-through.
 - Changed: HudClient, MenuClient, VyberClient, BatohClient, KonecClient, KopaniClient. PrechodClient and Placnuti: newer versions made by others in Studio, only exported.

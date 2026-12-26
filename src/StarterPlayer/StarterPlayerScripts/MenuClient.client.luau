@@ -430,7 +430,8 @@ for index, page in PAGES do
 	content.Visible = false
 	content.Parent = window
 	pages[page.id] = content
-	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - 1) * 87), UDim2.fromOffset(68, 78), CREAM, 1, "")
+	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - (if MenuData.SPIN_ON then 1 else 2)) * 87), UDim2.fromOffset(68, 78), CREAM, 1, "")
+	tab.Visible = page.id ~= "Spin" or MenuData.SPIN_ON
 	if page.icon then
 		addIcon(tab, page.icon, 0.8)
 	else
@@ -478,6 +479,7 @@ for index, page in PAGES do
 	item.BackgroundTransparency = 1
 	item.Size = UDim2.fromOffset(116, 122)
 	item.LayoutOrder = index
+	item.Visible = page.id ~= "Spin" or MenuData.SPIN_ON
 	item.Parent = sides[page.side]
 
 	-- Všechno je ve vnitřním rámečku, aby se tlačítko zvětšovalo od středu a neposouvalo ostatní ve sloupci.
@@ -1258,7 +1260,7 @@ shopAction.Pressed:Connect(function()
 end)
 for _, page in PAGES do
 	local action = menuContext:FindFirstChild(page.id)
-	if action then
+	if action and (page.id ~= "Spin" or MenuData.SPIN_ON) then
 		action.Pressed:Connect(function()
 			openMenu(page.id)
 		end)
