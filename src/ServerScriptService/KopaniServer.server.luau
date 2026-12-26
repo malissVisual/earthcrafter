@@ -2074,11 +2074,21 @@ endVoteEvent.OnServerEvent:Connect(function(player: Player, choice: any)
 end)
 
 
--- Batoh na hlínu a stroj, který za ni platí ------------------------------------------------
+-- Batoh na hlínu a stroj, který ho vyprázdní ------------------------------------------------
 local machine = workspace:WaitForChild("Stroj")
 local machinePad = machine:WaitForChild("Plosina")
 local moneyRest: { [Player]: number } = {}
 local bagValue: { [Player]: number } = {} -- cena toho, co hráč nese (kámen je dražší než hlína)
+
+-- Peníze chodí po troškách za každou práci (kopnutí, dílek, úder na stole). Ukazuje je MinceClient.
+-- Zlomky mincí se neztratí, přičtou se k další výplatě.
+local function pay(player: Player, exact: number)
+	local money = exact + (moneyRest[player] or 0)
+	moneyRest[player] = money % 1
+	if money >= 1 then
+		addStat(player, "Money", math.floor(money))
+	end
+end
 
 -- "Dirt" = kolik kostek je v batohu (na hráči vidět není, přání majitele). Co přesně v něm je, se hráči neukazuje, rudy jsou jen dražší.
 local function setDirt(player: Player, amount: number)
@@ -2098,10 +2108,7 @@ local function sellDirt(player: Player, amount: number)
 	local paid = if amount == dirt then value else value * amount / dirt
 	bagValue[player] = value - paid
 	setDirt(player, dirt - amount)
-	-- Zlomky mincí se neztratí, přičtou se k další výplatě.
-	local money = paid * Vylepseni.CELL_MONEY * Vylepseni.value(player, "cena") + (moneyRest[player] or 0)
-	moneyRest[player] = money % 1
-	addStat(player, "Money", math.floor(money))
+	pay(player, paid * Vylepseni.CELL_MONEY * (1 - Vylepseni.DIG_SHARE) * Vylepseni.value(player, "cena"))
 end
 
 local digRest: { [Player]: number } = {}
@@ -2123,6 +2130,7 @@ local function creditDig(player: Player, count: number, value: number, found: { 
 		end
 	end
 	bagValue[player] = (bagValue[player] or 0) + value
+	pay(player, value * Vylepseni.CELL_MONEY * Vylepseni.DIG_SHARE * Vylepseni.value(player, "cena"))
 	setDirt(player, math.min((player:GetAttribute("Dirt") or 0) + count, Vylepseni.value(player, "batoh")))
 	site:SetAttribute("Progress", math.clamp(1 - remaining / math.max(total, 1), 0, 1))
 end
@@ -2226,7 +2234,9 @@ workEvent.OnServerEvent:Connect(function(player: Player, index: any)
 	if not root or (root.Position - bench.top.Position).Magnitude > WORK_REACH then
 		return
 	end
-	bench.hits += Vylepseni.value(player, "stul")
+	local power = Vylepseni.value(player, "stul")
+	pay(player, Vylepseni.WORK_MONEY * math.clamp(hitsNeeded(bench) - bench.hits, 0, power)) -- silnější úder zaplatí za víc
+	bench.hits += power
 	if bench.hits >= hitsNeeded(bench) then
 		bench.material, bench.hits = def.makes, 0
 	end
@@ -2282,8 +2292,8 @@ local function putPiece(player: Player, id: number, piece: ActivePiece)
 	if placedParts[player] >= Vylepseni.PIECE_PARTS then
 		placedParts[player] = 0
 		addStat(player, "Built", 1)
-		addStat(player, "Money", math.round(Vylepseni.PIECE_MONEY * Vylepseni.value(player, "dilek")))
 	end
+	pay(player, Vylepseni.PIECE_MONEY / Vylepseni.PIECE_PARTS * Vylepseni.value(player, "dilek"))
 	local count = player:GetAttribute("CarryCount") - 1
 	setCarry(player, piece.material, if countActive(piece.material) > 0 then count else 0)
 end

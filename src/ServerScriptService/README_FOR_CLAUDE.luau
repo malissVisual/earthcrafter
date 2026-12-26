@@ -20,8 +20,8 @@
 	   change only your own part.
 	6. (OLD, replaced by point 31) Workspace.Mistnost (start CIRCLE in the lobby; stepping in opens the photo popup from VyberClient, votes count only inside; the old board and room are in ServerStorage.KopaniZaloha),
 	   Workspace.Stroj (Dirt Machine), ReplicatedStorage.Nastroje (tool
-	   models), scripts KonecClient (end vote) and BatohClient (dirt bag). Digging no longer pays
-	   directly: dirt goes to the bag (player attribute "Dirt") and the machine pays for it.
+	   models), scripts KonecClient (end vote) and BatohClient (dirt bag). Dirt goes to
+	   the bag (player attribute "Dirt") and is emptied at the machine. Money: see 38.
 	   Rocks need the pickaxe (switches by itself). Stairs are carved first ("DigStage").
 	7. Workspace.PracovniStoly = workbenches. Planks, Wood and Stone come raw ("raw_<id>" in Stavby.MATERIALS),
 	   are put on a bench and worked with the right tool. The tool comes to the hand
@@ -30,6 +30,8 @@
 	   (tag "Klik", attributes Klik = kind, KlikDosah, KlikStred, KlikVelikost). KopaniClient (findUse, offer) finds what the crosshair points at, writes what the click
 	   does and fires UseEvent(part, what). Right-click puts the carried material ON THE GROUND (Site.Odlozeno, table Zem in KopaniServer): it stays there and anybody
 	   can pick it up. It goes back to the pile only when it is put down right next to it. KopaniServer is close to the limit of 200 local variables, use tables or modules.
+	38. Owner's wish: MONEY COMES IN SMALL BITS FOR EVERY PIECE OF WORK: each dig (DIG_SHARE of the dirt price at once, only the rest at the machine), each placed
+	   part, each workbench hit, each bucket (pay in KopaniServer, numbers in Vylepseni). MinceClient shows "+$" at the crosshair with a quiet coin sound.
 	8. After a build: Back to Lobby = instant, only for that player. Play Again = vote, then a NEW build is picked.
 
 	9. The build site is an island now: Terrain (sea level y = -4), Workspace.OstrovDekorace, StavenisteDekorace, Les.
@@ -41,7 +43,8 @@
 	11. The bag is just a bag (attribute Dirt): it fills up and must be emptied at the Dirt Machine. Ores exist only as
 	   prettier, more valuable rocks (ReplicatedStorage.Mineraly). They are NOT counted or shown to the player.
 	   The bag is not visible on the character (owner's wish), only the bar shows it.
-	12. Placing: one click = the one part the player looks at, nothing is placed automatically. Piles hold the exact amount
+	12. Placing: one click = the one part the player looks at. HOLDING the button after the first part keeps placing what is in the hands, the nearest next
+	   part in reach (owner's wish, flow and nextPart in KopaniClient). Piles hold the exact amount
 	   needed; what is carried or lies on the ground is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
 	13. Owner's wish: Keep white guidance text with a soft stroke and smooth fades. The task card is the exception.
