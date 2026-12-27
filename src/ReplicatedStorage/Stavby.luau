@@ -34,12 +34,13 @@ Stavby.MATERIALS.zebrik = { name = "Ladder", color = Color3.fromRGB(196, 146, 88
 Stavby.TOOLS = { pila = "Saw", sekera = "Axe", krumpac = "Pickaxe", kladivo = "Hammer", zednicka_lzice = "Trowel", lopata = "Shovel" }
 
 -- S těmihle materiály se pracuje až při pokládání, hráč k tomu potřebuje správný nástroj.
-for id, tool in { koliky = "kladivo", latka = "kladivo", slama = "kladivo", bambus = "kladivo", kachle = "zednicka_lzice", hlina = "zednicka_lzice" } do
+-- Kolíky tu nejsou: zapíchnou se rukou a kladivem se zatloučou až potom (ServerScriptService.Koliky).
+for id, tool in { latka = "kladivo", slama = "kladivo", bambus = "kladivo", kachle = "zednicka_lzice", hlina = "zednicka_lzice" } do
 	Stavby.MATERIALS[id].placeTool = tool
 end
--- Hlína a drny se pokládají po malých kouscích, proto se jich unese víc.
-for _, id in { "hlina", "drny" } do
-	Stavby.MATERIALS[id].bulk = 2
+-- Staví se po malých kouscích (kámen po kameni, prkno po prkně), proto se jich unese víc.
+for id, bulk in { hlina = 3, drny = 3, prkna = 2, bambus = 3, kamen = 3, slama = 3, kachle = 2, drevo = 2 } do
+	Stavby.MATERIALS[id].bulk = bulk
 end
 
 -- Tyhle materiály leží na hromadě surové a musí se nejdřív opracovat na stole (Workspace.PracovniStoly).
@@ -140,12 +141,14 @@ end)
 -- Ekonomika: { level, od kterého jde stavba koupit, odměna za dokončení }. Odměnu dostane celou každý, kdo na stavbě pracoval (SilyServer).
 -- Spočítané simulací: práce + odměna + peníze za levely vyjdou hráči, který staví sám, jen tak tak na další stavbu v pořadí
 -- a level má přesně na ni. Nikdo tak nemusí stejnou stavbu opakovat. Kdo změní PRICES, XP nebo platy, musí to přepočítat.
+-- 2026-12-27: odměny +30 % (zaokrouhleno na 50), protože mince teď platí i vylepšení stromu (StromData.coinPrice). Ceny staveb se neměnily.
+-- Stavby tak přijdou o něco pomaleji, schválně. Znovu to simulované NENÍ.
 local ECONOMY = {
-	primitive_shelter = { 1, 100 }, rainwater_collector = { 1, 100 }, hammock_grove = { 3, 200 }, wooden_storage = { 4, 800 }, outdoor_kitchen = { 5, 1400 },
-	bazen = { 5, 250 }, fruit_stall = { 7, 2850 }, clay_furnace = { 8, 3950 }, bamboo_hut = { 8, 4150 }, bamboo_bridge = { 9, 5650 }, small_farm = { 9, 6350 }, underground_house = { 10, 7900 },
-	podzemni = { 11, 4350 }, fishing_dock = { 13, 10100 }, watchtower = { 14, 13200 }, tree_house = { 14, 14450 }, water_wheel = { 15, 16650 }, underground_pool = { 15, 15550 },
-	tajny = { 17, 13950 }, waterfall_house = { 19, 25200 }, underground_villa = { 19, 25350 }, bamboo_mansion = { 20, 31200 }, hidden_base = { 21, 27200 },
-	jungle_villa = { 23, 42250 }, sky_pagoda = { 24, 45550 }, tropical_resort = { 25, 52550 }, massive_pool = { 26, 57450 }, underground_temple = { 27, 62350 }, underground_mansion = { 28, 71350 },
+	primitive_shelter = { 1, 150 }, rainwater_collector = { 1, 150 }, hammock_grove = { 3, 250 }, wooden_storage = { 4, 1050 }, outdoor_kitchen = { 5, 1800 },
+	bazen = { 5, 350 }, fruit_stall = { 7, 3700 }, clay_furnace = { 8, 5150 }, bamboo_hut = { 8, 5400 }, bamboo_bridge = { 9, 7350 }, small_farm = { 9, 8250 }, underground_house = { 10, 10250 },
+	podzemni = { 11, 5650 }, fishing_dock = { 13, 13150 }, watchtower = { 14, 17150 }, tree_house = { 14, 18800 }, water_wheel = { 15, 21650 }, underground_pool = { 15, 20200 },
+	tajny = { 17, 18150 }, waterfall_house = { 19, 32750 }, underground_villa = { 19, 32950 }, bamboo_mansion = { 20, 40550 }, hidden_base = { 21, 35350 },
+	jungle_villa = { 23, 54950 }, sky_pagoda = { 24, 59200 }, tropical_resort = { 25, 68300 }, massive_pool = { 26, 74700 }, underground_temple = { 27, 81050 }, underground_mansion = { 28, 92750 },
 }
 for id, def in Stavby.LIST do
 	local row = ECONOMY[id]
@@ -223,8 +226,8 @@ function Stavby.ladderSpot(id: string, x: number, z: number, radius: number?): L
 						elseif high then
 							along = base
 						end
-						local px = if sx == 1 then along else i + 0.5 - d[1] * 0.5
-						local pz = if sz == 1 then along else k + 0.5 - d[2] * 0.5
+						local px = if sx == 1 then along else i + 0.5 + d[1] * 0.5 -- přímo hrana jámy
+						local pz = if sz == 1 then along else k + 0.5 + d[2] * 0.5
 						local far = (px - ax) ^ 2 + (pz - az) ^ 2
 						if far < bestFar then
 							bestFar = far
@@ -238,10 +241,46 @@ function Stavby.ladderSpot(id: string, x: number, z: number, radius: number?): L
 	return best
 end
 
--- Vyrobí žebřík pro tohle místo. Leze se po neviditelném TrussPart, vidět jsou bočnice a příčky.
-function Stavby.ladder(spot: LadderSpot, pit: CFrame): Model
+-- Kde přesně žebřík stojí. Stěna se během stavby posouvá (hlína, dorovnaná jáma, kamenné zdi), proto se hledá paprsky
+-- a žebřík se o ni opře. ignore = co není stěna (postavy, žebříky, obrysy). Vrací střed TrussPart a výšku.
+local LADDER_OUT = 0.5 -- střed TrussPart před stěnou
+function Stavby.ladderFrame(spot: LadderSpot, pit: CFrame, ignore: { Instance }): (CFrame, number)
+	local params = RaycastParams.new()
+	params.RespectCanCollide, params.IgnoreWater = true, true
+	params.FilterDescendantsInstances = ignore
+	local across = Vector3.new(spot.out.Z, 0, -spot.out.X)
+	local wall = Vector3.new(spot.x, 0, spot.z)
+	local gap: number? = nil
+	for _, down in { 0.7, 1.7, 2.7 } do
+		for _, side in { -0.8, 0, 0.8 } do
+			local from = wall + spot.out * 2 + across * side - Vector3.new(0, spot.top + down, 0)
+			local hit = workspace:Raycast(pit:PointToWorldSpace(from), pit:VectorToWorldSpace(spot.out * -3.2), params)
+			if hit then
+				gap = math.max(gap or -math.huge, 2 - hit.Distance) -- co vyčnívá nejvíc
+			end
+		end
+	end
 	local height = math.ceil((spot.bottom - spot.top + 1.5) / 2) * 2
-	local frame = pit * CFrame.lookAlong(Vector3.new(spot.x, height / 2 - spot.bottom, spot.z), spot.out)
+	local at = wall + spot.out * ((gap or 0) + LADDER_OUT) + Vector3.new(0, height / 2 - spot.bottom, 0)
+	return pit * CFrame.lookAlong(at, spot.out), height
+end
+
+-- Přisune postavený žebřík ke stěně, když se mezitím posunula.
+local ladderSpots: { [Model]: LadderSpot } = setmetatable({}, { __mode = "k" }) :: any
+function Stavby.refitLadder(model: Model, pit: CFrame, ignore: { Instance })
+	local spot = ladderSpots[model]
+	if spot then
+		local frame = Stavby.ladderFrame(spot, pit, ignore)
+		if (frame.Position - model:GetPivot().Position).Magnitude > 0.03 then
+			model:PivotTo(frame)
+		end
+	end
+end
+
+-- Vyrobí žebřík pro tohle místo. Leze se po neviditelném TrussPart, vidět jsou bočnice a příčky těsně u stěny.
+function Stavby.ladder(spot: LadderSpot, pit: CFrame, ignore: { Instance }): Model
+	local frame, height = Stavby.ladderFrame(spot, pit, ignore)
+	local flush = LADDER_OUT - 0.19 -- bočnice se zády dotýká stěny
 	local model = Instance.new("Model")
 	model.Name = "Zebrik"
 	local truss = Instance.new("TrussPart")
@@ -259,12 +298,13 @@ function Stavby.ladder(spot: LadderSpot, pit: CFrame): Model
 		part.Parent = model
 	end
 	for _, side in { -1, 1 } do
-		bar(Vector3.new(0.28, height, 0.34), CFrame.new(side * 0.86, 0, -0.55), Color3.fromRGB(164, 112, 64), false)
+		bar(Vector3.new(0.28, height, 0.34), CFrame.new(side * 0.86, 0, flush), Color3.fromRGB(164, 112, 64), false)
 	end
 	for y = 0.7, height - 0.4, 1 do
-		bar(Vector3.new(1.9, 0.22, 0.22), CFrame.new(0, y - height / 2, -0.55), Color3.fromRGB(206, 160, 100), true)
+		bar(Vector3.new(1.9, 0.22, 0.22), CFrame.new(0, y - height / 2, flush), Color3.fromRGB(206, 160, 100), true)
 	end
 	model:SetAttribute("Dilku", #model:GetChildren())
+	ladderSpots[model] = spot
 	return model
 end
 
@@ -738,15 +778,48 @@ local function collect(run): ({ Piece }, { string })
 	return pieces, stages
 end
 
+-- Dlouhé kusy starších staveb rozdělí na menší (přání majitele: z jednoho kamene nesmí být celá zeď).
+-- Peníze a XP za stavbu zůstanou stejné, dělí je atribut Podil (čte KopaniServer).
+local LONGEST: { [string]: number } = { kamen = 2.4, kachle = 2.6, slama = 3, prkna = 4.6 }
+function Stavby.smaller(pieces: { Piece })
+	local before, after = 0, 0
+	for _, piece in pieces do
+		local limit, list = LONGEST[piece.material], {}
+		for _, part in piece.parts do
+			before += 1
+			local size, frame, color = part.Size, part.CFrame, part.Color
+			local way = if size.X >= size.Y and size.X >= size.Z then Vector3.xAxis elseif size.Z >= size.Y then Vector3.zAxis else Vector3.yAxis
+			local length = size:Dot(way)
+			local count = if limit and #part:GetChildren() == 0 then math.max(1, math.round(length / limit)) else 1
+			for i = 1, count do
+				local item = if i == 1 then part else part:Clone()
+				item.Size = size - way * (length - length / count)
+				item.CFrame = frame * CFrame.new(way * ((i - 0.5) * length / count - length / 2))
+				item.Color = if i % 2 == 0 then color:Lerp(Color3.new(0, 0, 0), 0.06) else color
+				table.insert(list, item)
+			end
+		end
+		piece.parts = list
+		after += #list
+	end
+	for _, piece in pieces do
+		for _, part in piece.parts do
+			part:SetAttribute("Podil", before / after)
+		end
+	end
+end
+
 -- U staveb z plánků vrátí ještě třetí věc: díly, které se ukážou samy až s vodou.
 function Stavby.build(id: string): ({ Piece }, { string }, { BasePart }?)
 	if Stavby.LIST[id].plan then
 		return Plany.build(id)
 	end
-	return collect(BUILD[id])
+	local pieces, stages = collect(BUILD[id])
+	Stavby.smaller(pieces)
+	return pieces, stages
 end
 
--- První krok: čtyři kolíky v rozích budoucí jámy. Vypadají jako model z Blenderu (Kousky.koliky), zatlouká je BatohClient.
+-- První krok: čtyři kolíky v rozích budoucí jámy. Vypadají jako model z Blenderu (Kousky.koliky). Zapíchnou se rukou, zatloučou kladivem (ServerScriptService.Koliky).
 local STAKE_SCALE, STAKE_FRAME = 1.5, CFrame.new(0, 1.05, 0) * CFrame.Angles(-math.pi / 2, 0, 0) -- špička míří do země
 function Stavby.markers(id: string): ({ Piece }, { string })
 	-- Rohy se berou podle toho, co se opravdu kope, ať kolíky sedí na bílé čáry.

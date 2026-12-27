@@ -91,7 +91,7 @@ return {
 			P.dig(b, -4, M[2], M[3], M[4], y[1], y[2], 2)
 		end
 		-- vyměřovací kolíky a zábradlí staveniště
-		P.ring(b, "clay_edge", M[1], M[2], M[3], M[4], -0.4, 0.05, { back = 0.7, seg = 5 })
+		P.ring(b, "clay_edge", M[1], M[2], M[3], M[4], -0.4, 0.05, { back = 1.2, seg = 5 })
 		b:stage(2)
 		for _, r in PARTS do
 			P.floor(b, "pool_tile", r[1], r[2], r[3], r[4], DEEP, 4)

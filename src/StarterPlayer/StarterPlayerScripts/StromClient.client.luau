@@ -121,6 +121,13 @@ local pointsPop = new("UIScale", {}, pointsText)
 local pointsName = label(pointsPlate, UDim2.fromOffset(90, 15), UDim2.new(1, -106, 0, 28), 25, WHITE)
 local pointsInfo = label(pointsPlate, UDim2.fromOffset(90, 43), UDim2.new(1, -106, 0, 22), 17, Color3.fromRGB(255, 220, 150))
 
+-- nápověda nahoře uprostřed: kolik bodů hráč má a co s nimi (přání majitele: nový hráč nevěděl, jak se vylepšuje)
+local hintPlate = plate("Frame", Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 10), Vector2.new(540, 46), nil, 16)
+local hintText = label(hintPlate, UDim2.fromOffset(14, 0), UDim2.new(1, -28, 1, 0), 19, WHITE, Enum.TextXAlignment.Center)
+hintText.TextScaled = true
+new("UITextSizeConstraint", { MaxTextSize = 19 }, hintText)
+stroke(hintText, 1, DARK)
+
 local closeButton = plate("TextButton", Vector2.new(1, 0), UDim2.new(1, -16, 0, 10), Vector2.new(62, 62), Color3.fromRGB(134, 56, 48), 18)
 closeButton.Text, closeButton.TextSize = "X", 34
 stroke(closeButton, 1, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
@@ -157,7 +164,7 @@ stroke(buyButton, 1, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 Zem.slab(buyButton)
 local buyHint = label(card, UDim2.new(1, -170, 0, 106), UDim2.fromOffset(164, 36), 15, Color3.fromRGB(158, 148, 136), Enum.TextXAlignment.Center)
 buyHint.TextWrapped, buyHint.TextYAlignment = true, Enum.TextYAlignment.Top
--- úkol uzlu: co a kolik odpracovat, než jde koupit
+-- stupeň uzlu (I, II, III): pruh se plní s každým koupeným stupněm. Dřív tu byl úkol uzlu, ten už nákup neblokuje.
 local jobTrack = new("Frame", { Position = UDim2.fromOffset(16, 160), Size = UDim2.new(1, -32, 0, 24), BackgroundColor3 = Color3.fromRGB(16, 15, 16), BorderSizePixel = 0 }, card)
 round(jobTrack, UDim.new(1, 0))
 stroke(jobTrack, 1, DARK)
@@ -219,7 +226,10 @@ end
 -- Stav stromu -------------------------------------------------------------------------------------
 local isOpen = false
 local shownOwned: { [string]: boolean } = table.clone(Vylepseni.owned(player)) -- co už strom ukazuje jako koupené
-local states: { [string]: string } = {}
+local shownRanks: { [string]: number } = table.clone(Vylepseni.ranks(player)) -- stupně, které už strom ukazuje
+local states: { [string]: string } = {} -- stav pro kreslení (StromVzhled): koupené uzly jsou vždy "owned"
+local buyStates: { [string]: string } = {} -- co jde s uzlem udělat: "unlock", "buy", "coins", "poor", "level", "locked", "max" (Vylepseni.canBuy)
+local rankLabels: { [string]: TextLabel } = {}
 local selected: StromData.Node = StromData.BY_ID.start
 local affordable: { StromData.Node } = {}
 
@@ -231,44 +241,134 @@ local function level(): number
 	return player:GetAttribute("Uroven") or 1
 end
 
--- Vše, co uzel zlepší, jako „Dig size 2.00 -> 2.15“.
-local function describe(node: StromData.Node, owned: boolean): string
+-- Co jde s uzlem udělat teď: "unlock" (bodem), "buy" (odemčené za mince), "coins" (odemčené, chybí mince),
+-- "poor" (chybí body), "level", "locked" (nejdřív soused), "max" (má všechny stupně).
+local function buyState(node: StromData.Node): string
+	if node.id == "start" then
+		return "max"
+	end
+	local _, why = Vylepseni.canBuy(player, node)
+	return why
+end
+
+-- Jde hned odemknout nebo koupit (uzel svítí).
+local function ready(state: string?): boolean
+	return state == "unlock" or state == "buy"
+end
+
+local function money(text: number): string
+	return "$" .. StromData.commas(text)
+end
+
+local function roman(rank: number): string
+	return StromData.ROMAN[rank] or tostring(rank)
+end
+
+-- Vše, co zlepší další stupeň uzlu, jako „Dig size 1.30 → 1.50“. U hotového uzlu jen současné hodnoty.
+local function describe(node: StromData.Node): string
 	local lines = {}
-	for id, amount in node.effects do
-		local stat = StromData.STATS[id]
-		local now = Vylepseni.value(player, id)
-		table.insert(lines, if owned then `{stat.name}: {stat.show(now)}` else `{stat.name}: {stat.show(now)} → <font color="#9ed07e">{stat.show(now + amount)}</font>`)
+	for _, change in Vylepseni.preview(player, node.id) do
+		table.insert(lines, `{change.name}: {change.beforeText} → <font color="#9ed07e">{change.afterText}</font>`)
+	end
+	if #lines == 0 then
+		for id in node.effects do
+			local stat = StromData.STATS[id]
+			table.insert(lines, `{stat.name}: {stat.show(Vylepseni.value(player, id))}`)
+		end
 	end
 	return table.concat(lines, "\n")
 end
 
 local function refreshCard()
 	local node = selected
-	local state = states[node.id]
-	local owned = Vylepseni.owned(player)[node.id] == true
+	local state = buyState(node)
+	local rank = Vylepseni.rank(player, node.id)
+	local owned = rank > 0
 	cardFrame.Visible = node.id ~= "start" -- na STARTu není co kupovat, ať je vidět celý strom
 	local branch = StromData.BRANCHES[node.branch or ""]
-	cardTag.Text = if branch then branch.name else ""
+	cardTag.Text = if branch then (if node.maxRank > 1 then `{branch.name}  ·  RANK {roman(math.max(rank, 1))} / {roman(node.maxRank)}` else `{branch.name}  ·  BIG UPGRADE`) else ""
 	cardTag.TextColor3 = node.color
-	cardName.Text, cardText.Text, cardValue.Text = node.name, node.text, describe(node, owned)
-	local missing = node.price - points()
-	local have = if owned then node.work else Vylepseni.workOn(player, node)
-	local part = if node.work > 0 then have / node.work else 0
+	cardName.Text, cardText.Text, cardValue.Text = node.name, node.text, describe(node)
+	-- pruh stupňů
+	local part = rank / node.maxRank
 	jobFill.Visible = part > 0.005
 	jobFill.Size = UDim2.fromScale(math.max(part, 0.065), 1)
-	jobFill.BackgroundColor3 = if part >= 1 then GREEN else Color3.fromRGB(190, 118, 52)
-	jobText.Text = if part >= 1 then `JOB DONE: {StromData.workText(node)}` elseif state == "locked" then StromData.workText(node) else `{StromData.workText(node)}:  {StromData.commas(have)} / {StromData.commas(node.work)}`
+	jobFill.BackgroundColor3 = if part >= 1 then GREEN else GOLD
+	local coins = Vylepseni.coinPrice(player, node.id) -- odemčený stupeň čeká na mince
+	jobText.Text = if part >= 1 then (if node.maxRank > 1 then `MAXED  ·  RANK {roman(rank)} / {roman(node.maxRank)}` else "OWNED")
+		elseif coins and owned then `RANK {roman(rank)} / {roman(node.maxRank)}  ·  RANK {roman(rank + 1)} UNLOCKED, BUY IT WITH COINS`
+		elseif coins then "UNLOCKED  ·  BUY IT WITH COINS"
+		elseif owned then `RANK {roman(rank)} / {roman(node.maxRank)}`
+		elseif node.maxRank > 1 then `NOT OWNED  ·  up to {node.maxRank} ranks`
+		else "NOT OWNED"
+	local missing = node.price - points()
 	local price = `{node.price} {if node.price == 1 then "POINT" else "POINTS"}`
-	if owned then
-		buyButton.Text, buyButton.BackgroundColor3, buyHint.Text = "OWNED", node.color:Lerp(DARK, 0.45), ""
-	elseif state == "buy" or state == "poor" then
-		buyButton.Text = `BUY\n{price}`
+	local input = UserInputService.PreferredInput
+	local function how(verb: string): string
+		return if input == Enum.PreferredInput.Gamepad then "Press A" elseif input == Enum.PreferredInput.Touch then `Tap to {verb}` else `Click to {verb}`
+	end
+	if state == "max" then
+		buyButton.Text, buyButton.BackgroundColor3, buyHint.Text = if node.maxRank > 1 then "MAXED" else "OWNED", node.color:Lerp(DARK, 0.45), ""
+	elseif coins then
+		-- krok 2: odemčeno, kupuje se za mince (zlatá = peníze)
+		buyButton.Text = `BUY\n{money(coins)}`
+		buyButton.BackgroundColor3 = if state == "buy" then GOLD else GRAY
+		buyHint.Text = if state == "buy" then how("buy") else `Not enough coins, {money(coins - Vylepseni.money(player))} more`
+	elseif state == "unlock" or state == "poor" then
+		-- krok 1: odemknout bodem
+		buyButton.Text = `UNLOCK\n{price}`
 		buyButton.BackgroundColor3 = if missing <= 0 then GREEN else GRAY
-		local input = UserInputService.PreferredInput
-		buyHint.Text = if missing > 0 then "Level up to get points" elseif input == Enum.PreferredInput.Gamepad then "Press A" elseif input == Enum.PreferredInput.Touch then "Tap to buy" else "Click to buy"
+		buyHint.Text = if missing > 0 then "Level up or finish build steps" else how("unlock")
 	else
+		local _, need = Vylepseni.nextRank(player, node)
 		buyButton.Text, buyButton.BackgroundColor3 = `LOCKED\n{price}`, GRAY
-		buyHint.Text = if state == "work" then "Finish the job first" elseif level() < node.level then `Unlocks at level {node.level}` else "Buy the one next to it first"
+		local what = if owned then "Rank " .. roman(rank + 1) else "Unlocks"
+		buyHint.Text = if state == "level" then `{what} at level {need}` else "Buy the one next to it first"
+	end
+end
+
+-- Stupeň na uzlu (štítek „II/III“ nad odznakem). Zlatý, když jde koupit další stupeň.
+local function paintRanks()
+	for id, item in view.nodes do
+		local node = item.node
+		local rank = if shownOwned[id] then math.max(shownRanks[id] or 1, 1) else 0
+		local tag = rankLabels[id]
+		if not tag and node.maxRank > 1 then
+			tag = new("TextLabel", {
+				Name = "Stupen",
+				AnchorPoint = Vector2.new(0.5, 1),
+				Position = UDim2.new(0.5, 0, 0, 6),
+				Size = UDim2.fromOffset(0, 22),
+				AutomaticSize = Enum.AutomaticSize.X,
+				BackgroundColor3 = DARK,
+				BackgroundTransparency = 0.1,
+				FontFace = FONT,
+				TextSize = 16,
+				TextColor3 = CREAM,
+				ZIndex = 7,
+				Visible = false,
+			}, item.button)
+			new("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7) }, tag)
+			round(tag, UDim.new(0, 6))
+			rankLabels[id] = tag
+		end
+		local upgradable = rank > 0 and ready(buyStates[id])
+		local coins = Vylepseni.coinPrice(player, id) -- odemčené, nekoupené: zlatá cena v mincích
+		if tag then
+			tag.Visible = rank > 0
+			tag.Text = if coins then `{roman(rank)}/{roman(node.maxRank)}  {money(coins)}` else `{roman(rank)}/{roman(node.maxRank)}`
+			tag.TextColor3 = if upgradable or coins then GOLD elseif rank >= node.maxRank then Color3.fromRGB(158, 208, 126) else CREAM
+		end
+		if rank == 0 and coins then
+			item.price.Text, item.price.TextColor3 = money(coins), GOLD
+		end
+		if rank > 0 and id ~= "start" then
+			item.halo.ImageColor3 = if upgradable then GOLD else node.color -- svítí jako uzel, který jde koupit
+			if not upgradable then
+				local size = StromData.SIZES[node.size]
+				item.halo.Size, item.halo.ImageTransparency = UDim2.fromOffset(size * 2, size * 2), 0.55
+			end
+		end
 	end
 end
 
@@ -287,38 +387,65 @@ local function select(node: StromData.Node)
 end
 
 -- Přepočítá stavy uzlů. animated = právě koupený uzel.
+local TOTAL_RANKS = 0
+for _, node in StromData.NODES do
+	if node.id ~= "start" then
+		TOTAL_RANKS += node.maxRank
+	end
+end
+
 local function refresh(animated: string?)
-	local owned = 0
+	local bought = 0
 	affordable = {}
 	for _, node in StromData.NODES do
+		local can = buyState(node)
+		buyStates[node.id] = can
+		if ready(can) then
+			table.insert(affordable, node)
+		end
 		local state = "locked"
 		if shownOwned[node.id] then
 			state = "owned"
-			owned += 1
-		elseif StromData.isOpen(shownOwned, node) then
-			state = if level() < node.level then "level" elseif Vylepseni.workOn(player, node) < node.work then "work" elseif points() >= node.price then "buy" else "poor"
-			if state == "buy" then
-				table.insert(affordable, node)
+			if node.id ~= "start" then
+				bought += math.max(shownRanks[node.id] or 1, 1)
 			end
+		elseif StromData.isOpen(shownOwned, node) then
+			-- StromVzhled zná "buy" (svítí), "poor" a "level"
+			state = if ready(can) then "buy" elseif can == "level" then "level" else "poor"
 		end
 		states[node.id] = state
 	end
 	table.sort(affordable, function(a, b)
 		return a.price < b.price
 	end)
-	countText.Text = `{owned - 1} / {#StromData.NODES - 1} upgrades`
-	local part = (owned - 1) / (#StromData.NODES - 1)
+	countText.Text = `{bought} / {TOTAL_RANKS} upgrades`
+	local part = bought / TOTAL_RANKS
 	countFill.Visible = part > 0
 	countFill.Size = UDim2.fromScale(math.max(part, 0.09), 1)
-	jumpButton.Text = `CAN BUY  {#affordable}`
+	local buyable = 0
+	for _, node in affordable do
+		if buyStates[node.id] == "buy" then
+			buyable += 1
+		end
+	end
+	jumpButton.Text = `READY  {#affordable}`
 	jumpButton.Visible = #affordable > 0
+	local left = points()
+	local input = UserInputService.PreferredInput
+	local click = if input == Enum.PreferredInput.Touch then "tap" elseif input == Enum.PreferredInput.Gamepad then "select" else "click"
+	-- přání majitele 2026-12-27: body odemykají, mince kupují
+	local pointWord = if left == 1 then "point" else "points"
+	hintPlate.Visible = left > 0 or bought < 5 or buyable > 0
+	hintText.Text = if buyable > 0 then `Unlocked upgrades are ready: {click} a gold one to buy it with coins`
+		elseif left > 0 and #affordable > 0 then `You have {left} {pointWord}: {click} a glowing node to unlock it, then buy it with coins`
+		elseif left > 0 then `You have {left} {pointWord}: new upgrades open at higher levels`
+		else "Points unlock upgrades, coins buy them. Finish build steps to get points"
+	if bought < 5 and (buyable > 0 or left > 0) then
+		hintText.Text = "Points unlock upgrades, coins buy them. " .. hintText.Text
+	end
 	if view.built then
 		view.paint(states, animated)
-		for _, node in StromData.NODES do
-			if states[node.id] == "work" then
-				view.progress(node.id, Vylepseni.workOn(player, node) / node.work)
-			end
-		end
+		paintRanks()
 	end
 	refreshCard()
 end
@@ -358,13 +485,14 @@ end
 
 -- Nákup ------------------------------------------------------------------------------------------------
 local function tryBuy(node: StromData.Node)
-	local state = states[node.id]
-	if state == "buy" then
-		buyEvent:FireServer(node.id)
+	local state = buyState(node)
+	if ready(state) then
+		buyEvent:FireServer(node.id) -- server sám pozná, jestli odemyká (bod), nebo kupuje (mince)
 		play("click")
-	elseif state ~= "owned" then
+	elseif state ~= "max" then
+		local _, need = Vylepseni.nextRank(player, node)
 		play("refuse")
-		say(if state == "work" then `Job first: {StromData.workText(node)}` elseif state == "level" then `Unlocks at level {node.level}` elseif state == "poor" then "Level up to get more points" else "Buy the one next to it first")
+		say(if state == "level" then `Unlocks at level {need}` elseif state == "poor" then "Level up or finish build steps to get points" elseif state == "coins" then "Not enough coins" else "Buy the one next to it first")
 		task.spawn(view.shake, node.id)
 	end
 end
@@ -428,14 +556,49 @@ player:GetAttributeChangedSignal("Strom"):Connect(function()
 	end
 end)
 
--- Práce přibývá i při otevřeném stromu (třeba peníze od party).
-for branch in StromData.WORK do
-	player:GetAttributeChangedSignal("Prace_" .. branch):Connect(function()
-		if isOpen then
-			refresh()
+-- Další stupeň koupeného uzlu (atribut StromRanky). Server ho píše dřív než Strom.
+player:GetAttributeChangedSignal("StromRanky"):Connect(function()
+	local ranks = Vylepseni.ranks(player)
+	local fresh = {}
+	for id, rank in ranks do
+		if rank > (shownRanks[id] or 1) and shownOwned[id] then
+			table.insert(fresh, StromData.BY_ID[id])
 		end
-	end)
-end
+	end
+	shownRanks = table.clone(ranks)
+	if isOpen and view.built and #fresh >= 1 and #fresh <= 3 then
+		for _, node in fresh do
+			play("coins")
+			play("tap")
+			view.pop(node)
+		end
+	end
+	if isOpen then
+		refresh()
+	end
+end)
+
+-- Odemčení bodem (atribut StromOdemceno) a peníze: uzly i karta se překreslí.
+player:GetAttributeChangedSignal("StromOdemceno"):Connect(function()
+	if isOpen then
+		play("tap")
+		refresh()
+	end
+end)
+task.spawn(function()
+	local stats = player:WaitForChild("leaderstats", 60)
+	local cash = stats and stats:WaitForChild("Money", 60)
+	if cash and cash:IsA("ValueBase") then
+		local lastCheck = 0
+		local value: any = cash
+		value.Changed:Connect(function()
+			if isOpen and os.clock() - lastCheck > 0.25 then -- mince přibývají po kouscich, stačí čtyřikrát za vteřinu
+				lastCheck = os.clock()
+				refresh()
+			end
+		end)
+	end
+end)
 
 powerEvent.OnClientEvent:Connect(function(kind: string, id: any, reason: any)
 	if kind == "Refused" and isOpen then
@@ -628,6 +791,15 @@ local function onFrame(step: number)
 		view.applyCamera()
 	end
 	view.animate(os.clock())
+	-- koupené uzly, které jdou vylepšit o stupeň, dýchají stejně jako uzly k nákupu
+	local beat = 0.5 + 0.5 * math.sin(os.clock() * 2.6)
+	for id, item in view.nodes do
+		if item.shown and item.state == "owned" and ready(buyStates[id]) then
+			local size = StromData.SIZES[item.node.size] * (1.9 + 0.35 * beat)
+			item.halo.Size = UDim2.fromOffset(size, size)
+			item.halo.ImageTransparency = 0.5 - 0.3 * beat
+		end
+	end
 
 	local left = points()
 	if left ~= pointsSeen then
@@ -638,7 +810,7 @@ local function onFrame(step: number)
 		pointsSeen = left
 		pointsText.Text = tostring(left)
 		pointsName.Text = if left == 1 then "SKILL POINT" else "SKILL POINTS"
-		pointsInfo.Text = if left > 0 then "Ready to spend!" else "Level up to get more"
+		pointsInfo.Text = if left > 0 then "Ready to spend!" else "Level up or build"
 		pointsDisc.BackgroundColor3 = if left > 0 then GOLD else GRAY
 		refresh()
 	end
@@ -676,6 +848,7 @@ local function setOpen(open: boolean)
 	view.pan, view.zoom = goalPan, minZoom() -- nejdřív ukáže celý strom
 	pointsSeen = -1
 	shownOwned = table.clone(Vylepseni.owned(player))
+	shownRanks = table.clone(Vylepseni.ranks(player))
 	select(selected)
 	refresh()
 	frameConnection = RunService.RenderStepped:Connect(onFrame)

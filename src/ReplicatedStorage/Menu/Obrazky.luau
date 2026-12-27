@@ -11,6 +11,7 @@ local IDS = {
 	obchod = "rbxassetid://121299404386924",
 	nastaveni = "rbxassetid://84270265462562",
 	penize = "rbxassetid://76074247296203",
+	kody = "rbxassetid://133578531531353", -- zdroj: TestLobby/blender/ui_icons.py
 	-- vylepšení a lopaty
 	ruce = "rbxassetid://98659830080321",
 	boty = "rbxassetid://120641252290091",

@@ -1,6 +1,7 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
--- Po dostavění: kamera vyletí od hráče a obletí hotovou stavbu jako dron, přes to nápis a konfety. Pak krouží pomalu dál za oknem
+-- Po dostavění: kamera vyletí od hráče, stavba se rozletí a zrychleně se znovu poskládá (kopie jen u mě), pak nápis, konfety a ohňostroj. Pak krouží pomalu dál za oknem
 -- s hlasováním (KonecClient), dokud se nezavolá stop().
+local CollectionService = game:GetService("CollectionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
@@ -8,7 +9,10 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Dron = require(ReplicatedFirst:WaitForChild("PrechodClient"):WaitForChild("Dron")) :: any
 
-local TITLE_TIME = 6 -- kdy zmizí nápis a ukáže se okno
+local Skladani = require(ReplicatedFirst.PrechodClient:WaitForChild("Skladani")) :: any
+
+local TITLE_TIME = 5.5 -- jak dlouho po poskládání stavby zmizí nápis a ukáže se okno
+local CLEAR_AT, CLEAR_TIME = 0.5, 0.9 -- kdy a jak rychle se stavba rozletí
 local FLY_OUT, FLY_BACK = 1.3, 0.6
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local DARK, GOLD = Color3.fromRGB(44, 30, 24), Color3.fromRGB(255, 208, 60)
@@ -59,6 +63,91 @@ function Oblet.measure(site: Instance): (Vector3, number, number)
 	return Vector3.new(center.X, math.clamp(center.Y, -4, 22), center.Z), radius, floor
 end
 
+-- Přehrání celé stavby znovu. Pravá stavba se jen schová, padají její kopie, hra ani ostatní hráči nic nepoznají.
+local function newReplay(site: Instance, high: number): any
+	local building = site:FindFirstChild("Building")
+	local world = Instance.new("Folder")
+	world.Name = "ObletStavba"
+	local list, low = {}, {}
+	for _, item in if building then building:GetChildren() else {} do
+		if not item:IsA("BasePart") then
+			continue
+		end
+		local copy = item:Clone()
+		if copy then
+			for _, part in { copy, table.unpack(copy:GetDescendants()) } do
+				for _, tag in CollectionService:GetTags(part) do
+					CollectionService:RemoveTag(part, tag)
+				end
+				if part:IsA("Sound") or part:IsA("AudioPlayer") then
+					part:Destroy()
+				end
+			end
+			table.insert(list, copy)
+			-- voda a plameny až nakonec
+			local late = item.Name == "Voda" or item:GetAttribute("Druh") == "pochoden"
+			low[copy] = item.Position.Y - item.Size.Y / 2 + (if late then 1000 else 0)
+		end
+	end
+	if #list < 4 then
+		world:Destroy()
+		return nil
+	end
+	table.sort(list, function(a, b)
+		return low[a] < low[b]
+	end)
+	local seconds = math.clamp(#list * 0.045, 1.6, 4)
+	local hidden: { [BasePart]: number } = {}
+	local off: { any } = {}
+	for _, part in (building :: Instance):GetDescendants() do
+		if part:IsA("BasePart") then
+			hidden[part] = part.LocalTransparencyModifier
+			part.LocalTransparencyModifier = 1
+		elseif (part:IsA("ParticleEmitter") or part:IsA("Light") or part:IsA("Fire") or part:IsA("Beam")) and (part :: any).Enabled then
+			(part :: any).Enabled = false
+			table.insert(off, part)
+		end
+	end
+	world.Parent = workspace
+	local tower = Skladani.new(list, world, seconds, 8)
+	tower.build(math.huge)
+	local replay = { done = CLEAR_AT + CLEAR_TIME + 0.15 + seconds }
+	local people = false -- schované postavy, ať nestojí ve vzduchu
+	local function hidePeople(value: boolean)
+		if people == value and not value then
+			return
+		end
+		people = value
+		for _, other in Players:GetPlayers() do
+			for _, part in if other.Character then other.Character:GetDescendants() else {} do
+				if part:IsA("BasePart") or part:IsA("Decal") then
+					part.LocalTransparencyModifier = if value then 1 else 0
+				end
+			end
+		end
+	end
+	function replay.update(t: number)
+		if t < CLEAR_AT + CLEAR_TIME + 0.15 then
+			tower.clear(t - CLEAR_AT, CLEAR_TIME)
+		else
+			tower.build(t - CLEAR_AT - CLEAR_TIME - 0.15)
+		end
+		hidePeople(t > CLEAR_AT and t < replay.done)
+	end
+	function replay.destroy()
+		hidePeople(false)
+		for part, value in hidden do
+			part.LocalTransparencyModifier = value
+		end
+		for _, item in off do
+			item.Enabled = true
+		end
+		tower.destroy()
+		world:Destroy()
+	end
+	return replay
+end
+
 -- lines = řádky pod nápisem
 function Oblet.start(site: Instance, lines: { string })
 	local playerGui = player:WaitForChild("PlayerGui")
@@ -94,10 +183,31 @@ function Oblet.start(site: Instance, lines: { string })
 
 	local self = {}
 	local center, radius, floor = Oblet.measure(site)
+	local replay: any = nil
+	if not calm then
+		local ok, made = pcall(newReplay, site, center.Y)
+		if ok then
+			replay = made
+		else
+			warn("Oblet:", made)
+		end
+	end
+	local READY = if replay then replay.done else 0 -- odteď stavba stojí a začíná oslava
+	local rockets = {}
+	for index = 1, if calm then 0 else 6 do
+		local turn = index * 2.4
+		local spot = make("Part", workspace, { Name = "ObletRaketa", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1, Size = Vector3.one * 0.2,
+			Position = center + Vector3.new(math.cos(turn) * radius * 0.45, radius * 0.45 + (index * 5) % 7, math.sin(turn) * radius * 0.45) })
+		rockets[index] = { time = READY + 0.4 + index * 0.4, done = false, spot = spot, stars = make("ParticleEmitter", spot, {
+			Texture = "rbxasset://textures/particles/sparkles_main.dds", Enabled = false, Color = ColorSequence.new(Color3.new(1, 1, 1), CONFETTI[index % 4 + 1]),
+			LightEmission = 1, LightInfluence = 0, Brightness = 3, Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.6, 0.7), NumberSequenceKeypoint.new(1, 0) }),
+			Lifetime = NumberRange.new(0.8, 1.4), Speed = NumberRange.new(10, 20), SpreadAngle = Vector2.new(180, 180), Drag = 2.4, Acceleration = Vector3.new(0, -8, 0),
+		}) }
+	end
 	local from = camera.CFrame
 	local side = (from.Position - center) * Vector3.new(1, 0, 1)
 	local angle = math.atan2(side.Z, side.X)
-	local t, titleEnd, back = 0, TITLE_TIME, nil :: number?
+	local t, titleEnd, back = 0, READY + TITLE_TIME, nil :: number?
 	local last = from
 	local shown: { [BasePart]: number } = {} -- moje postava, v první osobě schovaná
 	local show = if calm then nil else Dron.hideOthers(playerGui, { Oblet = true, KonecHud = true, TutorialHud = true, Prechod = true })
@@ -112,6 +222,13 @@ function Oblet.start(site: Instance, lines: { string })
 		RunService:UnbindFromRenderStep("DronOblet")
 		if link then
 			link:Disconnect()
+		end
+		if replay then
+			replay.destroy()
+			replay = nil
+		end
+		for _, rocket in rockets do
+			rocket.spot:Destroy()
 		end
 		if not calm then
 			Dron.hideHands(false)
@@ -161,7 +278,14 @@ function Oblet.start(site: Instance, lines: { string })
 					end
 				end
 			end
-			local rise = math.clamp(t / TITLE_TIME, 0, 1)
+			if replay then
+				replay.update(t)
+				if t >= replay.done or t >= titleEnd then -- poskládáno nebo přeskočeno, ukáže se zase pravá stavba
+					replay.destroy()
+					replay = nil
+				end
+			end
+			local rise = math.clamp(t / (READY + TITLE_TIME), 0, 1)
 			rise = rise * rise * (3 - 2 * rise)
 			angle += delta * (if t < titleEnd then 0.5 else 0.13)
 			local wide = radius * (1.12 - 0.12 * rise)
@@ -195,17 +319,24 @@ function Oblet.start(site: Instance, lines: { string })
 		local bars = math.clamp(t / 0.5, 0, 1) * (1 - leave)
 		top.Visible, bottom.Visible = not calm, not calm
 		top.Position, bottom.Position = UDim2.fromScale(0, 0.09 * (bars - 1)), UDim2.fromScale(0, 1 + 0.09 * (1 - bars))
-		local pop = math.clamp((t - 0.7) / 0.45, 0, 1)
+		for _, rocket in rockets do
+			if not rocket.done and t >= rocket.time then
+				rocket.done = true
+				rocket.stars:Emit(50)
+			end
+		end
+		local after = t - READY -- čas oslavy
+		local pop = math.clamp((after - (if READY > 0 then 0.1 else 0.7)) / 0.45, 0, 1)
 		bigScale.Scale = math.max(0.001, 1 + 2.7 * (pop - 1) ^ 3 + 1.7 * (pop - 1) ^ 2)
 		big.Visible = pop > 0
 		for i, row in rows do
-			local seen = math.clamp((t - 1 - i * 0.35) / 0.35, 0, 1)
+			local seen = math.clamp((after - 0.6 - i * 0.35) / 0.35, 0, 1)
 			row.TextTransparency = 1 - seen;
 			(row:FindFirstChildOfClass("UIStroke") :: UIStroke).Transparency = 1 - seen
 		end
 		skip.Visible = t > 1.2
 		for _, piece in confetti do
-			local age = t - 0.7 - piece.wait
+			local age = after - 0.2 - piece.wait
 			piece.frame.Visible = age > 0
 			piece.frame.Position = UDim2.fromScale(piece.x + math.sin(age * 2 + piece.sway) * 0.02, -0.04 + age * piece.speed)
 			piece.frame.Rotation = age * piece.spin

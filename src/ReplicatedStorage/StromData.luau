@@ -27,21 +27,22 @@ local function minusPercent(value: number): string
 	return `-{math.round(value * 100)} %`
 end
 
+-- Přání majitele (2026-12-27): hráč začíná slabý, ať hned cítí, co mu chybí, a každé vylepšení je znát.
 StromData.STATS = {
-	lopata = { name = "Dig size", base = 1.7, show = function(v) return string.format("%.2f", v) end },
-	rychlost = { name = "Work speed", base = 1, show = percent },
-	skala = { name = "Pickaxe size", base = 1.6, show = one },
+	lopata = { name = "Dig size", base = 1.3, show = function(v) return string.format("%.2f", v) end },
+	rychlost = { name = "Work speed", base = 0.9, show = percent },
+	skala = { name = "Pickaxe size", base = 1.2, show = one },
 	uder = { name = "Pickaxe power", base = 1, show = whole },
-	batoh = { name = "Bag size", base = 180, show = whole },
+	batoh = { name = "Bag size", base = 80, show = whole },
 	cena = { name = "Dirt price", base = 1, show = percent },
 	prodej = { name = "Selling speed", base = 1, show = percent },
 	ruda_sance = { name = "Ore chance", base = 1, show = percent },
 	ruda_cena = { name = "Ore price", base = 1, show = percent },
-	ruce = { name = "Hands carry", base = 8, show = whole },
-	pokladani = { name = "Placing speed", base = 1, show = percent },
+	ruce = { name = "Hands carry", base = 3, show = whole },
+	pokladani = { name = "Placing speed", base = 0.8, show = percent },
 	dosah = { name = "Building reach", base = 15, show = whole },
-	stul = { name = "Workbench power", base = 1, show = percent },
-	boty = { name = "Walking speed", base = 16, show = one },
+	stul = { name = "Workbench power", base = 0.8, show = percent },
+	boty = { name = "Walking speed", base = 13, show = one },
 	skok = { name = "Jump height", base = 7.2, show = one },
 	kbelik = { name = "Bucket counts as", base = 1, show = whole },
 	dilek = { name = "Pay for building", base = 1, show = percent },
@@ -79,10 +80,19 @@ StromData.BRANCHES = {
 StromData.BRANCH_ORDER = { "dig", "carry", "build", "money", "bag" } -- po směru hodinových ručiček
 
 StromData.POINTS_PER_LEVEL = 1 -- kolik bodů dá každý nový level
-StromData.START_POINTS = 0 -- body do začátku. První vylepšení si hráč musí odpracovat (přání majitele: ať je to grind)
+StromData.START_POINTS = 0 -- žádný bod na začátku, první přijde za první dokončený krok stavby (přání majitele 2026-12-27, dřív 1)
+StromData.POINTS_PER_STAGE = 1 -- bod za každý dokončený krok stavby (počítá StromServer, ukládá data.etapy)
+-- Stupně (I, II, III): každý uzel kromě STARTu a velkých vrcholů větví jde koupit třikrát, každý stupeň přidá znovu.
+StromData.MAX_RANK = 3
+StromData.RANK_LEVELS = 2 -- každý další stupeň chce o tolik levelů víc než ten předchozí
+StromData.ROMAN = { "I", "II", "III", "IV", "V" }
+-- Dva kroky (přání majitele 2026-12-27): bod stupeň uzlu ODEMKNE, mince ho pak KOUPÍ. Účinek má jen koupený stupeň.
+-- Cena v mincích = COINS_PER_LEVEL * level stupně, velké vrcholy (velikost 3) TIP_COINS * level zaokrouhleno na 500 (kolem 5000).
+StromData.COINS_PER_LEVEL = 100
+StromData.TIP_COINS = 250
 
--- Práce: ke každému uzlu patří kromě levelu a bodů ještě úkol jeho větve (přání majitele). Počítá ji Buffy na serveru, ukládá StromServer
--- a hráč ji má v atributech Prace_<větev>. Koupený uzel svou práci spotřebuje, na další se počítá znovu od nuly.
+-- Práce: dřív ji každý uzel chtěl odpracovat. Od 2026-12-27 nákup NEBLOKUJE (přání majitele: vylepšovat častěji),
+-- jen se dál počítá a ukládá (Buffy, StromServer, atributy Prace_<větev>), kdyby se ještě hodila.
 -- first a grow = kolik toho hráč zhruba udělá za jedno kolo na levelu 1 a o kolik víc s každým dalším levelem.
 StromData.WORK = {
 	dig = { text = "Dig %s blocks", first = 250, grow = 90 },
@@ -134,83 +144,84 @@ local POSITION: { [string]: { [string]: { number } } } = {
 	bag = { s1 = { 2.28, 1.47 }, s2L = { 2.14, 3.12 }, s2R = { 5.23, 1.77 }, s3L = { 3.35, 4.90 }, s3M = { 4.39, 3.38 }, s3R = { 8.01, 1.65 }, s4A = { 3.79, 6.84 }, s4B = { 5.28, 5.15 }, s4C = { 6.45, 3.62 }, s4D = { 10.27, 1.59 }, s5 = { 7.89, 5.47 } },
 }
 
--- Obsah uzlů: místo = { id, level, cena v bodech, jméno, ikona z ReplicatedStorage.Ikony, věta pro hráče, co přidá }.
+-- Obsah uzlů: místo = { id, level, cena v bodech za stupeň, jméno, ikona z ReplicatedStorage.Ikony, věta pro hráče, co přidá stupeň I, stupně? }.
 -- Id se po vydání nesmí změnit. Věta má nejvýš 48 znaků, víc se na kartu nevejde.
--- Všechno dohromady stojí víc, než kolik má hráč na levelu 50 bodů, takže si musí vybírat.
--- Do levelu 12 se na každém levelu otevře něco nového. První uzly přidávají hodně, aby je hráč hned poznal.
--- Jen věci, které hráč při práci opravdu pozná, žádné zvláštní schopnosti (přání majitele).
+-- Stupně: bez osmého pole přidá každý stupeň (II, III) totéž co stupeň I. { maxRank = 1 } = jen jeden stupeň,
+-- { ranks = { {...}, {...} } } = co přidá stupeň II a III, když to nemá být pořád stejné.
+-- Do levelu ~15 se na každém levelu otevře něco nového (uzel nebo další stupeň, viz RANK_LEVELS). První stupně přidávají hodně,
+-- vůči slabému začátku (STATS base), aby je hráč hned poznal. Jen věci, které hráč při práci opravdu pozná (přání majitele).
 local CONTENT: { [string]: { [string]: { any } } } = {
 	dig = {
-		s1 = { "t1", 1, 1, "Sharp Blade", "shovel", "A sharp shovel takes a bigger bite.", { lopata = 0.5 } },
-		s2L = { "t2", 2, 1, "Quick Hands", "work_glove", "Dig and work faster.", { rychlost = 0.3 } },
-		s2R = { "serie1", 3, 1, "Warm Up", "hot_pepper", "Keep digging and you get faster and faster.", { serie = 0.15 } },
-		s3L = { "a1", 5, 1, "Bigger Bag", "bag", "Your bag holds more.", { batoh = 150 } },
-		s3M = { "t3", 7, 1, "Copper Shovel", "copper_shovel", "Copper cuts deep.", { lopata = 0.5 } },
-		s3R = { "velky1", 6, 1, "Power Dig", "branch_dig", "Every 8th dig takes a double bite.", { velky = 8 } },
-		s4A = { "a4", 16, 1, "Giant Backpack", "giant_backpack", "A backpack as big as a tent.", { batoh = 500 } },
-		s4B = { "t4", 20, 1, "Strong Back", "strong_arm", "You never get tired of digging.", { rychlost = 0.25 } },
-		s4C = { "b1", 11, 1, "Hard Tip", "pickaxe", "The pickaxe breaks a wider spot.", { skala = 0.5 } },
-		s4D = { "odpocinek", 12, 1, "Fresh Start", "energy_drink", "A big dig is ready after every short break.", { odpocinek = 1, velky = -2 } },
-		s5L = { "serie2", 26, 1, "In the Zone", "hot_pepper", "A long streak makes you even faster.", { serie = 0.1 } },
-		s5 = { "t7", 30, 3, "MEGA SHOVEL", "diamond_shovel", "A diamond shovel that eats whole walls.", { lopata = 0.75 } },
-		s5R = { "b4", 24, 2, "Rock Crusher", "rock_crusher", "Rocks break with a single hit.", { uder = 1 } },
+		s1 = { "t1", 1, 1, "Sharp Blade", "shovel", "A sharp shovel takes a bigger bite.", { lopata = 0.2 } },
+		s2L = { "t2", 2, 1, "Quick Hands", "work_glove", "Dig and work faster.", { rychlost = 0.1 } },
+		s2R = { "serie1", 3, 1, "Warm Up", "hot_pepper", "Keep digging and you get faster and faster.", { serie = 0.1 } },
+		s3L = { "a1", 4, 1, "Bigger Bag", "bag", "Your bag holds more.", { batoh = 40 } },
+		s3M = { "t3", 5, 1, "Copper Shovel", "copper_shovel", "Copper cuts deep.", { lopata = 0.2 } },
+		s3R = { "velky1", 4, 1, "Power Dig", "branch_dig", "Every few digs take a double bite.", { velky = 8 }, { ranks = { { velky = -2 }, { velky = -1 } } } },
+		s4A = { "a4", 9, 1, "Giant Backpack", "giant_backpack", "A backpack as big as a tent.", { batoh = 120 } },
+		s4B = { "t4", 11, 1, "Strong Back", "strong_arm", "You never get tired of digging.", { rychlost = 0.1 } },
+		s4C = { "b1", 7, 1, "Hard Tip", "pickaxe", "The pickaxe breaks a wider spot.", { skala = 0.3 } },
+		s4D = { "odpocinek", 8, 1, "Fresh Start", "energy_drink", "A big dig is ready after every short break.", { odpocinek = 1, velky = -1 }, { ranks = { { velky = -1 }, { velky = -1 } } } },
+		s5L = { "serie2", 14, 1, "In the Zone", "hot_pepper", "A long streak makes you even faster.", { serie = 0.05 } },
+		s5 = { "t7", 18, 3, "MEGA SHOVEL", "diamond_shovel", "A diamond shovel that eats whole walls.", { lopata = 0.6 } },
+		s5R = { "b4", 13, 1, "Rock Crusher", "rock_crusher", "Rocks break with a single hit.", { uder = 1 }, { maxRank = 1 } },
 	},
 	carry = {
-		s1 = { "t1", 1, 1, "Strong Arms", "plank_stack", "Carry more pieces at once.", { ruce = 8 } },
-		s2L = { "t2", 2, 1, "Light Shoes", "sneakers", "Walk faster.", { boty = 3 } },
-		s2R = { "nesu1", 4, 1, "Steady Load", "branch_carry", "Walk faster with full hands.", { nesu = 0.1 } },
-		s3L = { "zpet1", 6, 1, "Back for More", "sneakers", "Place your last piece and run back faster.", { zpet = 0.2 } },
-		s3M = { "t3", 8, 1, "Good Grip", "plank_stack", "Nothing falls out of your hands.", { ruce = 8 } },
-		s3R = { "lehke1", 9, 1, "Heavy Lifter", "strong_arm", "Stone and wood slow your sprint less.", { lehke = 0.5 } },
-		s4A = { "beh1", 14, 1, "Sprinter", "sneakers", "Your sprint is faster.", { sprint = 0.1 } },
-		s4B = { "t4", 18, 1, "Running Shoes", "boots", "Made for running back and forth.", { boty = 3 } },
-		s4C = { "ruce4", 21, 1, "Pack Mule", "plank_stack", "One more bundle under your arm.", { ruce = 8 } },
-		s4D = { "nesu2", 22, 1, "Perfect Balance", "branch_carry", "A full load feels like nothing.", { nesu = 0.1 } },
-		s5L = { "beh2", 28, 1, "Marathon Legs", "boots", "An even faster sprint.", { sprint = 0.1 } },
-		s5 = { "t7", 35, 3, "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 20 } },
+		s1 = { "t1", 1, 1, "Strong Arms", "plank_stack", "Carry more pieces at once.", { ruce = 2 } },
+		s2L = { "t2", 2, 1, "Light Shoes", "sneakers", "Walk faster.", { boty = 1.5 } },
+		s2R = { "nesu1", 3, 1, "Steady Load", "branch_carry", "Walk faster with full hands.", { nesu = 0.05 } },
+		s3L = { "zpet1", 4, 1, "Back for More", "sneakers", "Place your last piece and run back faster.", { zpet = 0.1 } },
+		s3M = { "t3", 5, 1, "Good Grip", "plank_stack", "Nothing falls out of your hands.", { ruce = 2 } },
+		s3R = { "lehke1", 6, 1, "Heavy Lifter", "strong_arm", "Stone and wood slow your sprint less.", { lehke = 0.2 } },
+		s4A = { "beh1", 8, 1, "Sprinter", "sneakers", "Your sprint is faster.", { sprint = 0.05 } },
+		s4B = { "t4", 10, 1, "Running Shoes", "boots", "Made for running back and forth.", { boty = 1.5 } },
+		s4C = { "ruce4", 12, 1, "Pack Mule", "plank_stack", "One more bundle under your arm.", { ruce = 3 } },
+		s4D = { "nesu2", 12, 1, "Perfect Balance", "branch_carry", "A full load feels like nothing.", { nesu = 0.05 } },
+		s5L = { "beh2", 15, 1, "Marathon Legs", "boots", "An even faster sprint.", { sprint = 0.05 } },
+		s5 = { "t7", 20, 3, "SUPER STRENGTH", "super_strength", "Carry a whole pile in your bare hands.", { ruce = 15 } },
 	},
 	build = {
-		s1 = { "t1", 1, 1, "Nimble Fingers", "trowel", "Place pieces faster.", { pokladani = 0.5 } },
-		s2L = { "a1", 3, 1, "Sharp Saw", "saw", "Workbench jobs need fewer hits.", { stul = 0.5 } },
-		s2R = { "t2", 2, 1, "Long Arms", "tape_measure", "Build from farther away.", { dosah = 3 } },
-		s3L = { "dvojice", 10, 1, "Two Carpenters", "workbench", "Work at one bench with a friend. It goes faster.", { dvojice = 0.5 } },
-		s3M = { "rytmus1", 5, 1, "Good Rhythm", "hammer", "Place piece after piece and you speed up.", { rytmus = 0.25 } },
-		s3R = { "t3", 8, 1, "Fast Placer", "trowel", "No more waiting between pieces.", { pokladani = 0.5 } },
-		s4A = { "a4", 25, 2, "Master Workshop", "workshop", "Wood and stone almost cut themselves.", { stul = 2.5 } },
-		s4B = { "krok", 13, 1, "Job Well Done", "fireworks", "Finish a step and run faster for a moment.", { krok = 0.2 } },
-		s4C = { "rytmus2", 17, 1, "Building Flow", "hammer", "Your rhythm gets much faster.", { rytmus = 0.25 } },
-		s4D = { "b1", 11, 1, "Bigger Bucket", "bucket", "One bucket brings as much water as two.", { kbelik = 1 } },
-		s5L = { "aura", 27, 1, "Crew Leader", "team_spirit", "You and the friends next to you work faster.", { aura = 0.1 } },
-		s5 = { "t7", 40, 3, "SPEED BUILDER", "crane", "Place pieces as fast as you can click.", { pokladani = 0.75 } },
-		s5R = { "t4", 20, 1, "Longer Arms", "tape_measure", "Reach the other side of the pool.", { dosah = 5 } },
+		s1 = { "t1", 1, 1, "Nimble Fingers", "trowel", "Place pieces faster.", { pokladani = 0.2 } },
+		s2L = { "a1", 2, 1, "Sharp Saw", "saw", "Workbench jobs need fewer hits.", { stul = 0.25 } },
+		s2R = { "t2", 2, 1, "Long Arms", "tape_measure", "Build from farther away.", { dosah = 1 } },
+		s3L = { "dvojice", 6, 1, "Two Carpenters", "workbench", "Work at one bench with a friend. It goes faster.", { dvojice = 0.2 } },
+		s3M = { "rytmus1", 3, 1, "Good Rhythm", "hammer", "Place piece after piece and you speed up.", { rytmus = 0.1 } },
+		s3R = { "t3", 5, 1, "Fast Placer", "trowel", "No more waiting between pieces.", { pokladani = 0.2 } },
+		s4A = { "a4", 14, 1, "Master Workshop", "workshop", "Wood and stone almost cut themselves.", { stul = 0.7 } },
+		s4B = { "krok", 7, 1, "Job Well Done", "fireworks", "Finish a step and run faster for a moment.", { krok = 0.1 } },
+		s4C = { "rytmus2", 9, 1, "Building Flow", "hammer", "Your rhythm gets much faster.", { rytmus = 0.1 } },
+		s4D = { "b1", 6, 1, "Bigger Bucket", "bucket", "One bucket brings more water.", { kbelik = 1 } },
+		s5L = { "aura", 15, 1, "Crew Leader", "team_spirit", "You and the friends next to you work faster.", { aura = 0.05 } },
+		s5 = { "t7", 22, 3, "SPEED BUILDER", "crane", "Place pieces as fast as you can click.", { pokladani = 0.6 } },
+		s5R = { "t4", 11, 1, "Longer Arms", "tape_measure", "Reach the other side of the pool.", { dosah = 2 } },
 	},
 	money = {
-		s1 = { "t1", 1, 1, "Clean Dirt", "price_tag", "Dirt and rocks pay more.", { cena = 0.25 } },
-		s2L = { "a1", 4, 1, "Bonus Pay", "contract", "More coins for every piece you place.", { dilek = 0.25 } },
-		s2R = { "t2", 3, 1, "Wide Funnel", "funnel", "The machine empties your bag faster.", { prodej = 0.5 } },
-		s3L = { "rada1", 7, 1, "Coin Streak", "coins", "Keep working and your pay grows.", { rada = 0.1 } },
-		s3M = { "t3", 8, 1, "Good Deal", "price_tag", "A better price for everything you dig.", { cena = 0.25 } },
-		s3R = { "plny", 9, 1, "Full Load", "branch_money", "Sell a full bag and get a bonus.", { plny = 0.1 } },
-		s4A = { "a4", 29, 2, "Golden Hammer", "golden_hammer", "Every piece is worth much more.", { dilek = 0.75 } },
-		s4B = { "rada2", 19, 1, "Hot Streak", "coins", "The longer you work, the better you earn.", { rada = 0.1 } },
-		s4C = { "t4", 20, 1, "Turbo Machine", "funnel", "Selling takes a second.", { prodej = 1.5 } },
-		s4D = { "b1", 12, 1, "Big Tipper", "money_sack", "Extra coins when the building is done.", { hotovo = 500 } },
-		s5L = { "remeslo", 32, 1, "Paid Craft", "workbench", "Workbench hits pay double.", { remeslo = 1 } },
-		s5 = { "t7", 50, 3, "DIRT TYCOON", "dirt_tycoon", "Everyone wants to buy your dirt.", { cena = 0.5 } },
-		s5R = { "ruda", 33, 1, "Gem Buyer", "gem", "Shiny rocks pay more.", { ruda_cena = 0.5 } },
+		s1 = { "t1", 1, 1, "Clean Dirt", "price_tag", "Dirt and rocks pay more.", { cena = 0.1 } },
+		s2L = { "a1", 3, 1, "Bonus Pay", "contract", "More coins for every piece you place.", { dilek = 0.1 } },
+		s2R = { "t2", 2, 1, "Wide Funnel", "funnel", "The machine empties your bag faster.", { prodej = 0.2 } },
+		s3L = { "rada1", 4, 1, "Coin Streak", "coins", "Keep working and your pay grows.", { rada = 0.05 } },
+		s3M = { "t3", 5, 1, "Good Deal", "price_tag", "A better price for everything you dig.", { cena = 0.1 } },
+		s3R = { "plny", 6, 1, "Full Load", "branch_money", "Sell a full bag and get a bonus.", { plny = 0.05 } },
+		s4A = { "a4", 16, 1, "Golden Hammer", "golden_hammer", "Every piece is worth much more.", { dilek = 0.25 } },
+		s4B = { "rada2", 10, 1, "Hot Streak", "coins", "The longer you work, the better you earn.", { rada = 0.05 } },
+		s4C = { "t4", 11, 1, "Turbo Machine", "funnel", "Selling goes much faster.", { prodej = 0.5 } },
+		s4D = { "b1", 7, 1, "Big Tipper", "money_sack", "Extra coins when the building is done.", { hotovo = 200 } },
+		s5L = { "remeslo", 17, 1, "Paid Craft", "workbench", "Workbench hits pay more.", { remeslo = 0.35 } },
+		s5 = { "t7", 25, 3, "DIRT TYCOON", "dirt_tycoon", "Everyone wants to buy your dirt.", { cena = 0.5 } },
+		s5R = { "ruda", 18, 1, "Gem Buyer", "gem", "Shiny rocks pay more.", { ruda_cena = 0.2 } },
 	},
 	bag = {
-		s1 = { "t1", 1, 1, "Extra Pocket", "bag", "A lot more room for dirt.", { batoh = 170 } },
-		s2L = { "t2", 2, 1, "Side Pouches", "bag", "Dirt fits on the sides too.", { batoh = 150 } },
-		s2R = { "a1", 5, 1, "Quick Zip", "funnel", "Your bag empties faster at the machine.", { prodej = 0.5 } },
-		s3L = { "dovoz1", 10, 1, "Rush Delivery", "boots", "Run faster when your bag is almost full.", { dovoz = 0.15 } },
-		s3M = { "t3", 8, 1, "Hiking Backpack", "giant_backpack", "Made for long digging trips.", { batoh = 300 } },
-		s3R = { "lehky", 6, 1, "Light Feet", "sneakers", "Empty your bag and run back faster.", { lehky = 0.25 } },
-		s4A = { "dovoz2", 24, 1, "Strong Straps", "strong_arm", "A full bag makes you even faster.", { dovoz = 0.1 } },
-		s4B = { "t4", 20, 1, "Iron Frame", "giant_backpack", "Heavy dirt? No problem.", { batoh = 450 } },
-		s4C = { "udusat", 18, 1, "Packed Dirt", "branch_dig", "On a full streak, dirt takes less room.", { udusat = 0.2 } },
-		s4D = { "hadice", 15, 1, "Long Hose", "funnel", "The machine empties your bag from farther away.", { hadice = 6 } },
-		s5 = { "t7", 45, 3, "BOTTOMLESS BAG", "giant_backpack", "Nobody has ever seen the bottom.", { batoh = 1000 } },
+		s1 = { "t1", 1, 1, "Extra Pocket", "bag", "A lot more room for dirt.", { batoh = 40 } },
+		s2L = { "t2", 2, 1, "Side Pouches", "bag", "Dirt fits on the sides too.", { batoh = 40 } },
+		s2R = { "a1", 3, 1, "Quick Zip", "funnel", "Your bag empties faster at the machine.", { prodej = 0.2 } },
+		s3L = { "dovoz1", 6, 1, "Rush Delivery", "boots", "Run faster when your bag is almost full.", { dovoz = 0.05 } },
+		s3M = { "t3", 5, 1, "Hiking Backpack", "giant_backpack", "Made for long digging trips.", { batoh = 80 } },
+		s3R = { "lehky", 4, 1, "Light Feet", "sneakers", "Empty your bag and run back faster.", { lehky = 0.1 } },
+		s4A = { "dovoz2", 13, 1, "Strong Straps", "strong_arm", "A full bag makes you even faster.", { dovoz = 0.05 } },
+		s4B = { "t4", 11, 1, "Iron Frame", "giant_backpack", "Heavy dirt? No problem.", { batoh = 120 } },
+		s4C = { "udusat", 10, 1, "Packed Dirt", "branch_dig", "On a full streak, dirt takes less room.", { udusat = 0.07 } },
+		s4D = { "hadice", 8, 1, "Long Hose", "funnel", "The machine empties your bag from farther away.", { hadice = 2 } },
+		s5 = { "t7", 20, 3, "BOTTOMLESS BAG", "giant_backpack", "Nobody has ever seen the bottom.", { batoh = 800 } },
 	},
 }
 
@@ -222,10 +233,12 @@ export type Node = {
 	name: string,
 	icon: string, -- id v ReplicatedStorage.Ikony
 	text: string,
-	effects: { [string]: number },
-	price: number, -- v bodech z levelů
-	work: number, -- kolik práce ve své větvi, viz StromData.WORK
-	level: number, -- od kterého levelu jde koupit
+	effects: { [string]: number }, -- co přidá stupeň I
+	rankEffects: { { [string]: number } }, -- co přidá každý stupeň, [1] = effects
+	maxRank: number, -- kolik stupňů jde koupit (START a velké vrcholy 1, ostatní 3)
+	price: number, -- v bodech za jeden stupeň
+	work: number, -- kolik práce ve své větvi, viz StromData.WORK (už nic neblokuje)
+	level: number, -- od kterého levelu jde koupit stupeň I, další stupně viz StromData.levelFor
 	size: number, -- 0 = START, 1 malý, 2 střední, 3 velký
 	position: Vector2,
 	color: Color3,
@@ -237,6 +250,12 @@ StromData.BY_ID = {} :: { [string]: Node }
 StromData.EDGES = {} :: { { string } }
 
 local function add(id: string, branch: string?, content: { any }, place: { number }, size: number, color: Color3)
+	local extra = content[8] or {}
+	local maxRank = if size == 0 or size >= 3 then 1 else extra.maxRank or StromData.MAX_RANK
+	local rankEffects = { content[7] }
+	for rank = 2, maxRank do
+		rankEffects[rank] = if extra.ranks then extra.ranks[rank - 1] else content[7]
+	end
 	local node: Node = {
 		index = #StromData.NODES + 1,
 		id = id,
@@ -245,6 +264,8 @@ local function add(id: string, branch: string?, content: { any }, place: { numbe
 		icon = content[5],
 		text = content[6],
 		effects = content[7],
+		rankEffects = rankEffects,
+		maxRank = maxRank,
 		price = content[3],
 		level = content[2],
 		work = workFor(branch, content[2], size),
@@ -310,7 +331,8 @@ function StromData.curve(a: Node, b: Node): { Vector2 }
 end
 
 -- Co hráč vlastní --------------------------------------------------------------------------------
--- V atributu "Strom" je pro každé čtyři uzly jeden znak 0-f. START vlastní každý.
+-- V atributu "Strom" je pro každé čtyři uzly jeden znak 0-f (uzel má aspoň stupeň I). START vlastní každý.
+-- Stupně II a III jsou zvlášť v atributu "StromRanky" ("dig_t1:2,carry_t1:3", jen stupně od 2), ukládá je StromServer (data.ranky).
 function StromData.encode(owned: { [string]: boolean }): string
 	local digits = {}
 	for first = 1, #StromData.NODES, 4 do
@@ -340,6 +362,116 @@ function StromData.decode(text: string?): { [string]: boolean }
 	return owned
 end
 
+-- Stupně: { [id] = 2 nebo 3 } <-> "dig_t1:2,carry_t1:3". Stupeň 1 se nepíše, ten je v "Strom".
+function StromData.encodeRanks(ranks: { [string]: number }?): string
+	local list = {}
+	for _, node in StromData.NODES do
+		local rank = ranks and ranks[node.id]
+		if rank and rank >= 2 then
+			table.insert(list, `{node.id}:{math.min(rank, node.maxRank)}`)
+		end
+	end
+	return table.concat(list, ",")
+end
+
+function StromData.decodeRanks(text: string?): { [string]: number }
+	local ranks = {}
+	for _, pair in string.split(text or "", ",") do
+		local id, rank = string.match(pair, "^([%w_]+):(%d+)$")
+		local node = id and StromData.BY_ID[id]
+		if node and node.maxRank >= 2 then
+			ranks[id :: string] = math.clamp(tonumber(rank) :: number, 1, node.maxRank)
+		end
+	end
+	return ranks
+end
+
+-- Uložená data: data.ranky = { [id] = stupeň }. Neznámá jména se přeskočí.
+function StromData.ranksFromTable(data: any): { [string]: number }
+	local ranks = {}
+	if typeof(data) == "table" then
+		for id, rank in data do
+			local node = typeof(id) == "string" and StromData.BY_ID[id]
+			if node and typeof(rank) == "number" and rank >= 2 then
+				ranks[id] = math.clamp(math.floor(rank), 1, node.maxRank)
+			end
+		end
+	end
+	return ranks
+end
+
+-- Stupeň uzlu: 0 = nemá, 1..maxRank.
+function StromData.rankOf(owned: { [string]: boolean }, ranks: { [string]: number }?, id: string): number
+	if not owned[id] then
+		return 0
+	end
+	local node = StromData.BY_ID[id]
+	return math.clamp((ranks and ranks[id]) or 1, 1, if node then node.maxRank else 1)
+end
+
+-- Od kterého levelu jde koupit daný stupeň uzlu.
+function StromData.levelFor(node: Node, rank: number): number
+	return node.level + (math.max(rank, 1) - 1) * StromData.RANK_LEVELS
+end
+
+-- Cena stupně v mincích (koupě po odemčení bodem).
+function StromData.coinPrice(node: Node, rank: number): number
+	local level = StromData.levelFor(node, rank)
+	if node.size >= 3 then
+		return math.round(level * StromData.TIP_COINS / 500) * 500
+	end
+	return math.round(level * StromData.COINS_PER_LEVEL / 50) * 50
+end
+
+-- Odemčené, ale ještě nekoupené stupně: { [id] = stupeň } <-> "dig_t1:2,carry_s1:1" (atribut StromOdemceno, data.odemceno).
+-- Píše se jen stupeň, který je o jeden nad koupeným. Všechno koupené je odemčené samo.
+function StromData.encodeUnlocked(unlocked: { [string]: number }?): string
+	local list = {}
+	for _, node in StromData.NODES do
+		local rank = unlocked and unlocked[node.id]
+		if rank and rank >= 1 then
+			table.insert(list, `{node.id}:{math.min(rank, node.maxRank)}`)
+		end
+	end
+	return table.concat(list, ",")
+end
+
+function StromData.decodeUnlocked(text: string?): { [string]: number }
+	local unlocked = {}
+	for _, pair in string.split(text or "", ",") do
+		local id, rank = string.match(pair, "^([%w_]+):(%d+)$")
+		local node = id and StromData.BY_ID[id]
+		if node and node.id ~= "start" then
+			unlocked[id :: string] = math.clamp(tonumber(rank) :: number, 1, node.maxRank)
+		end
+	end
+	return unlocked
+end
+
+-- Uložená data (data.odemceno). Nechá jen stupně o jeden nad koupeným, ostatní jsou neplatné.
+function StromData.unlockedFromTable(data: any, owned: { [string]: boolean }, ranks: { [string]: number }?): { [string]: number }
+	local unlocked = {}
+	if typeof(data) == "table" then
+		for id, rank in data do
+			local node = typeof(id) == "string" and StromData.BY_ID[id]
+			if node and node.id ~= "start" and typeof(rank) == "number" then
+				local bought = StromData.rankOf(owned, ranks, id)
+				if math.floor(rank) == bought + 1 and bought < node.maxRank then
+					unlocked[id] = bought + 1
+				end
+			end
+		end
+	end
+	return unlocked
+end
+
+-- Nejvyšší odemčený stupeň: koupený, nebo o jeden víc, když je odemčený a čeká na mince.
+function StromData.unlockedRank(owned: { [string]: boolean }, ranks: { [string]: number }?, unlocked: { [string]: number }?, id: string): number
+	local bought = StromData.rankOf(owned, ranks, id)
+	local waiting = unlocked and unlocked[id]
+	return if waiting and waiting == bought + 1 then waiting else bought
+end
+
 -- Do uložených dat jdou jména uzlů, aby strom šel později přestavět. Neznámá jména se přeskočí.
 function StromData.toList(owned: { [string]: boolean }): { string }
 	local list = {}
@@ -363,8 +495,8 @@ function StromData.fromList(list: any): { [string]: boolean }
 	return owned
 end
 
--- Sečte uzly. Vlastnosti začínají na base.
-function StromData.sum(owned: { [string]: boolean }): { [string]: number }
+-- Sečte uzly i se stupni. Vlastnosti začínají na base. ranks = nil znamená všechno na stupni I (staré volání).
+function StromData.sum(owned: { [string]: boolean }, ranks: { [string]: number }?): { [string]: number }
 	local values = {}
 	for id, stat in StromData.STATS do
 		values[id] = stat.base
@@ -372,15 +504,20 @@ function StromData.sum(owned: { [string]: boolean }): { [string]: number }
 	for id in owned do
 		local node = StromData.BY_ID[id]
 		if node then
-			for stat, amount in node.effects do
-				values[stat] += amount
+			for rank = 1, StromData.rankOf(owned, ranks, id) do
+				for stat, amount in node.rankEffects[rank] or node.effects do
+					values[stat] += amount
+				end
 			end
 		end
+	end
+	if values.velky > 0 then
+		values.velky = math.max(values.velky, 2) -- nejvýš každé druhé kopnutí je velké
 	end
 	return values
 end
 
--- Koupit jde uzel, který sousedí s něčím, co hráč má.
+-- Uzel, který hráč ještě nemá a sousedí s něčím, co má (stupeň I jde koupit).
 function StromData.isOpen(owned: { [string]: boolean }, node: Node): boolean
 	if owned[node.id] then
 		return false
@@ -393,11 +530,27 @@ function StromData.isOpen(owned: { [string]: boolean }, node: Node): boolean
 	return false
 end
 
--- Otevře se na tomhle levelu něco nového ve stromu?
+-- Který stupeň uzlu by se koupil teď, nebo nil (už má všechny, nebo uzel ještě není na řadě). Level a body se tu nehlídají.
+function StromData.nextRank(owned: { [string]: boolean }, ranks: { [string]: number }?, node: Node): number?
+	if node.id == "start" then
+		return nil
+	elseif owned[node.id] then
+		local rank = StromData.rankOf(owned, ranks, node.id)
+		return if rank < node.maxRank then rank + 1 else nil
+	end
+	return if StromData.isOpen(owned, node) then 1 else nil
+end
+
+-- Otevře se na tomhle levelu něco nového ve stromu (uzel nebo další stupeň)?
 function StromData.unlocksAt(level: number): boolean
+	if level <= 1 then
+		return false
+	end
 	for _, node in StromData.NODES do
-		if node.level == level and level > 1 then
-			return true
+		for rank = 1, node.maxRank do
+			if node.id ~= "start" and StromData.levelFor(node, rank) == level then
+				return true
+			end
 		end
 	end
 	return false
@@ -410,7 +563,7 @@ local function commas(value: number): string
 end
 StromData.commas = commas
 
--- Úkol uzlu pro hráče: "Dig 1,200 blocks"
+-- Úkol uzlu pro hráče: "Dig 1,200 blocks" (už nic neblokuje, viz WORK)
 function StromData.workText(node: Node): string
 	return if node.branch then string.format(StromData.WORK[node.branch].text, commas(node.work)) else ""
 end
@@ -432,24 +585,27 @@ function StromData.workOn(owned: { [string]: boolean }, node: Node, done: number
 	return if node.branch then math.clamp(math.floor(done - StromData.workSpent(owned, node.branch)), 0, node.work) else 0
 end
 
--- Kolik bodů hráči zbývá. Nikde se neukládají, počítají se z levelu a z toho, co už za ně koupil.
--- free = uzly koupené dřív za peníze, ty body nestojí. extra = body vyhrané ve spinu.
-function StromData.pointsLeft(owned: { [string]: boolean }, level: number, free: { [string]: boolean }, extra: number): number
-	local left = StromData.START_POINTS + (level - 1) * StromData.POINTS_PER_LEVEL + extra
-	for id in owned do
-		local node = StromData.BY_ID[id]
-		if node and not free[id] then
-			left -= node.price
+-- Kolik bodů hráči zbývá. Nikde se neukládají, počítají se z levelu, z hotových kroků staveb a z toho, co už za ně koupil.
+-- free = uzly koupené dřív za peníze, jejich stupeň I body nestojí. extra = body vyhrané ve spinu nebo z kódu.
+-- ranks = stupně II a III (každý stojí node.price), stages = kolik kroků staveb hráč dokončil (data.etapy).
+-- unlocked = odemčené a nekoupené stupně: body se platí za ODEMČENÍ, takže se počítají i ty.
+function StromData.pointsLeft(owned: { [string]: boolean }, level: number, free: { [string]: boolean }, extra: number, ranks: { [string]: number }?, stages: number?, unlocked: { [string]: number }?): number
+	local left = StromData.START_POINTS + (level - 1) * StromData.POINTS_PER_LEVEL + extra + (stages or 0) * StromData.POINTS_PER_STAGE
+	for _, node in StromData.NODES do
+		local rank = StromData.unlockedRank(owned, ranks, unlocked, node.id)
+		if rank > 0 then
+			left -= node.price * (rank - (if free[node.id] and owned[node.id] then 1 else 0))
 		end
 	end
 	return math.max(0, left)
 end
 
--- Nejlevnější otevřený uzel, který zlepší danou vlastnost.
-function StromData.cheapest(owned: { [string]: boolean }, stat: string): Node?
+-- Nejlevnější uzel (nebo jeho další stupeň), který jde teď koupit a zlepší danou vlastnost.
+function StromData.cheapest(owned: { [string]: boolean }, stat: string, ranks: { [string]: number }?): Node?
 	local best: Node? = nil
 	for _, node in StromData.NODES do
-		if node.effects[stat] and (not best or node.price < best.price) and StromData.isOpen(owned, node) then
+		local rank = StromData.nextRank(owned, ranks, node)
+		if rank and (node.rankEffects[rank] or node.effects)[stat] and (not best or node.price < best.price) then
 			best = node
 		end
 	end

@@ -10,6 +10,7 @@ local menu = ReplicatedStorage:WaitForChild("Menu")
 local MenuData = require(menu:WaitForChild("MenuData"))
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
+local Kody = require(game:GetService("ServerScriptService"):WaitForChild("Kody"))
 local request = menu:WaitForChild("MenuAkce")
 
 local DAY = 86400
@@ -21,6 +22,7 @@ type Data = {
 	level: number, xp: number,
 	points: number, -- body do stromu vyhrané ve spinu
 	gear: { [string]: boolean }, equipped: string, settings: { [string]: number },
+	codes: { [string]: boolean }, -- už použité kódy
 }
 type Session = { data: Data, canSave: boolean, dirty: boolean, busyUntil: number, bonusRest: number }
 local sessions: { [Player]: Session } = {}
@@ -46,7 +48,7 @@ local function newData(): Data
 	for id, def in MenuData.SETTINGS do
 		settings[id] = def.default
 	end
-	return { spins = 0, freeSpinDay = 0, streak = 0, dailyDay = 0, level = 1, xp = 0, points = 0, gear = { obycejna = true }, equipped = "obycejna", settings = settings }
+	return { spins = 0, freeSpinDay = 0, streak = 0, dailyDay = 0, level = 1, xp = 0, points = 0, gear = { obycejna = true }, equipped = "obycejna", settings = settings, codes = {} }
 end
 
 -- Nasadí lopatu s největším bonusem.
@@ -80,6 +82,9 @@ local function merge(saved: any): Data
 		if typeof(value) == "number" and (if def.min then value >= def.min and value <= def.max else def.values[value] ~= nil) then
 			data.settings[id] = value
 		end
+	end
+	for id in if typeof(saved.codes) == "table" then saved.codes else {} do
+		data.codes[id] = true
 	end
 	return data
 end
@@ -179,6 +184,19 @@ local function pay(player: Player, price: number): boolean
 	return true
 end
 
+-- Další level i s jeho odměnou. Uložení a publish řeší ten, kdo to volá.
+local function levelUp(player: Player, data: Data)
+	data.level += 1
+	local reward = MenuData.levelReward(data.level)
+	addMoney(player, reward.money)
+	data.spins += reward.spins
+	if reward.gear then
+		data.gear[reward.gear] = true
+		equipBest(data)
+		paintShovel(player)
+	end
+end
+
 -- Akce ---------------------------------------------------------------------------
 local actions: { [string]: (Player, Session, any) -> { [string]: any } } = {}
 
@@ -238,6 +256,41 @@ function actions.daily(player, session)
 	return { ok = true, text = if reward.money then `+${reward.money}!` else `+{reward.spins} spin!` }
 end
 
+-- Kód z okna CODES. Seznam a odměny jsou v ServerScriptService.Kody.
+function actions.code(player, session, value)
+	local id = if typeof(value) == "string" and #value <= 40 then (value:gsub("%s", "")):upper() else ""
+	local code, data = Kody[id], session.data
+	if id == "" then
+		return { ok = false, text = "Type a code first" }
+	elseif not code then
+		return { ok = false, text = "This code does not work" }
+	elseif data.codes[id] then
+		return { ok = false, text = "You already used this code" }
+	elseif not RunService:IsStudio() and player:GetAttribute("StromStav") ~= "ok" then
+		-- Peníze ukládá StromServer. Dokud nemá data, odměna by se mohla ztratit a kód by byl pryč.
+		return { ok = false, text = "Your save is still loading, try again soon" }
+	end
+	data.codes[id] = true
+	local got = {}
+	if code.levels then
+		for _ = 1, code.levels do
+			levelUp(player, data)
+		end
+		table.insert(got, `+{code.levels} levels`)
+	end
+	if code.money then
+		addMoney(player, code.money)
+		local coins = tostring(code.money):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "") -- 8500 -> 8,500
+		table.insert(got, `+{coins} coins`)
+	end
+	if code.points then
+		data.points += code.points
+		table.insert(got, `+{code.points} skill points`)
+	end
+	task.defer(save, player) -- hned, ať kód nejde použít znovu na jiném serveru
+	return { ok = true, text = table.concat(got, ", ") .. "!" }
+end
+
 function actions.setting(_, session, value)
 	-- Posuvník posílá { id, procenta }, přepínač jen id.
 	local id, percent = value, nil
@@ -290,15 +343,7 @@ local function giveXp(player: Player, amount: number)
 	data.xp += amount
 	while data.xp >= MenuData.xpNeeded(data.level) do
 		data.xp -= MenuData.xpNeeded(data.level)
-		data.level += 1
-		local reward = MenuData.levelReward(data.level)
-		addMoney(player, reward.money)
-		data.spins += reward.spins
-		if reward.gear then
-			data.gear[reward.gear] = true
-			equipBest(data)
-			paintShovel(player)
-		end
+		levelUp(player, data)
 	end
 	session.dirty = true
 	publish(player)
@@ -350,7 +395,7 @@ end
 local function onPlayerAdded(player: Player)
 	local saved, loaded = nil, false
 	-- Zkouška ve Studiu od nuly, stejný přepínač má StromServer.
-	local fresh = RunService:IsStudio() and game:GetService("ServerStorage"):GetAttribute("NovyHrac") == player.UserId
+	local fresh = RunService:IsStudio() and table.find(string.split(tostring(game:GetService("ServerStorage"):GetAttribute("NovyHrac") or ""):gsub("%s", ""), ","), tostring(player.UserId)) ~= nil
 	if store and not fresh then
 		for attempt = 1, 3 do
 			local ok, result = pcall(function()

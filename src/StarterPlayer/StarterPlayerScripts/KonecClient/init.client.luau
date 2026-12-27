@@ -293,7 +293,9 @@ local function setLeaving(open: boolean)
 				friends = true
 			end
 		end
-		leaveInfo.Text = if friends then "Your friends keep building. You can come back from the lobby." else "This build will be cancelled. You keep your money."
+		leaveInfo.Text = if not friends then "This build will be cancelled. You keep your money."
+			elseif site:GetAttribute("VlastniServer") then "Your friends keep building, but you can't come back to this build. You keep your money."
+			else "Your friends keep building. You can come back from the lobby."
 		leaveScale.Scale = math.min(1, gui.AbsoluteSize.X / 480, gui.AbsoluteSize.Y / 240)
 		leaveWindow.Position = UDim2.fromScale(0.5, 0.56)
 		TweenService:Create(leaveWindow, TweenInfo.new(0.2, Enum.EasingStyle.Quad), { Position = UDim2.fromScale(0.5, 0.5) }):Play()

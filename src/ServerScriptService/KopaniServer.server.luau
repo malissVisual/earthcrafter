@@ -12,6 +12,7 @@ local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local KopaniApi = require(game:GetService("ServerScriptService"):WaitForChild("KopaniApi"))
 local Klikani = require(game:GetService("ServerScriptService"):WaitForChild("Klikani"))
 KopaniApi.Buffy = require(game:GetService("ServerScriptService"):WaitForChild("Buffy")) -- posily ze stromu, bez vlastního local
+KopaniApi.Koliky = require(game:GetService("ServerScriptService"):WaitForChild("Koliky")) -- zatloukaní kolíků v prvním kroku, bez vlastního local
 
 local WIDTH, LENGTH, DEPTH = Stavby.WIDTH, Stavby.LENGTH, Stavby.DEPTH
 
@@ -131,7 +132,7 @@ local DIRT_LAYERS = {
 }
 
 -- Povrch je louka: stejný materiál jako okolní Terrain a barva, se kterou ve hře vypadá stejně, aby staveniště splynulo s přírodou.
-local SURFACE = { color = Color3.fromRGB(80, 128, 58), material = Enum.Material.LeafyGrass }
+local SURFACE = { color = Color3.fromRGB(80, 128, 58), material = Enum.Material.Grass } -- LeafyGrass vypadal jako mech se spadaným listím
 
 -- Pro každou masku nejmenší počet hranolků, které ji vyplní (v polovinách kostky: od, do).
 local BOXES: { [number]: { { number } } } = {}
@@ -777,6 +778,78 @@ local function countActive(material: string): number
 	return count
 end
 
+-- Další krok (přání majitele: druhý hráč nemá čekat, až první dodělá svou část).
+-- Materiál, který se pro další krok musí opracovat na stole, jde vzít a připravit dopředu. Položit ho jde až v dalším kroku.
+-- count = kolik dílků dalšího kroku potřebuje opracovaný materiál, folder = slabé obrysy dalšího kroku (mimo Site.Ghosts, šipky je nevidí).
+-- Všechno v jedné tabulce, skript má skoro plný počet local.
+local Pristi = { count = {} :: { [string]: number }, folder = newFolder("GhostsNext") }
+
+-- Kolik materiálu jde teď vzít: co jde položit hned + co se pro další krok připravuje na stole.
+function Pristi.soon(material: string): number
+	return countActive(material) + (Pristi.count[material] or 0)
+end
+
+-- Obrys má tvar opravdového dílku, ne krychle (přání majitele). Kvádr zůstane neviditelný, jen se na něj míří a kliká.
+function Pristi.shape(part: BasePart, copy: BasePart, move: CFrame, transparency: number)
+	copy:ClearAllChildren()
+	if part.Transparency < 1 then
+		return -- obyčejný díl, tvar má sám
+	end
+	local only = part:GetAttribute("Obrys")
+	for _, child in part:GetChildren() do
+		if child:IsA("BasePart") and child.Transparency < 1 and (not only or child.Name == only) then
+			local shape = child:Clone()
+			shape:ClearAllChildren()
+			-- Skutečný vzhled pro místní kopii, která při pokládání letí z rukou (ReplicatedStorage.Pokladani).
+			shape:SetAttribute("Vzhled", child.Color)
+			shape:SetAttribute("VzhledMat", child.Material.Name)
+			shape:SetAttribute("VzhledPruhl", if child.Transparency > 0 then child.Transparency else nil)
+			shape.CFrame = move * child.CFrame
+			shape.Anchored = true
+			shape.CanCollide, shape.CanTouch, shape.CanQuery, shape.CastShadow = false, false, false, false
+			shape.Material, shape.Color, shape.Transparency = Enum.Material.SmoothPlastic, GHOST_COLOR, transparency
+			shape.Parent = copy
+		end
+	end
+end
+
+-- Připraví další krok (stage = jeho číslo, nil = žádný další není).
+function Pristi.next(pieces: { any }, stage: number?)
+	table.clear(Pristi.count)
+	Pristi.folder:ClearAllChildren()
+	local names = {}
+	for _, piece in if stage then pieces else {} do
+		if piece.stage ~= stage then
+			continue
+		end
+		local model = Instance.new("Model")
+		model.Name = "Dalsi"
+		model:SetAttribute("Material", piece.material)
+		for _, part in piece.parts do
+			if piece.waits and piece.waits[part] then
+				continue -- co čeká na jiný díl, to se ukáže a počítá až potom
+			end
+			if Stavby.rawOf(piece.material) ~= piece.material then
+				if not Pristi.count[piece.material] then
+					table.insert(names, piece.material)
+				end
+				Pristi.count[piece.material] = (Pristi.count[piece.material] or 0) + 1
+			end
+			local copy = part:Clone()
+			Pristi.shape(part, copy, pitFrame, 0.93)
+			copy.CFrame = pitFrame * part.CFrame -- dílek se do jámy posune až ve svém kroku
+			copy.Anchored = true
+			copy.CanCollide, copy.CanTouch, copy.CanQuery, copy.CastShadow = false, false, false, false
+			copy.Material, copy.Color = Enum.Material.SmoothPlastic, GHOST_COLOR
+			copy.Transparency = if #copy:GetChildren() > 0 then 1 else 0.93 -- jen tušení, co přijde, výhled nezakryje
+			copy.Parent = model
+		end
+		model.Parent = Pristi.folder
+	end
+	site:SetAttribute("Pristi", if #names > 0 then table.concat(names, ",") else nil) -- čte HudClient
+	touchPiles()
+end
+
 local pileOf: { [string]: Model } = {}
 local leftOf: { [string]: number } = {}
 local startOf: { [string]: number } = {}
@@ -793,7 +866,7 @@ end
 -- Kolik si toho ještě někdo může vzít: jen co jde hned položit a co na to samé už nenese nebo neopracovává někdo jiný.
 -- Dva hráči tak nikdy nepřipraví stejný dílek dvakrát.
 local function pileFree(material: string): number
-	return math.clamp(countActive(material) - inUse(material), 0, leftOf[material] or 0)
+	return math.clamp(Pristi.soon(material) - inUse(material), 0, leftOf[material] or 0)
 end
 
 local function showStock(material: string)
@@ -813,6 +886,8 @@ local function showStock(material: string)
 	label.TextTransparency = if needed > 0 then 0 else 0.5
 	pile.Paleta.Popis.Enabled = leftOf[material] > 0
 	pile:SetAttribute("Needed", needed > 0)
+	-- Pristi = hromada je potřeba jen na další krok (HudClient na ni pošle, až když teď není co dělat).
+	pile:SetAttribute("Pristi", needed > 0 and countActive(material) <= inUse(material))
 end
 
 local touching = false
@@ -1084,7 +1159,7 @@ end
 -- Uklidí ze stolů to, co už žádný kus nepotřebuje.
 local function clearBenches(keepNeeded: boolean)
 	for _, bench in benches do
-		if bench.material and not (keepNeeded and countActive(Stavby.madeOf(bench.material)) > 0) then
+		if bench.material and not (keepNeeded and Pristi.soon(Stavby.madeOf(bench.material)) > 0) then
 			bench.count = 0
 			refreshBench(bench)
 		end
@@ -1291,7 +1366,7 @@ local function makePile(material: string, offset: number, side: number)
 	stroke.Parent = text
 
 	Klikani.add(pallet, "hromada", 8, function(player)
-		if countActive(material) <= 0 then
+		if Pristi.soon(material) <= 0 then
 			return
 		end
 		if raw ~= material and player:GetAttribute("Carry") == material then
@@ -1314,6 +1389,7 @@ end
 -- Přiveze na začátku všechen materiál, který je na tyhle kusy potřeba.
 local function stockDepot(pieces: { Stavby.Piece })
 	depotFolder:ClearAllChildren()
+	Pristi.next(pieces, nil)
 	Zem.clear(function(drop)
 		return drop.material ~= "zebrik"
 	end)
@@ -1379,7 +1455,10 @@ local function runPieces(pieces: { Stavby.Piece }, stages: { string }, firstStep
 						end
 					end
 					local copy = part:Clone()
-					copy:ClearAllChildren()
+					copy:SetAttribute("Vzhled", part.Color) -- vzhled pro kopii, která letí z rukou (Pokladani)
+					copy:SetAttribute("VzhledMat", part.Material.Name)
+					copy:SetAttribute("VzhledPruhl", if part.Transparency > 0 and part.Transparency < 1 then part.Transparency else nil)
+					Pristi.shape(part, copy, CFrame.identity, 1)
 					copy.CanCollide = false
 					copy.CanTouch = false
 					copy.CastShadow = false
@@ -1406,27 +1485,35 @@ local function runPieces(pieces: { Stavby.Piece }, stages: { string }, firstStep
 			end
 		end
 		setStep(firstStep + stage - 1, stageName)
+		Pristi.next(pieces, if stages[stage + 1] then stage + 1 else nil) -- na další krok se dá chystat materiál už teď
 		for material in leftOf do
 			showStock(material)
 		end
+		-- Co je připravené na další krok (v ruce, na stole, na zemi), to zůstává.
 		for _, player in Players:GetPlayers() do
 			local carry = player:GetAttribute("Carry")
-			if carry and carry ~= "zebrik" and countActive(Stavby.madeOf(carry)) == 0 then
+			if carry and carry ~= "zebrik" and Pristi.soon(Stavby.madeOf(carry)) == 0 then
 				setCarry(player, nil, 0)
 			end
 		end
 		clearBenches(true)
-		while next(activePieces) do
+		-- Kolíky: krok končí, až jsou všechny zapíchnuté I zatlučené (modul Koliky). Zapíchnutí = půl postupu, zatlučení = druhá půlka.
+		local stakes = target == markFolder
+		if stakes then
+			KopaniApi.Koliky.reset(count)
+		end
+		while next(activePieces) or (stakes and KopaniApi.Koliky.waiting()) do
 			task.wait(0.1)
 			local left = 0
 			for _ in activePieces do
 				left += 1
 			end
-			site:SetAttribute("Progress", 1 - left / count)
+			site:SetAttribute("Progress", if stakes then (1 - left / count + KopaniApi.Koliky.done()) / 2 else 1 - left / count)
 			releaseIdle()
 		end
 		task.wait(0.4)
 	end
+	Pristi.next(pieces, nil)
 	-- Co zbylo v ruce, když poslední kus položil někdo jiný.
 	for _, player in Players:GetPlayers() do
 		if player:GetAttribute("Carry") ~= "zebrik" then
@@ -1485,6 +1572,17 @@ Klikani.add(workspace:WaitForChild("StojanZebriku"):WaitForChild("Podstavec"), "
 	end
 end, CFrame.new(0, 1.4, -0.3), Vector3.new(8.4, 6.2, 2.4))
 
+-- Co při hledání stěny pro žebřík nepřekáží.
+function Zem.notWall(): { Instance }
+	local list: { Instance } = { ladderFolder, ghostFolder, Zem.folder }
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			table.insert(list, player.Character)
+		end
+	end
+	return list
+end
+
 local function placeLadder(player: Player, root: BasePart, point: Vector3)
 	if player:GetAttribute("Carry") ~= "zebrik" or not needsLadders() or point ~= point then
 		return
@@ -1503,7 +1601,7 @@ local function placeLadder(player: Player, root: BasePart, point: Vector3)
 			return -- tady ještě není vykopáno
 		end
 	end
-	local model = Stavby.ladder(spot, pitFrame)
+	local model = Stavby.ladder(spot, pitFrame, Zem.notWall())
 	local truss = model.PrimaryPart :: BasePart
 	for _, other in ladderFolder:GetChildren() do
 		if other.PrimaryPart and ((other.PrimaryPart.Position - truss.Position) * Vector3.new(1, 0, 1)).Magnitude < 2.5 then
@@ -1526,7 +1624,7 @@ local function canGetOut(x: number, z: number): boolean
 	local climb = {}
 	for _, ladder in ladderFolder:GetChildren() do
 		local frame = pitFrame:ToObjectSpace(ladder:GetPivot())
-		for _, shift in { -0.5, 0.5 } do -- žebřík stojí na rozhraní dvou sloupců
+		for _, shift in { -1, -0.5, 0.5, 1 } do -- žebřík stojí na rozhraní dvou sloupců, zeď může být o kousek posunutá
 			local at = frame.Position + frame.LookVector * shift
 			climb[math.floor(at.X + WIDTH / 2) + WIDTH * math.floor(at.Z + LENGTH / 2)] = true
 		end
@@ -1563,6 +1661,9 @@ task.spawn(function()
 		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
 		local phase = site:GetAttribute("Phase")
 		local isStuck: { [Player]: boolean } = {}
+		for _, ladder in ladderFolder:GetChildren() do -- stěny se během stavby posouvají, žebřík s nimi
+			Stavby.refitLadder(ladder, pitFrame, Zem.notWall())
+		end
 		if def and def.plan and needsLadders() then
 			for _, player in inRound() do
 				local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -1595,6 +1696,7 @@ local function clearSite()
 	for _, folder in { markFolder, buildingFolder, ghostFolder, depotFolder } do
 		folder:ClearAllChildren()
 	end
+	Pristi.next({}, nil)
 	Zem.clear(function()
 		return true
 	end)
@@ -1665,8 +1767,31 @@ local function fillWater(id: string)
 	if not def.water then
 		return
 	end
+	-- Terén kreslí vodu po kostkách 4 x 4 x 4 a kostka zaplněná jen zčásti se smrskne. Voda proto vyplní celé kostky i za stěnami
+	-- a pode dnem, kde není vidět (jinak je hladina menší než bazén). Všechny části bazénu mají stejnou hladinu.
+	local function pourLevel(waters: { { number } }, level: number)
+		local bottom, surface = math.huge, -math.huge
+		for _, water in waters do
+			bottom, surface = math.min(bottom, water[5]), math.max(surface, water[6])
+		end
+		local function snap(from: Vector3, to: Vector3): (Vector3, Vector3) -- celé kostky, výška nahoře zůstává přesná
+			local a, b = pitFrame * from, pitFrame * to
+			local low, high = a:Min(b), a:Max(b)
+			return Vector3.new(low.X // 4, low.Y // 4, low.Z // 4) * 4, Vector3.new(math.ceil(high.X / 4) * 4, high.Y, math.ceil(high.Z / 4) * 4)
+		end
+		-- dál než sem by ji po stavbě neuklidilo čištění staveniště
+		local least, most = snap(Vector3.new(-WIDTH / 2 - 2, 0, -LENGTH / 2 - 2), Vector3.new(WIDTH / 2 + 2, 0, LENGTH / 2 + 2))
+		for _, water in waters do
+			local high = math.min(water[6], bottom + (surface - bottom) * level)
+			if high > water[5] + 0.02 then
+				local low, top = snap(Vector3.new(water[1] - 4, water[5] - 0.5, water[2] - 4), Vector3.new(water[3] + 4, high, water[4] + 4))
+				low, top = Vector3.new(math.max(low.X, least.X), low.Y, math.max(low.Z, least.Z)), Vector3.new(math.min(top.X, most.X), top.Y, math.min(top.Z, most.Z))
+				workspace.Terrain:FillBlock(CFrame.new((low + top) / 2), top - low, Enum.Material.Water)
+			end
+		end
+	end
 	local r = def.rect
-	local full = def.depth + def.water
+	local waters = if def.plan then def.waters else { { r[1] - WIDTH / 2, r[2] - LENGTH / 2, r[3] - WIDTH / 2, r[4] - LENGTH / 2, -def.depth, def.water } }
 	poured = 0
 	local needed = math.ceil((def.buckets or BUCKETS[id] or 10) * (1 + 0.5 * math.max(0, #atSite() - 1)))
 	local level = 0
@@ -1679,17 +1804,7 @@ local function fillWater(id: string)
 			continue
 		end
 		level = math.min(goal, level + 0.02) -- hladina stoupá plynule
-		if def.plan then
-			for _, water in def.waters do
-				local rise = (water[6] - water[5]) * level
-				local middle = CFrame.new((water[1] + water[3]) / 2, water[5] + rise / 2, (water[2] + water[4]) / 2)
-				workspace.Terrain:FillBlock(pitFrame * middle, Vector3.new(water[3] - water[1], rise, water[4] - water[2]), Enum.Material.Water)
-			end
-			continue
-		end
-		local height = full * level
-		local center = CFrame.new((r[1] + r[3]) / 2 - WIDTH / 2, -def.depth + height / 2, (r[2] + r[4]) / 2 - LENGTH / 2)
-		workspace.Terrain:FillBlock(pitFrame * center, Vector3.new(r[3] - r[1] + 2, height, r[4] - r[2] + 2), Enum.Material.Water)
+		pourLevel(waters, level)
 	end
 	for _, player in Players:GetPlayers() do
 		if player:GetAttribute("Tool") == "kbelik" then
@@ -1701,7 +1816,8 @@ end
 -- Políčka v lobby ------------------------------------------------------------------
 -- Workspace.Mistnosti.Pole1..5. Kdo na políčko stoupne první, je hostitel: vybere stavbu a počet lidí (okno VyberClient)
 -- a dá START hned, nebo počká na další. Stav je v atributech políčka, na staveniště se vejde jedna parta.
--- Další partu pošle hra na vlastní server, ve Studiu počká, až se staveniště uvolní.
+-- Z veřejného lobby jde KAŽDÁ parta hned na vlastní soukromý server, i první a i když je všude prázdno (přání majitele 2026-12-27).
+-- Přímo na místě se staví jen na serveru party a ve Studiu, tam další parta počká, až se staveniště uvolní.
 type Room = {
 	model: Model,
 	floor: BasePart,
@@ -1712,6 +1828,7 @@ type Room = {
 	max: number,
 	startAt: number?,
 	queuedAt: number,
+	here: boolean?, -- přesun se nepovedl, parta smí stavět tady
 }
 local ROOM_COLOR = {
 	Empty = Color3.fromRGB(255, 206, 84),
@@ -1723,6 +1840,7 @@ local ROOM_COLOR = {
 	Playing = Color3.fromRGB(214, 90, 70),
 }
 local OWN_SERVER = game.PrivateServerId ~= "" and game.PrivateServerOwnerId == 0 and not RunService:IsStudio() -- server jedné party
+site:SetAttribute("VlastniServer", OWN_SERVER) -- čte KonecClient (odsud se po odchodu nejde vrátit)
 local rooms: { Room } = {}
 local siteBusy = true
 local nextCrew: { id: string, players: { Player } }? = nil
@@ -1735,7 +1853,7 @@ local function setRoom(room: Room, state: string)
 	end
 end
 local function emptyRoom(room: Room)
-	room.members, room.build, room.max, room.startAt = {}, nil, ROOM_DEFAULT, nil
+	room.members, room.build, room.max, room.startAt, room.here = {}, nil, ROOM_DEFAULT, nil, nil
 	setRoom(room, "Empty")
 end
 for index = 1, 5 do
@@ -1765,8 +1883,16 @@ local function saveBefore(players: { Player })
 	local menu = game:GetService("ServerScriptService"):FindFirstChild("MenuServer")
 	local saveNow = menu and menu:FindFirstChild("UlozHned")
 	if saveNow then
-		for _, player in players do
-			pcall(saveNow.Invoke, saveNow, player)
+		local waiting, giveUp = 0, os.clock() + 5
+		for _, player in players do -- všichni najednou, ať parta nečeká
+			waiting += 1
+			task.spawn(function()
+				pcall(saveNow.Invoke, saveNow, player)
+				waiting -= 1
+			end)
+		end
+		while waiting > 0 and os.clock() < giveUp do
+			task.wait()
 		end
 	end
 end
@@ -1798,14 +1924,41 @@ local function goPublic(players: { Player })
 	end
 end
 local function sendCrew(room: Room)
+	local crew = table.clone(room.members)
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = HttpService:GenerateGUID(false)
-	options:SetTeleportData({ crew = { id = room.build, max = room.max, count = #room.members } })
-	if sendPlayers(table.clone(room.members), options) then
-		task.wait(20)
+	options:SetTeleportData({ crew = { id = room.build, max = room.max, count = #crew } })
+	local failed: { [Player]: boolean } = {} -- komu Roblox řekl, že se přesun nepovedl, na toho se nečeká
+	local watch = TeleportService.TeleportInitFailed:Connect(function(player)
+		failed[player] = true
+	end)
+	for _ = 1, 2 do -- kdo tu po prvním pokusu zůstal, jde podruhé na stejný server za svou partou
+		table.clear(failed)
+		local giveUp = if sendPlayers(crew, options) then os.clock() + 20 else 0
+		local moving = 0
+		repeat
+			task.wait(0.2)
+			moving = 0
+			for index = #crew, 1, -1 do
+				if crew[index].Parent ~= Players then
+					table.remove(crew, index)
+				elseif not failed[crew[index]] then
+					moving += 1
+				end
+			end
+		until moving == 0 or os.clock() > giveUp
+		if #crew == 0 then
+			break
+		end
+		task.wait(1)
 	end
-	-- Kdo tu ještě stojí, tomu se přesun nepovedl. Počká na staveniště tady.
-	room.startAt, room.queuedAt = nil, os.clock()
+	watch:Disconnect()
+	if #crew == 0 then
+		emptyRoom(room) -- všichni jsou pryč, políčko je hned volné pro další
+		return
+	end
+	-- Pojistka: přesun se ani napodruhé nepovedl. Ať tu nezůstanou trčet, postaví si to tady.
+	room.here, room.startAt, room.queuedAt = true, nil, os.clock()
 	setRoom(room, "Queued")
 end
 
@@ -1814,7 +1967,7 @@ local function startRoom(room: Room)
 	setRoom(room, "Starting")
 end
 local function launchRoom(room: Room)
-	if not siteBusy then
+	if not siteBusy and (OWN_SERVER or room.here or RunService:IsStudio()) then
 		siteBusy = true
 		setRoom(room, "Playing")
 		for _, player in room.members do
@@ -1822,7 +1975,7 @@ local function launchRoom(room: Room)
 			player:SetAttribute("Parta", true) -- kdo odejde, může se vrátit
 		end
 		nextCrew = { id = room.build :: string, players = table.clone(room.members) }
-	elseif RunService:IsStudio() then
+	elseif room.here or RunService:IsStudio() then
 		room.startAt, room.queuedAt = nil, os.clock()
 		setRoom(room, "Queued")
 	else
@@ -2257,6 +2410,7 @@ workEvent.OnServerEvent:Connect(function(player: Player, index: any)
 	end
 	refreshBench(bench)
 end)
+KopaniApi.Koliky.init({ readyRoot = readyRoot, pay = pay })
 
 -- Pokládání je rychlé, proto místo pevné pauzy hlídá server průměr: 14 dílků za vteřinu.
 local PLACE_RATE, PLACE_BURST = 14, 12
@@ -2295,6 +2449,12 @@ local function putPiece(player: Player, id: number, piece: ActivePiece)
 		piece.home:Destroy()
 	end
 	piece.part:SetAttribute("Druh", piece.material) -- podle toho BatohClient přehraje animaci
+	if piece.material == "pochoden" then
+		piece.part:SetAttribute("Kdo", player.UserId) -- čí postava oheň zapaluje (OhenClient)
+	end
+	if piece.target == markFolder and piece.material == "koliky" then
+		KopaniApi.Koliky.placed(piece.part) -- kolík zůstane volně trčet, zatluce se kladivem
+	end
 	piece.part.Parent = piece.target
 	leftOf[piece.material] -= 1
 	for material in freed do
@@ -2303,14 +2463,15 @@ local function putPiece(player: Player, id: number, piece: ActivePiece)
 	if leftOf[piece.material] % 5 == 0 or countActive(piece.material) == 0 then
 		showStock(piece.material)
 	end
-	placedParts[player] = (placedParts[player] or 0) + 1
-	if placedParts[player] >= Vylepseni.PIECE_PARTS then
-		placedParts[player] = 0
+	-- Podil = velké kusy se dělí na víc dílků, za celou stavbu je ale peněz a XP pořád stejně (StavbyPlany).
+	placedParts[player] = (placedParts[player] or 0) + (piece.part:GetAttribute("Podil") or 1)
+	if placedParts[player] >= Vylepseni.PIECE_PARTS - 0.001 then
+		placedParts[player] = math.max(0, placedParts[player] - Vylepseni.PIECE_PARTS)
 		addStat(player, "Built", 1)
 	end
-	pay(player, Vylepseni.PIECE_MONEY / Vylepseni.PIECE_PARTS * Vylepseni.value(player, "dilek"))
+	pay(player, Vylepseni.PIECE_MONEY / Vylepseni.PIECE_PARTS * Vylepseni.value(player, "dilek") * (piece.part:GetAttribute("Podil") or 1))
 	local count = player:GetAttribute("CarryCount") - 1
-	setCarry(player, piece.material, if countActive(piece.material) > 0 then count else 0)
+	setCarry(player, piece.material, if Pristi.soon(piece.material) > 0 then count else 0) -- co je na další krok, v ruce zůstane
 	KopaniApi.Buffy.placed(player)
 end
 

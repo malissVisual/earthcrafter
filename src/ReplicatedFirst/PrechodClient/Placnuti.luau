@@ -195,6 +195,8 @@ local function fadeOut(size: number): NumberSequence
 	return NumberSequence.new({ NumberSequenceKeypoint.new(0, size), NumberSequenceKeypoint.new(0.6, size * 0.7), NumberSequenceKeypoint.new(1, 0) })
 end
 
+Placnuti.newWorker, Placnuti.setPose, Placnuti.pose = newWorker, setPose, pose -- používá i Dron
+
 -- people = hráči, první jsem já. Vrací nil, když aspoň dvě postavy nejdou zkopírovat.
 function Placnuti.new(make: any, gui: Instance, people: { Player })
 	local Dron = require(script.Parent:WaitForChild("Dron")) :: any

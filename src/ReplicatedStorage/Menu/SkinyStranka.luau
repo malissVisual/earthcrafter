@@ -18,7 +18,7 @@ local GREEN, ORANGE, GREY = Color3.fromRGB(104, 196, 84), Color3.fromRGB(255, 18
 local SAND, CREAM, DARK, BROWN = Color3.fromRGB(232, 214, 178), Color3.fromRGB(250, 241, 220), Color3.fromRGB(52, 36, 26), Color3.fromRGB(130, 88, 54)
 local OWNED = Color3.fromRGB(190, 226, 170)
 local WHITE = Color3.new(1, 1, 1)
-local SHOP_STALL = Vector3.new(542.7, 4, -17.7) -- před stánkem SHOP v lobby
+local SHOP_STALL = Vector3.new(554, 4, 9.5) -- před stánkem SHOP v lobby
 local SHOP_REACH = 14 -- z jaké dálky je vidět tlačítko OPEN SHOP
 
 -- Modely na ukázku ---------------------------------------------------------------------

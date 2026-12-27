@@ -91,11 +91,18 @@ return {
 
 		b:stage(5)
 		P.slope(b, "turf_roof", V(0, 3.95, -3.2), V(0, 4.5, 1), 12.6, { rows = 1, cols = 3 })
-		P.slope(b, "turf_roof", V(0, 3.9, 5), V(0, 4.5, 0.8), 12.6, { rows = 1, cols = 3 })
-		P.slope(b, "turf_roof", V(0, -0.6, 6.2), V(0, 4.2, 4.6), 12, { rows = 1, cols = 3 })
+		P.slope(b, "turf_roof", V(0, 3.75, 5.7), V(0, 4.5, 0.8), 12.6, { rows = 1, cols = 3 })
+		P.slope(b, "turf_roof", V(0, -0.6, 6.9), V(0, 4.2, 5.3), 12, { rows = 1, cols = 3 })
 		for _, side in { -1, 1 } do
 			P.slope(b, "turf_roof", V(side * 8.1, -0.6, 1.3), V(side * 5.7, 4.2, 1.3), 7.4, { rows = 1, cols = 2 })
-			P.slope(b, "turf_roof", V(side * 7.4, -0.6, 5.6), V(side * 5.5, 4, 4), 3.4, { rows = 1, cols = 1 })
+			-- roh kopce: tři kusy šikmo mezi bokem a zadkem, nahoře užší
+			local low, high = V(side * 7.1, -0.6, 6), V(side * 5.8, 4.3, 5)
+			local up = (high - low).Unit
+			local right = Vector3.yAxis:Cross(up).Unit
+			for index, wide in { 3, 2.3, 1.6 } do
+				local middle = low:Lerp(high, (index - 0.5) / 3) + up:Cross(right) * 0.4
+				b:add("turf_roof", CFrame.fromMatrix(middle, right, up:Cross(right), up), V(wide, 0.9, (high - low).Magnitude / 3 + 0.4))
+			end
 		end
 		for index = -1, 1 do
 			P.on(b, "grass_edge", index * 4.2, 3.75, -3.2, 0, V(4.3, 1.2, 1.4))

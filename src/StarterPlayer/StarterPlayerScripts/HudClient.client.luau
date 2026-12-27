@@ -22,9 +22,9 @@ local toolEvent = ReplicatedStorage:WaitForChild("ToolEvent")
 local site = workspace:WaitForChild("Site")
 local cells, ghosts, depot = site:WaitForChild("Cells"), site:WaitForChild("Ghosts"), site:WaitForChild("Depot")
 local benches = workspace:WaitForChild("PracovniStoly")
+local marks = site:WaitForChild("Marks") -- kolíky, volné mají atribut Volny (server, modul Koliky)
 local machinePad = workspace:WaitForChild("Stroj"):WaitForChild("Plosina")
 local well = workspace:WaitForChild("Studna"):WaitForChild("Kolize")
-local rooms = workspace:WaitForChild("Mistnosti")
 
 -- Kreslení ----------------------------------------------------------------------------
 local WHITE = Color3.new(1, 1, 1)
@@ -133,11 +133,11 @@ local hintText = write(hint, UDim2.fromOffset(4, 3), UDim2.new(1, -8, 1, -6), 21
 hintText.TextWrapped = true
 hintText.TextScaled = true
 local hintLimit = Instance.new("UITextSizeConstraint")
-hintLimit.MaxTextSize = 21
+hintLimit.MaxTextSize = 24
 hintLimit.Parent = hintText
 local hintStroke = hintText:FindFirstChildOfClass("UIStroke") :: UIStroke
-hintStroke.Transparency = 0.28
-hintStroke.Thickness = 1.5
+hintStroke.Transparency = 0.1
+hintStroke.Thickness = 2
 
 -- co držím (na mobilu se klepnutím odloží)
 local held = group("Drzim", Vector2.new(1, 1), UDim2.new(1, -20, 1, -18), UDim2.fromOffset(320, 84))
@@ -159,25 +159,34 @@ dropButton.Activated:Connect(function()
 end)
 
 -- šipka k cíli
-local marker = group("Sipka", Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(220, 92))
-local markerName = write(marker, UDim2.new(), UDim2.new(1, 0, 0, 22), 18, BOLD, CENTER)
-local markerFar = write(marker, UDim2.fromOffset(0, 21), UDim2.new(1, 0, 0, 16), 14, MEDIUM, CENTER)
-markerFar.TextTransparency = 0.25
+-- Výrazná: tmavá cedulka se zlatým okrajem a velká zlatá šipka (přání majitele, dřív ji nebylo vidět).
+local GOLD = Color3.fromRGB(255, 208, 74)
+local marker = group("Sipka", Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(320, 116))
+local sign = plate(marker, UDim2.new(0.5, 0, 0, 4), UDim2.fromOffset(0, 54), PLATE, UDim.new(0, 14), 3)
+sign.AnchorPoint, sign.AutomaticSize, sign.BackgroundTransparency = Vector2.new(0.5, 0), Enum.AutomaticSize.X, 0.1
+;(sign:FindFirstChildOfClass("UIStroke") :: UIStroke).Color = GOLD
+do
+	local space = Instance.new("UIPadding")
+	space.PaddingLeft, space.PaddingRight = UDim.new(0, 18), UDim.new(0, 18)
+	space.Parent = sign
+	local rows = Instance.new("UIListLayout")
+	rows.HorizontalAlignment, rows.VerticalAlignment = Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center
+	rows.SortOrder = Enum.SortOrder.LayoutOrder
+	rows.Parent = sign
+end
+local markerName = write(sign, UDim2.new(), UDim2.fromOffset(0, 27), 25, HEAVY, CENTER)
+local markerFar = write(sign, UDim2.new(), UDim2.fromOffset(0, 18), 17, HEAVY, CENTER)
+markerName.AutomaticSize, markerFar.AutomaticSize = Enum.AutomaticSize.X, Enum.AutomaticSize.X
+markerFar.LayoutOrder, markerFar.TextColor3 = 1, GOLD
 local arrow = Instance.new("Frame")
-arrow.AnchorPoint, arrow.Position, arrow.Size = Vector2.new(0.5, 0.5), UDim2.fromOffset(110, 62), UDim2.fromOffset(26, 26)
+arrow.AnchorPoint, arrow.Position, arrow.Size = Vector2.new(0.5, 0.5), UDim2.fromOffset(160, 87), UDim2.fromOffset(44, 44)
 arrow.BackgroundTransparency = 1
 arrow.Parent = marker
-for _, side in { -1, 1 } do
-	local bar = Instance.new("Frame")
-	bar.AnchorPoint = Vector2.new(0.5, 0.5)
-	bar.Position = UDim2.fromScale(0.5, 0.5 + side * 0.17)
-	bar.Size = UDim2.fromOffset(16, 4)
-	bar.Rotation = side * -45
-	bar.BackgroundColor3, bar.BorderSizePixel = WHITE, 0
-	bar.Parent = arrow
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(1, 0)
-	corner.Parent = bar
+for layer, border in { 3, 0 } do -- nejdřív tmavý okraj, na něm zlatá šipka
+	for _, side in { -1, 1 } do
+		local bar = plate(arrow, UDim2.fromScale(0.5, 0.5 + side * 0.16), UDim2.fromOffset(28 + 2 * border, 8 + 2 * border), if border > 0 then OUTLINE else GOLD, UDim.new(1, 0), 0)
+		bar.AnchorPoint, bar.Rotation, bar.ZIndex = Vector2.new(0.5, 0.5), side * -45, layer
+	end
 end
 
 -- Plynulé prolínání --------------------------------------------------------------------------
@@ -353,7 +362,22 @@ local function buildGoal(from: Vector3, press: string, hold: string, drop: strin
 			local burns = carry == "pochoden"
 			return { at = item.at, name = if burns then "Light it" else `{materialName(carry)} here`, text = if burns then `Look at the fireplace and {press} to light it` else `Place the {materialName(carry)} on the outline, hold and aim to place more`, cell = item.what, walk = below(item.at, from) }
 		end
+		if table.find(string.split(site:GetAttribute("Pristi") or "", ","), carry) then
+			return { name = "", text = `The {materialName(carry)} is for the next step. Keep it, or {drop} to put it down` }
+		end
 		return { name = "", text = `No more {materialName(carry)} needed now. {drop} to put it down` }
+	end
+
+	-- Prázdné ruce a volný kolík: zatlouct ho kladivem (kladivo se vezme samo).
+	local loose = {}
+	for _, stake in marks:GetChildren() do
+		if stake:IsA("BasePart") and stake:GetAttribute("Volny") then
+			table.insert(loose, { at = stake.Position + Vector3.new(0, 2.5, 0), id = "", what = stake })
+		end
+	end
+	local stake = nearest(from, loose)
+	if stake then
+		return { at = stake.at, name = "Stake", text = `Hammer the stakes in: look at a loose stake and {hold}`, cell = stake.what, walk = below(stake.at, from) }
 	end
 
 	-- Prázdné ruce: nejdřív rozdělaná práce na stole, pak hromada.
@@ -377,7 +401,7 @@ local function buildGoal(from: Vector3, press: string, hold: string, drop: strin
 		return { at = item.at, name = "Workbench", text = text, cell = item.what, walk = inFront(item.at) }
 	end
 	for _, pile in depot:GetChildren() do
-		if pile:GetAttribute("Needed") then
+		if pile:GetAttribute("Needed") and not pile:GetAttribute("Pristi") then -- hromada jen na další krok až níž
 			table.insert(list, { at = pile:GetPivot().Position + Vector3.new(0, 7.5, 0), id = pile.Name, what = pile })
 		end
 	end
@@ -394,6 +418,33 @@ local function buildGoal(from: Vector3, press: string, hold: string, drop: strin
 	elseif item then
 		local name = materialName(Stavby.rawOf(item.id))
 		return { at = item.at, name = name, text = if Stavby.rawOf(item.id) ~= item.id then `Take {name} from the pile, a workbench turns them into {materialName(item.id)}` else `Look at the pile and {press} to take {name}`, cell = item.what, walk = inFront(item.at) }
+	end
+	-- Na teď není co dělat: připravit na stole materiál pro další krok (atribut Site.Pristi a hromady s Pristi, nastavuje KopaniServer).
+	local soon = {}
+	for _, id in string.split(site:GetAttribute("Pristi") or "", ",") do
+		soon[id] = id ~= ""
+	end
+	local early = {}
+	for _, bench in benches:GetChildren() do
+		local on = bench:GetAttribute("Material")
+		if on and Stavby.MATERIALS[on].makes and soon[Stavby.madeOf(on)] then
+			table.insert(early, { at = bench:GetPivot().Position + Vector3.new(0, 7.5, 0), id = on, what = bench })
+		end
+	end
+	item = nearest(from, early)
+	if item then
+		local made = materialName(Stavby.madeOf(item.id))
+		return { at = item.at, name = "Workbench", text = `Prepare {made} for the next step: look at the workbench and {hold} to work it`, cell = item.what, walk = inFront(item.at) }
+	end
+	for _, pile in depot:GetChildren() do
+		if pile:GetAttribute("Needed") and pile:GetAttribute("Pristi") and soon[pile.Name] then
+			table.insert(early, { at = pile:GetPivot().Position + Vector3.new(0, 7.5, 0), id = pile.Name, what = pile })
+		end
+	end
+	item = nearest(from, early)
+	if item then
+		local name = materialName(Stavby.rawOf(item.id))
+		return { at = item.at, name = name, text = `Prepare {materialName(item.id)} for the next step at the workbench: take {name} from the pile`, cell = item.what, walk = inFront(item.at) }
 	end
 	return { name = "", text = if #ghosts:GetChildren() > 0 then "Your friends carry the rest, give them a hand" else "" }
 end
@@ -425,44 +476,12 @@ local function ladderGoal(phase: string?, from: Vector3, press: string): Goal?
 	return { at = ladderStand.Position + Vector3.new(0, 6, 0), name = "Ladders", text = `Look at the ladders and {press} to take one` }
 end
 
--- Nejbližší políčko v lobby, na které se dá stoupnout. Napřed volné a čekající, pak to, kde se už staví.
-local function nearestRoom(from: Vector3): Vector3?
-	local best, bestAway = nil, math.huge
-	for _, model in rooms:GetChildren() do
-		local floor = model:FindFirstChild("Podlaha") :: BasePart?
-		if floor then
-			local state = model:GetAttribute("Stav")
-			local full = (model:GetAttribute("Count") or 0) >= (model:GetAttribute("Max") or 1)
-			local away = (floor.Position - from).Magnitude + (if state == "Playing" or (full and state ~= "Empty") then 1000 else 0)
-			if away < bestAway then
-				best, bestAway = floor.Position, away
-			end
-		end
-	end
-	return best
-end
-
 local function findGoal(phase: string?, from: Vector3): Goal
 	local input = UserInputService.PreferredInput
 	local press = if input == Enum.PreferredInput.Touch then "tap the button" elseif input == Enum.PreferredInput.Gamepad then "press R2" else "click"
 	local hold = if input == Enum.PreferredInput.Touch then "hold the button" elseif input == Enum.PreferredInput.Gamepad then "hold R2" else "hold the left mouse button"
 	if player:GetAttribute("VLobby") or phase == "Choose" then
-		local tutorial = playerGui:FindFirstChild("TutorialHud")
-		local welcome = tutorial and tutorial:FindFirstChild("Okno")
-		if welcome and (welcome :: GuiObject).Visible then
-			return { name = "", text = "" } -- napřed ať si hráč vybere v uvítacím okně
-		end
-		local spot = nearestRoom(from)
-		if not spot or player:GetAttribute("InRoom") or player:GetAttribute("StartAt") or player:GetAttribute("NaZakladne") then
-			return { name = "", text = "" } -- na políčku všechno ukazuje VyberClient
-		end
-		local menu, points = playerGui:FindFirstChild("MenuHud"), player:GetAttribute("Pointy") or 0
-		local text = "Step into a circle to start a build"
-		if menu and menu:GetAttribute("JdeKoupit") then
-			local open = if press == "click" then "Press B" else "Open the UPGRADE TREE"
-			text = `You have {points} skill {if points == 1 then "point" else "points"}. {open} to upgrade, then step into a circle`
-		end
-		return { at = spot + Vector3.new(0, 1, 0), name = "Start here", text = text }
+		return { name = "", text = "" } -- v lobby žádná šipka ani věta, kruhy mají vlastní nápisy (přání majitele)
 	end
 	local ladder = ladderGoal(phase, from, press)
 	if ladder then
@@ -623,21 +642,21 @@ end
 
 local startMark = Instance.new("Highlight")
 startMark.Name = "ZacniTady"
-startMark.FillColor, startMark.OutlineColor = WHITE, WHITE
+startMark.FillColor, startMark.OutlineColor = GOLD, GOLD
 startMark.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
 startMark.Enabled = false
 startMark.Parent = gui
 
 -- Tečky po zemi: jemně ukazují cestu k cíli a vlní se směrem k němu. Vedou skutečnou cestou, i po žebříku.
 local PathfindingService = game:GetService("PathfindingService")
-local DOTS, DOT_CLEAR = 12, 0.45
+local DOTS, DOT_CLEAR = 12, 0.15
 local dots: { { part: BasePart, shown: number, at: Vector3? } } = {}
 for index = 1, DOTS do
 	local part = Instance.new("Part")
 	part.Name = "Tecka"
 	part.Shape = Enum.PartType.Cylinder
-	part.Size = Vector3.new(0.06, 0.55, 0.55)
-	part.Color, part.Material, part.Transparency = WHITE, Enum.Material.SmoothPlastic, 1
+	part.Size = Vector3.new(0.06, 0.8, 0.8)
+	part.Color, part.Material, part.Transparency = Color3.fromRGB(255, 226, 130), Enum.Material.SmoothPlastic, 1
 	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = true, false, false, false, false
 	part.Parent = workspace
 	dots[index] = { part = part, shown = 0, at = nil }
@@ -720,7 +739,7 @@ RunService.PreRender:Connect(function(delta)
 	-- Kostka, kterou se má začít, jemně bliká.
 	startMark.Adornee = goal.cell
 	startMark.Enabled = goal.cell ~= nil
-	startMark.FillTransparency = 0.88 + 0.07 * math.sin(os.clock() * 4)
+	startMark.FillTransparency = 0.78 + 0.1 * math.sin(os.clock() * 4)
 
 	-- Šipka: nad cílem ukazuje dolů, mimo obrazovku jede po okraji.
 	local camera = workspace.CurrentCamera

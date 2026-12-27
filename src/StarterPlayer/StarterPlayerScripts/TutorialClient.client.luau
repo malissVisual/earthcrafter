@@ -121,7 +121,14 @@ local function lesson(): (string?, string?)
 		if site:GetAttribute("StepName") == "Marking Out the Pit" then
 			return "Marking the pit", "The white lines show where you are going to dig."
 		elseif carry then
-			return "Stakes", `Walk to a blue outline, look at it and {press}. The right tool always comes to your hand by itself.`
+			return "Stakes", `Walk to a blue outline, look at it and {press} to push a stake into the ground. Then it has to be hammered in.`
+		end
+		-- Volný kolík (atribut Volny, server modul Koliky) se zatluce kladivem.
+		local marks = site:FindFirstChild("Marks")
+		for _, stake in if marks then marks:GetChildren() else {} do
+			if stake:GetAttribute("Volny") then
+				return "Hammer the stakes", `Look at a loose stake and {hold}. The hammer comes to your hand by itself. With a friend, one places and the other hammers.`
+			end
 		end
 		local walk = if touch or pad then "" else "Walk with W A S D and hold SHIFT to run. "
 		return "Stakes", walk .. "Every build starts with stakes in the corners. Follow the white arrow to the pile and take them."

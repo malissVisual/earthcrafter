@@ -15,6 +15,7 @@ local COIN_SOUND = "9113849583"
 local player = Players.LocalPlayer
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local Mineraly = require(ReplicatedStorage:WaitForChild("Mineraly"))
+local Pokladani = require(ReplicatedStorage:WaitForChild("Pokladani")) -- předpovězené pokládání (kopie letí z rukou)
 local site = workspace:WaitForChild("Site")
 local cells = site:WaitForChild("Cells")
 local machine = workspace:WaitForChild("Stroj")
@@ -199,47 +200,42 @@ local function smooth(t: number): number
 	return t * t * (3 - 2 * t)
 end
 
--- Kolík: hráč ho zapíchne do země a třemi ránami plynule zatluče. Při každé ráně se trochu zachvěje.
-local STAKE_TIME, STAKE_DROP = 0.95, 0.26
+-- Kolík: hráč ho rukou zapíchne do země, zůstane volně trčet a nakřivo (server, modul Koliky).
+-- Zatlouká se kladivem: každá rána (atribut Rany) vyhodí pár hrudek hlíny, zvuk přehraje server.
+local STAKE_DROP = 0.2
+local STAKE_DIRT = Color3.fromRGB(150, 106, 70)
+local function stakeDirt(part: BasePart, count: number)
+	local base = part.Position - Vector3.new(0, part.Size.Y / 2 - 0.2, 0)
+	for _ = 1, count do
+		local side = Vector3.new(math.random() - 0.5, 0, math.random() - 0.5) * 2.4
+		throw(base, function()
+			return base + side - Vector3.new(0, 0.2, 0)
+		end, STAKE_DIRT, Enum.Material.Ground, 0.35, 1)
+	end
+end
 local function hammerStake(part: BasePart)
 	task.defer(function()
-		local base = part.CFrame * CFrame.new(0, -part.Size.Y / 2, 0)
 		local meshes: { [BasePart]: CFrame } = {}
 		for _, mesh in part:GetChildren() do
 			if mesh:IsA("BasePart") then
-				meshes[mesh] = base:ToObjectSpace(mesh.CFrame)
+				meshes[mesh] = mesh.CFrame
 			end
 		end
-		local hits = 0
-		animate(STAKE_TIME, function(t)
-			local at = t * STAKE_TIME
-			local height, tilt = 0, 0
-			if at < STAKE_DROP then
-				local fall = at / STAKE_DROP
-				height = 1.5 + 1.6 * (1 - fall * fall)
-			else
-				local each = (STAKE_TIME - STAKE_DROP) / 3
-				local hit = math.min(2, math.floor((at - STAKE_DROP) / each))
-				local inHit = math.clamp((at - STAKE_DROP - hit * each) / each, 0, 1)
-				local push = 1 - (1 - math.min(1, inHit * 2)) ^ 3 -- rychle dolů, pak chvilku stojí
-				height = 1.5 - 0.5 * (hit + push)
-				tilt = math.sin(inHit * 16) * 0.05 * (1 - inHit)
-				if hit + 1 > hits then
-					hits = hit + 1
-					play(placeSounds[hits], 0.5, 0.8 + hits * 0.12)
-					for _ = 1, 3 do
-						local side = Vector3.new(math.random() - 0.5, 0, math.random() - 0.5) * 2.6
-						throw(base.Position + Vector3.new(0, 0.2, 0), function()
-							return base.Position + side
-						end, Color3.fromRGB(150, 106, 70), Enum.Material.Ground, 0.4, 1)
-					end
-				end
+		animate(STAKE_DROP, function(t)
+			local height = 1.2 * (1 - t * t)
+			for mesh, goal in meshes do
+				mesh.CFrame = goal + Vector3.new(0, height, 0)
 			end
-			local frame = base * CFrame.new(0, height, 0) * CFrame.Angles(tilt, 0, tilt * 0.6)
-			for mesh, offset in meshes do
-				mesh.CFrame = frame * offset
+			if t >= 1 then
+				play(placeSounds[1], 0.4, 1.15)
+				stakeDirt(part, 2)
 			end
 		end)
+	end)
+	part:GetAttributeChangedSignal("Rany"):Connect(function()
+		if (part:GetAttribute("Rany") or 0) > 0 then
+			stakeDirt(part, 3)
+		end
 	end)
 end
 
@@ -261,6 +257,37 @@ local function drawLine(part: BasePart)
 	end)
 end
 local PLACE_ANIMATION = { hlina = smearClay, drny = unrollTurf, koliky = hammerStake }
+
+-- Předpovězené pokládání (ReplicatedStorage.Pokladani): kopie dílku letí z rukou hned po kliku, tady jsou její zvuky a animace.
+-- Ťuknutí při dosednutí podle materiálu: zvuky, hlasitost, výška od-do.
+local TAPS = {
+	wood = { placeSounds, 0.42, 0.78, 0.95 },
+	stone = { placeSounds, 0.38, 1.25, 1.45 },
+	bamboo = { placeSounds, 0.34, 1.45, 1.65 },
+	tile = { placeSounds, 0.3, 1.7, 1.9 },
+	soft = { digSounds, 0.26, 1.15, 1.35 },
+	fabric = { digSounds, 0.16, 1.75, 1.95 },
+}
+local TAP_OF = { prkna = "wood", drevo = "wood", vybava = "wood", kamen = "stone", bambus = "bamboo", kachle = "tile", drny = "soft", rostliny = "soft", slama = "soft", hlina = "soft", latka = "fabric" }
+local tapIndex = 0
+Pokladani.tap = function(material: string)
+	if os.clock() - lastClick < 0.05 then
+		return
+	end
+	lastClick = os.clock()
+	local tap = TAPS[TAP_OF[material] or "wood"]
+	tapIndex += 1
+	local sounds = tap[1]
+	play(sounds[tapIndex % #sounds + 1], tap[2], (tap[3] + math.random() * (tap[4] - tap[3])) * (0.4 + 0.6 * (player:GetAttribute("BuffKlad") or 1)))
+end
+Pokladani.special.hlina = function(part: BasePart): number
+	smearClay(part)
+	return 3.5 -- hlína ještě schne (barva), kopie vydrží do konce
+end
+Pokladani.special.drny = function(part: BasePart): number
+	unrollTurf(part)
+	return 0.45
+end
 for _, name in { "Building", "Marks" } do
 	site:WaitForChild(name).ChildAdded:Connect(function(part)
 		if part.Name == "Cara" then
@@ -269,6 +296,9 @@ for _, name in { "Building", "Marks" } do
 		end
 		if site:GetAttribute("Phase") ~= "Build" or not part:IsA("BasePart") or (part.Name ~= "Dil" and part.Name ~= "Kus") then
 			return
+		end
+		if Pokladani.arrived(part) then
+			return -- můj dílek už přiletěl jako kopie, opravdový se s ní potichu vymění
 		end
 		if part.Name == "Kus" then
 			-- Dílek z plánku: neviditelný kvádr a na něm model, spadnou jen části modelu.
