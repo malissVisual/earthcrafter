@@ -21,8 +21,7 @@ local inputs = ReplicatedStorage:WaitForChild("Inputs")
 local closeAction = inputs:WaitForChild("MenuContext"):WaitForChild("Zavrit")
 local shopAction = inputs:WaitForChild("PlayContext"):WaitForChild("Obchod")
 
-local ZOOM_MIN, ZOOM_MAX = 0.24, 1.5
-local PAN_LIMIT = 950
+local ZOOM_MAX = 1.5 -- oddálit jde, dokud obraz vyplní obrazovku (minZoom)
 local DRAG_START = 10 -- o kolik bodů se musí prst pohnout, aby to nebylo klepnutí
 
 local new, round, stroke, tween = Vzhled.new, Vzhled.round, Vzhled.stroke, Vzhled.tween
@@ -68,23 +67,21 @@ local function gloss(frame: GuiObject, height: number, edge: number)
 		Rotation = 90,
 		Color = ColorSequence.new({
 			ColorSequenceKeypoint.new(0, WHITE),
-			ColorSequenceKeypoint.new(lip - 0.01, Color3.fromRGB(232, 226, 220)),
-			ColorSequenceKeypoint.new(lip, Color3.fromRGB(176, 160, 150)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(176, 160, 150)),
+			ColorSequenceKeypoint.new(lip - 0.01, Color3.fromRGB(224, 220, 216)),
+			ColorSequenceKeypoint.new(lip, Color3.fromRGB(196, 190, 184)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(196, 190, 184)),
 		}),
 	}, frame)
 end
--- Bez barvy je deska dřevěná, stejná jako úkol v HudClient a okna v menu.
+-- Bez barvy je deska tmavá a střídmá, ať nepřekřikuje strom (přání majitele: nic dětského).
 local function plate(class: string, anchor: Vector2, position: UDim2, size: Vector2, color: Color3?, radius: number): any
 	local frame = new(class, { AnchorPoint = anchor, Position = position, Size = UDim2.fromOffset(size.X, size.Y), BackgroundColor3 = color or WHITE, BorderSizePixel = 0 }, hud)
-	round(frame, UDim.new(0, radius))
-	stroke(frame, 3, DARK)
+	round(frame, UDim.new(0, radius * 0.6))
+	stroke(frame, 1.5, Color3.fromRGB(96, 84, 70))
 	if color then
 		gloss(frame, size.Y, 5)
 	else
-		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(158, 92, 47), Color3.fromRGB(78, 46, 28)) }, frame)
-		local shine = new("Frame", { Position = UDim2.fromOffset(radius, 2), Size = UDim2.new(1, -2 * radius, 0, 2), BackgroundColor3 = Color3.fromRGB(223, 157, 85), BorderSizePixel = 0 }, frame)
-		round(shine, UDim.new(1, 0))
+		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(50, 45, 42), Color3.fromRGB(29, 27, 28)) }, frame)
 	end
 	table.insert(hudScales, new("UIScale", {}, frame))
 	table.insert(hudParts, frame)
@@ -112,38 +109,38 @@ end
 local titlePlate = plate("Frame", Vector2.zero, UDim2.fromOffset(16, 10), Vector2.new(270, 82), nil, 18)
 local titleText = label(titlePlate, UDim2.fromOffset(18, 8), UDim2.new(1, -30, 0, 32), 32, WHITE)
 titleText.Text = "UPGRADE TREE"
-stroke(titleText, 2, DARK)
+stroke(titleText, 1, DARK)
 -- kolik ze stromu už hráč má
-local countTrack = new("Frame", { Position = UDim2.fromOffset(16, 46), Size = UDim2.new(1, -32, 0, 22), BackgroundColor3 = Color3.fromRGB(34, 21, 15), BorderSizePixel = 0 }, titlePlate)
+local countTrack = new("Frame", { Position = UDim2.fromOffset(16, 46), Size = UDim2.new(1, -32, 0, 22), BackgroundColor3 = Color3.fromRGB(16, 15, 16), BorderSizePixel = 0 }, titlePlate)
 round(countTrack, UDim.new(1, 0))
-local countFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(255, 196, 60), BorderSizePixel = 0, Visible = false }, countTrack)
+local countFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.fromRGB(214, 164, 82), BorderSizePixel = 0, Visible = false }, countTrack)
 round(countFill, UDim.new(1, 0))
 new("UIGradient", { Rotation = 90, Color = ColorSequence.new(WHITE, Color3.fromRGB(214, 176, 150)) }, countFill)
 local countText = label(countTrack, UDim2.new(), UDim2.fromScale(1, 1), 16, WHITE, Enum.TextXAlignment.Center)
 countText.ZIndex = 2
-stroke(countText, 2, DARK)
+stroke(countText, 1, DARK)
 
 -- body za levely (atribut Pointy)
 -- vlevo pod nadpisem: zlaté kolečko s počtem, šedé, když žádný bod není. Místo podle měřítka nastavuje onFrame.
-local GOLD = Color3.fromRGB(255, 196, 60)
+local GOLD = Color3.fromRGB(214, 164, 82)
 local pointsPlate = plate("Frame", Vector2.zero, UDim2.fromOffset(16, 90), Vector2.new(270, 84), nil, 18)
 local pointsDisc = new("Frame", { Position = UDim2.fromOffset(9, 9), Size = UDim2.fromOffset(66, 66), BackgroundColor3 = GOLD, BorderSizePixel = 0 }, pointsPlate)
 round(pointsDisc, UDim.new(1, 0))
-stroke(pointsDisc, 4, DARK)
+stroke(pointsDisc, 1.5, DARK)
 local pointsText = label(pointsDisc, UDim2.new(), UDim2.fromScale(1, 1), 38, WHITE, Enum.TextXAlignment.Center)
-stroke(pointsText, 3, DARK)
+stroke(pointsText, 1.5, DARK)
 local pointsPop = new("UIScale", {}, pointsText)
 local pointsName = label(pointsPlate, UDim2.fromOffset(90, 15), UDim2.new(1, -106, 0, 28), 25, WHITE)
 local pointsInfo = label(pointsPlate, UDim2.fromOffset(90, 43), UDim2.new(1, -106, 0, 22), 17, Color3.fromRGB(255, 220, 150))
 
-local closeButton = plate("TextButton", Vector2.new(1, 0), UDim2.new(1, -16, 0, 10), Vector2.new(62, 62), Color3.fromRGB(214, 66, 58), 18) -- stejná červená jako křížek v menu
+local closeButton = plate("TextButton", Vector2.new(1, 0), UDim2.new(1, -16, 0, 10), Vector2.new(62, 62), Color3.fromRGB(134, 56, 48), 18)
 closeButton.Text, closeButton.TextSize = "X", 34
-stroke(closeButton, 2, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+stroke(closeButton, 1, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 closeButton.Modal = true -- uvolní myš zamčenou pohledem z první osoby
 
 local jumpButton = plate("TextButton", Vector2.new(0, 1), UDim2.new(0, 16, 1, -16), Vector2.new(200, 60), GREEN, 18)
 jumpButton.TextSize = 26
-stroke(jumpButton, 2, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+stroke(jumpButton, 1, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 local zoomIn = plate("TextButton", Vector2.new(1, 1), UDim2.new(1, -16, 1, -86), Vector2.new(60, 60), nil, 16)
 local zoomOut = plate("TextButton", Vector2.new(1, 1), UDim2.new(1, -16, 1, -16), Vector2.new(60, 60), nil, 16)
 for button, text in { [zoomIn] = "+", [zoomOut] = "–" } do
@@ -151,42 +148,39 @@ for button, text in { [zoomIn] = "+", [zoomOut] = "–" } do
 	label(button, UDim2.new(), UDim2.fromScale(1, 1), 44, CREAM, Enum.TextXAlignment.Center).Text = text
 end
 
--- dřevěný rám a v něm papír
-local cardFrame = plate("Frame", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -16), Vector2.new(580, 226), nil, 22)
-local card = new("Frame", { Position = UDim2.fromOffset(10, 10), Size = UDim2.fromOffset(560, 206), BackgroundColor3 = WHITE, BorderSizePixel = 0 }, cardFrame)
-round(card, UDim.new(0, 14))
-stroke(card, 2, DARK)
-new("UIGradient", { Rotation = 65, Color = ColorSequence.new(Color3.fromRGB(255, 249, 232), Color3.fromRGB(243, 225, 190)) }, card)
-local cardTag = label(card, UDim2.fromOffset(146, 10), UDim2.fromOffset(238, 16), 15, DARK) -- z které je větve
-local badge = new("Frame", { Position = UDim2.fromOffset(16, 24), Size = UDim2.fromOffset(112, 112), BorderSizePixel = 0 }, card)
-round(badge, UDim.new(1, 0))
-stroke(badge, 5, DARK)
-local cardName = label(card, UDim2.fromOffset(146, 26), UDim2.fromOffset(240, 30), 28, DARK)
+-- karta vybraného uzlu
+local cardFrame = plate("Frame", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -16), Vector2.new(568, 206), nil, 22)
+local card = new("Frame", { Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(560, 198), BackgroundTransparency = 1 }, cardFrame)
+local cardTag = label(card, UDim2.fromOffset(146, 10), UDim2.fromOffset(238, 16), 15, CREAM) -- z které je větve
+local badge = new("Frame", { Position = UDim2.fromOffset(16, 24), Size = UDim2.fromOffset(112, 112), BackgroundTransparency = 1 }, card)
+local _, badgeGlow, badgeRim = Vzhled.badge(badge, 112, false)
+badgeGlow.ImageTransparency = 0.45
+local cardName = label(card, UDim2.fromOffset(146, 26), UDim2.fromOffset(240, 30), 28, CREAM)
 cardName.TextScaled = true
 new("UITextSizeConstraint", { MaxTextSize = 28 }, cardName)
-local cardText = label(card, UDim2.fromOffset(146, 57), UDim2.fromOffset(238, 40), 18, Color3.fromRGB(110, 78, 56))
+local cardText = label(card, UDim2.fromOffset(146, 57), UDim2.fromOffset(238, 40), 17, Color3.fromRGB(178, 168, 154))
 cardText.TextWrapped, cardText.TextYAlignment = true, Enum.TextYAlignment.Top
-local cardValue = label(card, UDim2.fromOffset(146, 102), UDim2.fromOffset(250, 54), 20, Color3.fromRGB(204, 82, 28))
+local cardValue = label(card, UDim2.fromOffset(146, 102), UDim2.fromOffset(250, 54), 19, Color3.fromRGB(226, 190, 136))
 cardValue.TextWrapped, cardValue.RichText, cardValue.TextYAlignment = true, true, Enum.TextYAlignment.Top
-local buyButton = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -16, 0, 68), Size = UDim2.fromOffset(144, 76), BorderSizePixel = 0, FontFace = FONT, TextSize = 25, TextColor3 = WHITE, Selectable = false }, card)
-round(buyButton, UDim.new(0, 18))
-stroke(buyButton, 4, DARK)
-stroke(buyButton, 2, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-gloss(buyButton, 76, 6)
-local buyHint = label(card, UDim2.new(1, -170, 0, 114), UDim2.fromOffset(164, 36), 15, Color3.fromRGB(120, 84, 60), Enum.TextXAlignment.Center)
+local buyButton = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -16, 0, 68), Size = UDim2.fromOffset(144, 62), BorderSizePixel = 0, FontFace = FONT, TextSize = 21, TextColor3 = WHITE, Selectable = false }, card)
+round(buyButton, UDim.new(0, 10))
+stroke(buyButton, 1.5, DARK)
+stroke(buyButton, 1, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+gloss(buyButton, 62, 4)
+local buyHint = label(card, UDim2.new(1, -170, 0, 106), UDim2.fromOffset(164, 36), 15, Color3.fromRGB(158, 148, 136), Enum.TextXAlignment.Center)
 buyHint.TextWrapped, buyHint.TextYAlignment = true, Enum.TextYAlignment.Top
 -- úkol uzlu: co a kolik odpracovat, než jde koupit
-local jobTrack = new("Frame", { Position = UDim2.fromOffset(16, 160), Size = UDim2.new(1, -32, 0, 32), BackgroundColor3 = Color3.fromRGB(74, 48, 34), BorderSizePixel = 0 }, card)
+local jobTrack = new("Frame", { Position = UDim2.fromOffset(16, 160), Size = UDim2.new(1, -32, 0, 24), BackgroundColor3 = Color3.fromRGB(16, 15, 16), BorderSizePixel = 0 }, card)
 round(jobTrack, UDim.new(1, 0))
-stroke(jobTrack, 2, DARK)
+stroke(jobTrack, 1, DARK)
 local jobFill = new("Frame", { Size = UDim2.fromScale(0, 1), BorderSizePixel = 0 }, jobTrack)
 round(jobFill, UDim.new(1, 0))
 new("UIGradient", { Rotation = 90, Color = ColorSequence.new(WHITE, Color3.fromRGB(206, 190, 180)) }, jobFill)
-local jobText = label(jobTrack, UDim2.fromOffset(12, 0), UDim2.new(1, -24, 1, 0), 18, WHITE, Enum.TextXAlignment.Center)
+local jobText = label(jobTrack, UDim2.fromOffset(12, 0), UDim2.new(1, -24, 1, 0), 15, CREAM, Enum.TextXAlignment.Center)
 jobText.ZIndex = 2
-stroke(jobText, 2, DARK)
+stroke(jobText, 1, DARK)
 
-local toast = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -196), Size = UDim2.fromOffset(0, 46), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = DARK, FontFace = FONT, TextSize = 24, TextColor3 = CREAM, Visible = false }, hud)
+local toast = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -226), Size = UDim2.fromOffset(0, 46), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = DARK, FontFace = FONT, TextSize = 24, TextColor3 = CREAM, Visible = false }, hud)
 round(toast, UDim.new(1, 0))
 new("UIPadding", { PaddingLeft = UDim.new(0, 22), PaddingRight = UDim.new(0, 22) }, toast)
 local toastCount = 0
@@ -206,7 +200,7 @@ local flash = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparenc
 local flashIcon = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromOffset(180, 180), BackgroundTransparency = 1 }, flash)
 local flashText = label(flash, UDim2.fromScale(0, 0.56), UDim2.fromScale(1, 0.14), 80, WHITE, Enum.TextXAlignment.Center)
 flashText.TextScaled = true
-local flashStroke = stroke(flashText, 5, DARK)
+local flashStroke = stroke(flashText, 2, DARK)
 local flashCount = 0
 local function bigFlash(node: StromData.Node)
 	flashCount += 1
@@ -215,7 +209,7 @@ local function bigFlash(node: StromData.Node)
 	local scale = new("UIScale", { Scale = 0.2 }, flashIcon)
 	Vzhled.icon(flashIcon, node.icon, node.name, 180, node.color)
 	flashText.Text = node.name
-	flash.BackgroundColor3, flash.BackgroundTransparency = node.color, 0.15
+	flash.BackgroundColor3, flash.BackgroundTransparency = node.color:Lerp(DARK, 0.8), 0.25
 	flashText.TextTransparency, flashStroke.Transparency = 0, 0
 	flash.Visible = true
 	tween(flash, 0.9, { BackgroundTransparency = 0.6 })
@@ -255,7 +249,7 @@ local function describe(node: StromData.Node, owned: boolean): string
 	for id, amount in node.effects do
 		local stat = StromData.STATS[id]
 		local now = Vylepseni.value(player, id)
-		table.insert(lines, if owned then `{stat.name}: {stat.show(now)}` else `{stat.name}: {stat.show(now)} → <font color="#3c9628">{stat.show(now + amount)}</font>`)
+		table.insert(lines, if owned then `{stat.name}: {stat.show(now)}` else `{stat.name}: {stat.show(now)} → <font color="#9ed07e">{stat.show(now + amount)}</font>`)
 	end
 	return table.concat(lines, "\n")
 end
@@ -267,18 +261,18 @@ local function refreshCard()
 	cardFrame.Visible = node.id ~= "start" -- na STARTu není co kupovat, ať je vidět celý strom
 	local branch = StromData.BRANCHES[node.branch or ""]
 	cardTag.Text = if branch then branch.name else ""
-	cardTag.TextColor3 = node.color:Lerp(DARK, 0.35)
+	cardTag.TextColor3 = node.color
 	cardName.Text, cardText.Text, cardValue.Text = node.name, node.text, describe(node, owned)
 	local missing = node.price - points()
 	local have = if owned then node.work else Vylepseni.workOn(player, node)
 	local part = if node.work > 0 then have / node.work else 0
 	jobFill.Visible = part > 0.005
 	jobFill.Size = UDim2.fromScale(math.max(part, 0.065), 1)
-	jobFill.BackgroundColor3 = if part >= 1 then GREEN else Color3.fromRGB(255, 160, 50)
+	jobFill.BackgroundColor3 = if part >= 1 then GREEN else Color3.fromRGB(190, 118, 52)
 	jobText.Text = if part >= 1 then `JOB DONE: {StromData.workText(node)}` elseif state == "locked" then StromData.workText(node) else `{StromData.workText(node)}:  {StromData.commas(have)} / {StromData.commas(node.work)}`
 	local price = `{node.price} {if node.price == 1 then "POINT" else "POINTS"}`
 	if owned then
-		buyButton.Text, buyButton.BackgroundColor3, buyHint.Text = "OWNED", node.color, ""
+		buyButton.Text, buyButton.BackgroundColor3, buyHint.Text = "OWNED", node.color:Lerp(DARK, 0.45), ""
 	elseif state == "buy" or state == "poor" then
 		buyButton.Text = `BUY\n{price}`
 		buyButton.BackgroundColor3 = if missing <= 0 then GREEN else GRAY
@@ -297,8 +291,8 @@ local function select(node: StromData.Node)
 		if old then
 			old:Destroy()
 		end
-		badge.BackgroundColor3 = node.color
-		Vzhled.icon(badge, node.icon, node.name, 112, node.color)
+		badgeGlow.ImageColor3, badgeRim.ImageColor3 = node.color, node.color:Lerp(WHITE, 0.3)
+		Vzhled.icon(badge, node.icon, node.name, 92, node.color)
 		view.mark(node)
 	end
 	refreshCard()
@@ -343,12 +337,26 @@ end
 
 -- Kamera ---------------------------------------------------------------------------------------------
 local goalPan, goalZoom = Vector2.zero, 0.9
-local function clampPan(pan: Vector2): Vector2
-	return Vector2.new(math.clamp(pan.X, -PAN_LIMIT, PAN_LIMIT), math.clamp(pan.Y, -PAN_LIMIT, PAN_LIMIT))
+local function screenSize(): Vector2
+	local size = gui.AbsoluteSize
+	return if size.X > 1 then size else Vector2.new(1280, 720)
+end
+-- Nejmenší zvětšení, při kterém obraz ještě vyplní celou obrazovku.
+local function minZoom(): number
+	local screen, world = screenSize(), Vzhled.WORLD
+	return math.min(ZOOM_MAX, math.max(screen.X / (world.right - world.left), screen.Y / (world.bottom - world.top)) * 1.002)
+end
+-- Drží pohled uvnitř obrazu. Dole smí o kus dál, aby kořeny nezůstaly schované za kartou.
+local function clampPan(pan: Vector2, zoom: number?): Vector2
+	local scale = zoom or goalZoom
+	local half, world = screenSize() / 2 / scale, Vzhled.WORLD
+	local x, bottom = math.max(0, world.right - half.X), world.bottom - half.Y + 240 / scale
+	local top = math.min(bottom, world.top + half.Y)
+	return Vector2.new(math.clamp(pan.X, -x, x), math.clamp(pan.Y, top, bottom))
 end
 local function lookAt(node: StromData.Node, zoom: number?)
-	goalZoom = zoom or goalZoom
-	goalPan = node.position + Vector2.new(0, 90 / goalZoom) -- karta dole nesmí uzel zakrýt
+	goalZoom = math.max(zoom or goalZoom, minZoom())
+	goalPan = clampPan(node.position + Vector2.new(0, 90 / goalZoom)) -- karta dole nesmí uzel zakrýt
 end
 local function screenCenter(): Vector2
 	return view.back.AbsolutePosition + view.back.AbsoluteSize / 2
@@ -356,7 +364,7 @@ end
 local function zoomAt(point: Vector2, factor: number)
 	local offset = point - screenCenter()
 	local place = goalPan + offset / goalZoom
-	goalZoom = math.clamp(goalZoom * factor, ZOOM_MIN, ZOOM_MAX)
+	goalZoom = math.clamp(goalZoom * factor, minZoom(), ZOOM_MAX)
 	goalPan = clampPan(place - offset / goalZoom)
 end
 
@@ -400,7 +408,7 @@ end
 
 local function celebrate(node: StromData.Node)
 	play("coins")
-	view.runSpark(pathTo(node.id), 0.3)
+	view.runSpark(pathTo(node.id), 0.5)
 	shownOwned[node.id] = true
 	refresh(node.id)
 	view.pop(node)
@@ -566,11 +574,11 @@ local function connectNodes()
 		end)
 		item.button.MouseEnter:Connect(function()
 			if isOpen then
-				tween(item.scale, 0.15, { Scale = 1.1 })
+				tween(item.scale, 0.15, { Scale = item.rest * 1.08 })
 			end
 		end)
 		item.button.MouseLeave:Connect(function()
-			tween(item.scale, 0.15, { Scale = 1 })
+			tween(item.scale, 0.15, { Scale = item.rest })
 		end)
 		item.button.SelectionGained:Connect(function()
 			if isOpen then
@@ -582,7 +590,7 @@ local function connectNodes()
 		end)
 		local ring = new("Frame", { Size = UDim2.new(1, 18, 1, 18), Position = UDim2.fromOffset(-9, -9), BackgroundTransparency = 1 })
 		round(ring, UDim.new(1, 0))
-		stroke(ring, 6, WHITE)
+		stroke(ring, 4, WHITE)
 		item.button.SelectionImageObject = ring
 	end
 end
@@ -614,9 +622,11 @@ local function onFrame(step: number)
 	if stick ~= Vector2.zero then
 		goalPan = clampPan(goalPan + stick * step * 900 / goalZoom)
 	end
-	local blend = 1 - math.exp(-12 * step)
-	view.pan = view.pan:Lerp(goalPan, blend)
+	local blend = 1 - math.exp(-9 * step)
+	goalZoom = math.max(goalZoom, minZoom()) -- třeba po otočení telefonu
 	view.zoom += (goalZoom - view.zoom) * blend
+	view.zoom = math.max(view.zoom, minZoom())
+	view.pan = clampPan(view.pan:Lerp(goalPan, blend), view.zoom)
 	local camera, screen = Vector3.new(view.pan.X, view.pan.Y, view.zoom * 1000), gui.AbsoluteSize
 	if (camera - lastCamera).Magnitude > 0.2 or screen ~= lastScreen then
 		lastCamera, lastScreen = camera, screen
@@ -626,7 +636,7 @@ local function onFrame(step: number)
 		end
 		pointsPlate.Position = UDim2.fromOffset(16, 10 + 96 * scale)
 		zoomIn.Position = UDim2.new(1, -16, 1, -16 - 70 * scale)
-		toast.Position = UDim2.new(0.5, 0, 1, -34 - 226 * scale)
+		toast.Position = UDim2.new(0.5, 0, 1, -34 - 206 * scale)
 		view.applyCamera()
 	end
 	view.animate(os.clock())
@@ -672,9 +682,10 @@ local function setOpen(open: boolean)
 	end
 	if not opened then
 		opened = true
-		goalPan, goalZoom = Vector2.new(0, 40), math.clamp(gui.AbsoluteSize.Y / 720, 0.6, 1.05)
+		goalZoom = math.clamp(gui.AbsoluteSize.Y / 720 * 0.78, minZoom(), 1.05)
+		goalPan = clampPan(Vector2.new(0, -60))
 	end
-	view.pan, view.zoom = goalPan, goalZoom * 0.45 -- přiletí se zdálky
+	view.pan, view.zoom = goalPan, minZoom() -- nejdřív ukáže celý strom
 	pointsSeen = -1
 	shownOwned = table.clone(Vylepseni.owned(player))
 	select(selected)
@@ -699,6 +710,7 @@ task.spawn(function()
 		view.build(4)
 		task.wait()
 	end
+	pcall(ContentProvider.PreloadAsync, ContentProvider, Vzhled.IMAGES)
 	pcall(ContentProvider.PreloadAsync, ContentProvider, Ikony.SHEETS)
 end)
 

@@ -1,6 +1,13 @@
 # malis
 Doing now: nothing
 
+## 2026-12-27 Upgrade tree is a real tree
+- Done: new look of the upgrade tree. A Blender picture of a night forest and a cut through the soil: BUILD, CARRY, MONEY are branches, DIG and BAG are roots. Bought branches glow, leaves and mushrooms grow with every upgrade. Dark plain plates and card. Prices, levels, jobs, links and node ids did not change.
+- Changed: StromData (positions, curve, colours), StromVzhled, StromClient, README_FOR_CLAUDE (point 18), docs/tree-check, blender/strom.py + strom_dily.py (new), strom/ (new pictures)
+- Studio: yes. The 10 pictures are uploaded to Roblox, ids are in StromVzhled.
+- Checked in Play with made-up progress: whole tree, close up, card, celebration, iPhone 17 Pro landscape. The BUILT stamp shows too (made-up numbers).
+- Not tested / next: a real purchase, portrait, tablet, a slow phone. BUILT after a really finished build and after a rejoin.
+
 ## 2026-12-27 BUILT stamp in the build picker
 - Done: a build the player has already finished has a green stamp BUILT (BUILT x2, x3...) on its card. Finished builds are counted for everybody who worked and saved in Strom_v1 as data.hotovo. Older finishes are not known, counting starts now.
 - Changed: StromServer, SilyServer, VyberClient, README_FOR_CLAUDE (point 37)

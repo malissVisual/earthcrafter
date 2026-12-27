@@ -68,12 +68,13 @@ StromData.STATS = {
 } :: { [string]: { name: string, base: number, show: (number) -> string } }
 
 -- Větve --------------------------------------------------------------------------------------
+-- title = kde je velké jméno větve (v krocích od STARTu). Barvy jsou tlumené, ať strom nevypadá jako hračka (přání majitele).
 StromData.BRANCHES = {
-	dig = { name = "DIG", icon = "branch_dig", angle = -90, color = Color3.fromRGB(255, 138, 52) },
-	carry = { name = "CARRY", icon = "branch_carry", angle = -18, color = Color3.fromRGB(78, 178, 255) },
-	build = { name = "BUILD", icon = "branch_build", angle = 54, color = Color3.fromRGB(110, 214, 92) },
-	money = { name = "MONEY", icon = "branch_money", angle = 126, color = Color3.fromRGB(255, 208, 56) },
-	bag = { name = "BAG", icon = "giant_backpack", angle = 198, color = Color3.fromRGB(190, 130, 255) },
+	dig = { name = "DIG", icon = "branch_dig", title = { -10.7, 5.6 }, color = Color3.fromRGB(226, 134, 66) },
+	carry = { name = "CARRY", icon = "branch_carry", title = { 12, -5.6 }, color = Color3.fromRGB(96, 164, 214) },
+	build = { name = "BUILD", icon = "branch_build", title = { -0.1, -10.7 }, color = Color3.fromRGB(132, 190, 96) },
+	money = { name = "MONEY", icon = "branch_money", title = { -12, -5.5 }, color = Color3.fromRGB(228, 186, 82) },
+	bag = { name = "BAG", icon = "giant_backpack", title = { 10.7, 5.6 }, color = Color3.fromRGB(170, 132, 214) },
 }
 StromData.BRANCH_ORDER = { "dig", "carry", "build", "money", "bag" } -- po směru hodinových ručiček
 
@@ -104,23 +105,33 @@ local function workFor(branch: string?, level: number, size: number): number
 	return math.round(exact / step) * step
 end
 
--- Místa na větvi: vzdálenost od středu, odklon ve stupních, z čeho vyrůstá, velikost. Všechny větve mají stejná místa.
+-- Místa na větvi: z čeho vyrůstá, velikost. Všechny větve mají stejná místa, kde přesně leží, říká POSITION.
 -- L = vlevo, M = uprostřed, R = vpravo, s5 = vrchol větve. Kdo má víc rodičů, k tomu vede víc cest a stačí jedna z nich.
--- Čísla našel program tak, aby se uzly ani jména nikde nekryly. Po změně pustit overlap_check.js.
 local SLOTS: { { any } } = {
-	{ "s1", 2.1, 5.9, { "start" }, 1 },
-	{ "s2L", 3.45, -23.8, { "s1" }, 1 },
-	{ "s2R", 4.29, 17.3, { "s1" }, 1 },
-	{ "s3L", 5.35, -25.9, { "s2L" }, 1 },
-	{ "s3M", 4.6, -7, { "s2L", "s2R" }, 2 },
-	{ "s3R", 6.42, 25, { "s2R" }, 1 },
-	{ "s4A", 7.36, -29, { "s3L" }, 2 },
-	{ "s4B", 6.64, -12.4, { "s3M" }, 2 },
-	{ "s4C", 6.21, 6.2, { "s3M" }, 1 },
-	{ "s4D", 8.36, 30.1, { "s3R" }, 1 },
-	{ "s5L", 8.83, -15.7, { "s4B" }, 1 },
-	{ "s5", 8.39, -1.6, { "s4B", "s4C" }, 3 },
-	{ "s5R", 7.88, 16.1, { "s4C" }, 1 },
+	{ "s1", { "start" }, 1 },
+	{ "s2L", { "s1" }, 1 },
+	{ "s2R", { "s1" }, 1 },
+	{ "s3L", { "s2L" }, 1 },
+	{ "s3M", { "s2L", "s2R" }, 2 },
+	{ "s3R", { "s2R" }, 1 },
+	{ "s4A", { "s3L" }, 2 },
+	{ "s4B", { "s3M" }, 2 },
+	{ "s4C", { "s3M" }, 1 },
+	{ "s4D", { "s3R" }, 1 },
+	{ "s5L", { "s4B" }, 1 },
+	{ "s5", { "s4B", "s4C" }, 3 },
+	{ "s5R", { "s4C" }, 1 },
+}
+
+-- Kde místa leží, v krocích od STARTu (x doprava, y dolů). BUILD, CARRY a MONEY rostou do koruny, DIG a BAG jsou kořeny (přání majitele).
+-- Čísla našel program tak, aby se uzly ani jména nikde nekryly. Po změně pustit overlap_check.js a znovu vyrenderovat obrázky
+-- (blender/strom.py), protože větve a kořeny na obrázku vedou přesně tudy.
+local POSITION: { [string]: { [string]: { number } } } = {
+	dig = { s1 = { -2.48, 1.51 }, s2L = { -2.44, 3.28 }, s2R = { -5.03, 2.03 }, s3L = { -3.42, 5.03 }, s3M = { -4.51, 3.45 }, s3R = { -8.00, 1.58 }, s4A = { -3.60, 6.57 }, s4B = { -5.41, 5.01 }, s4C = { -6.72, 3.49 }, s4D = { -10.39, 1.59 }, s5L = { -6.48, 7.10 }, s5 = { -7.94, 5.48 }, s5R = { -8.97, 3.00 } },
+	carry = { s1 = { 2.35, -2.34 }, s2L = { 2.65, -4.64 }, s2R = { 4.78, -2.39 }, s3L = { 3.87, -5.99 }, s3M = { 4.41, -4.13 }, s3R = { 7.30, -1.73 }, s4A = { 6.06, -7.76 }, s4B = { 6.28, -5.72 }, s4C = { 6.79, -3.68 }, s4D = { 9.36, -1.19 }, s5L = { 7.99, -7.50 }, s5 = { 8.72, -5.50 } },
+	build = { s1 = { 0.34, -4.10 }, s2L = { -1.39, -4.70 }, s2R = { 1.50, -5.96 }, s3L = { -2.68, -6.15 }, s3M = { -0.76, -6.07 }, s3R = { 3.08, -7.48 }, s4A = { -3.75, -7.76 }, s4B = { -1.63, -7.52 }, s4C = { 0.60, -7.59 }, s4D = { 4.53, -8.62 }, s5L = { -2.96, -9.14 }, s5 = { -0.08, -9.14 }, s5R = { 2.61, -9.01 } },
+	money = { s1 = { -2.52, -2.35 }, s2L = { -2.84, -4.11 }, s2R = { -4.71, -2.22 }, s3L = { -4.13, -5.54 }, s3M = { -4.38, -3.60 }, s3R = { -7.16, -1.57 }, s4A = { -5.29, -7.16 }, s4B = { -6.16, -5.69 }, s4C = { -6.62, -3.86 }, s4D = { -9.27, -1.19 }, s5L = { -7.54, -7.34 }, s5 = { -8.81, -5.39 }, s5R = { -8.63, -2.73 } },
+	bag = { s1 = { 2.28, 1.47 }, s2L = { 2.14, 3.12 }, s2R = { 5.23, 1.77 }, s3L = { 3.35, 4.90 }, s3M = { 4.39, 3.38 }, s3R = { 8.01, 1.65 }, s4A = { 3.79, 6.84 }, s4B = { 5.28, 5.15 }, s4C = { 6.45, 3.62 }, s4D = { 10.27, 1.59 }, s5 = { 7.89, 5.47 } },
 }
 
 -- Obsah uzlů: místo = { id, level, cena v bodech, jméno, ikona z ReplicatedStorage.Ikony, věta pro hráče, co přidá }.
@@ -225,9 +236,7 @@ StromData.NODES = {} :: { Node }
 StromData.BY_ID = {} :: { [string]: Node }
 StromData.EDGES = {} :: { { string } }
 
-local function add(id: string, branch: string?, content: { any }, distance: number, angle: number, size: number, color: Color3)
-	-- Větve se lehce stáčejí, aby strom nevypadal jako hvězda z pravítka.
-	local direction = math.rad(angle + distance * 1.6)
+local function add(id: string, branch: string?, content: { any }, place: { number }, size: number, color: Color3)
 	local node: Node = {
 		index = #StromData.NODES + 1,
 		id = id,
@@ -240,7 +249,7 @@ local function add(id: string, branch: string?, content: { any }, distance: numb
 		level = content[2],
 		work = workFor(branch, content[2], size),
 		size = size,
-		position = Vector2.new(math.cos(direction), math.sin(direction)) * distance * StromData.UNIT,
+		position = Vector2.new(place[1], place[2]) * StromData.UNIT,
 		color = color,
 		links = {},
 	}
@@ -254,7 +263,7 @@ local function link(a: string, b: string)
 	table.insert(StromData.BY_ID[b].links, a)
 end
 
-add("start", nil, { "start", 1, 0, "START", "start", "Your tree starts here. Pick a branch!", {} }, 0, 0, 0, Color3.fromRGB(250, 241, 220))
+add("start", nil, { "start", 1, 0, "START", "start", "Your tree starts here. Pick a branch!", {} }, { 0, 0 }, 0, Color3.fromRGB(250, 241, 220))
 for _, branchId in StromData.BRANCH_ORDER do
 	local branch = StromData.BRANCHES[branchId]
 	local idOf: { [string]: string } = { start = "start" } -- místo -> id uzlu
@@ -263,12 +272,41 @@ for _, branchId in StromData.BRANCH_ORDER do
 		if content then
 			local id = `{branchId}_{content[1]}`
 			idOf[slot[1]] = id
-			add(id, branchId, content, slot[2], branch.angle + slot[3], slot[5], branch.color)
-			for _, parent in slot[4] do
+			add(id, branchId, content, POSITION[branchId][slot[1]], slot[3], branch.color)
+			for _, parent in slot[2] do
 				link(idOf[parent], id)
 			end
 		end
 	end
+end
+
+-- Kudy vede větev mezi dvěma uzly: body křivky od a k b. Od STARTu jde kmenem nahoru, nebo hlavním kořenem dolů.
+-- Stejnou křivku má i obrázek stromu, proto se po změně musí znovu vyrenderovat.
+StromData.CURVE = 10 -- z kolika rovných kousků je
+function StromData.curve(a: Node, b: Node): { Vector2 }
+	local unit = StromData.UNIT
+	local above = a.position.Y + b.position.Y < 0
+	local function direction(node: Node): (number, number)
+		if node.id == "start" then
+			return 0, if above then -1 else 1
+		end
+		local x, y = node.position.X, node.position.Y - (if above then -1.9 else 0.6) * unit
+		local length = math.sqrt(x * x + y * y)
+		return x / length, y / length
+	end
+	local ax, ay = direction(a)
+	local bx, by = direction(b)
+	local x1, y1, x4, y4 = a.position.X, a.position.Y, b.position.X, b.position.Y
+	local length = math.sqrt((x4 - x1) ^ 2 + (y4 - y1) ^ 2)
+	local first, last = length * (if a.id == "start" then 0.62 else 0.36), length * 0.36
+	local x2, y2, x3, y3 = x1 + ax * first, y1 + ay * first, x4 - bx * last, y4 - by * last
+	local points = {}
+	for step = 0, StromData.CURVE do
+		local t = step / StromData.CURVE
+		local k1, k2, k3, k4 = (1 - t) ^ 3, 3 * t * (1 - t) ^ 2, 3 * t * t * (1 - t), t ^ 3
+		table.insert(points, Vector2.new(x1 * k1 + x2 * k2 + x3 * k3 + x4 * k4, y1 * k1 + y2 * k2 + y3 * k3 + y4 * k4))
+	end
+	return points
 end
 
 -- Co hráč vlastní --------------------------------------------------------------------------------
