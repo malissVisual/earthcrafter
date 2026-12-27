@@ -3,7 +3,7 @@
 -- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
 -- Stavby odemčené za peníze jsou v atributu Stavby.
 -- Kromě bodů chce každý uzel odpracovat úkol své větve (StromData.WORK). prace = co hráč v které větvi kdy udělal, atributy Prace_<větev>.
--- Uložená data: { v, prace = { [větev] = číslo }, money, nodes = { id }, free = { id }, umi, stavby = { id }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+-- Uložená data: { v, prace = { [větev] = číslo }, money, nodes = { id }, free = { id }, umi, stavby = { id }, hotovo = { [stavba] = kolikrát }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -29,7 +29,7 @@ local BUY_COOLDOWN = 0.08
 local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 
 -- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
-type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, prace: { [string]: number }, saveAt: number, busy: boolean, left: boolean }
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, hotovo: { [string]: number }, prace: { [string]: number }, saveAt: number, busy: boolean, left: boolean }
 local states: { [Player]: State } = {}
 local lastBuy: { [Player]: number } = {}
 local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
@@ -81,6 +81,26 @@ function KopaniApi.work(player: Player, branch: string, amount: number)
 	end
 end
 
+-- Dokončené stavby má hráč v atributu Hotovo ("bazen:2,podzemni:1"), razítko na kartě kreslí VyberClient.
+local function publishDone(player: Player, state: State)
+	local list = {}
+	for id, count in state.hotovo do
+		table.insert(list, `{id}:{count}`)
+	end
+	table.sort(list)
+	player:SetAttribute("Hotovo", table.concat(list, ","))
+end
+
+-- Volá SilyServer po dostavění za každého, kdo na stavbě pracoval.
+function KopaniApi.finished(player: Player, id: string)
+	local state = states[player]
+	if state then
+		state.hotovo[id] = (state.hotovo[id] or 0) + 1
+		state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
+		publishDone(player, state)
+	end
+end
+
 -- Spojí naučené věci z uložení s tím, co se hráč naučil, než se data načetla.
 local function joinLearned(a: string, b: string): string
 	local seen, list = {}, {}
@@ -122,6 +142,7 @@ local function save(player: Player, state: State, release: boolean): boolean
 				data.umi = state.umi
 				data.prace = table.clone(state.prace)
 				data.stavby = state.stavby
+				data.hotovo = table.clone(state.hotovo)
 				data.lock = if release then nil else { server = SERVER, time = os.time() }
 				return data, { player.UserId }
 			end)
@@ -182,7 +203,7 @@ local function onPlayerAdded(player: Player)
 	if states[player] then
 		return
 	end
-	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, prace = {}, saveAt = math.huge, busy = false, left = false }
+	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, hotovo = {}, prace = {}, saveAt = math.huge, busy = false, left = false }
 	states[player] = state
 	setStatus(player, state, "loading")
 	publish(player, state)
@@ -236,6 +257,12 @@ local function onPlayerAdded(player: Player)
 			end
 		end
 		player:SetAttribute("Stavby", table.concat(state.stavby, ","))
+		for id, count in if typeof(data.hotovo) == "table" then data.hotovo else {} do
+			if typeof(id) == "string" and typeof(count) == "number" then
+				state.hotovo[id] = (state.hotovo[id] or 0) + count
+			end
+		end
+		publishDone(player, state)
 		player:SetAttribute("Umi", joinLearned(tostring(data.umi or ""), player:GetAttribute("Umi") or ""))
 	end
 	state.money, state.umi = money.Value, player:GetAttribute("Umi") or ""

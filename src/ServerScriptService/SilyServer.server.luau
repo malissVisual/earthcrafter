@@ -32,8 +32,14 @@ local function onPhase()
 		-- Odměna za stavbu (def.reward ve Stavby) + bonus ze stromu.
 		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
 		for _, player in Players:GetPlayers() do
+			if workOf(player) <= (before[player] or 0) then
+				continue
+			end
+			if def and KopaniApi.finished then
+				KopaniApi.finished(player, site:GetAttribute("Building")) -- razítko BUILT na kartě
+			end
 			local bonus = (def and def.reward or 0) + Vylepseni.value(player, "hotovo")
-			if bonus > 0 and workOf(player) > (before[player] or 0) then
+			if bonus > 0 then
 				KopaniApi.addMoney(player, bonus)
 				powerEvent:FireClient(player, "Finish", bonus)
 			end
