@@ -288,24 +288,14 @@ local function digGoal(from: Vector3, hold: string): Goal
 		return { at = machinePad.Position + Vector3.new(0, 5, 0), name = "Dirt Machine", text = "Bag full. Stand by the Dirt Machine to sell the dirt" }
 	end
 	local stairs = site:GetAttribute("DigStage") == "Stairs"
-	local text = if stairs then `{hold} to dig the blue ground, the stairs go there` else `{hold} to dig inside the white lines`
+	local text = if stairs then `{hold} to dig inside the blue frame, the stairs go there` else `{hold} to dig inside the white lines`
 	-- Šipka ukazuje na začátku kroku, u schodů pořád, a když už zbývá jen pár kostek nebo žádná není poblízku.
 	local all = cells:GetChildren()
 	local nearby = #workspace:GetPartBoundsInRadius(from, 11, cellFilter) > 0
 	local show = stairs or (site:GetAttribute("Progress") or 0) < 0.06 or #all < 120 or not nearby
-	local best: BasePart?, bestScore = nil, math.huge
-	if show then
-		for _, cell in all do
-			if cell:IsA("BasePart") and (cell.Name == "Stair") == stairs then
-				-- nejdřív to, co je nahoře, kope se odshora
-				local score = (cell.Position - from).Magnitude - cell.Position.Y * 2.5
-				if score < bestScore then
-					best, bestScore = cell, score
-				end
-			end
-		end
-	end
-	return { at = best and best.Position + Vector3.new(0, 1.6, 0), name = "Dig here", text = text, always = true, cell = best }
+	-- Celé místo, kde ještě zbývá hlína, jemně ohraničuje KopejTadyClient a píše sem jeho střed. Jednotlivé bloky se neoznačují (přání majitele).
+	local at: Vector3? = site:GetAttribute("KopejBod")
+	return { at = if show and at then at + Vector3.new(0, 1.6, 0) else nil, name = "Dig here", text = text, always = true }
 end
 
 -- Kam si má hráč stoupnout: před stůl nebo hromadu (z té strany, kde je jáma), u obrysu na zem pod ním.

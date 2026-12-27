@@ -1325,7 +1325,7 @@ RunService.Heartbeat:Connect(function()
 			text = "Bag full! Empty it at the machine"
 		elseif wrongPart and isNear then
 			badSpot = result
-			text = "Dig the blue ground first"
+			text = "Dig inside the blue frame first"
 		elseif result and canAct then
 			digCenter, digNormal = result.Position - result.Normal * 0.6, result.Normal
 		elseif isCell and not isNear then
@@ -1340,9 +1340,9 @@ RunService.Heartbeat:Connect(function()
 			nextAction = os.clock() + ACTION_INTERVAL / Vylepseni.workSpeed(player)
 			swing(shovel)
 			if result and digCenter then
-				digEffect(result.Position + result.Normal * 0.2, isRock, result.Instance:GetAttribute("Barva") or result.Instance.Color)
+				digEffect(result.Position + result.Normal * 0.2, isRock, result.Instance.Color)
 				if player:GetAttribute("BuffSilny") then
-					digEffect(result.Position + result.Normal * 0.5, isRock, result.Instance:GetAttribute("Barva") or result.Instance.Color)
+					digEffect(result.Position + result.Normal * 0.5, isRock, result.Instance.Color)
 				end
 				-- BatohClient podle toho pozná, že kostky letí do mého batohu.
 				player:SetAttribute("DigAt", digCenter)

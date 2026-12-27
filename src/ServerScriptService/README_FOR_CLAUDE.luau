@@ -228,12 +228,14 @@
    The X is bound to MenuContext.Zavrit (and sets Okno.Visible = false as a fallback; MenuClient forgets the page then). Roblox Esc menu also closes it.
    StromClient (Enabled = false, attribute Poznamka) and ReplicatedStorage.StromVzhled are RETIRED, kept only as a backup: never enable StromClient together with UpgradeMenuClient.
    The old tree texts in points 16, 18 and 40 about the tree LOOK (Blender render, POSITION, curve) no longer matter for players; node data in StromData is still used.
-50. TALL GRASS AND THE BLUE STAIRS (owner's wish 2026-12-27). Round order: 1 stakes, 2 "Cut the Tall Grass", 3 stairs (only builds without a plan), then the pit, then the build.
+50. TALL GRASS AND WHERE TO DIG (owner's wish 2026-12-27). Round order: 1 stakes, 2 "Cut the Tall Grass", 3 stairs (only builds without a plan), then the pit, then the build.
    Grass: ServerScriptService.Sekani (KopaniApi.Sekani) puts invisible squares "Porost" into Site.Trava when the round starts (at most about 70, bigger in bigger pits), PorostClient draws the tufts
    (TravaTrsy.trs_b) and the fall. Phase = "Dig" with Site.DigStage = "Grass": KopaniClient gives the scythe (tool id kosa, model Nastroje.kosa) and sends DigEvent(point), KopaniServer
    checks tool, pace and reach and calls Sekani.cut. Mowing pays nothing, so the total pay of a build is unchanged. TravaClient keeps its low tufts away where the grass was cut.
    Anything that reacts to Phase == "Dig" must count with DigStage "Grass" (no cells exist yet).
-   Stairs: KopejTadyClient colours all Stair cells blue (slow pulse) and draws a blue frame on the ground while DigStage = "Stairs". The real colour is in the cell attribute Barva.
+   Where to dig (owner's wish: only lightly visible, a label and a thin border around the whole area, never single blocks): KopejTadyClient groups the remaining dirt, draws one thin
+   half transparent box around the nearest group and writes its middle to the local attribute Site.KopejBod, HudClient puts the "Dig here" arrow there. While DigStage = "Stairs"
+   there is a thin blue frame on the ground around the stairs instead of the box.
    The old see-through stair shape deep in the ground (TvarSchodu) is gone, from above it looked shifted and players dug in the wrong place.
 ]]
 return {}

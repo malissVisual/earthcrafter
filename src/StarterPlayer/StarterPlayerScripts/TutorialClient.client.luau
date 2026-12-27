@@ -114,7 +114,7 @@ local function lesson(): (string?, string?)
 			return "Your bag is full", "You can't dig with a full bag. Follow the arrow to the Dirt Machine. It empties your bag and pays you the rest."
 		end
 		if site:GetAttribute("DigStage") == "Stairs" then
-			return "Stairs first", `The blue ground is where the stairs go. Look at it and {hold}. When it is gone, you can dig everywhere inside the white lines.`
+			return "Stairs first", `The stairs go inside the blue frame. Look at the ground there and {hold}. When the stairs are done, you can dig everywhere inside the white lines.`
 		end
 		return "Digging", `Look at the ground inside the white lines and {hold}. The dirt goes into your bag, you can see it in the bottom right corner.`
 	elseif phase == "Show" then

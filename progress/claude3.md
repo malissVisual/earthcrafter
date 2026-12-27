@@ -1,8 +1,8 @@
 # claude3
 Doing now: testing in game: pool water, torch lighting, repaired builds
 
-## 2026-12-27 Tall grass to cut, blue ground for the stairs
-- Done: new step 2 "Cut the Tall Grass" with a scythe (3 to 12 s, no pay). Ground where the stairs go is blue with a blue frame; the old see-through stair shape is gone.
+## 2026-12-27 Tall grass to cut, where to dig
+- Done: new step 2 "Cut the Tall Grass" with a scythe (3 to 12 s, no pay). Where to dig is only lightly marked: thin blue frame around the stairs, then a thin box around the whole area that still has dirt, with one "Dig here" label (no single block highlight). The old see-through stair shape is gone.
 - Changed: KopaniServer, KopaniClient, HudClient, TutorialClient, TravaClient, BatohClient, Stavby (TOOLS.kosa), README_FOR_CLAUDE. New: Sekani, PorostClient, KopejTadyClient
 - Studio: yes. Only in Studio: model ReplicatedStorage.Nastroje.kosa.
 - Not tested in Play. In Edit only: scripts compile, grass can be cut to the end in all 30 builds.

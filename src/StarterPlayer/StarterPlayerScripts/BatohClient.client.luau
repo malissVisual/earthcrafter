@@ -126,7 +126,7 @@ cells.ChildRemoved:Connect(function(cell)
 			local ghost = Instance.new("Part")
 			ghost.Anchored = true
 			ghost.CanCollide, ghost.CanQuery, ghost.CanTouch, ghost.CastShadow = false, false, false, false
-			ghost.Size, ghost.CFrame, ghost.Color, ghost.Material = old.Size * 0.97, old.CFrame, old:GetAttribute("Barva") or old.Color, old.Material
+			ghost.Size, ghost.CFrame, ghost.Color, ghost.Material = old.Size * 0.97, old.CFrame, old.Color, old.Material
 			ghost.Parent = folder
 			local tween = TweenService:Create(ghost, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = Vector3.one * 0.05 })
 			tween.Completed:Once(function()
@@ -142,7 +142,7 @@ cells.ChildRemoved:Connect(function(cell)
 				return from + Vector3.new(0, -1, 0)
 			end
 			local ore = removedCell:GetAttribute("Ruda")
-			throw(from, goal, if ore then Mineraly.LIST[ore].color else removedCell:GetAttribute("Barva") or removedCell.Color, if ore then Enum.Material.SmoothPlastic else removedCell.Material, 0.42, 2.2)
+			throw(from, goal, if ore then Mineraly.LIST[ore].color else removedCell.Color, if ore then Enum.Material.SmoothPlastic else removedCell.Material, 0.42, 2.2)
 		end
 		if mine then
 			soundIndex = soundIndex % #digSounds + 1
