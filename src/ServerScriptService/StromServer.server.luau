@@ -312,7 +312,7 @@ ReplicatedStorage:WaitForChild("RoomEvent").OnServerEvent:Connect(function(playe
 	local state = states[player]
 	local stats = player:FindFirstChild("leaderstats")
 	local money = stats and stats:FindFirstChild("Money") :: IntValue?
-	if not def or not state or state.status == "loading" or not money or Stavby.isUnlocked(player, id) or money.Value < def.price then
+	if not def or not state or state.status == "loading" or not money or Stavby.isUnlocked(player, id) or money.Value < def.price or (player:GetAttribute("Uroven") or 1) < def.level then
 		return
 	end
 	money.Value -= def.price

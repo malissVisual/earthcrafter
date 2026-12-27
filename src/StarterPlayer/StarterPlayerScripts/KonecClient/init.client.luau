@@ -229,9 +229,12 @@ end
 
 for id, choice in choices do
 	choice.button.Activated:Connect(function()
-		myChoice = id
-		endVoteEvent:FireServer(id)
-		if id == "lobby" then
+		local built = Stavby.LIST[site:GetAttribute("Building") or ""]
+		-- Po tutoriálu vede obojí do lobby mezi ostatní hráče.
+		local send = if built and built.tutorial then "lobby" else id
+		myChoice = send
+		endVoteEvent:FireServer(send)
+		if send == "lobby" then
 			canOpen = false
 			setOpen(false)
 			endFlight(true)
@@ -355,7 +358,7 @@ local function nextBuild(): string
 		return "WHAT'S NEXT?"
 	end
 	local money, name = stat(player, "Money"), string.upper(best.name)
-	if (player:GetAttribute("Uroven") or 1) < (best.level or 1) then
+	if (player:GetAttribute("Uroven") or 1) < best.level then
 		return `NEXT: {name}  AT LEVEL {best.level}`
 	end
 	return if money >= best.price then `YOU CAN BUY: {name}` else `NEXT: {name}  {dollars(money)} / {dollars(best.price)}`

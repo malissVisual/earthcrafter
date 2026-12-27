@@ -37,9 +37,11 @@ local PAGES = {
 	-- top a bottom = barvy dlaždice vpravo, tab = barva otevřené záložky v okně
 	{ id = "Spin", title = "LUCKY SPIN", icon = "spin", key = "R", side = "right", top = Color3.fromRGB(255, 222, 92), bottom = Color3.fromRGB(255, 140, 30) },
 	{ id = "Odmeny", title = "REWARDS", icon = "odmeny", key = "K", side = "right", top = Color3.fromRGB(255, 142, 158), bottom = Color3.fromRGB(222, 48, 78), tab = Color3.fromRGB(246, 98, 116) },
+	{ id = "Skiny", title = "MY SKINS", icon = "lopata_diamantova", key = "J", side = "right", top = Color3.fromRGB(206, 160, 255), bottom = Color3.fromRGB(122, 66, 206), tab = Color3.fromRGB(172, 122, 240) },
 	{ id = "Obchod", title = "UPGRADE TREE", icon = "obchod", key = "B", side = "right", top = Color3.fromRGB(164, 236, 104), bottom = Color3.fromRGB(56, 162, 62), tab = Color3.fromRGB(104, 196, 84) },
 	{ id = "Nastaveni", title = "SETTINGS", icon = "nastaveni", key = "P", side = "right", top = Color3.fromRGB(176, 200, 226), bottom = Color3.fromRGB(84, 108, 146), tab = Color3.fromRGB(132, 160, 196) },
 	{ id = "Urovne", title = "LEVELS", key = "L" }, -- bez ikonky po straně, otevírá se ukazatelem XP
+	{ id = "SkinShop", title = "SKIN SHOP" }, -- bez ikonky i záložky, otevírá se jen u stánku SHOP v lobby
 }
 
 local gui = Instance.new("ScreenGui")
@@ -413,7 +415,7 @@ local function openMenu(id: string?)
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
 		-- Až po KopaniClient, který na stejné tlačítko nastavuje svůj výběr.
 		task.defer(function()
-			GuiService.SelectedObject = if openPage then tabButtons[openPage] else nil
+			GuiService.SelectedObject = if openPage == "SkinShop" then closeButton elseif openPage then tabButtons[openPage] else nil
 		end)
 	end
 end
@@ -431,7 +433,7 @@ for index, page in PAGES do
 	content.Parent = window
 	pages[page.id] = content
 	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - (if MenuData.SPIN_ON then 1 else 2)) * 87), UDim2.fromOffset(68, 78), CREAM, 1, "")
-	tab.Visible = page.id ~= "Spin" or MenuData.SPIN_ON
+	tab.Visible = page.id ~= "SkinShop" and (page.id ~= "Spin" or MenuData.SPIN_ON)
 	if page.icon then
 		addIcon(tab, page.icon, 0.8)
 	else
@@ -699,7 +701,7 @@ local levelTrack = box(levelBox, UDim2.fromOffset(80, 10), UDim2.fromOffset(438,
 local levelFill = box(levelTrack, UDim2.new(), UDim2.fromScale(0, 1), BLUE, 0, 14)
 local levelText = label(levelTrack, UDim2.new(), UDim2.fromScale(1, 1), 18, WHITE, "", 2)
 levelText.ZIndex = 2
-label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place {Vylepseni.PIECE_PARTS} parts +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish} XP`)
+label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place {Vylepseni.PIECE_PARTS} parts +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish[1]} to {MenuData.XP.finish[5]} XP`)
 local levelList = Instance.new("ScrollingFrame")
 levelList.Position = UDim2.fromOffset(0, 82)
 levelList.Size = UDim2.fromOffset(536, 278)
@@ -1199,6 +1201,19 @@ for index, id in MenuData.SETTINGS_ORDER do
 	end
 end
 
+-- Stránky: moje skiny a skin shop (celé jsou v Menu.SkinyStranka) -------------------------------------------------------------------
+for id, shop in { Skiny = false, SkinShop = true } do
+	require(menu:WaitForChild("SkinyStranka"))({
+		shop = shop, page = pages[id], box = box, gloss = gloss, label = label, button = button, say = say,
+		isOpen = function(): boolean
+			return window.Visible
+		end,
+		open = function()
+			openMenu(id)
+		end,
+	})
+end
+
 -- Starý obchod v KopaniClient -----------------------------------------------------------------------------------------
 -- Schová se jeho tlačítko i okno. Když je okno „otevřené“, KopaniClient nekope a nehlasuje,
 -- proto se mu tady nastavuje podle nového menu.
@@ -1288,7 +1303,7 @@ local function placeSides(touch: boolean, fit: number, wanted: number, size: Vec
 	right.Position = if touch then UDim2.new(1, -8, 0, 6) else UDim2.new(1, -14, 0, 50 + room / 2)
 	for _, scale in sideScales do
 		scale.Scale = if touch then math.max(0.01, math.min(fit * wanted * 0.88, (size.X - 32 - (if inLobby then 0 else 284 * taskScale)) / 520))
-			else math.min(fit * wanted * 0.92, room / 540) -- čtyři tlačítka po 122 a mezery mají 512
+			else math.min(fit * wanted * 0.92, room / 540) -- čtyři tlačítka po 122 a mezery mají 512 (se Spinem je jich pět: 642)
 	end
 end
 
@@ -1332,7 +1347,7 @@ local function refresh()
 	moneyScale.Scale = if touch then math.max(0.01, math.min(fit * wanted, (size.X - 28) / 480)) else fit * wanted
 	moneyButton.AnchorPoint = if touch then Vector2.new(0, 0) else Vector2.new(0, 1)
 	moneyButton.Position = if touch then UDim2.new(0, 14, 0, if inLobby then (if size.X < 1020 * fit * wanted + 36 then 14 + 116 * fit * wanted else 4) else 18 + 86 * math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted) else UDim2.new(0, 14, 1, -14)
-	windowScale.Scale = math.min(1.25 * wanted, size.X / 690, size.Y / 500)
+	windowScale.Scale = math.min(1.6 * wanted, size.X / 690, size.Y / 500)
 	-- XP je nad penězi, na mobilu vedle nich.
 	local zoom = moneyScale.Scale
 	xpButton.Visible = moneyButton.Visible and loaded
