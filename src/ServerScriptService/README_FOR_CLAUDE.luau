@@ -80,7 +80,9 @@
 	   Owner's wish: UPGRADES ARE A GRIND and the start is hard. Every node also needs a finished JOB of its branch (StromData.WORK: dig blocks, carry steps, place pieces,
 	   earn money, empty dirt). Buffy counts the work, StromServer saves it (data.prace, attributes Prace_<branch>), a bought node uses its work up. No free point,
 	   small starting stats (STATS base), slow first levels (FIRST_LEVELS), first pits are 3 deep. The first nodes are strong, so the player feels each one.
-	   LOOK of the tree: blueprint background, wooden plates, paper card with the job bar. Nodes that are not next yet are only dots on the plan.
+	   LOOK of the tree (owner's wish: a big real tree, nothing childish): a Blender render of a night forest and a cut through the soil. BUILD, CARRY, MONEY are branches,
+	   DIG, BAG are roots, START is at the foot of the trunk. Bought branches glow, leaves (or mushrooms at the roots) grow with every upgrade. Plates and the card are dark and plain.
+	   The picture follows StromData.POSITION and StromData.curve: after a change run docs/tree-check/overlap_check.js strom/strom.json, blender/strom.py, blender/strom_dily.py and upload it again.
 	   To test as a new player in Studio: ServerStorage attribute NovyHrac = your UserId. Nothing is loaded or saved then, delete the attribute to get your progress back. The SHOP icon is now UPGRADE TREE.
 	   GEAR page is gone (owner's wish), shovels come only from levels (not from the spin) and equip themselves. The XP bar and the bag bar are THICK on purpose,
 	   the owner did not like the thin lines.

@@ -3,3 +3,5 @@ __pycache__/
 *.blend1
 *.lock
 /test.rbxl*
+# rezy pro hru, udela je blender/strom_dily.py
+/strom/dil_*.png
