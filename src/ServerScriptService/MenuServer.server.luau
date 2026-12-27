@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local menu = ReplicatedStorage:WaitForChild("Menu")
 local MenuData = require(menu:WaitForChild("MenuData"))
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
+local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
 local request = menu:WaitForChild("MenuAkce")
 
 local DAY = 86400
@@ -182,6 +183,9 @@ end
 local actions: { [string]: (Player, Session, any) -> { [string]: any } } = {}
 
 function actions.spin(player, session)
+	if not MenuData.SPIN_ON then
+		return { ok = false, text = "Lucky Spin is closed right now" }
+	end
 	local data = session.data
 	if os.clock() < session.busyUntil then
 		return { ok = false, text = "Still spinning" }
@@ -231,7 +235,7 @@ function actions.daily(player, session)
 		addMoney(player, reward.money)
 	end
 	data.spins += reward.spins or 0
-	return { ok = true, text = if reward.money then `+{reward.money} coins!` else `+{reward.spins} spin!` }
+	return { ok = true, text = if reward.money then `+${reward.money}!` else `+{reward.spins} spin!` }
 end
 
 function actions.setting(_, session, value)
@@ -304,8 +308,9 @@ local site = workspace:WaitForChild("Site")
 site:GetAttributeChangedSignal("Phase"):Connect(function()
 	local phase = site:GetAttribute("Phase")
 	if phase == "Show" then
+		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
 		for player in worked do
-			giveXp(player, MenuData.XP.finish)
+			giveXp(player, MenuData.XP.finish[if def then def.stars else 1])
 		end
 	end
 	if phase == "Show" or phase == "Choose" then
@@ -326,6 +331,12 @@ local function watchWork(player: Player, name: string, moneyEach: number, xpEach
 		end
 		worked[player] = true
 		giveXp(player, made * xpEach)
+		-- XP za práci jsou společné: stejně dostane každý, kdo v tomhle kole taky pracoval a je na stavbě. Peníze ne.
+		for other in worked do
+			if other ~= player and not other:GetAttribute("VLobby") and not other:GetAttribute("NaZakladne") then
+				giveXp(other, made * xpEach)
+			end
+		end
 		-- Zbytek po zaokrouhlení se schová na příště.
 		local extra = made * moneyEach * MenuData.GEAR[session.data.equipped].bonus + session.bonusRest
 		session.bonusRest = extra % 1
@@ -338,7 +349,9 @@ end
 -- Hráči ----------------------------------------------------------------------------------
 local function onPlayerAdded(player: Player)
 	local saved, loaded = nil, false
-	if store then
+	-- Zkouška ve Studiu od nuly, stejný přepínač má StromServer.
+	local fresh = RunService:IsStudio() and game:GetService("ServerStorage"):GetAttribute("NovyHrac") == player.UserId
+	if store and not fresh then
 		for attempt = 1, 3 do
 			local ok, result = pcall(function()
 				return store:GetAsync("User_" .. player.UserId)

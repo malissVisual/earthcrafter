@@ -437,10 +437,6 @@ function actions.go(self, player, session)
 	if #self.plots == 0 or not rootOf(player) then
 		return
 	end
-	if player:GetAttribute("Pushing") then
-		self:fail(player, "Put the wheelbarrow down first")
-		return
-	end
 	local first = not player:GetAttribute("NaZakladne")
 	player:SetAttribute("NaZakladne", true)
 	if not session.plot and not self:givePlot(player) then

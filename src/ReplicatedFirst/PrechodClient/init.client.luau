@@ -192,6 +192,7 @@ local function team(): { Player }
 end
 
 local prepared: number? = nil -- pro který EndsAt už se scéna připravila
+local started: number? = nil -- který start už proběhl. StartAt po přesunu ještě chvíli zůstává, bez tohohle by se scéna pustila dvakrát.
 local function watchStart(root: BasePart?)
 	if not site or joining then
 		return
@@ -202,7 +203,7 @@ local function watchStart(root: BasePart?)
 	local endsAt = if startAt then startAt elseif phase == "Choose" then nil else site:GetAttribute("EndsAt")
 	local left = if endsAt then endsAt - workspace:GetServerTimeNow() else nil
 	if startSeen then
-		if phase == startPhase and (not left or left > 1) then
+		if phase == startPhase and endsAt ~= startSeen and (not left or left > 1) then
 			startSeen, holdUntil = nil, 0 -- start se odložil
 			if sceneTime then
 				sceneEnd = sceneTime
@@ -210,7 +211,7 @@ local function watchStart(root: BasePart?)
 		end
 		return
 	end
-	if player:GetAttribute("NaZakladne") or not left or left < -1 then
+	if player:GetAttribute("NaZakladne") or not left or left < -1 or endsAt == started then
 		return
 	end
 	if phase == "Choose" and left < PREPARE and prepared ~= endsAt and not sceneTime and not GuiService.ReducedMotionEnabled then
@@ -229,7 +230,7 @@ local function watchStart(root: BasePart?)
 	-- Po dostavění se přesouvá jen ten, kdo ještě neodešel do lobby.
 	local moves = phase == "Choose" or (phase == "Show" and root ~= nil and root.Position.X < LOBBY_X)
 	if moves and left < (if scene then SCENE_LEAD else LEAD) then
-		startSeen, startPhase = endsAt, phase
+		startSeen, startPhase, started = endsAt, phase, endsAt
 		holdUntil = os.clock() + WAIT_FOR_MOVE
 		if phase == "Choose" and scene then
 			sceneTime, sceneEnd = 0, SCENE_MAX
@@ -278,8 +279,9 @@ RunService.RenderStepped:Connect(function(delta)
 		local out = math.clamp((now - sceneEnd) / Placnuti.OUT, 0, 1)
 		scene.update(now, out)
 		if out >= 1 then
-			dropScene() -- obraz už je tmavý, kamera se vrátí hráči a závěs se otevře
-			zaves.snap()
+			zaves.snap() -- obraz už je tmavý, kamera se vrátí hráči a závěs se otevře
+			zaves.update(0, true)
+			dropScene()
 		end
 	else
 		zaves.update(delta, os.clock() < holdUntil and not joining)

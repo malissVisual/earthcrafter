@@ -317,8 +317,6 @@ local function refreshPanel(phase: string?)
 		shown, text = { "vybrat" }, "Pick a build on the board"
 	elseif phase == "Dig" then
 		shown, text = { "kopat" }, "Dig inside the white lines"
-	elseif phase == "Build" and player:GetAttribute("Pushing") then
-		shown, text = { "kolecko" }, "Park the wheelbarrow. Load it at a pile"
 	elseif phase == "Build" and key == "WORKBENCH" and oldText then
 		-- Surový materiál a pracovní stůl: větu skládá KopaniClient.
 		shown = if carry then { Stavby.madeOf(carry) } else {}
@@ -347,7 +345,7 @@ local function refreshPanel(phase: string?)
 		frame.Visible = shown[index] ~= nil
 		setIcon(frame, shown[index])
 	end
-	countText.Visible = phase == "Build" and carry ~= nil and not player:GetAttribute("Pushing")
+	countText.Visible = phase == "Build" and carry ~= nil
 	countText.Text = `{player:GetAttribute("CarryCount") or 0}×`
 end
 

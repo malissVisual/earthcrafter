@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
+local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
 local KopaniApi = require(ServerScriptService:WaitForChild("KopaniApi"))
 local powerEvent = ReplicatedStorage:WaitForChild("PowerEvent")
 local site = workspace:WaitForChild("Site")
@@ -28,9 +29,17 @@ local function onPhase()
 			before[player] = workOf(player)
 		end
 	elseif phase == "Show" then
+		-- Odměna za stavbu (def.reward ve Stavby) + bonus ze stromu.
+		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
 		for _, player in Players:GetPlayers() do
-			local bonus = Vylepseni.value(player, "hotovo")
-			if bonus > 0 and workOf(player) > (before[player] or 0) then
+			if workOf(player) <= (before[player] or 0) then
+				continue
+			end
+			if def and KopaniApi.finished then
+				KopaniApi.finished(player, site:GetAttribute("Building")) -- razítko BUILT na kartě
+			end
+			local bonus = (def and def.reward or 0) + Vylepseni.value(player, "hotovo")
+			if bonus > 0 then
 				KopaniApi.addMoney(player, bonus)
 				powerEvent:FireClient(player, "Finish", bonus)
 			end

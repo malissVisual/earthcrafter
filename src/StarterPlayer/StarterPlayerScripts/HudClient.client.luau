@@ -1,7 +1,7 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Obrazovka během stavby: úkol vlevo nahoře, jedna věta dole, co držím vpravo dole a šipka k dalšímu cíli.
 -- Styl: výrazný úkol, bílá rada bez rámečku, vše se plynule prolíná.
--- Nic nerozhoduje, jen čte workspace.Site a atributy hráče (Carry, Pushing, Voda, Dirt, Drzim, StartAt).
+-- Nic nerozhoduje, jen čte workspace.Site a atributy hráče (Carry, Voda, Dirt, Drzim, StartAt).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -67,7 +67,7 @@ end
 local LEFT, CENTER, RIGHT = Enum.TextXAlignment.Left, Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
 
 -- úkol: tmavá kartička s ikonkou kroku, názvem a ukazatelem (přání majitele, má být vidět)
-local OUTLINE, PLATE = Color3.fromRGB(22, 28, 29), Color3.fromRGB(30, 39, 40)
+local OUTLINE, PLATE = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24)
 local HEAVY = Font.new(FAMILY, Enum.FontWeight.ExtraBold)
 local function plate(parent: Instance, position: UDim2, size: UDim2, color: Color3, radius: UDim, border: number): Frame
 	local frame = Instance.new("Frame")
@@ -96,7 +96,8 @@ local function bold(label: TextLabel)
 end
 
 local task_ = group("Ukol", Vector2.zero, UDim2.fromOffset(14, 10), UDim2.fromOffset(284, 82))
-plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), PLATE, UDim.new(0, 14), 1).BackgroundTransparency = 0.16
+local board = plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), WHITE, UDim.new(0, 14), 0)
+;(require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Zem")) :: any).earth(board, "deska") -- společný vzhled UI
 local taskCircle = plate(task_, UDim2.fromOffset(13, 13), UDim2.fromOffset(54, 54), WHITE, UDim.new(1, 0), 1)
 shade(taskCircle, Color3.fromRGB(255, 214, 96), Color3.fromRGB(240, 150, 44))
 local taskIcon = Instance.new("ImageLabel")
@@ -104,7 +105,8 @@ taskIcon.AnchorPoint, taskIcon.Position, taskIcon.Size = Vector2.new(0.5, 0.5), 
 taskIcon.BackgroundTransparency, taskIcon.ScaleType = 1, Enum.ScaleType.Fit
 taskIcon.Parent = taskCircle
 local stepText = write(task_, UDim2.fromOffset(79, 10), UDim2.fromOffset(124, 18), 15, HEAVY, LEFT)
-stepText.TextColor3 = Color3.fromRGB(255, 206, 84)
+stepText.TextColor3 = Color3.fromRGB(255, 220, 102)
+bold(stepText)
 local taskText = write(task_, UDim2.fromOffset(79, 28), UDim2.fromOffset(188, 25), 22, HEAVY, LEFT)
 taskText.TextScaled = true
 local taskTextLimit = Instance.new("UITextSizeConstraint")
@@ -114,7 +116,8 @@ bold(taskText)
 local taskBar = plate(task_, UDim2.fromOffset(79, 58), UDim2.fromOffset(186, 8), Color3.fromRGB(24, 17, 13), UDim.new(1, 0), 0)
 local taskFill = plate(taskBar, UDim2.new(), UDim2.fromScale(0, 1), WHITE, UDim.new(1, 0), 0)
 shade(taskFill, Color3.fromRGB(112, 225, 174), Color3.fromRGB(43, 175, 130))
-local taskPercent = write(task_, UDim2.fromOffset(205, 10), UDim2.fromOffset(60, 18), 16, BOLD, RIGHT)
+local taskPercent = write(task_, UDim2.fromOffset(205, 10), UDim2.fromOffset(60, 18), 16, HEAVY, RIGHT)
+bold(taskPercent)
 
 -- velký text uprostřed nahoře (odpočet) a DONE
 local top = group("Odpocet", Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 16), UDim2.fromOffset(500, 44))
@@ -150,7 +153,7 @@ local dropButton = Instance.new("TextButton")
 dropButton.Text, dropButton.BackgroundTransparency, dropButton.Size = "", 1, UDim2.fromScale(1, 1)
 dropButton.Parent = held
 dropButton.Activated:Connect(function()
-	if player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+	if player:GetAttribute("Carry") then
 		toolEvent:FireServer(nil)
 	end
 end)
@@ -307,10 +310,7 @@ local function below(at: Vector3, from: Vector3): { Vector3 }
 	return list
 end
 
-local function buildGoal(from: Vector3, press: string): Goal
-	if player:GetAttribute("Pushing") then
-		return { name = "", text = `Fill the wheelbarrow at a pile, then {press} to park it` }
-	end
+local function buildGoal(from: Vector3, press: string, hold: string, drop: string): Goal
 	local carry: string? = player:GetAttribute("Carry")
 	if carry then
 		local list = {}
@@ -322,7 +322,10 @@ local function buildGoal(from: Vector3, press: string): Goal
 				end
 			end
 			local item = nearest(from, list)
-			return { at = item and item.at, name = "Workbench", text = `Put the {materialName(carry)} on the workbench`, cell = item and item.what, walk = item and inFront(item.at) }
+			if not item then
+				return { name = "", text = `The workbenches are full. {drop} to put the {materialName(carry)} down` }
+			end
+			return { at = item and item.at, name = "Workbench", text = `Look at the workbench and {press} to put the {materialName(carry)} on it`, cell = item and item.what, walk = item and inFront(item.at) }
 		end
 		for _, ghost in ghosts:GetChildren() do
 			if ghost:GetAttribute("Material") == carry then
@@ -348,22 +351,29 @@ local function buildGoal(from: Vector3, press: string): Goal
 		local item = nearest(from, list)
 		if item then
 			local burns = carry == "pochoden"
-			return { at = item.at, name = if burns then "Light it" else `{materialName(carry)} here`, text = if burns then `Look at the fireplace and {press} to light it` else `Place the {materialName(carry)} on the outline`, cell = item.what, walk = below(item.at, from) }
+			return { at = item.at, name = if burns then "Light it" else `{materialName(carry)} here`, text = if burns then `Look at the fireplace and {press} to light it` else `Place the {materialName(carry)} on the outline, hold and aim to place more`, cell = item.what, walk = below(item.at, from) }
 		end
-		return { name = "", text = `No more {materialName(carry)} needed. Drop it` }
+		return { name = "", text = `No more {materialName(carry)} needed now. {drop} to put it down` }
 	end
 
 	-- Prázdné ruce: nejdřív rozdělaná práce na stole, pak hromada.
+	-- Počítá se jen to, co jde teď položit. Prkno, které čeká na kládu pod sebou, by hráče jen zdrželo.
+	local needed = {}
+	for _, ghost in ghosts:GetChildren() do
+		if ghost:FindFirstChildWhichIsA("BasePart") then
+			needed[ghost:GetAttribute("Material") or ""] = true
+		end
+	end
 	local list = {}
 	for _, bench in benches:GetChildren() do
 		local on = bench:GetAttribute("Material")
-		if on then
+		if on and needed[Stavby.madeOf(on)] then
 			table.insert(list, { at = bench:GetPivot().Position + Vector3.new(0, 7.5, 0), id = on, what = bench })
 		end
 	end
 	local item = nearest(from, list)
 	if item then
-		local text = if Stavby.MATERIALS[item.id].makes then `Look at the workbench and {press} to work the {materialName(item.id)}` else `Take the {materialName(item.id)} from the workbench`
+		local text = if Stavby.MATERIALS[item.id].makes then `Look at the workbench and {hold} to work the {materialName(item.id)}` else `Look at the workbench and {press} to take the {materialName(item.id)}`
 		return { at = item.at, name = "Workbench", text = text, cell = item.what, walk = inFront(item.at) }
 	end
 	for _, pile in depot:GetChildren() do
@@ -371,12 +381,21 @@ local function buildGoal(from: Vector3, press: string): Goal
 			table.insert(list, { at = pile:GetPivot().Position + Vector3.new(0, 7.5, 0), id = pile.Name, what = pile })
 		end
 	end
-	item = nearest(from, list)
-	if item then
-		local name = materialName(Stavby.rawOf(item.id))
-		return { at = item.at, name = name, text = `Get {name} from the pile`, cell = item.what, walk = inFront(item.at) }
+	-- Co leží na zemi a dá se teď položit na stavbu.
+	local ground = site:FindFirstChild("Odlozeno")
+	for _, thing in if ground then ground:GetChildren() else {} do
+		if thing.Name ~= "zebrik" and needed[Stavby.madeOf(thing.Name)] then
+			table.insert(list, { at = thing:GetPivot().Position + Vector3.new(0, 2.5, 0), id = thing.Name, what = thing, lies = true })
+		end
 	end
-	return { name = "", text = if #ghosts:GetChildren() > 0 then "Take the rest from a wheelbarrow or help a friend" else "" }
+	item = nearest(from, list)
+	if item and item.lies then
+		return { at = item.at, name = materialName(item.id), text = `Look at the {materialName(item.id)} on the ground and {press} to pick it up`, cell = item.what, walk = { item.at - Vector3.new(0, 2, 0) } }
+	elseif item then
+		local name = materialName(Stavby.rawOf(item.id))
+		return { at = item.at, name = name, text = if Stavby.rawOf(item.id) ~= item.id then `Take {name} from the pile, a workbench turns them into {materialName(item.id)}` else `Look at the pile and {press} to take {name}`, cell = item.what, walk = inFront(item.at) }
+	end
+	return { name = "", text = if #ghosts:GetChildren() > 0 then "Your friends carry the rest, give them a hand" else "" }
 end
 
 -- Žebřík: kdo ho nese, tomu šipka ukáže nejbližší stěnu. Když v hluboké jámě žádný není, pošle hráče ke stojanu.
@@ -394,7 +413,7 @@ local function ladderGoal(phase: string?, from: Vector3, press: string): Goal?
 	end
 	local folder = site:FindFirstChild("Zebriky")
 	local deep = phase == "Build" or (site:GetAttribute("Progress") or 0) > 0.2
-	local free = not player:GetAttribute("Carry") and not player:GetAttribute("Pushing")
+	local free = not player:GetAttribute("Carry")
 	if not def.plan or not site:GetAttribute("Zebriky") or not deep or not free or at.Y < 1 or not folder or #folder:GetChildren() > 0 then
 		return nil
 	end
@@ -403,7 +422,7 @@ local function ladderGoal(phase: string?, from: Vector3, press: string): Goal?
 			return nil -- kamarád už ho nese
 		end
 	end
-	return { at = ladderStand.Position + Vector3.new(0, 6, 0), name = "Ladders", text = "Take a ladder and put it in the pit" }
+	return { at = ladderStand.Position + Vector3.new(0, 6, 0), name = "Ladders", text = `Look at the ladders and {press} to take one` }
 end
 
 -- Nejbližší políčko v lobby, na které se dá stoupnout. Napřed volné a čekající, pak to, kde se už staví.
@@ -425,27 +444,44 @@ end
 
 local function findGoal(phase: string?, from: Vector3): Goal
 	local input = UserInputService.PreferredInput
-	local press = if input == Enum.PreferredInput.Touch then "tap the button" elseif input == Enum.PreferredInput.Gamepad then "R2" else "click"
+	local press = if input == Enum.PreferredInput.Touch then "tap the button" elseif input == Enum.PreferredInput.Gamepad then "press R2" else "click"
+	local hold = if input == Enum.PreferredInput.Touch then "hold the button" elseif input == Enum.PreferredInput.Gamepad then "hold R2" else "hold the left mouse button"
 	if player:GetAttribute("VLobby") or phase == "Choose" then
+		local tutorial = playerGui:FindFirstChild("TutorialHud")
+		local welcome = tutorial and tutorial:FindFirstChild("Okno")
+		if welcome and (welcome :: GuiObject).Visible then
+			return { name = "", text = "" } -- napřed ať si hráč vybere v uvítacím okně
+		end
 		local spot = nearestRoom(from)
 		if not spot or player:GetAttribute("InRoom") or player:GetAttribute("StartAt") or player:GetAttribute("NaZakladne") then
 			return { name = "", text = "" } -- na políčku všechno ukazuje VyberClient
 		end
-		return { at = spot + Vector3.new(0, 5, 0), name = "Start here", text = "Step into a circle to start a build" }
+		local menu, points = playerGui:FindFirstChild("MenuHud"), player:GetAttribute("Pointy") or 0
+		local text = "Step into a circle to start a build"
+		if menu and menu:GetAttribute("JdeKoupit") then
+			local open = if press == "click" then "Press B" else "Open the UPGRADE TREE"
+			text = `You have {points} skill {if points == 1 then "point" else "points"}. {open} to upgrade, then step into a circle`
+		end
+		return { at = spot + Vector3.new(0, 1, 0), name = "Start here", text = text }
 	end
 	local ladder = ladderGoal(phase, from, press)
 	if ladder then
 		return ladder
 	end
 	if phase == "Dig" then
-		return digGoal(from, if press == "tap the button" then "Hold the button" else `Hold {press}`)
+		return digGoal(from, "H" .. hold:sub(2))
 	elseif phase == "Build" then
-		return buildGoal(from, press)
+		-- V tutoriálu se hráč po kopání naučí prodat hlínu, i když batoh ještě není plný.
+		local def = Stavby.LIST[site:GetAttribute("Building") or ""]
+		if def and def.tutorial and (site:GetAttribute("Step") or 1) > 1 and (player:GetAttribute("Dirt") or 0) > 0 and not player:GetAttribute("Carry") then
+			return { at = machinePad.Position + Vector3.new(0, 5, 0), name = "Dirt Machine", text = "Stand by the Dirt Machine to sell your dirt", walk = { machinePad.Position + Vector3.new(0, 1, 0) } }
+		end
+		return buildGoal(from, press, hold, if input == Enum.PreferredInput.Touch then "Tap the item" elseif input == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Right-click")
 	elseif phase == "Water" then
 		if player:GetAttribute("Voda") then
 			return { at = (site:GetAttribute("Jama") :: CFrame):PointToWorldSpace(Stavby.poolSpot(site:GetAttribute("Building"))), name = "Pool", text = `Look at the pool and {press} to pour` }
 		end
-		return { at = well.Position + Vector3.new(0, 5, 0), name = "Well", text = "Fill your bucket at the well" }
+		return { at = well.Position + Vector3.new(0, 5, 0), name = "Well", text = `Look at the well and {press} to fill your bucket` }
 	end
 	return { name = "", text = "" }
 end
@@ -528,13 +564,11 @@ local function refresh()
 	end
 
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-	local key = if touch then "Tap to" elseif UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Q"
+	local key = if touch then "Tap to" elseif UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then "D-Pad Down" else "Right-click"
 	local carry: string? = player:GetAttribute("Carry")
 	local tool: string? = player:GetAttribute("Drzim")
 	local item, name, info, model = "", "", "", nil
-	if player:GetAttribute("Pushing") then
-		item, name, info = "kolecko", "Wheelbarrow", `{key}  park`
-	elseif carry then
+	if carry then
 		item, name, info = "m_" .. carry, `{materialName(carry)}  {player:GetAttribute("CarryCount") or 0}`, `{key}  drop`
 	elseif tool and working then
 		item, model = "t_" .. tool, toolModels:FindFirstChild(tool)
@@ -559,9 +593,12 @@ local function refresh()
 			wantShown[held] = false -- nejdřív zmizí stará věc
 		end
 	end
-	held.Position = if touch then UDim2.new(1, -20, 1, -190) else UDim2.new(1, -20, 1, -18)
 
 	local size = gui.AbsoluteSize
+	-- Na tabletu je skok od Robloxu větší a výš (kratší strana přes 500 bodů).
+	local bottom = if not touch then 18 elseif math.min(size.X, size.Y) > 500 then 225 else 134
+	held.Position = UDim2.new(1, -20, 1, -bottom)
+	gui:SetAttribute("Dole", bottom) -- čte BatohClient
 	local sizes = MenuData.SETTINGS.velikost
 	local wanted = sizes.values[player:GetAttribute("Nast_velikost") or sizes.default]
 	local zoom = math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted
@@ -571,14 +608,16 @@ local function refresh()
 	end
 	-- Na PC necháme místo pro peníze vlevo a předmět vpravo.
 	-- Na telefonu je předmět výš, dole jsou dotykové ovladače.
-	local margin = if touch then math.min(134, size.X * 0.21) else 32 + 320 * zoom
+	-- Na výšku je rada nad tlačítkem PLACE i nad batohem, na šířku mezi páčkou a tlačítkem.
+	local portrait = touch and size.Y > size.X
+	local margin = if portrait then 16 elseif touch then 230 else 32 + 320 * zoom
 	local available = size.X - 2 * margin
 	local stacked = not touch and available < 300 * zoom
 	if stacked then
 		available = size.X - 32
 	end
 	hint.Size = UDim2.fromOffset(math.clamp(available / zoom, 1, 620), 60)
-	hint.Position = UDim2.new(0.5, 0, 1, if stacked then -32 - 150 * zoom else -24)
+	hint.Position = UDim2.new(0.5, 0, 1, if portrait then -150 - 150 * zoom elseif stacked then -32 - 150 * zoom else -24)
 	gui:SetAttribute("Meritko", zoom) -- čte BatohClient
 end
 
@@ -610,7 +649,7 @@ task.spawn(function()
 		task.wait(0.6)
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-		floorRay.FilterDescendantsInstances = { character, site:FindFirstChild("Carts"), ghosts }
+		floorRay.FilterDescendantsInstances = { character, ghosts }
 		local points = {}
 		if root and goal.walk and site:GetAttribute("Phase") == "Build" then
 			for _, target in goal.walk do
@@ -676,7 +715,7 @@ RunService.PreRender:Connect(function(delta)
 	local progress = math.clamp(site:GetAttribute("Progress") or 0, 0, 1)
 	shownProgress += (progress - shownProgress) * math.min(1, delta * 8)
 	taskFill.Size = UDim2.fromScale(shownProgress, 1)
-	taskFill.Visible = shownProgress > 0.05
+	taskFill.Visible = shownProgress >= 0.005
 	taskPercent.Text = `{math.floor(shownProgress * 100 + 0.5)}%`
 	-- Kostka, kterou se má začít, jemně bliká.
 	startMark.Adornee = goal.cell
@@ -713,6 +752,16 @@ RunService.PreRender:Connect(function(delta)
 		end
 		local bob = if over > 1 then 0 else math.sin(os.clock() * 3.5) * 4
 		local target = UDim2.fromOffset(size.X / 2 + x - offset.X, math.min(size.Y / 2 + y - offset.Y - 30, size.Y - offset.Y - math.min(150, size.Y * 0.34)) + bob)
+		if UserInputService.PreferredInput == Enum.PreferredInput.Touch then -- nahoře jsou ikonky menu a peníze
+			local wide, high, tablet = gui.AbsoluteSize.X, gui.AbsoluteSize.Y, math.min(size.X, size.Y) > 500
+			local zoom, bottom = gui:GetAttribute("Meritko") or 1, gui:GetAttribute("Dole") or 134
+			local across = target.X.Offset
+			if over > 1 and target.Y.Offset > high - bottom - 160 * zoom then
+				across = math.min(across, wide - 60 - 250 * zoom) -- vpravo je batoh a věc v ruce
+			end
+			local lowest = if across > wide - (if tablet then 332 else 262) then high - (if tablet then 220 else 170) else math.huge -- vpravo dole je tlačítko PLACE
+			target = UDim2.fromOffset(across, math.min(math.max(target.Y.Offset, if size.Y > size.X then 190 else 124), lowest))
+		end
 		marker.Position = if marker.GroupTransparency > 0.95 then target else marker.Position:Lerp(target, math.min(1, delta * 25))
 		arrow.Rotation = angle
 	end

@@ -145,7 +145,7 @@ cells.ChildRemoved:Connect(function(cell)
 		end
 		if mine then
 			soundIndex = soundIndex % #digSounds + 1
-			play(digSounds[soundIndex], if hasRock then 0.4 else 0.55, if hasRock then 1.35 else 0.92 + math.random() * 0.2)
+			play(digSounds[soundIndex], if hasRock then 0.4 else 0.55, (if hasRock then 1.35 else 0.92 + math.random() * 0.2) * (0.4 + 0.6 * (player:GetAttribute("BuffPrace") or 1)))
 			if hasRock then
 				play(stoneSound, 0.5, 1.7 + math.random() * 0.25)
 			end
@@ -287,7 +287,7 @@ for _, name in { "Building", "Marks" } do
 			if os.clock() - lastClick > 0.05 then
 				lastClick = os.clock()
 				placeIndex = placeIndex % #placeSounds + 1
-				play(placeSounds[placeIndex], 0.45, 0.85 + math.random() * 0.3)
+				play(placeSounds[placeIndex], 0.45, (0.85 + math.random() * 0.3) * (0.4 + 0.6 * (player:GetAttribute("BuffKlad") or 1)))
 			end
 			return
 		end
@@ -302,7 +302,7 @@ for _, name in { "Building", "Marks" } do
 		if os.clock() - lastClick > 0.05 then
 			lastClick = os.clock()
 			placeIndex = placeIndex % #placeSounds + 1
-			play(placeSounds[placeIndex], 0.45, 0.85 + math.random() * 0.3)
+			play(placeSounds[placeIndex], 0.45, (0.85 + math.random() * 0.3) * (0.4 + 0.6 * (player:GetAttribute("BuffKlad") or 1)))
 		end
 	end)
 end
@@ -351,8 +351,8 @@ local function pill(parent: Instance, position: UDim2, size: UDim2, color: Color
 	frame.Parent = parent
 	return frame
 end
-local bar = pill(card, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 39, 40), 1)
-bar.BackgroundTransparency = 0.15
+;(require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Zem")) :: any).earth(pill(card, UDim2.fromOffset(20, 3), UDim2.fromOffset(212, 44), WHITE, 0), "deska") -- společný vzhled UI
+local bar = pill(card, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 18, 11), 0)
 local fill = pill(bar, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0)
 local fillColor = Instance.new("UIGradient")
 fillColor.Rotation = 90
@@ -433,14 +433,14 @@ RunService.PreRender:Connect(function(delta)
 	local full = dirt >= size
 	shown += (dirt / size - shown) * math.min(1, delta * 12)
 	showEdges(full and site:GetAttribute("Phase") == "Dig", delta)
-	card.Visible = (site:GetAttribute("Phase") == "Dig" and not player:GetAttribute("VLobby")) or dirt > 0
+	card.Visible = (site:GetAttribute("Phase") == "Dig" and not player:GetAttribute("VLobby")) or (dirt > 0 and site:GetAttribute("Building") == "campfire") -- v tutoriálu se učí batoh vyprázdnit, jinde se zbytek prodá sám
 	local hud = player.PlayerGui:FindFirstChild("CistyHud")
 	local zoom = hud and hud:GetAttribute("Meritko") or 1
 	cardScale.Scale = zoom
 	-- vpravo dole, hned nad nástrojem v ruce (skupina Drzim v HudClient)
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 	card.AnchorPoint = Vector2.new(1, 1)
-	card.Position = UDim2.new(1, -4, 1, (if touch then -190 else -18) - 90 * zoom)
+	card.Position = UDim2.new(1, -4, 1, -(hud and hud:GetAttribute("Dole") or 18) - (if touch then 78 else 90) * zoom)
 	amountText.Text = if full then "BAG FULL!" else `{dirt} / {size}`
 	fillColor.Color = if full then FULL_COLOR else DIRT_COLOR
 	fill.Size = UDim2.fromScale(math.clamp(shown, 0, 1), 1)
@@ -488,75 +488,3 @@ RunService.PreRender:Connect(function(delta)
 	lastDirt = dirt
 end)
 
--- Kolečka: kolo se točí podle toho, jak daleko kolečko ujelo --------------------------------
-local WHEEL_RADIUS = 0.75
-local cartFolder = site:WaitForChild("Carts")
-local rolling = {}
--- Kolečko v rukou: plynule do nich dojede a pak se naklání podle země pod předním kolem.
-local WHEEL_AHEAD = 7 -- jak daleko před tělem je kolo
-local groundParams = RaycastParams.new()
-groundParams.FilterType = Enum.RaycastFilterType.Exclude
-groundParams.RespectCanCollide = true
-local groundAt = 0
-local function holdCart(state, hold: Weld, delta: number)
-	local body = hold.Part0
-	if not body then
-		return
-	end
-	if state.hold ~= hold then
-		state.hold, state.base, state.born, state.lean = hold, hold.C0, os.clock(), 0
-	end
-	if os.clock() > groundAt then
-		groundAt = os.clock() + 1
-		local ignored: { Instance } = { cartFolder }
-		for _, other in Players:GetPlayers() do
-			if other.Character then
-				table.insert(ignored, other.Character)
-			end
-		end
-		groundParams.FilterDescendantsInstances = ignored
-	end
-	local feet = hold:GetAttribute("Nohy") or 3
-	local hit = workspace:Raycast((body.CFrame * CFrame.new(0, 2.2 - feet, -WHEEL_AHEAD)).Position, Vector3.new(0, -5, 0), groundParams)
-	local lean = if hit then math.clamp(math.atan2(hit.Position.Y - (body.Position.Y - feet), WHEEL_AHEAD), -0.4, 0.4) else 0
-	state.lean += (lean - state.lean) * math.min(1, delta * 10)
-	local t = math.min(1, (os.clock() - state.born) / 0.28)
-	local wanted = CFrame.new(0, -feet, 0) * CFrame.Angles(state.lean, 0, 0) * CFrame.new(0, feet, 0) * state.base
-	hold.C0 = (hold:GetAttribute("Od") or wanted):Lerp(wanted, t * t * (3 - 2 * t))
-end
-RunService.PreRender:Connect(function(delta)
-	for _, cart in cartFolder:GetChildren() do
-		local root = cart:FindFirstChild("Korba")
-		if not root then
-			continue
-		end
-		local state = rolling[root]
-		if not state then
-			state = { at = root.Position, angle = 0, welds = {} }
-			for _, weld in cart:GetDescendants() do
-				if weld:IsA("Weld") and weld.Name == "Toceni" then
-					table.insert(state.welds, { weld = weld, base = weld.C0 })
-				end
-			end
-			if #state.welds < 3 then
-				continue -- ještě se nenačetlo celé
-			end
-			rolling[root] = state
-			root.Destroying:Once(function()
-				rolling[root] = nil
-			end)
-		end
-		local hold = root:FindFirstChild("Drzeni")
-		if hold then
-			holdCart(state, hold, delta)
-		end
-		local moved = (root.Position - state.at):Dot(root.CFrame.LookVector)
-		state.at = root.Position
-		if math.abs(moved) > 0.001 and math.abs(moved) < 10 then
-			state.angle -= moved / WHEEL_RADIUS
-			for _, wheel in state.welds do
-				wheel.weld.C0 = CFrame.new(wheel.base.Position) * CFrame.Angles(state.angle, 0, 0) * wheel.base.Rotation
-			end
-		end
-	end
-end)

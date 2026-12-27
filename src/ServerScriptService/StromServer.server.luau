@@ -1,7 +1,9 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
 -- Strom vylepšení na serveru: nákup uzlů a ukládání peněz, uzlů a naučených věcí (atribut Umi).
 -- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
--- Uložená data: { v, money, nodes = { id }, free = { id }, umi, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+-- Stavby odemčené za peníze jsou v atributu Stavby.
+-- Kromě bodů chce každý uzel odpracovat úkol své větve (StromData.WORK). prace = co hráč v které větvi kdy udělal, atributy Prace_<větev>.
+-- Uložená data: { v, prace = { [větev] = číslo }, money, nodes = { id }, free = { id }, umi, stavby = { id }, hotovo = { [stavba] = kolikrát }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -11,6 +13,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local StromData = require(ReplicatedStorage:WaitForChild("StromData"))
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
+local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
 local KopaniApi = require(ServerScriptService:WaitForChild("KopaniApi"))
 local buyEvent = ReplicatedStorage:WaitForChild("BuyEvent")
 local powerEvent = ReplicatedStorage:WaitForChild("PowerEvent")
@@ -26,7 +29,7 @@ local BUY_COOLDOWN = 0.08
 local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 
 -- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
-type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, cart: boolean, saveAt: number, busy: boolean, left: boolean }
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, hotovo: { [string]: number }, prace: { [string]: number }, saveAt: number, busy: boolean, left: boolean }
 local states: { [Player]: State } = {}
 local lastBuy: { [Player]: number } = {}
 local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
@@ -61,6 +64,40 @@ local function publish(player: Player, state: State)
 	end
 	if KopaniApi.applySpeed then
 		KopaniApi.applySpeed(player)
+	end
+end
+
+local function publishWork(player: Player, state: State)
+	for branch in StromData.WORK do
+		player:SetAttribute("Prace_" .. branch, math.floor(state.prace[branch] or 0))
+	end
+end
+
+-- Volá Buffy za každou práci, kterou hráč udělá. Atributy se posílají jednou za vteřinu.
+function KopaniApi.work(player: Player, branch: string, amount: number)
+	local state = states[player]
+	if state then
+		state.prace[branch] = (state.prace[branch] or 0) + amount
+	end
+end
+
+-- Dokončené stavby má hráč v atributu Hotovo ("bazen:2,podzemni:1"), razítko na kartě kreslí VyberClient.
+local function publishDone(player: Player, state: State)
+	local list = {}
+	for id, count in state.hotovo do
+		table.insert(list, `{id}:{count}`)
+	end
+	table.sort(list)
+	player:SetAttribute("Hotovo", table.concat(list, ","))
+end
+
+-- Volá SilyServer po dostavění za každého, kdo na stavbě pracoval.
+function KopaniApi.finished(player: Player, id: string)
+	local state = states[player]
+	if state then
+		state.hotovo[id] = (state.hotovo[id] or 0) + 1
+		state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
+		publishDone(player, state)
 	end
 end
 
@@ -103,7 +140,9 @@ local function save(player: Player, state: State, release: boolean): boolean
 				data.nodes = StromData.toList(state.owned)
 				data.free = StromData.toList(state.free)
 				data.umi = state.umi
-				data.kolecko = state.cart or nil
+				data.prace = table.clone(state.prace)
+				data.stavby = state.stavby
+				data.hotovo = table.clone(state.hotovo)
 				data.lock = if release then nil else { server = SERVER, time = os.time() }
 				return data, { player.UserId }
 			end)
@@ -125,7 +164,8 @@ end
 
 -- Vrátí data a true, nebo nil a false, když se načíst nedají. Dokud drží zámek jiný server, čeká.
 local function load(player: Player): ({ [string]: any }?, boolean)
-	if not hasStore then
+	-- Zkouška ve Studiu: koho má ServerStorage v atributu NovyHrac (UserId), ten hraje od nuly a nic se mu nenačte ani neuloží.
+	if not hasStore or (RunService:IsStudio() and game:GetService("ServerStorage"):GetAttribute("NovyHrac") == player.UserId) then
 		return nil, false
 	end
 	local failed = 0
@@ -163,7 +203,7 @@ local function onPlayerAdded(player: Player)
 	if states[player] then
 		return
 	end
-	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", cart = false, saveAt = math.huge, busy = false, left = false }
+	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, hotovo = {}, prace = {}, saveAt = math.huge, busy = false, left = false }
 	states[player] = state
 	setStatus(player, state, "loading")
 	publish(player, state)
@@ -204,13 +244,30 @@ local function onPlayerAdded(player: Player)
 				state.free[id] = StromData.BY_ID[id].branch ~= "bag" or nil
 			end
 		end
+		-- Kdo hrál, než přibyly úkoly, má za koupené uzly odpracováno.
+		local worked = if typeof(data.prace) == "table" then data.prace else nil
+		for branch in StromData.WORK do
+			local before = if worked then math.max(0, tonumber(worked[branch]) or 0) else StromData.workSpent(state.owned, branch)
+			state.prace[branch] = (state.prace[branch] or 0) + before
+		end
 		money.Value += math.max(0, math.floor(tonumber(data.money) or 0)) -- k tomu, co si stihl vydělat
-		state.cart = data.kolecko == true
-		player:SetAttribute("MaKolecko", state.cart or nil)
+		for _, id in if typeof(data.stavby) == "table" then data.stavby else {} do
+			if typeof(id) == "string" then
+				table.insert(state.stavby, id)
+			end
+		end
+		player:SetAttribute("Stavby", table.concat(state.stavby, ","))
+		for id, count in if typeof(data.hotovo) == "table" then data.hotovo else {} do
+			if typeof(id) == "string" and typeof(count) == "number" then
+				state.hotovo[id] = (state.hotovo[id] or 0) + count
+			end
+		end
+		publishDone(player, state)
 		player:SetAttribute("Umi", joinLearned(tostring(data.umi or ""), player:GetAttribute("Umi") or ""))
 	end
 	state.money, state.umi = money.Value, player:GetAttribute("Umi") or ""
 	money.Changed:Connect(function(value)
+		KopaniApi.work(player, "money", math.max(0, value - state.money))
 		state.money = value
 	end)
 	player:GetAttributeChangedSignal("Umi"):Connect(function()
@@ -223,10 +280,8 @@ local function onPlayerAdded(player: Player)
 	end
 	state.saveAt = os.clock() + SAVE_EVERY
 	setStatus(player, state, if ok then "ok" else "offline")
+	publishWork(player, state)
 	publish(player, state)
-	if state.cart and KopaniApi.giveCart then
-		KopaniApi.giveCart(player)
-	end
 end
 
 local leaving = 0
@@ -266,36 +321,31 @@ buyEvent.OnServerEvent:Connect(function(player: Player, id: any)
 	elseif (player:GetAttribute("Uroven") or 1) < node.level then
 		powerEvent:FireClient(player, "Refused", node.id, `Unlocks at level {node.level}`)
 		return
+	elseif StromData.workOn(state.owned, node, state.prace[node.branch or ""] or 0) < node.work then
+		powerEvent:FireClient(player, "Refused", node.id, `Job first: {StromData.workText(node)}`)
+		return
 	elseif pointsOf(player, state) < node.price then
 		powerEvent:FireClient(player, "Refused", node.id, "Level up to get more points")
 		return
 	end
 	state.owned[node.id] = true
 	publish(player, state)
-	if node.effects.kolecko and KopaniApi.giveCart then
-		KopaniApi.giveCart(player)
-	end
 	state.saveAt = math.min(state.saveAt, now + SAVE_AFTER_BUY)
 end)
 
--- Kolečko se kupuje za peníze na podstavci v lobby. Kdo ho nemá, ten na staveništi žádné nedostane.
-task.spawn(function()
-	local prompt = workspace:WaitForChild("ObchodKolecko"):WaitForChild("Podstavec"):WaitForChild("Koupit") :: ProximityPrompt
-	prompt.Triggered:Connect(function(player: Player)
-		local state = states[player]
-		local stats = player:FindFirstChild("leaderstats")
-		local money = stats and stats:FindFirstChild("Money") :: IntValue?
-		if not state or state.status == "loading" or state.cart or not money or money.Value < Vylepseni.CART_PRICE then
-			return
-		end
-		state.cart = true
-		money.Value -= Vylepseni.CART_PRICE
-		player:SetAttribute("MaKolecko", true)
-		state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
-		if KopaniApi.giveCart then
-			KopaniApi.giveCart(player)
-		end
-	end)
+-- Stavby se odemykají za peníze v okně s výběrem (VyberClient). Peníze i stavba se ukládají najednou.
+ReplicatedStorage:WaitForChild("RoomEvent").OnServerEvent:Connect(function(player: Player, action: any, id: any)
+	local def = if action == "buy" and typeof(id) == "string" then Stavby.LIST[id] else nil
+	local state = states[player]
+	local stats = player:FindFirstChild("leaderstats")
+	local money = stats and stats:FindFirstChild("Money") :: IntValue?
+	if not def or not state or state.status == "loading" or not money or Stavby.isUnlocked(player, id) or money.Value < def.price or (player:GetAttribute("Uroven") or 1) < def.level then
+		return
+	end
+	money.Value -= def.price
+	table.insert(state.stavby, id)
+	player:SetAttribute("Stavby", table.concat(state.stavby, ","))
+	state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
 end)
 
 Players.PlayerAdded:Connect(onPlayerAdded)
@@ -318,6 +368,7 @@ end)
 while true do
 	task.wait(1)
 	for player, state in table.clone(states) do
+		publishWork(player, state)
 		if state.status == "ok" and not state.busy and os.clock() >= state.saveAt then
 			task.spawn(save, player, state, false)
 		end

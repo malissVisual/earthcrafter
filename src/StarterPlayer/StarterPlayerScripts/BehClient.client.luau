@@ -7,7 +7,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local SPRINT = 1.35 -- kolikrát rychlejší je sprint s prázdnýma rukama (nástroj v ruce se nepočítá)
-local CART = 1.12 -- s kolečkem
 local MAX_SPEED = 55 -- stejný strop jako ve Vylepseni, rychleji by hráč prolétával zdmi
 local SPRINT_FOV = 9 -- o kolik stupňů se rozšíří pohled při plném sprintu
 -- Násobek při sprintu podle toho, co hráč nese. Čím těžší, tím pomaleji.
@@ -19,6 +18,7 @@ local WEIGHT = {
 local OTHER = 1.18 -- materiál, který v tabulce chybí
 
 local player = Players.LocalPlayer
+local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local action = ReplicatedStorage:WaitForChild("Inputs"):WaitForChild("MenuContext"):WaitForChild("Beh") :: InputAction
 
 local current: Humanoid? = nil
@@ -42,11 +42,10 @@ if player.Character then
 end
 
 local function sprintFactor(): number
-	if player:GetAttribute("Pushing") then
-		return CART
-	end
 	local carry = player:GetAttribute("Carry")
-	return if carry then WEIGHT[carry] or OTHER else SPRINT
+	local top = SPRINT + Vylepseni.value(player, "sprint")
+	local loaded = if carry then WEIGHT[carry] or OTHER else top
+	return loaded + math.max(0, top - loaded) * Vylepseni.value(player, "lehke") -- silák náklad tolik necítí
 end
 
 local wide = 0 -- o kolik je pohled právě širší
@@ -64,7 +63,10 @@ RunService:BindToRenderStep("Beh", Enum.RenderPriority.Camera.Value + 2, functio
 		humanoid.WalkSpeed = want
 	end
 
-	local goal = if running and not GuiService.ReducedMotionEnabled then SPRINT_FOV * (factor - 1) / (SPRINT - 1) else 0
+	local goal = if running and not GuiService.ReducedMotionEnabled then SPRINT_FOV * math.min(1.25, (factor - 1) / (SPRINT - 1)) else 0
+	if player:GetAttribute("BuffBeh") and humanoid.MoveDirection.Magnitude > 0.1 and not GuiService.ReducedMotionEnabled then
+		goal += 4 -- rozběh ze stromu (Light Feet, Job Well Done...)
+	end
 	wide += (goal - wide) * math.min(1, delta * 7)
 	local camera = workspace.CurrentCamera
 	local fov = player:GetAttribute("Fov")

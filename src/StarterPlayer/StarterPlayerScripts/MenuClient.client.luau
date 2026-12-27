@@ -15,6 +15,7 @@ local SoundService = game:GetService("SoundService")
 local menu = ReplicatedStorage:WaitForChild("Menu")
 local MenuData = require(menu:WaitForChild("MenuData"))
 local Obrazky = require(menu:WaitForChild("Obrazky")) -- 3D ikonky z Blenderu
+local Zem = require(menu:WaitForChild("Zem")) :: any -- společný vzhled oken a tlačítek
 local request = menu:WaitForChild("MenuAkce")
 local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local Ikony = require(ReplicatedStorage:WaitForChild("Ikony"))
@@ -37,9 +38,11 @@ local PAGES = {
 	-- top a bottom = barvy dlaždice vpravo, tab = barva otevřené záložky v okně
 	{ id = "Spin", title = "LUCKY SPIN", icon = "spin", key = "R", side = "right", top = Color3.fromRGB(255, 222, 92), bottom = Color3.fromRGB(255, 140, 30) },
 	{ id = "Odmeny", title = "REWARDS", icon = "odmeny", key = "K", side = "right", top = Color3.fromRGB(255, 142, 158), bottom = Color3.fromRGB(222, 48, 78), tab = Color3.fromRGB(246, 98, 116) },
+	{ id = "Skiny", title = "MY SKINS", icon = "lopata_diamantova", key = "J", side = "right", top = Color3.fromRGB(206, 160, 255), bottom = Color3.fromRGB(122, 66, 206), tab = Color3.fromRGB(172, 122, 240) },
 	{ id = "Obchod", title = "UPGRADE TREE", icon = "obchod", key = "B", side = "right", top = Color3.fromRGB(164, 236, 104), bottom = Color3.fromRGB(56, 162, 62), tab = Color3.fromRGB(104, 196, 84) },
 	{ id = "Nastaveni", title = "SETTINGS", icon = "nastaveni", key = "P", side = "right", top = Color3.fromRGB(176, 200, 226), bottom = Color3.fromRGB(84, 108, 146), tab = Color3.fromRGB(132, 160, 196) },
 	{ id = "Urovne", title = "LEVELS", key = "L" }, -- bez ikonky po straně, otevírá se ukazatelem XP
+	{ id = "SkinShop", title = "SKIN SHOP" }, -- bez ikonky i záložky, otevírá se jen u stánku SHOP v lobby
 }
 
 local gui = Instance.new("ScreenGui")
@@ -148,73 +151,6 @@ local function gloss(frame: GuiObject, edge: number)
 	shade.Parent = frame
 end
 
--- Vrstva s oříznutými rohy, do které se kreslí textura.
-local function canvas(parent: Instance, position: UDim2, size: UDim2, color: Color3, radius: number): CanvasGroup
-	local layer = Instance.new("CanvasGroup")
-	layer.Position, layer.Size = position, size
-	layer.BackgroundColor3, layer.BorderSizePixel = color, 0
-	layer.ZIndex = 0
-	round(layer, UDim.new(0, radius))
-	layer.Parent = parent
-	return layer
-end
-
--- Dřevo: prkna s léty a suky. Paper: krémový papír s vlákny. Obojí jen z rámečků, bez obrázků.
-local function wood(parent: Instance, width: number, height: number, radius: number)
-	local layer = canvas(parent, UDim2.new(), UDim2.fromScale(1, 1), Color3.fromRGB(150, 94, 52), radius)
-	local random = Random.new(11)
-	local count = math.round(height / 67)
-	local plank = height / count
-	for row = 0, count - 1 do
-		local tone = random:NextNumber(0.88, 1.08)
-		local board = box(layer, UDim2.fromOffset(0, row * plank), UDim2.fromOffset(width, plank), Color3.fromRGB(math.min(255, 164 * tone), 104 * tone, 58 * tone), 0, 0)
-		local shade = Instance.new("UIGradient")
-		shade.Rotation = 90
-		shade.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, WHITE),
-			ColorSequenceKeypoint.new(0.85, Color3.fromRGB(222, 212, 204)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(120, 104, 96)),
-		})
-		shade.Parent = board
-		box(board, UDim2.new(), UDim2.new(1, 0, 0, 2), Color3.fromRGB(226, 164, 104), 0, 0).BackgroundTransparency = 0.45
-		for _ = 1, 9 do
-			local grain = box(board, UDim2.fromOffset(random:NextInteger(-60, width - 60), random:NextInteger(7, plank - 8)), UDim2.fromOffset(random:NextInteger(70, 260), random:NextInteger(1, 3)), Color3.fromRGB(86, 48, 24), 0, 2)
-			grain.BackgroundTransparency = random:NextNumber(0.62, 0.82)
-		end
-		local knot = box(board, UDim2.fromOffset(random:NextInteger(20, width - 60), random:NextInteger(14, plank - 30)), UDim2.fromOffset(26, 13), Color3.fromRGB(96, 54, 28), 0, 7)
-		knot.BackgroundTransparency = 0.5
-		box(knot, UDim2.fromOffset(6, 3), UDim2.fromOffset(14, 7), Color3.fromRGB(66, 36, 18), 0, 4).BackgroundTransparency = 0.35
-		local seam = box(board, UDim2.fromOffset(random:NextInteger(120, width - 120), 0), UDim2.new(0, 2, 1, 0), Color3.fromRGB(70, 38, 20), 0, 0)
-		seam.BackgroundTransparency = 0.3
-	end
-end
-local function paper(parent: Instance, position: UDim2, size: UDim2)
-	local back = box(parent, position, size, CREAM, 3, 14)
-	back.ZIndex = 0
-	local layer = canvas(back, UDim2.new(), UDim2.fromScale(1, 1), WHITE, 14)
-	local shade = Instance.new("UIGradient")
-	shade.Rotation = 65
-	shade.Color = ColorSequence.new(Color3.fromRGB(255, 249, 232), Color3.fromRGB(240, 220, 180))
-	shade.Parent = layer
-	local random = Random.new(5)
-	local width, height = size.X.Offset, size.Y.Offset
-	for index = 1, 110 do
-		local fiber = box(layer, UDim2.fromOffset(random:NextInteger(0, width), random:NextInteger(0, height)), if index % 3 == 0 then UDim2.fromOffset(3, 3) else UDim2.fromOffset(random:NextInteger(8, 26), 1), Color3.fromRGB(150, 104, 58), 0, 2)
-		fiber.Rotation = random:NextInteger(-40, 40)
-		fiber.BackgroundTransparency = random:NextNumber(0.72, 0.88)
-	end
-	-- ztmavené okraje
-	for _, side in { { 0, 0, 0 }, { 180, 1, 0 }, { 90, 0, 0 }, { 270, 0, 1 } } do
-		local flat = side[1] % 180 == 0
-		local edge = box(layer, UDim2.fromScale(side[2], side[3]), if flat then UDim2.new(0, 26, 1, 0) else UDim2.new(1, 0, 0, 26), Color3.fromRGB(170, 116, 62), 0, 0)
-		edge.AnchorPoint = Vector2.new(side[2], side[3])
-		local fade = Instance.new("UIGradient")
-		fade.Rotation = side[1]
-		fade.Transparency = NumberSequence.new(0.6, 1)
-		fade.Parent = edge
-	end
-end
-
 local function label(parent: Instance, position: UDim2, size: UDim2, textSize: number, color: Color3, text: string, border: number?): TextLabel
 	local result = Instance.new("TextLabel")
 	result.Position = position
@@ -247,9 +183,9 @@ local function button(parent: Instance, position: UDim2, size: UDim2, color: Col
 	result.TextColor3 = WHITE
 	result.Text = text
 	round(result, UDim.new(0, 12))
-	outline(result, 2)
+	outline(result, 2) -- Zem.slab obrys vypne, stránka se skiny si ho zapíná u vybrané karty
 	outline(result, 1.5, true)
-	gloss(result, 3)
+	Zem.slab(result)
 	local scale = Instance.new("UIScale")
 	scale.Parent = result
 	result.MouseEnter:Connect(function()
@@ -329,14 +265,14 @@ window.Active = true
 window.ZIndex = 10
 local windowScale = Instance.new("UIScale")
 windowScale.Parent = window
-wood(window, 660, 470, 20)
-paper(window, UDim2.fromOffset(103, 64), UDim2.fromOffset(547, 396))
-for _, at in { Vector2.new(9, 9), Vector2.new(651, 9), Vector2.new(9, 461), Vector2.new(651, 461) } do -- hřebíky v rozích
-	local nail = box(window, UDim2.fromOffset(at.X - 5, at.Y - 5), UDim2.fromOffset(10, 10), Color3.fromRGB(255, 206, 96), 2, 5)
-	gloss(nail, 4)
+Zem.earth(window, "menu")
+do
+	local back = box(window, UDim2.fromOffset(103, 64), UDim2.fromOffset(541, 390), CREAM, 0, 14)
+	back.ZIndex = 0
+	Zem.slab(back)
 end
 local titleText = left(label(window, UDim2.fromOffset(112, 10), UDim2.fromOffset(300, 46), 36, WHITE, "", 3))
-local moneyPill = box(window, UDim2.fromOffset(424, 15), UDim2.fromOffset(160, 38), Color3.fromRGB(44, 28, 18), 3, 19)
+local moneyPill = box(window, UDim2.fromOffset(424, 15), UDim2.fromOffset(160, 38), Color3.fromRGB(30, 18, 11), 0, 12)
 moneyPill.BackgroundTransparency = 0.15
 local windowMoney = label(moneyPill, UDim2.fromOffset(34, 0), UDim2.new(1, -46, 1, 0), 24, GOLD, "", 2)
 do
@@ -413,7 +349,7 @@ local function openMenu(id: string?)
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
 		-- Až po KopaniClient, který na stejné tlačítko nastavuje svůj výběr.
 		task.defer(function()
-			GuiService.SelectedObject = if openPage then tabButtons[openPage] else nil
+			GuiService.SelectedObject = if openPage == "SkinShop" then closeButton elseif openPage then tabButtons[openPage] else nil
 		end)
 	end
 end
@@ -430,7 +366,8 @@ for index, page in PAGES do
 	content.Visible = false
 	content.Parent = window
 	pages[page.id] = content
-	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - 1) * 87), UDim2.fromOffset(68, 78), CREAM, 1, "")
+	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - (if MenuData.SPIN_ON then 1 else 2)) * 87), UDim2.fromOffset(68, 78), CREAM, 1, "")
+	tab.Visible = page.id ~= "SkinShop" and (page.id ~= "Spin" or MenuData.SPIN_ON)
 	if page.icon then
 		addIcon(tab, page.icon, 0.8)
 	else
@@ -478,6 +415,7 @@ for index, page in PAGES do
 	item.BackgroundTransparency = 1
 	item.Size = UDim2.fromOffset(116, 122)
 	item.LayoutOrder = index
+	item.Visible = page.id ~= "Spin" or MenuData.SPIN_ON
 	item.Parent = sides[page.side]
 
 	-- Všechno je ve vnitřním rámečku, aby se tlačítko zvětšovalo od středu a neposouvalo ostatní ve sloupci.
@@ -490,26 +428,11 @@ for index, page in PAGES do
 	local press = Instance.new("UIScale")
 	press.Parent = inner
 
-	-- barevná dlaždice: nahoře světlá, dole tmavší hrana
-	local back = box(inner, UDim2.fromOffset(13, 5), UDim2.fromOffset(90, 86), WHITE, 0, 19)
-	local shade = Instance.new("UIGradient")
-	shade.Rotation = 90
-	shade.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, page.top),
-		ColorSequenceKeypoint.new(0.9, page.bottom),
-		ColorSequenceKeypoint.new(0.91, page.bottom:Lerp(DARK, 0.35)),
-		ColorSequenceKeypoint.new(1, page.bottom:Lerp(DARK, 0.35)),
-	})
-	shade.Parent = back
-	local edge = Instance.new("UIStroke")
-	edge.Thickness = 2
-	edge.Color = Color3.fromRGB(22, 28, 29)
-	edge.Parent = back
-	local shine = box(back, UDim2.fromOffset(7, 6), UDim2.new(1, -14, 0, 34), WHITE, 0, 17) -- lesk nahoře
-	local shineFade = Instance.new("UIGradient")
-	shineFade.Rotation = 90
-	shineFade.Transparency = NumberSequence.new(0.76, 1)
-	shineFade.Parent = shine
+	-- Kámen, při výběru se obarví podle stránky.
+	local STONE = Color3.fromRGB(104, 108, 113)
+	local back = box(inner, UDim2.fromOffset(13, 5), UDim2.fromOffset(90, 86), STONE, 0, 19)
+	Zem.slab(back)
+	local highlight = page.top:Lerp(page.bottom, 0.5)
 
 	local holder = Instance.new("Frame")
 	holder.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -519,8 +442,16 @@ for index, page in PAGES do
 	holder.ZIndex = 2
 	holder.Parent = inner
 	addIcon(holder, page.icon, 1)
-	local title = label(inner, UDim2.fromOffset(-12, 92), UDim2.fromOffset(140, 26), 17, WHITE, page.title, 2)
+	-- tmavý podklad, aby šel popisek přečíst i před nápisem v lobby
+	local title = label(inner, UDim2.fromOffset(58, 95), UDim2.fromOffset(0, 22), 16, WHITE, page.title)
+	title.AnchorPoint = Vector2.new(0.5, 0)
+	title.AutomaticSize = Enum.AutomaticSize.X
+	title.BackgroundTransparency, title.BackgroundColor3 = 0.15, Color3.fromRGB(36, 22, 13)
 	title.ZIndex = 3
+	round(title, UDim.new(0, 7))
+	local titleSpace = Instance.new("UIPadding")
+	titleSpace.PaddingLeft, titleSpace.PaddingRight = UDim.new(0, 8), UDim.new(0, 8)
+	titleSpace.Parent = title
 	local chip = label(inner, UDim2.fromOffset(1, -3), UDim2.fromOffset(28, 28), 17, DARK, page.key)
 	chip.BackgroundTransparency = 0
 	chip.BackgroundColor3 = CREAM
@@ -550,15 +481,14 @@ for index, page in PAGES do
 	local over = false
 	local function hover(on: boolean)
 		over = on
+		tween(back, 0.15, Enum.EasingStyle.Quad, { BackgroundColor3 = if on then highlight else STONE })
 		if on then
 			playSound("hover")
 			tween(press, 0.25, Enum.EasingStyle.Back, { Scale = 1.07 })
-			tween(holder, 0.32, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(104, 104), Rotation = -6 })
-			tween(edge, 0.15, Enum.EasingStyle.Quad, { Color = CREAM })
+			tween(holder, 0.32, Enum.EasingStyle.Back, { Size = UDim2.fromOffset(86, 86), Rotation = -6 })
 		else
 			tween(press, 0.18, Enum.EasingStyle.Quad, { Scale = 1 })
-			tween(holder, 0.2, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(94, 94), Rotation = 0 })
-			tween(edge, 0.2, Enum.EasingStyle.Quad, { Color = DARK })
+			tween(holder, 0.2, Enum.EasingStyle.Quad, { Size = UDim2.fromOffset(78, 78), Rotation = 0 })
 		end
 	end
 	item.MouseButton1Down:Connect(function()
@@ -619,20 +549,23 @@ moneyButton.Parent = gui
 local moneyScale = Instance.new("UIScale")
 moneyScale.Parent = moneyButton
 local moneyBack = box(moneyButton, UDim2.fromOffset(20, 9), UDim2.fromOffset(200, 52), WHITE, 0, 26)
-moneyBack.BackgroundTransparency = 1 -- čistý styl: jen ikonka a bílé číslo (viz HudClient)
-do
-	local shade = Instance.new("UIGradient")
-	shade.Rotation = 90
-	shade.Color = ColorSequence.new(Color3.fromRGB(104, 78, 58), Color3.fromRGB(34, 24, 18))
-	shade.Parent = moneyBack
-end
+Zem.earth(moneyBack, "deska")
 local moneyIcon = Instance.new("Frame")
 moneyIcon.ZIndex = 2
 moneyIcon.Size = UDim2.fromOffset(70, 70)
 moneyIcon.BackgroundTransparency = 1
 moneyIcon.Parent = moneyButton
 addIcon(moneyIcon, "penize", 1)
-local moneyText = left(label(moneyButton, UDim2.fromOffset(82, 0), UDim2.fromOffset(130, 70), 32, WHITE, "0", 1))
+local moneyText = left(label(moneyButton, UDim2.fromOffset(74, 14), UDim2.fromOffset(132, 42), 30, GOLD, "0", 2))
+local function fitNumber(text: TextLabel)
+	text.TextScaled = true
+	text.TextWrapped = false
+	local cap = Instance.new("UITextSizeConstraint")
+	cap.MaxTextSize = text.TextSize
+	cap.Parent = text
+end
+fitNumber(moneyText)
+fitNumber(windowMoney)
 moneyText.ZIndex = 2
 moneyButton.Activated:Connect(function()
 	openMenu("Obchod")
@@ -648,20 +581,21 @@ xpButton.Size = UDim2.fromOffset(240, 50)
 xpButton.Parent = gui
 local xpScale = Instance.new("UIScale")
 xpScale.Parent = xpButton
-local xpTrack = box(xpButton, UDim2.fromOffset(30, 11), UDim2.fromOffset(190, 28), Color3.fromRGB(30, 39, 40), 1, 14)
-xpTrack.BackgroundTransparency = 0.15
-local xpFill = box(xpTrack, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0, 14)
+Zem.earth(box(xpButton, UDim2.fromOffset(20, 3), UDim2.fromOffset(220, 44), WHITE, 0, 0), "deska")
+local xpTrack = box(xpButton, UDim2.fromOffset(30, 11), UDim2.fromOffset(172, 28), Color3.fromRGB(30, 18, 11), 0, 10)
+local xpFill = box(xpTrack, UDim2.new(), UDim2.fromScale(0, 1), WHITE, 0, 10)
 do
 	local shade = Instance.new("UIGradient")
 	shade.Rotation = 90
-	shade.Color = ColorSequence.new(Color3.fromRGB(75, 182, 183), Color3.fromRGB(29, 122, 134))
+	shade.Color = ColorSequence.new(Color3.fromRGB(146, 204, 78), Color3.fromRGB(86, 142, 40))
 	shade.Parent = xpFill
 end
 local xpText = label(xpTrack, UDim2.fromOffset(24, 0), UDim2.new(1, -40, 1, 0), 17, WHITE, "", 2)
+fitNumber(xpText)
 xpText.ZIndex = 2
 local xpLevel = xpBadge(xpButton, UDim2.fromOffset(34, 25), 46, 24)
 do
-	local chip = label(xpButton, UDim2.fromOffset(208, 13), UDim2.fromOffset(25, 25), 16, DARK, "L")
+	local chip = label(xpButton, UDim2.fromOffset(207, 13), UDim2.fromOffset(24, 24), 16, DARK, "L")
 	chip.BackgroundTransparency = 0
 	chip.BackgroundColor3 = CREAM
 	chip.ZIndex = 4
@@ -670,19 +604,20 @@ do
 	table.insert(keyChips, chip)
 end
 local xpGain = left(label(xpButton, UDim2.fromOffset(240, 8), UDim2.fromOffset(140, 34), 24, BLUE:Lerp(WHITE, 0.35), "", 3))
+fitNumber(xpGain)
 xpButton.Activated:Connect(function()
 	openMenu("Urovne")
 end)
 
 -- Stránka: levely
 local levelBox = box(pages.Urovne, UDim2.fromOffset(2, 0), UDim2.fromOffset(532, 74), SAND, 2, 12)
-gloss(levelBox, 4)
+Zem.slab(levelBox)
 local levelBig = xpBadge(levelBox, UDim2.fromOffset(40, 37), 56, 28)
 local levelTrack = box(levelBox, UDim2.fromOffset(80, 10), UDim2.fromOffset(438, 28), DARK, 0, 14)
 local levelFill = box(levelTrack, UDim2.new(), UDim2.fromScale(0, 1), BLUE, 0, 14)
 local levelText = label(levelTrack, UDim2.new(), UDim2.fromScale(1, 1), 18, WHITE, "", 2)
 levelText.ZIndex = 2
-label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place a piece +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish} XP`)
+label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place {Vylepseni.PIECE_PARTS} parts +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish[1]} to {MenuData.XP.finish[5]} XP`)
 local levelList = Instance.new("ScrollingFrame")
 levelList.Position = UDim2.fromOffset(0, 82)
 levelList.Size = UDim2.fromOffset(536, 278)
@@ -694,7 +629,7 @@ levelList.BorderSizePixel = 0
 levelList.Parent = pages.Urovne
 
 local function rewardText(reward): string
-	return `+{reward.money} coins  ·  +{StromData.POINTS_PER_LEVEL} point` .. (if reward.spins > 0 then `  ·  +{reward.spins} spin` else "")
+	return `+${reward.money}  ·  +{StromData.POINTS_PER_LEVEL} skill point` .. (if reward.spins > 0 then `  ·  +{reward.spins} spin` else "")
 end
 -- Co se na levelu odemkne: lopata a nová řada ve stromu vylepšení.
 local function unlockText(level: number, reward): string?
@@ -723,7 +658,7 @@ for level = 2, MenuData.LEVELS_SHOWN do
 		addIcon(holder, if reward.spins > 0 then "spin" else "penize", 0.9)
 		left(label(row, UDim2.fromOffset(186, 0), UDim2.fromOffset(280, 56), 18, DARK, rewardText(reward)))
 	end
-	gloss(row, 4)
+	Zem.slab(row)
 	local done = Instance.new("Frame")
 	done.Name = "Hotovo"
 	done.Position = UDim2.fromOffset(470, 11)
@@ -738,7 +673,8 @@ pages.Urovne:GetPropertyChangedSignal("Visible"):Connect(function()
 end)
 
 -- Oznámení nového levelu
-local banner = box(gui, UDim2.fromScale(0.5, 0.3), UDim2.fromOffset(420, 124), CREAM, 4, 22)
+local banner = box(gui, UDim2.fromScale(0.5, 0.3), UDim2.fromOffset(420, 124), CREAM, 0, 22)
+Zem.slab(banner)
 banner.Name = "NovyLevel"
 banner.AnchorPoint = Vector2.new(0.5, 0.5)
 banner.Visible = false
@@ -757,10 +693,14 @@ local function showBanners()
 	end
 	banner.Visible = true
 	while #bannerQueue > 0 do
+		while playerGui:FindFirstChild("Oblet") do -- při závěrečném letu by ho nikdo neviděl
+			bannerScale.Scale = 0.01
+			task.wait(0.2)
+		end
 		local level = table.remove(bannerQueue, 1) :: number
 		local reward = MenuData.levelReward(level)
 		bannerLevel.Text = tostring(level)
-		bannerUnlock.Text = unlockText(level, reward) or "You got a reward"
+		bannerUnlock.Text = unlockText(level, reward) or "Spend it in the UPGRADE TREE"
 		bannerReward.Text = rewardText(reward)
 		playSound("level")
 		bannerScale.Scale = 0.4
@@ -1010,7 +950,7 @@ for index, reward in MenuData.DAILY do
 	local big = index == #MenuData.DAILY
 	local x, y = (index - 1) % 4, (index - 1) // 4
 	local tile = box(pages.Odmeny, UDim2.fromOffset(4 + x * 133, 34 + y * 126), UDim2.fromOffset(if big then 259 else 126, 118), SAND, 3, 12)
-	gloss(tile, 5)
+	Zem.slab(tile)
 	local dayPill = box(tile, UDim2.new(0.5, 0, 0, 7), UDim2.fromOffset(66, 21), DARK, 0, 11)
 	dayPill.Name = "Den"
 	dayPill.AnchorPoint = Vector2.new(0.5, 0)
@@ -1157,7 +1097,7 @@ end
 for index, id in MenuData.SETTINGS_ORDER do
 	local def = MenuData.SETTINGS[id]
 	local line = box(pages.Nastaveni, UDim2.fromOffset(2, 2 + (index - 1) * 60), UDim2.fromOffset(532, 56), SAND, 2, 12)
-	gloss(line, 4)
+	Zem.slab(line)
 	line.Name = id
 	local width = if def.min then 188 else 330
 	left(label(line, UDim2.fromOffset(18, 4), UDim2.fromOffset(width, 26), 21, DARK, def.name))
@@ -1176,6 +1116,19 @@ for index, id in MenuData.SETTINGS_ORDER do
 			end
 		end
 	end
+end
+
+-- Stránky: moje skiny a skin shop (celé jsou v Menu.SkinyStranka) -------------------------------------------------------------------
+for id, shop in { Skiny = false, SkinShop = true } do
+	require(menu:WaitForChild("SkinyStranka"))({
+		shop = shop, page = pages[id], box = box, gloss = gloss, label = label, button = button, say = say,
+		isOpen = function(): boolean
+			return window.Visible
+		end,
+		open = function()
+			openMenu(id)
+		end,
+	})
 end
 
 -- Starý obchod v KopaniClient -----------------------------------------------------------------------------------------
@@ -1243,7 +1196,7 @@ shopAction.Pressed:Connect(function()
 end)
 for _, page in PAGES do
 	local action = menuContext:FindFirstChild(page.id)
-	if action then
+	if action and (page.id ~= "Spin" or MenuData.SPIN_ON) then
 		action.Pressed:Connect(function()
 			openMenu(page.id)
 		end)
@@ -1267,7 +1220,7 @@ local function placeSides(touch: boolean, fit: number, wanted: number, size: Vec
 	right.Position = if touch then UDim2.new(1, -8, 0, 6) else UDim2.new(1, -14, 0, 50 + room / 2)
 	for _, scale in sideScales do
 		scale.Scale = if touch then math.max(0.01, math.min(fit * wanted * 0.88, (size.X - 32 - (if inLobby then 0 else 284 * taskScale)) / 520))
-			else math.min(fit * wanted * 0.92, room / 540) -- čtyři tlačítka po 122 a mezery mají 512
+			else math.min(fit * wanted * 0.92, room / 540) -- čtyři tlačítka po 122 a mezery mají 512 (se Spinem je jich pět: 642)
 	end
 end
 
@@ -1286,14 +1239,15 @@ local function refresh()
 	local loaded = player:GetAttribute("MenuNacteno") == true
 
 	local away = player:GetAttribute("NaZakladne") == true -- na základně sloupce odsouvá ZakladnaClient
-	sides.right.Visible = not window.Visible
+	local picking = player:GetAttribute("VyberOtevren") == true -- okno s výběrem stavby (VyberClient)
+	sides.right.Visible = not window.Visible and not picking
 	if away or phase ~= lastPhase then
 		cursorFree = false
 	end
 	lastPhase = phase
 	cursorButton.Visible = cursorFree
 	cursorHint.Visible = false -- majitel nápovědu ke kurzoru nechce vidět
-	moneyButton.Visible = not window.Visible
+	moneyButton.Visible = not window.Visible and not picking
 	moneyText.Text = tostring(have)
 	windowMoney.Text = tostring(have)
 	for _, chip in keyChips do
@@ -1310,13 +1264,16 @@ local function refresh()
 	moneyScale.Scale = if touch then math.max(0.01, math.min(fit * wanted, (size.X - 28) / 480)) else fit * wanted
 	moneyButton.AnchorPoint = if touch then Vector2.new(0, 0) else Vector2.new(0, 1)
 	moneyButton.Position = if touch then UDim2.new(0, 14, 0, if inLobby then (if size.X < 1020 * fit * wanted + 36 then 14 + 116 * fit * wanted else 4) else 18 + 86 * math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted) else UDim2.new(0, 14, 1, -14)
-	windowScale.Scale = math.min(1.25 * wanted, size.X / 690, size.Y / 500)
+	windowScale.Scale = math.min(1.6 * wanted, size.X / 690, size.Y / 560) -- 560 = okno a tráva nad ním
 	-- XP je nad penězi, na mobilu vedle nich.
 	local zoom = moneyScale.Scale
 	xpButton.Visible = moneyButton.Visible and loaded
+	gui:SetAttribute("PodPenezi", if touch then moneyButton.Position.Y.Offset + 70 * zoom else nil) -- čte KonecClient
 	xpScale.Scale = zoom
 	xpButton.AnchorPoint = moneyButton.AnchorPoint
 	xpButton.Position = moneyButton.Position + (if touch then UDim2.fromOffset(232 * zoom, 10 * zoom) else UDim2.fromOffset(0, -66 * zoom))
+	-- Přírůstek XP držíme v šířce ukazatele, mimo nápovědu a tlačítko Leave.
+	xpGain.Position = UDim2.fromOffset(62, if touch then 48 else -32)
 	refreshXp()
 
 	-- spin
@@ -1355,11 +1312,11 @@ local function refresh()
 			dot.BackgroundColor3 = if index <= level then GREEN else CREAM
 		end
 	end
-	local owned = Vylepseni.owned(player)
 	for _, node in StromData.NODES do
-		canBuy = canBuy or (node.price <= points and node.level <= (player:GetAttribute("Uroven") or 1) and StromData.isOpen(owned, node))
+		canBuy = canBuy or Vylepseni.canBuy(player, node)
 	end
 	badges.Obchod.Visible = canBuy
+	gui:SetAttribute("JdeKoupit", canBuy) -- HudClient podle toho v lobby připomene body
 
 	-- nastavení
 	for _, draw in settingRows do

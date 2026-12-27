@@ -120,7 +120,6 @@ tip("m_drevo", "NEW: WOOD", "Put tree trunks on a workbench and chop them with t
 tip("m_kamen", "NEW: STONE", "Put boulders on a workbench and break them with the PICKAXE.", "krumpac")
 tip("m_pochoden", "NEW: LIGHT THE FIRE", "Take a torch from the pile, look at the fire spot and click.", nil, "🔥")
 tip("voda", "NEW: WATER", "Take a BUCKET at the well, fill it and pour it into the pool.", "kbelik")
-tip("kolecko", "NEW: WHEELBARROW", "It moves more at once. Go to it with free hands and push it.", nil, "🛒", 14)
 
 local function needed(): { [string]: boolean }
 	local set = {}
@@ -168,9 +167,6 @@ local function wanted(): Tip?
 				return new
 			end
 		end
-		if not learned.kolecko and player:GetAttribute("MaKolecko") and next(set) and not set.koliky then
-			return TIPS.kolecko
-		end
 	end
 	return nil
 end
@@ -200,11 +196,6 @@ end)
 player:GetAttributeChangedSignal("Voda"):Connect(function()
 	if not player:GetAttribute("Voda") and player:GetAttribute("Tool") == "kbelik" then
 		learn("voda") -- vylil první kbelík
-	end
-end)
-player:GetAttributeChangedSignal("Pushing"):Connect(function()
-	if player:GetAttribute("Pushing") then
-		learn("kolecko")
 	end
 end)
 

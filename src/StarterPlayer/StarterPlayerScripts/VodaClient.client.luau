@@ -1,5 +1,5 @@
 -- GAME LANGUAGE = ENGLISH: every text a player can see must be in English. See ServerScriptService.README_FOR_CLAUDE.
--- Voda: nabídka a cedulka u studny, šplouchání a proud vody, když někdo vylije kbelík. O vodě rozhoduje KopaniServer.
+-- Voda: cedulka u studny, šplouchání a proud vody, když někdo vylije kbelík. O vodě rozhoduje KopaniServer.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,7 +9,6 @@ local player = Players.LocalPlayer
 local site = workspace:WaitForChild("Site")
 local well = workspace:WaitForChild("Studna")
 local base = well:WaitForChild("Kolize")
-local prompt = base:WaitForChild("Nabrat")
 local sign = base:WaitForChild("Cedulka")
 local signText = sign:WaitForChild("Text")
 local waterEvent = ReplicatedStorage:WaitForChild("WaterEvent")
@@ -99,9 +98,6 @@ end)
 while true do
 	local active = site:GetAttribute("Phase") == "Water"
 	local hasBucket, full = player:GetAttribute("Tool") == "kbelik", player:GetAttribute("Voda") == true
-	prompt.Enabled = active and not full
-	prompt.ActionText = if hasBucket then "Fill" else "Take"
-	prompt.ObjectText = if hasBucket then "Bucket of water" else "Bucket"
 	sign.Enabled = active and not full
 	signText.Text = if hasBucket then "WELL\nFill your bucket" else "WELL\nTake a bucket"
 	task.wait(0.1)

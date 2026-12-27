@@ -77,7 +77,7 @@ type Slot = { id: string?, button: TextButton, key: TextLabel, stroke: UIStroke 
 local slots: { Slot } = {}
 
 local function select(id: string?)
-	if id and player:GetAttribute("Carry") or id and player:GetAttribute("Pushing") then
+	if id and player:GetAttribute("Carry") then
 		nameText.Text = "Your hands are full"
 		nameText.TextTransparency, nameStroke.Transparency = 0, 0
 		TweenService:Create(nameText, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, 1), { TextTransparency = 1 }):Play()
@@ -153,7 +153,7 @@ local function refresh()
 	scale.Scale = math.clamp(gui.AbsoluteSize.Y / 720, 0.55, 1)
 	local held = player:GetAttribute("Tool")
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-	local busy = player:GetAttribute("Carry") or player:GetAttribute("Pushing")
+	local busy = player:GetAttribute("Carry")
 	for index, slot in slots do
 		local active = slot.id == held and not busy
 		slot.key.Visible = not touch
@@ -186,7 +186,7 @@ for index = 1, 6 do
 	end)
 end
 context:WaitForChild("VolneRuce").Pressed:Connect(function()
-	if column.Visible or player:GetAttribute("Carry") or player:GetAttribute("Pushing") then
+	if column.Visible or player:GetAttribute("Carry") then
 		select(nil)
 	end
 end)
@@ -210,7 +210,7 @@ context:WaitForChild("PredchoziNastroj").Pressed:Connect(function()
 end)
 
 player.AttributeChanged:Connect(function(name)
-	if name == "Tool" or name == "Carry" or name == "Pushing" or name:sub(1, 4) == "Mam_" then
+	if name == "Tool" or name == "Carry" or name:sub(1, 4) == "Mam_" then
 		refresh()
 		if name == "Tool" then
 			showName()

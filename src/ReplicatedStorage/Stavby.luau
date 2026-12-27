@@ -100,6 +100,33 @@ for _, id in Plany.ORDER do
 	Stavby.LIST[id] = Plany.LIST[id]
 	table.insert(Stavby.ORDER, id)
 end
+-- Za kolik peněz se stavba odemkne (přání majitele). 0 = zdarma od začátku. Kupuje se v okně VyberClient, ukládá StromServer.
+local PRICES = {
+	campfire = 0, primitive_shelter = 0, rainwater_collector = 0, hammock_grove = 800, wooden_storage = 1200, outdoor_kitchen = 1700,
+	bazen = 2300, fruit_stall = 3000, clay_furnace = 3800, bamboo_hut = 4700, bamboo_bridge = 5700, small_farm = 6800, underground_house = 8000,
+	podzemni = 9500, fishing_dock = 11000, watchtower = 12500, tree_house = 14500, water_wheel = 16500, underground_pool = 19000,
+	tajny = 22000, waterfall_house = 25000, underground_villa = 28000, bamboo_mansion = 32000, hidden_base = 36000,
+	jungle_villa = 41000, sky_pagoda = 46000, tropical_resort = 52000, massive_pool = 58000, underground_temple = 65000, underground_mansion = 75000,
+}
+for id, def in Stavby.LIST do
+	def.price = PRICES[id] or def.stars * 10000 -- nová stavba bez ceny
+end
+-- Ohniště je jen v tutoriálu (přání majitele): v okně s výběrem není a koupit nejde. Spouští ho TutorialClient.
+Stavby.LIST.campfire.tutorial = true
+Stavby.LIST.campfire.price = math.huge
+table.remove(Stavby.ORDER, table.find(Stavby.ORDER, "campfire"))
+-- Má hráč tutoriál za sebou? (atribut Umi, ukládá StromServer)
+function Stavby.tutorialDone(player: Player): boolean
+	return table.find(string.split(player:GetAttribute("Umi") or "", ","), "tutorial") ~= nil
+end
+-- Koupené stavby má hráč v atributu "Stavby" (id oddělená čárkou).
+function Stavby.isUnlocked(player: Player, id: string): boolean
+	if Stavby.LIST[id].tutorial then
+		return not Stavby.tutorialDone(player)
+	end
+	return Stavby.LIST[id].price == 0 or table.find(string.split(player:GetAttribute("Stavby") or "", ","), id) ~= nil
+end
+
 -- V kruhu jsou stavby od nejlehčí, při stejných hvězdách zůstane pořadí ze seznamu.
 local place = {}
 for index, id in Stavby.ORDER do
@@ -109,6 +136,22 @@ table.sort(Stavby.ORDER, function(a, b)
 	local first, second = Stavby.LIST[a].stars, Stavby.LIST[b].stars
 	return if first == second then place[a] < place[b] else first < second
 end)
+
+-- Ekonomika: { level, od kterého jde stavba koupit, odměna za dokončení }. Odměnu dostane celou každý, kdo na stavbě pracoval (SilyServer).
+-- Spočítané simulací: práce + odměna + peníze za levely vyjdou hráči, který staví sám, jen tak tak na další stavbu v pořadí
+-- a level má přesně na ni. Nikdo tak nemusí stejnou stavbu opakovat. Kdo změní PRICES, XP nebo platy, musí to přepočítat.
+local ECONOMY = {
+	primitive_shelter = { 1, 100 }, rainwater_collector = { 1, 100 }, hammock_grove = { 3, 200 }, wooden_storage = { 4, 800 }, outdoor_kitchen = { 5, 1400 },
+	bazen = { 5, 250 }, fruit_stall = { 7, 2850 }, clay_furnace = { 8, 3950 }, bamboo_hut = { 8, 4150 }, bamboo_bridge = { 9, 5650 }, small_farm = { 9, 6350 }, underground_house = { 10, 7900 },
+	podzemni = { 11, 4350 }, fishing_dock = { 13, 10100 }, watchtower = { 14, 13200 }, tree_house = { 14, 14450 }, water_wheel = { 15, 16650 }, underground_pool = { 15, 15550 },
+	tajny = { 17, 13950 }, waterfall_house = { 19, 25200 }, underground_villa = { 19, 25350 }, bamboo_mansion = { 20, 31200 }, hidden_base = { 21, 27200 },
+	jungle_villa = { 23, 42250 }, sky_pagoda = { 24, 45550 }, tropical_resort = { 25, 52550 }, massive_pool = { 26, 57450 }, underground_temple = { 27, 62350 }, underground_mansion = { 28, 71350 },
+}
+for id, def in Stavby.LIST do
+	local row = ECONOMY[id]
+	def.level = if row then row[1] elseif def.tutorial then 1 else def.stars * 5
+	def.reward = if row then row[2] else 0
+end
 
 local function inside(rect, x: number, z: number): boolean
 	return x >= rect[1] and x < rect[3] and z >= rect[2] and z < rect[4]

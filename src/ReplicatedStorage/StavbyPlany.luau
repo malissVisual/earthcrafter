@@ -14,49 +14,49 @@ local DATA = {
 	primitive_shelter = {
 		order = 2, stars = 1, name = "Primitive Shelter", info = "Four poles and a roof of palm leaves.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "drny",
-		digs = { { -6, -5, 6, 5, 2 } },
+		digs = { { -6, -5, 6, 5, 3 } },
 		waters = {  },
 	},
 	rainwater_collector = {
 		order = 3, stars = 1, name = "Rain Collector", info = "A giant leaf funnel over a barrel.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "drny",
-		digs = { { -4, -4, 4, 4, 2 } },
+		digs = { { -4, -4, 4, 4, 3 } },
 		waters = {  },
 	},
 	hammock_grove = {
 		order = 4, stars = 1, name = "Hammock Grove", info = "Two palms and a hammock to nap in.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "drny",
-		digs = { { -8, -4, 8, 4, 2 } },
+		digs = { { -8, -4, 8, 4, 3 } },
 		waters = {  },
 	},
 	wooden_storage = {
 		order = 5, stars = 1, name = "Log Storage", info = "A small log cabin full of supplies.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "kamen",
-		digs = { { -6, -5, 6, 5, 2 } },
+		digs = { { -6, -5, 6, 5, 3 } },
 		waters = {  },
 	},
 	outdoor_kitchen = {
 		order = 6, stars = 1, name = "Outdoor Kitchen", info = "A clay oven under a bamboo roof.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "drny",
-		digs = { { -8, -6, 8, 6, 2 } },
+		digs = { { -8, -6, 8, 6, 3 } },
 		waters = {  },
 	},
 	fruit_stall = {
 		order = 7, stars = 2, name = "Fruit Stall", info = "A market stand with fresh fruit.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "kamen",
-		digs = { { -6, -4, 6, 4, 2 } },
+		digs = { { -6, -4, 6, 4, 3 } },
 		waters = {  },
 	},
 	clay_furnace = {
 		order = 8, stars = 2, name = "Clay Furnace", info = "A big kiln with a brick rack.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "kamen",
-		digs = { { -5, -5, 5, 5, 2 } },
+		digs = { { -5, -5, 5, 5, 3 } },
 		waters = {  },
 	},
 	bamboo_hut = {
 		order = 9, stars = 2, name = "Bamboo Hut", info = "A cozy hut standing on stilts.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "kamen",
-		digs = { { -8, -8, 8, 8, 2 } },
+		digs = { { -8, -8, 8, 8, 3 } },
 		waters = {  },
 	},
 	bamboo_bridge = {
@@ -68,7 +68,7 @@ local DATA = {
 	small_farm = {
 		order = 11, stars = 2, name = "Small Farm", info = "Corn, carrots, pumpkins and a scarecrow.",
 		s = 1, x = 0, z = 0, rot = 180, slab = "drny",
-		digs = { { -10, -8, 10, 8, 2 } },
+		digs = { { -10, -8, 10, 8, 3 } },
 		waters = {  },
 	},
 	underground_house = {
@@ -348,7 +348,7 @@ function Plany.build(id: string)
 				part.CFrame = CFrame.new(dig[1] + (i + 0.5) * size.X, 0.04 - size.Y / 2, dig[2] + (k + 0.5) * size.Z)
 				part.Color = (if turf then Color3.fromRGB(98, 150, 66) else Color3.fromRGB(150, 146, 140)):Lerp(Color3.new(1, 1, 1), ((i + k) % 2) * 0.05)
 				part.Material = if turf then Enum.Material.Grass else Enum.Material.Slate
-				put("Foundation", data.slab, part)
+				put(if turf then "Fill the Pit with Firm Turf" else "Stone Foundation", data.slab, part)
 			end
 		end
 	end
