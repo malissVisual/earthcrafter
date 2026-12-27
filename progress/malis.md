@@ -1,6 +1,12 @@
 # malis
 Doing now: nothing
 
+## 2026-12-27 Scripts exported from Studio
+- Done: src/ is the same as Studio again (117 scripts compared). Adds what was only in Studio: the campfire tutorial, prices + levels + finish rewards of builds, and the skin shop from claude3/skin-shop.
+- Changed: Stavby, MenuData, MenuServer, MenuClient, StromServer, SilyServer, VyberClient, KonecClient, TutorialClient (new), TutorialServer (new), README_FOR_CLAUDE + the 7 skin shop scripts
+- Studio: yes, nothing was changed there.
+- Not tested / next: export only, not played by the AI. place/ and docs/place-tree.md are still from 2026-12-26.
+
 ## 2026-12-26 Upgrades are a grind, a harder start, one wooden look for the UI
 - Done: every upgrade now also needs a finished job of its branch: dig blocks, carry pieces for some steps, place pieces, earn money or empty dirt at the machine. The card shows a job bar, the node shows percent. Jobs grow with the level (StromData.WORK). A bought upgrade uses its work up. Saved in Strom_v1 as data.prace, old saves start with the work of the upgrades they own.
 - Done: harder start. Smaller shovel (1.7), bag (180) and hands (8), no free point, slower levels, the first pits are 3 deep instead of 2. The first upgrades are stronger, a full tree gives the same totals as before.

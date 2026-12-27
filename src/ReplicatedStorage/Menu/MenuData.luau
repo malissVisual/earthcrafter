@@ -29,7 +29,8 @@ MenuData.GEAR = {
 }
 
 -- XP a levely. Level nemá strop, stránka v menu ukazuje prvních LEVELS_SHOWN.
-MenuData.XP = { dig = 1, piece = 15, finish = 300 } -- za kostku, za položený kus, za dostavění (kdo v kole pracoval)
+-- finish = za dostavění podle hvězd stavby (kdo v kole pracoval). XP za práci dostane celá parta, viz MenuServer.
+MenuData.XP = { dig = 1, piece = 15, finish = { 300, 600, 1000, 1500, 2200 } } -- za kostku, za položený kus, za dostavění
 MenuData.LEVELS_SHOWN = 50
 
 -- Kolik XP je potřeba z levelu na další. První level přijde hned po tutoriálu, pak je to čím dál větší grind (přání majitele).
@@ -54,11 +55,12 @@ function MenuData.levelReward(level: number): { money: number, spins: number, ge
 			unlocked = id
 		end
 	end
-	return { money = 50 + 25 * level, spins = if level % 3 == 0 then 1 else 0, gear = unlocked }
+	return { money = 50 + 25 * level, spins = if MenuData.SPIN_ON and level % 3 == 0 then 1 else 0, gear = unlocked }
 end
 
+-- Bez spinů, dokud je Lucky Spin vypnutý (přání majitele).
 MenuData.DAILY = {
-	{ money = 100 }, { money = 200 }, { spins = 1 }, { money = 400 }, { money = 600 }, { spins = 2 }, { money = 1500 },
+	{ money = 100 }, { money = 200 }, { money = 300 }, { money = 400 }, { money = 600 }, { money = 800 }, { money = 1500 },
 }
 
 MenuData.FOV = 85 -- úhel pohledu, stejný pro všechny (majitel ho v nastavení nechce)

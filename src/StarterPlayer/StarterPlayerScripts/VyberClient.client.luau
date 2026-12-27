@@ -505,7 +505,8 @@ type State = { room: Instance?, state: string, host: boolean, member: boolean, c
 local function read(): State
 	local index = player:GetAttribute("Pole")
 	local room = if index then rooms:FindFirstChild("Pole" .. index) else nil
-	if not room or player:GetAttribute("NaZakladne") or not player:GetAttribute("VLobby") then
+	-- TutorialStart = políčko právě obsluhuje TutorialClient, okno ani panel se neukážou
+	if not room or player:GetAttribute("NaZakladne") or not player:GetAttribute("VLobby") or player:GetAttribute("TutorialStart") then
 		return { state = "", host = false, member = false, count = 0 }
 	end
 	local member = player:GetAttribute("VPoli") == true
@@ -567,7 +568,7 @@ plus.Activated:Connect(function()
 end)
 createButton.Activated:Connect(function()
 	if picked and not Stavby.isUnlocked(player, picked) then
-		if money() >= Stavby.LIST[picked].price then
+		if money() >= Stavby.LIST[picked].price and (player:GetAttribute("Uroven") or 1) >= Stavby.LIST[picked].level then
 			roomEvent:FireServer("buy", picked)
 		end
 	elseif picked then
@@ -665,17 +666,20 @@ while true do
 		local coins = money()
 		local locked = picked ~= nil and not Stavby.isUnlocked(player, picked)
 		local missing = if locked then Stavby.LIST[picked :: string].price - coins else 0
-		statusText.Text = "Your money: " .. dollars(coins) .. (if crew ~= "" then "   •   " .. crew else "")
+		local level = player:GetAttribute("Uroven") or 1
+		local low = locked and level < Stavby.LIST[picked :: string].level -- na tuhle stavbu ještě nemá level
+		statusText.Text = `Level {level}   •   Your money: ` .. dollars(coins) .. (if crew ~= "" then "   •   " .. crew else "")
 		amountText.Text = tostring(amount)
 		minus.BackgroundColor3 = if amount > math.max(1, now.count) then GOLD else CARD
 		plus.BackgroundColor3 = if amount < MAX_PLAYERS then GOLD else CARD
 		amountInfo.Text = if amount == 1 then "Solo game" else "Friends can join your circle."
 		createButton.Text = if not picked then "PICK A BUILD"
+			elseif low then `REACH LEVEL {Stavby.LIST[picked :: string].level}`
 			elseif missing > 0 then `NEED {dollars(missing)} MORE`
 			elseif locked then `BUY FOR {dollars(Stavby.LIST[picked :: string].price)}`
 			elseif amount == 1 then "START" else "CREATE ROOM"
-		createButton.TextSize = if missing > 0 then 22 else 26
-		createButton.BackgroundColor3 = if picked and missing <= 0 then GREEN else GREY
+		createButton.TextSize = if low or missing > 0 then 22 else 26
+		createButton.BackgroundColor3 = if picked and missing <= 0 and not low then GREEN else GREY
 		local stars = Stavby.LIST[Stavby.ORDER[firstVisible()]].stars
 		if stars ~= lastStars then
 			for i, jump in jumps do
@@ -684,14 +688,15 @@ while true do
 			end
 			lastStars = stars
 		end
-		local look = `{picked}|{coins}|{player:GetAttribute("Stavby")}`
+		local look = `{picked}|{coins}|{level}|{player:GetAttribute("Stavby")}`
 		if lastCards ~= look then
 			for id, card in cards do
 				local mine, open, price = picked == id, Stavby.isUnlocked(player, id), Stavby.LIST[id].price
+				local enough = level >= Stavby.LIST[id].level
 				card.lock.Visible = not open
 				card.photo.ImageColor3 = if open then WHITE else Color3.fromRGB(110, 104, 98)
-				card.choose.Text = if not open then dollars(price) elseif mine then "SELECTED" else "SELECT"
-				card.choose.BackgroundColor3 = if mine then GOLD elseif open then TEAL elseif coins >= price then GREEN else GREY
+				card.choose.Text = if not open then (if enough then dollars(price) else `LEVEL {Stavby.LIST[id].level}   •   {dollars(price)}`) elseif mine then "SELECTED" else "SELECT"
+				card.choose.BackgroundColor3 = if mine then GOLD elseif open then TEAL elseif enough and coins >= price then GREEN else GREY
 				card.choose.TextColor3 = if mine then OUTLINE else WHITE
 				card.stroke.Color = if mine then GOLD else OUTLINE
 				card.stroke.Thickness = if mine then 5 else 2
