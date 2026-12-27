@@ -1,6 +1,11 @@
 # claude3
 Doing now: testing in game: pool water, torch lighting, repaired builds
 
+## 2026-12-27 Plants no longer grow through poles
+- Done: bushes, ferns and flowers on the ground move to the nearest free spot next to poles, walls and stones (24 builds). Piece counts are the same.
+- Changed: StavbyPlany (freePlants), README_FOR_CLAUDE
+- Studio: yes. Compared with the old version in Edit, not seen in Play.
+
 ## 2026-12-27 Tall grass to cut, where to dig
 - Done: new step 2 "Cut the Tall Grass" with a scythe (3 to 12 s, no pay). Where to dig is only lightly marked: thin blue frame around the stairs, then a thin box around the whole area that still has dirt, with one "Dig here" label (no single block highlight). The old see-through stair shape is gone.
 - Changed: KopaniServer, KopaniClient, HudClient, TutorialClient, TravaClient, BatohClient, Stavby (TOOLS.kosa), README_FOR_CLAUDE. New: Sekani, PorostClient, KopejTadyClient

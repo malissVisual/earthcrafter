@@ -56,7 +56,9 @@
 	14. Models from Blender: ReplicatedStorage.Kousky (material pieces), StavenisteDekorace.Rekvizity (fence, gate, benches...).
 	   Old parts with the attribute JenKolize are invisible on purpose, they are the collision. Backups: ServerStorage.KopaniZaloha.
 	19. Owner's wish: ALL buildings are in the normal rounds and are picked in the circle (30 builds, 1 to 5 stars = def.stars). The 27 big ones come from
-	   Loading screen: sky with the game name, grass and soil below (picture zem_okno), text and bar on the soil with a dark outline. Never put a UIGradient on the CanvasGroup itself, it tints the text too (brown on brown).
+	   Loading screen: sky with the game name, grass and soil below (picture zem_okno), text and bar on the soil with a dark outline.
+	   In the middle a crossed hammer and saw that gently pulse (picture 120290247617456). It stays at least 5 seconds when the game starts (owner's team wish, JOIN_MIN) and 3 seconds after a move between servers (MOVE_MIN).
+	   Meanwhile the lobby assets are preloaded and the drone already waits at the start of its path behind the screen (Dron.play, open), so shadows do not pop in. A crew sees the site first, not the lobby. Never put a UIGradient on the CanvasGroup itself, it tints the text too (brown on brown).
 	   ReplicatedStorage.StavbyPlany (def.plan = true): it turns the plans in Zakladna.Plany into round pieces (a "Kus" = invisible box with the kit model
 	   inside). The pit is 11 deep now, they have no carved stairs (step "Carve the Stairs" is skipped, a ladder stands in the pit instead), and
 	   height does not count for the building reach. New materials: bambus, rostliny, vybava. The old Baseplate was split into 4 parts around the pit.
@@ -145,8 +147,9 @@
 	   create / edit / start / join. Circle attributes: Stav, Host, HostName, Build, Max, Count, Names. Player attributes: Pole, VPoli, StartAt, Parta.
 	   VLobby = true for EVERYBODY who is not building now (also new players). In the live game EVERY crew, also the first one and
 	   also a single player, goes from the public lobby straight to its own reserved server, nobody builds in the public server (owner's wish 2026-12-27; sendCrew, onArrival).
-	   Building on the spot (launchRoom) happens only on a crew server (Site attribute VlastniServer), in Studio, and as a fallback when the teleport failed twice (room.here).
-	   In Studio the next crew waits in line. Voting (VoteEvent, Votes_*) is gone.
+	   Building on the spot (launchRoom) happens only on a crew server (Site attribute VlastniServer) and as a fallback when the teleport failed twice (room.here).
+	   Studio does the same since 2026-12-27 (Roblox opens a new test server, the playtest goes on there). PrivateServerId says nothing in Studio, so a crew server is recognized by the TeleportData in onArrival.
+	   Only a player whose progress is not saved in Studio (StromStav offline, e.g. NovyHrac) builds on the spot, the move would wipe the test progress. Voting (VoteEvent, Votes_*) is gone.
 	32. OhenClient = lighting a fire (owner's wish): the PLAYER does it. For 3 seconds they hold the torch in the hand, turn and reach to the fire, it smoulders, flares up and then crackles. It reacts to a "Kus" with Druh == "pochoden" in Site.Building; the attribute Kdo (UserId, set in KopaniServer.putPiece) says whose character does it.
 	   Other players see the same motion (module OhenClient.Postavicka, joints posed in code, no animation assets). Out of arm's reach a spark flies from the torch. While the local attribute DrziPochoden is set, the player cannot move or do anything (OhenClient.takeHands, KopaniClient); it always ends by itself. While any fire burns up, the local attribute Zapaluje is set and KonecClient waits with the drone.
 	   The old DONE text in HudClient is switched off, the end of a build is shown by KonecClient (window + button "V WHAT'S NEXT?").
@@ -228,6 +231,7 @@
    The X is bound to MenuContext.Zavrit (and sets Okno.Visible = false as a fallback; MenuClient forgets the page then). Roblox Esc menu also closes it.
    StromClient (Enabled = false, attribute Poznamka) and ReplicatedStorage.StromVzhled are RETIRED, kept only as a backup: never enable StromClient together with UpgradeMenuClient.
    The old tree texts in points 16, 18 and 40 about the tree LOOK (Blender render, POSITION, curve) no longer matter for players; node data in StromData is still used.
+   PLANTS (point 26): StavbyPlany.freePlants moves bushes, ferns and flowers standing on the ground out of poles, walls and stones to the nearest free spot (max 4 studs, never over the pit).
 50. TALL GRASS AND WHERE TO DIG (owner's wish 2026-12-27). Round order: 1 stakes, 2 "Cut the Tall Grass", 3 stairs (only builds without a plan), then the pit, then the build.
    Grass: ServerScriptService.Sekani (KopaniApi.Sekani) puts invisible squares "Porost" into Site.Trava when the round starts (at most about 70, bigger in bigger pits), PorostClient draws the tufts
    (TravaTrsy.trs_b) and the fall. Phase = "Dig" with Site.DigStage = "Grass": KopaniClient gives the scythe (tool id kosa, model Nastroje.kosa) and sends DigEvent(point), KopaniServer

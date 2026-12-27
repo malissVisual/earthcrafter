@@ -657,6 +657,79 @@ local function finish(builder: any): number
 	return #extra - #records
 end
 
+-- Rostliny na zemi nesmí prorůstat sloupy, stěnami ani kameny (přání majitele). Posunou se na nejbližší volné místo vedle.
+-- place = převod z plánku na staveniště (tam jsou digs), aby se rostlina neposunula nad jámu.
+local GROUND_PLANTS = { bush = true, fern = true, flower = true }
+local ROOM = 0.42 -- jak daleko od překážky má být střed rostliny (násobek její šířky), špičky listů se dotknout můžou
+local function freePlants(builder: any, digs: { { number } }, place: (Vector3) -> Vector3)
+	local plants, blocks = {}, {}
+	for _, record: Record in builder.records do
+		local frame, half = record.frame, record.size / 2
+		local tall = math.abs(frame.XVector.Y) * half.X + math.abs(frame.YVector.Y) * half.Y + math.abs(frame.ZVector.Y) * half.Z
+		if GROUND_PLANTS[record.id or ""] then
+			if math.abs(frame.Y - tall) < 0.35 then
+				table.insert(plants, record)
+			end
+		elseif frame.Y + tall > 0.15 and frame.Y - tall < 2 then
+			table.insert(blocks, record)
+		end
+	end
+	local function overPit(point: Vector3): boolean
+		local at = place(point)
+		for _, dig in digs do
+			if at.X > dig[1] - 0.6 and at.X < dig[3] + 0.6 and at.Z > dig[2] - 0.6 and at.Z < dig[4] + 0.6 then
+				return true
+			end
+		end
+		return false
+	end
+	local function touches(point: Vector3, size: Vector3): boolean
+		local need = math.min(size.X, size.Z) * ROOM
+		for _, block in blocks do
+			local half = block.size / 2
+			for _, height in { 0.3, size.Y * 0.6 } do
+				local at = block.frame:PointToObjectSpace(Vector3.new(point.X, height, point.Z))
+				if (at - at:Max(-half):Min(half)).Magnitude < need then
+					return true
+				end
+			end
+		end
+		return false
+	end
+	for _, plant in plants do
+		local from, size = plant.frame.Position, plant.size
+		if touches(from, size) then
+			local best, bestFar = nil, math.huge
+			local pit = overPit(from)
+			for step = 1, 16 do
+				local far = step * 0.25
+				for turn = 0, 23 do
+					local point = from + Vector3.new(math.cos(turn * math.pi / 12), 0, math.sin(turn * math.pi / 12)) * far
+					local score = far - 0.02 * (Vector3.new(point.X, 0, point.Z).Magnitude - Vector3.new(from.X, 0, from.Z).Magnitude) -- radši ven od domu
+					if score < bestFar and (pit or not overPit(point)) and not touches(point, size) then
+						local crowded = false
+						for _, other in plants do
+							local gap = (other.frame.Position - point) * Vector3.new(1, 0, 1)
+							crowded = crowded or (other ~= plant and gap.Magnitude < (size.X + other.size.X) * 0.3)
+						end
+						if not crowded then
+							best, bestFar = point, score
+						end
+					end
+				end
+				if best then
+					break
+				end
+			end
+			if best then
+				plant.frame += best - from
+				plant.instance:Destroy()
+				plant.instance = builder.Dily.make(plant.id :: string, plant.frame, plant.size, plant.tint)
+			end
+		end
+	end
+end
+
 -- Vrátí kusy, názvy částí a díly, které se ukážou samy až s vodou (vodopády, hladiny).
 function Plany.build(id: string)
 	local data = DATA[id]
@@ -682,6 +755,9 @@ function Plany.build(id: string)
 	end
 
 	local origin, scale = CFrame.new(data.x, 0, data.z) * CFrame.Angles(0, math.rad(data.rot), 0), data.s
+	freePlants(builder, data.digs, function(point: Vector3): Vector3
+		return origin * (point * scale)
+	end)
 	local function move(part: BasePart)
 		local frame = part.CFrame
 		part.Size *= scale
