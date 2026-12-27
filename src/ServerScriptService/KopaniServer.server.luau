@@ -12,6 +12,7 @@ local Vylepseni = require(ReplicatedStorage:WaitForChild("Vylepseni"))
 local KopaniApi = require(game:GetService("ServerScriptService"):WaitForChild("KopaniApi"))
 local Klikani = require(game:GetService("ServerScriptService"):WaitForChild("Klikani"))
 KopaniApi.Buffy = require(game:GetService("ServerScriptService"):WaitForChild("Buffy")) -- posily ze stromu, bez vlastního local
+KopaniApi.Sekani = require(game:GetService("ServerScriptService"):WaitForChild("Sekani")) -- vysoká tráva na místě jámy, seká se kosou, bez vlastního local
 KopaniApi.Koliky = require(game:GetService("ServerScriptService"):WaitForChild("Koliky")) -- zatloukaní kolíků v prvním kroku, bez vlastního local
 
 local WIDTH, LENGTH, DEPTH = Stavby.WIDTH, Stavby.LENGTH, Stavby.DEPTH
@@ -499,29 +500,6 @@ local function finishStairs()
 				end
 			end
 		end
-	end
-end
-
--- Modrý tvar schodů, který je vidět i skrz hlínu, aby hráči věděli, co mají vytesat.
-local function showStairShape()
-	local steps: { [number]: { number } } = {}
-	for x = 0, WIDTH - 1 do
-		for z = 0, LENGTH - 1 do
-			if stairs[x + WIDTH * z] then
-				local s = steps[columnDepth(x, z)] or { x, x + 1, z, z + 1 }
-				steps[columnDepth(x, z)] = { math.min(s[1], x), math.max(s[2], x + 1), math.min(s[3], z), math.max(s[4], z + 1) }
-			end
-		end
-	end
-	for depth, s in steps do
-		local slab = box("TvarSchodu", s[1], s[2], -depth, -depth + 0.06, s[3], s[4], GHOST_COLOR, Enum.Material.SmoothPlastic, markFolder)
-		slab.CanCollide, slab.CanQuery, slab.CanTouch, slab.CastShadow = false, false, false, false
-		slab.Transparency = 0.5
-		local outline = Instance.new("Highlight")
-		outline.FillColor, outline.OutlineColor = GHOST_COLOR, GHOST_COLOR
-		outline.FillTransparency = 0.75
-		outline.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-		outline.Parent = slab
 	end
 end
 
@@ -1693,6 +1671,7 @@ end)
 
 local function clearSite()
 	removeLadders()
+	KopaniApi.Sekani.clear()
 	for _, folder in { markFolder, buildingFolder, ghostFolder, depotFolder } do
 		folder:ClearAllChildren()
 	end
@@ -2375,6 +2354,14 @@ digEvent.OnServerEvent:Connect(function(player: Player, position: any)
 	end
 	local dirt = player:GetAttribute("Dirt") or 0
 	local held = player:GetAttribute("Tool")
+	if site:GetAttribute("DigStage") == "Grass" then
+		-- Ještě se nekope, seká se tráva (modul Sekani).
+		local mower = if held == "kosa" and not player:GetAttribute("Carry") and not leftShow[player] then readyRoot(player) else nil
+		if mower and (mower.Position - position).Magnitude <= MAX_REACH then
+			KopaniApi.Sekani.cut(position)
+		end
+		return
+	end
 	if held ~= "lopata" and held ~= "krumpac" then
 		return -- lopatu nebo krumpáč musí mít v ruce
 	elseif dirt >= Vylepseni.value(player, "batoh") then
@@ -2516,7 +2503,7 @@ end)
 local function applySpeed(player: Player)
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
-		humanoid.WalkSpeed = Vylepseni.walkSpeed(player)
+		humanoid.WalkSpeed = Vylepseni.walkSpeed(player) * (player:GetAttribute("AdminRychlost") or 1) -- AdminRychlost nastavuje jen AdminServer
 		humanoid.UseJumpPower = false
 		humanoid.JumpHeight = Vylepseni.value(player, "skok")
 	end
@@ -2526,6 +2513,81 @@ end
 KopaniApi.applySpeed = applySpeed
 function KopaniApi.addMoney(player: Player, amount: number)
 	addStat(player, "Money", amount)
+end
+
+-- Admin panel (AdminServer, README bod 49): ovládání kola pro testování. Žádný nový local, všechno je v tabulce KopaniApi.kolo.
+KopaniApi.kolo = { zrusit = false, sitePlace = sitePlace }
+-- Dokončí právě běžící krok hned: kopání = zbytek se vyčistí, stavba = všechny obrysy se položí (kolíky i zatlučou), voda = bazén se naplní.
+function KopaniApi.kolo.krok(admin: Player): string
+	local phase = site:GetAttribute("Phase")
+	if phase == "Dig" then
+		remaining = 0
+		return "Dig step finished"
+	elseif phase == "Water" then
+		poured = math.huge
+		return "Pool is filling up"
+	elseif phase ~= "Build" then
+		return "No step to finish now"
+	end
+	local touched: { [string]: boolean } = {}
+	for _ = 1, 20000 do
+		local id, piece = nil, nil
+		for otherId, other in activePieces do
+			if not other.waits then
+				id, piece = otherId, other
+				break
+			end
+		end
+		if not id or not piece then
+			local _, stuck = next(activePieces)
+			if not stuck then
+				break
+			end
+			stuck.waits = nil -- čeká na díl, který tu není
+			continue
+		end
+		activePieces[id] = nil
+		piece.ghostPart:Destroy()
+		for _, other in activePieces do
+			if other.waits == piece.part then
+				other.waits = nil
+			end
+		end
+		piece.part:SetAttribute("Druh", piece.material)
+		if piece.material == "pochoden" then
+			piece.part:SetAttribute("Kdo", admin.UserId)
+		end
+		if piece.target == markFolder and piece.material == "koliky" then
+			KopaniApi.Koliky.placed(piece.part)
+		end
+		piece.part.Parent = piece.target
+		leftOf[piece.material] = (leftOf[piece.material] or 1) - 1
+		touched[piece.material] = true
+	end
+	for _, home in ghostFolder:GetChildren() do
+		if not home:FindFirstChildWhichIsA("BasePart") then
+			home:Destroy()
+		end
+	end
+	KopaniApi.Koliky.hammerAll()
+	for material in touched do
+		showStock(material)
+	end
+	return "Build step finished"
+end
+-- Zruší kolo: hlavní smyčka ho ukončí a vrátí fázi Choose. Kdo stavěl, jde do lobby.
+function KopaniApi.kolo.cancel(): boolean
+	local phase = site:GetAttribute("Phase")
+	if phase ~= "Dig" and phase ~= "Build" and phase ~= "Water" and phase ~= "Show" then
+		return false
+	end
+	for _, player in atSite() do
+		setCarry(player, nil, 0)
+		player:SetAttribute("Tool", nil)
+		task.spawn(teleport, player, lobbyPlace())
+	end
+	KopaniApi.kolo.zrusit = true
+	return true
 end
 KopaniApi.ready = true
 
@@ -2592,10 +2654,11 @@ local function playRound(id: string)
 	local pieces, stages, extras = Stavby.build(id)
 	local def = Stavby.LIST[id]
 	site:SetAttribute("Building", id)
-	local digSteps = if def.plan then 1 else 2 -- stavby z plánků mají schody až ve stavbě, netesají se
+	local digSteps = if def.plan then 2 else 3 -- sekání trávy a kopání; stavby z plánků mají schody až ve stavbě, netesají se
 	site:SetAttribute("Steps", 1 + digSteps + #stages + (if def.water then 1 else 0))
 
-	-- 1. kolíky
+	-- 1. kolíky (na místě jámy zatím stojí vysoká tráva)
+	KopaniApi.Sekani.grow(id, pitFrame)
 	stockDepot(markers)
 	setPhase("Build")
 	moveEveryone(sitePlace)
@@ -2608,7 +2671,17 @@ local function playRound(id: string)
 	sinkStakes()
 	task.wait(0.5)
 
-	-- 2. kopání
+	-- 2. sekání trávy
+	site:SetAttribute("DigStage", "Grass")
+	setStep(2, "Cut the Tall Grass")
+	setPhase("Dig")
+	repeat
+		task.wait(0.1)
+		site:SetAttribute("Progress", KopaniApi.Sekani.done())
+	until KopaniApi.Sekani.done() >= 1
+	task.wait(0.5)
+
+	-- 3. kopání
 	liftPlayers()
 	shapeGround(id)
 	fillCells()
@@ -2618,20 +2691,14 @@ local function playRound(id: string)
 		site:SetAttribute("DigStage", "Pit")
 		setPhase("Dig")
 	else
-		showStairShape()
+		-- Hlínu, která se má vykopat, obarví na modro každému hráči KopejTadyClient.
 		site:SetAttribute("DigStage", "Stairs")
-		setPhase("Dig")
-		digPart("Stairs", 2, "Carve the Stairs")
+		digPart("Stairs", 3, "Dig the Stairs")
 		finishStairs()
-	end
-	for _, mark in markFolder:GetChildren() do
-		if mark.Name == "TvarSchodu" then
-			mark:Destroy()
-		end
 	end
 	digPart("Pit", 1 + digSteps, if def.plan and def.depth <= 2.5 then "Dig the Foundation" else "Dig the Pit")
 
-	-- 3. stavba po kusech
+	-- 4. stavba po kusech
 	clearCells()
 	markFolder:ClearAllChildren()
 	if def.plan then
@@ -2698,10 +2765,11 @@ while true do
 	repeat
 		task.wait(0.2)
 		local empty = everyoneLeft()
-	until empty or coroutine.status(round) == "dead"
+	until empty or coroutine.status(round) == "dead" or KopaniApi.kolo.zrusit
 	if coroutine.status(round) ~= "dead" then
-		task.cancel(round) -- všichni odešli, stavba se ruší
+		task.cancel(round) -- všichni odešli (nebo admin kolo zrušil), stavba se ruší
 		setPhase("Choose")
 	end
+	KopaniApi.kolo.zrusit = false
 	task.wait(1)
 end

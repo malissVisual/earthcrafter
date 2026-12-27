@@ -107,8 +107,14 @@ local function lesson(): (string?, string?)
 	local dirt = player:GetAttribute("Dirt") or 0
 
 	if phase == "Dig" then
+		if site:GetAttribute("DigStage") == "Grass" then
+			return "Tall grass", `Clear the place first. Walk to the tall grass, look at it and {hold}. The scythe comes to your hand by itself.`
+		end
 		if dirt >= Vylepseni.value(player, "batoh") then
 			return "Your bag is full", "You can't dig with a full bag. Follow the arrow to the Dirt Machine. It empties your bag and pays you the rest."
+		end
+		if site:GetAttribute("DigStage") == "Stairs" then
+			return "Stairs first", `The blue ground is where the stairs go. Look at it and {hold}. When it is gone, you can dig everywhere inside the white lines.`
 		end
 		return "Digging", `Look at the ground inside the white lines and {hold}. The dirt goes into your bag, you can see it in the bottom right corner.`
 	elseif phase == "Show" then

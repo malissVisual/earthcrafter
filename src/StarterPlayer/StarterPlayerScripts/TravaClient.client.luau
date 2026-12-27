@@ -18,7 +18,7 @@ params.FilterType = Enum.RaycastFilterType.Exclude
 params.RespectCanCollide = true
 params.IgnoreWater = true
 
-type Tuft = { model: Model, x: number, z: number, shown: boolean }
+type Tuft = { model: Model, x: number, z: number, shown: boolean, mown: boolean? }
 local tufts: { Tuft } = {}
 local grid: { [string]: { Tuft } } = {}
 local folder = Instance.new("Folder")
@@ -37,6 +37,10 @@ local function show(tuft: Tuft, shown: boolean)
 end
 
 local function check(tuft: Tuft)
+	if tuft.mown then
+		show(tuft, false) -- tady už se posekalo (PorostClient)
+		return
+	end
 	local hit = workspace:Raycast(Vector3.new(tuft.x, TOP + 14, tuft.z), Vector3.new(0, -18, 0), params)
 	show(tuft, hit ~= nil and NAMES[hit.Instance.Name] == true and hit.Instance:IsDescendantOf(site) and math.abs(hit.Position.Y - TOP) < 0.12)
 end
@@ -78,6 +82,25 @@ if #rects > 0 then
 		plant(templates:WaitForChild("kytka") :: Model, random:NextNumber(0.8, 1.15))
 	end
 end
+
+-- Kde hráči posekali vysokou trávu (Site.Trava), tam do konce kola nezůstane ani nízký trs. S novou trávou se začíná znovu.
+local tall = site:WaitForChild("Trava")
+tall.ChildAdded:Connect(function()
+	for _, tuft in tufts do
+		tuft.mown = nil
+	end
+end)
+tall.ChildRemoved:Connect(function(patch)
+	if patch:IsA("BasePart") and site:GetAttribute("DigStage") == "Grass" then
+		local half = patch.Size.X / 2 + 0.6
+		for _, tuft in tufts do
+			if math.abs(tuft.x - patch.Position.X) <= half and math.abs(tuft.z - patch.Position.Z) <= half then
+				tuft.mown = true
+				show(tuft, false)
+			end
+		end
+	end
+end)
 
 -- Kopnutí: trs nad vykopanou kostkou zmizí hned, ne až při pravidelné kontrole.
 cells.ChildRemoved:Connect(function(part)

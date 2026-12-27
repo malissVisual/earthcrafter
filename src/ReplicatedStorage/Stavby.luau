@@ -31,7 +31,7 @@ Stavby.MATERIALS.pochoden = { name = "Torch", color = Color3.fromRGB(150, 98, 54
 Stavby.MATERIALS.zebrik = { name = "Ladder", color = Color3.fromRGB(196, 146, 88), material = M.Wood, size = Vector3.new(1.5, 0.3, 3.6) }
 
 -- Nástroje, které si hráč bere ze stojanu (Workspace.StojanNaradi).
-Stavby.TOOLS = { pila = "Saw", sekera = "Axe", krumpac = "Pickaxe", kladivo = "Hammer", zednicka_lzice = "Trowel", lopata = "Shovel" }
+Stavby.TOOLS = { pila = "Saw", sekera = "Axe", krumpac = "Pickaxe", kladivo = "Hammer", zednicka_lzice = "Trowel", lopata = "Shovel", kosa = "Scythe" }
 
 -- S těmihle materiály se pracuje až při pokládání, hráč k tomu potřebuje správný nástroj.
 -- Kolíky tu nejsou: zapíchnou se rukou a kladivem se zatloučou až potom (ServerScriptService.Koliky).

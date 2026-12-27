@@ -273,11 +273,22 @@ cellFilter.FilterDescendantsInstances = { cells }
 cellFilter.MaxParts = 1
 
 local function digGoal(from: Vector3, hold: string): Goal
+	if site:GetAttribute("DigStage") == "Grass" then
+		local best: Vector3?, bestFar = nil, math.huge
+		local grass = site:FindFirstChild("Trava")
+		for _, patch in if grass then grass:GetChildren() else {} do
+			local far = ((patch :: BasePart).Position - from).Magnitude
+			if far < bestFar then
+				best, bestFar = (patch :: BasePart).Position, far
+			end
+		end
+		return { at = best and best + Vector3.new(0, 2.4, 0), name = "Cut here", text = `{hold} to cut the tall grass`, always = true }
+	end
 	if (player:GetAttribute("Dirt") or 0) >= Vylepseni.value(player, "batoh") then
 		return { at = machinePad.Position + Vector3.new(0, 5, 0), name = "Dirt Machine", text = "Bag full. Stand by the Dirt Machine to sell the dirt" }
 	end
 	local stairs = site:GetAttribute("DigStage") == "Stairs"
-	local text = if stairs then `{hold} to carve the blue stairs` else `{hold} to dig inside the white lines`
+	local text = if stairs then `{hold} to dig the blue ground, the stairs go there` else `{hold} to dig inside the white lines`
 	-- Šipka ukazuje na začátku kroku, u schodů pořád, a když už zbývá jen pár kostek nebo žádná není poblízku.
 	local all = cells:GetChildren()
 	local nearby = #workspace:GetPartBoundsInRadius(from, 11, cellFilter) > 0

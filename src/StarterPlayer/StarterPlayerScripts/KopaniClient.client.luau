@@ -284,6 +284,8 @@ local DIG_REST = pose(1.9, -1.45, -2, -2, 3, 0)
 local SWINGS = {
 	krumpac = CHOP,
 	sekera = CHOP,
+	-- kosa jede nízko nad zemí zprava doleva
+	kosa = { rest = pose(1.5, -1.5, -1.9, -6, -24, -4), { 0.12, pose(1.7, -1.5, -1.9, -8, -40, -8) }, { 0.55, pose(0.5, -1.55, -2.1, -10, 44, 6) }, { 1, pose(1.5, -1.5, -1.9, -6, -24, -4) } },
 	kladivo = { rest = HAMMER_REST, { 0.3, HAMMER_HIT }, { 0.42, HAMMER_HIT }, { 1, HAMMER_REST } },
 	lopata = { rest = DIG_REST, { 0.28, pose(1.3, -1.75, -2.9, -8, 10, 0) }, { 0.62, pose(1.6, -1.5, -2.4, 26, 4, -25) }, { 1, DIG_REST } },
 }
@@ -451,7 +453,7 @@ local function grip(model: Model, at: Vector3, from: Vector3, skin: Color3, side
 	local direction = (at - from).Unit
 	arm(model, CFrame.lookAt(at - direction * 0.85, at), skin, 0.55, side)
 end
-local TWO_HANDS = { lopata = -0.85, krumpac = -1, sekera = -0.9 } -- kde nástroj drží levá ruka
+local TWO_HANDS = { kosa = -0.95, lopata = -0.85, krumpac = -1, sekera = -0.9 } -- kde nástroj drží levá ruka
 
 local function skinColor(): Color3
 	local colors = player.Character and player.Character:FindFirstChildOfClass("BodyColors")
@@ -1266,6 +1268,42 @@ RunService.Heartbeat:Connect(function()
 		clickedAt = nil
 	elseif holdsLadder then
 		aimsAtRock = false
+	elseif phase == "Dig" and site:GetAttribute("DigStage") == "Grass" then
+		-- Sekání: bere se místo v půlce výšky trávy, kam hráč míří, nejdál 10 před ním.
+		wanted, aimsAtRock = "kosa", false
+		local grass, pit = site:FindFirstChild("Trava"), site:GetAttribute("Jama") :: CFrame?
+		local from, way = aimLine()
+		local point: Vector3? = nil
+		if grass and pit and from and way.Y < 0.35 then
+			local drop = from.Y - pit.Position.Y - 0.8
+			local far = if way.Y < -0.01 and drop > 0 then math.min(drop / -way.Y, 10) else 10
+			local at = from + way * far
+			at = Vector3.new(at.X, pit.Position.Y + 0.8, at.Z)
+			for _, patch in grass:GetChildren() do
+				if (((patch :: BasePart).Position - at) * Vector3.new(1, 0, 1)).Magnitude <= (grass:GetAttribute("Dosah") or 3) then
+					point = at
+					break
+				end
+			end
+		end
+		canAct = point ~= nil
+		if tryUse() then
+			usable, canAct = true, false
+			text = useText
+		elseif point then
+			text = "Cut the grass"
+		elseif grass and #grass:GetChildren() > 0 then
+			text = "Get closer to the tall grass"
+		end
+		if ready and not usable and handTool() == "kosa" then
+			clickedAt = nil
+			nextAction = os.clock() + ACTION_INTERVAL * 1.3 / Vylepseni.workSpeed(player)
+			swing(character and character:FindFirstChild("Naradi"))
+			if point then
+				digEffect(point, false, Color3.fromRGB(112, 164, 70))
+				digEvent:FireServer(point)
+			end
+		end
 	elseif phase == "Dig" then
 		local result = ray(LOOK_LENGTH, excludeSelf)
 		local isCell = result ~= nil and result.Instance.Parent == cells
@@ -1287,7 +1325,7 @@ RunService.Heartbeat:Connect(function()
 			text = "Bag full! Empty it at the machine"
 		elseif wrongPart and isNear then
 			badSpot = result
-			text = "Carve the blue stairs first"
+			text = "Dig the blue ground first"
 		elseif result and canAct then
 			digCenter, digNormal = result.Position - result.Normal * 0.6, result.Normal
 		elseif isCell and not isNear then
@@ -1302,9 +1340,9 @@ RunService.Heartbeat:Connect(function()
 			nextAction = os.clock() + ACTION_INTERVAL / Vylepseni.workSpeed(player)
 			swing(shovel)
 			if result and digCenter then
-				digEffect(result.Position + result.Normal * 0.2, isRock, result.Instance.Color)
+				digEffect(result.Position + result.Normal * 0.2, isRock, result.Instance:GetAttribute("Barva") or result.Instance.Color)
 				if player:GetAttribute("BuffSilny") then
-					digEffect(result.Position + result.Normal * 0.5, isRock, result.Instance.Color)
+					digEffect(result.Position + result.Normal * 0.5, isRock, result.Instance:GetAttribute("Barva") or result.Instance.Color)
 				end
 				-- BatohClient podle toho pozná, že kostky letí do mého batohu.
 				player:SetAttribute("DigAt", digCenter)
