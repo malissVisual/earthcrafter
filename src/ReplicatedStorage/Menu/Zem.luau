@@ -1,7 +1,8 @@
 -- Společný vzhled UI: okna jsou výřez země s trávou, tlačítka a karty kamenné destičky (obrázky z blender/ui_zem.py, složka ui/).
 -- Zem.earth(frame, druh)  podklad ze země. Druh vybírej podle poměru stran, obrázek se natáhne na celý rámeček.
 -- Zem.slab(item)          kamenná destička. Barví se sama podle BackgroundColor3, takže barvu dál měň jen tam.
--- Obojí se volá, až když má prvek barvu a rámečky; staré přechody a obrysy vypne. ScreenGui musí mít ZIndexBehavior.Sibling.
+-- Zem.wood(item)          dřevěná destička z prken, pro ikonky na kraji obrazovky (přání majitele). Barva zase jen přes BackgroundColor3.
+-- Všechno se volá, až když má prvek barvu a rámečky; staré přechody a obrysy vypne. ScreenGui musí mít ZIndexBehavior.Sibling.
 local Zem = {}
 
 local PAD = 6 -- průhledný okraj kolem každého obrázku
@@ -113,6 +114,35 @@ function Zem.slab(item: GuiObject)
 		item:GetPropertyChangedSignal("GuiState"):Connect(paint)
 	end
 	paint()
+end
+
+-- Prkna jsou nakreslená, žádný obrázek. Přechod jen ztmavuje spodek, odstín dává BackgroundColor3.
+Zem.WOOD = Color3.fromRGB(190, 122, 66)
+function Zem.wood(item: GuiObject)
+	clear(item)
+	item.BackgroundTransparency = 0
+	local shade = Instance.new("UIGradient")
+	shade.Rotation = 90
+	shade.Color = ColorSequence.new(WHITE, Color3.fromRGB(176, 160, 150))
+	shade.Parent = item
+	local edge = Instance.new("UIStroke")
+	edge.Thickness, edge.Color = 3, Color3.fromRGB(74, 41, 22)
+	edge.Parent = item
+	local function line(x: number, y: number, width: number, height: number, color: Color3, clear: number)
+		local bar = Instance.new("Frame")
+		bar.BorderSizePixel = 0
+		bar.Position, bar.Size = UDim2.fromScale(x, y), UDim2.new(width, 0, 0, height)
+		bar.BackgroundColor3, bar.BackgroundTransparency = color, clear
+		bar.Parent = item
+	end
+	local DARK = Color3.fromRGB(74, 41, 22)
+	for _, y in { 0.335, 0.665 } do -- spáry mezi třemi prkny
+		line(0, y, 1, 2, DARK, 0.25)
+		line(0, y + 0.03, 1, 2, WHITE, 0.78)
+	end
+	for _, grain in { { 0.2, 0.13, 0.42 }, { 0.5, 0.23, 0.34 }, { 0.1, 0.46, 0.3 }, { 0.48, 0.56, 0.42 }, { 0.2, 0.78, 0.36 }, { 0.44, 0.88, 0.32 } } do -- léta
+		line(grain[1], grain[2], grain[3], 2, DARK, 0.74)
+	end
 end
 
 return Zem

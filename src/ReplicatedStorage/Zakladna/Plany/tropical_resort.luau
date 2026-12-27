@@ -90,7 +90,7 @@ return {
 		b:stage(1)
 		P.dig(b, L[1], L[2], 0, L[4], -6.2, 0, 1.8)
 		P.dig(b, 0, L[2], L[3], L[4], -6.2, 0, 1.8)
-		P.ring(b, "clay_edge", L[1], L[2], L[3], L[4], -0.4, 0.05, { back = 0.7, seg = 5 })
+		P.ring(b, "clay_edge", L[1], L[2], L[3], L[4], -0.4, 0.05, { back = 1.2, seg = 5 })
 		b:stage(2)
 		P.pool(b, L[1], L[2], L[3], L[4], 0.15, DEEP, { seg = 4, extra = 1.8 })
 		b:stage(3)

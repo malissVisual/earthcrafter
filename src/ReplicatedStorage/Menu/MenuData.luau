@@ -64,7 +64,9 @@ MenuData.DAILY = {
 }
 
 MenuData.FOV = 85 -- úhel pohledu, stejný pro všechny (majitel ho v nastavení nechce)
-MenuData.MUSIC = { "1840007353", "1839993539" } -- hrají dokola za sebou
+-- Hudba (výběr majitele 2026-12-27): Happy Feet, Cool Vibes, Up by the Stream, Parks And Forests, Gentleness. Hrají v náhodném pořadí.
+MenuData.MUSIC = { "1839863144", "1840684529", "1841536894", "1835845980", "1845441999" }
+MenuData.MUSIC_GAIN = { 1.02, 0.98, 0.65, 0.77, 1.33 } -- vyrovnání hlasitosti skladeb, stejné pořadí jako MUSIC
 MenuData.MUSIC_VOLUME = 0.5 -- hlasitost při 100 %
 
 MenuData.SETTINGS_ORDER = { "hudba", "velikost", "stiny", "zvuky" }

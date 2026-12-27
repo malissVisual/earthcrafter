@@ -107,8 +107,14 @@ local function lesson(): (string?, string?)
 	local dirt = player:GetAttribute("Dirt") or 0
 
 	if phase == "Dig" then
+		if site:GetAttribute("DigStage") == "Grass" then
+			return "Tall grass", `Clear the place first. Walk to the tall grass, look at it and {hold}. The scythe comes to your hand by itself.`
+		end
 		if dirt >= Vylepseni.value(player, "batoh") then
 			return "Your bag is full", "You can't dig with a full bag. Follow the arrow to the Dirt Machine. It empties your bag and pays you the rest."
+		end
+		if site:GetAttribute("DigStage") == "Stairs" then
+			return "Stairs first", `The stairs go inside the blue frame. Look at the ground there and {hold}. When the stairs are done, you can dig everywhere inside the white lines.`
 		end
 		return "Digging", `Look at the ground inside the white lines and {hold}. The dirt goes into your bag, you can see it in the bottom right corner.`
 	elseif phase == "Show" then
@@ -121,7 +127,14 @@ local function lesson(): (string?, string?)
 		if site:GetAttribute("StepName") == "Marking Out the Pit" then
 			return "Marking the pit", "The white lines show where you are going to dig."
 		elseif carry then
-			return "Stakes", `Walk to a blue outline, look at it and {press}. The right tool always comes to your hand by itself.`
+			return "Stakes", `Walk to a blue outline, look at it and {press} to push a stake into the ground. Then it has to be hammered in.`
+		end
+		-- Volný kolík (atribut Volny, server modul Koliky) se zatluce kladivem.
+		local marks = site:FindFirstChild("Marks")
+		for _, stake in if marks then marks:GetChildren() else {} do
+			if stake:GetAttribute("Volny") then
+				return "Hammer the stakes", `Look at a loose stake and {hold}. The hammer comes to your hand by itself. With a friend, one places and the other hammers.`
+			end
 		end
 		local walk = if touch or pad then "" else "Walk with W A S D and hold SHIFT to run. "
 		return "Stakes", walk .. "Every build starts with stakes in the corners. Follow the white arrow to the pile and take them."

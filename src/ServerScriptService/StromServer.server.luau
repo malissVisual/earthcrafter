@@ -2,8 +2,12 @@
 -- Strom vylepšení na serveru: nákup uzlů a ukládání peněz, uzlů a naučených věcí (atribut Umi).
 -- Uzly se platí body z levelů. Do verze 1 se kupovaly za peníze, ty jsou ve free a body nestojí.
 -- Stavby odemčené za peníze jsou v atributu Stavby.
--- Kromě bodů chce každý uzel odpracovat úkol své větve (StromData.WORK). prace = co hráč v které větvi kdy udělal, atributy Prace_<větev>.
--- Uložená data: { v, prace = { [větev] = číslo }, money, nodes = { id }, free = { id }, umi, stavby = { id }, hotovo = { [stavba] = kolikrát }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
+-- prace = co hráč v které větvi kdy udělal (atributy Prace_<větev>). Od 2026-12-27 už nákup neblokuje, jen se počítá.
+-- Stupně uzlů (I, II, III): koupený uzel jde koupit znovu, každý stupeň stojí node.price. Stupně od 2 jsou v atributu StromRanky a v data.ranky.
+-- Body navíc za každý dokončený krok stavby (Site.Step) pro každého, kdo staví: data.etapy, atribut Etapy.
+-- Dva kroky (přání majitele 2026-12-27): bod stupeň ODEMKNE (data.odemceno, atribut StromOdemceno), mince (Money) ho KOUPÍ.
+-- BuyEvent(id) rozhodne sám: odemčený a nekoupený stupeň = koupit za mince, jinak odemknout bodem. Co hráč měl dřív, je odemčené i koupené.
+-- Uložená data: { v, prace = { [větev] = číslo }, money, nodes = { id }, free = { id }, ranky = { [id] = stupeň }, odemceno = { [id] = stupeň }, etapy, umi, stavby = { id }, hotovo = { [stavba] = kolikrát }, lock = { server, time } }. Zámek drží server, na kterém hráč hraje.
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -29,7 +33,7 @@ local BUY_COOLDOWN = 0.08
 local SERVER = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 
 -- status: "loading" = čeká se na data, "ok" = ukládá se, "offline" = data nejdou načíst, a proto se nikdy nepřepíšou
-type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, money: number, umi: string, stavby: { string }, hotovo: { [string]: number }, prace: { [string]: number }, saveAt: number, busy: boolean, left: boolean }
+type State = { status: string, owned: { [string]: boolean }, free: { [string]: boolean }, ranks: { [string]: number }, unlocked: { [string]: number }, etapy: number, money: number, umi: string, stavby: { string }, hotovo: { [string]: number }, prace: { [string]: number }, saveAt: number, busy: boolean, left: boolean }
 local states: { [Player]: State } = {}
 local lastBuy: { [Player]: number } = {}
 local releasing: { [number]: boolean } = {} -- hráči, kterým se po odchodu ještě ukládá
@@ -52,12 +56,15 @@ local function setStatus(player: Player, state: State, status: string)
 end
 
 local function pointsOf(player: Player, state: State): number
-	return if state.status == "loading" then 0 else StromData.pointsLeft(state.owned, player:GetAttribute("Uroven") or 1, state.free, player:GetAttribute("BodyNavic") or 0)
+	return if state.status == "loading" then 0 else StromData.pointsLeft(state.owned, player:GetAttribute("Uroven") or 1, state.free, player:GetAttribute("BodyNavic") or 0, state.ranks, state.etapy, state.unlocked)
 end
 
 -- Zveřejní, co hráč vlastní a kolik má bodů (atribut Pointy). Up_<id> čte menu (ikonka obchodu).
 local function publish(player: Player, state: State)
+	player:SetAttribute("StromOdemceno", StromData.encodeUnlocked(state.unlocked)) -- první: klient pak vidí všechno najednou
+	player:SetAttribute("StromRanky", StromData.encodeRanks(state.ranks)) -- dřív než Strom, klient při změně Strom už má i stupně
 	player:SetAttribute("Strom", StromData.encode(state.owned))
+	player:SetAttribute("Etapy", state.etapy)
 	player:SetAttribute("Pointy", pointsOf(player, state))
 	for id in Vylepseni.LIST do
 		player:SetAttribute("Up_" .. id, Vylepseni.level(player, id))
@@ -139,6 +146,9 @@ local function save(player: Player, state: State, release: boolean): boolean
 				data.money = state.money
 				data.nodes = StromData.toList(state.owned)
 				data.free = StromData.toList(state.free)
+				data.ranky = table.clone(state.ranks)
+				data.odemceno = table.clone(state.unlocked)
+				data.etapy = state.etapy
 				data.umi = state.umi
 				data.prace = table.clone(state.prace)
 				data.stavby = state.stavby
@@ -164,8 +174,8 @@ end
 
 -- Vrátí data a true, nebo nil a false, když se načíst nedají. Dokud drží zámek jiný server, čeká.
 local function load(player: Player): ({ [string]: any }?, boolean)
-	-- Zkouška ve Studiu: koho má ServerStorage v atributu NovyHrac (UserId), ten hraje od nuly a nic se mu nenačte ani neuloží.
-	if not hasStore or (RunService:IsStudio() and game:GetService("ServerStorage"):GetAttribute("NovyHrac") == player.UserId) then
+	-- Zkouška ve Studiu: koho má ServerStorage v atributu NovyHrac (UserId, víc jich jde oddělit čárkou), ten hraje od nuly a nic se mu nenačte ani neuloží.
+	if not hasStore or (RunService:IsStudio() and table.find(string.split(tostring(game:GetService("ServerStorage"):GetAttribute("NovyHrac") or ""):gsub("%s", ""), ","), tostring(player.UserId))) then
 		return nil, false
 	end
 	local failed = 0
@@ -203,7 +213,7 @@ local function onPlayerAdded(player: Player)
 	if states[player] then
 		return
 	end
-	local state: State = { status = "loading", owned = { start = true }, free = {}, money = 0, umi = "", stavby = {}, hotovo = {}, prace = {}, saveAt = math.huge, busy = false, left = false }
+	local state: State = { status = "loading", owned = { start = true }, free = {}, ranks = {}, unlocked = {}, etapy = 0, money = 0, umi = "", stavby = {}, hotovo = {}, prace = {}, saveAt = math.huge, busy = false, left = false }
 	states[player] = state
 	setStatus(player, state, "loading")
 	publish(player, state)
@@ -236,6 +246,15 @@ local function onPlayerAdded(player: Player)
 
 	if ok and data then
 		state.owned = StromData.fromList(data.nodes)
+		-- Staré uložení nemá stupně ani etapy: všechno je na stupni I a etapy začínají od nuly.
+		for id, rank in StromData.ranksFromTable(data.ranky) do
+			if state.owned[id] then
+				state.ranks[id] = rank
+			end
+		end
+		-- Odemčené a ještě nekoupené stupně. Staré uložení je nemá: co hráč vlastní, je odemčené i koupené.
+		state.unlocked = StromData.unlockedFromTable(data.odemceno, state.owned, state.ranks)
+		state.etapy += math.max(0, math.floor(tonumber(data.etapy) or 0)) -- k tomu, co dokončil, než se data načetla
 		if data.v == 2 then
 			state.free = StromData.fromList(data.free)
 		else
@@ -307,28 +326,49 @@ buyEvent.OnServerEvent:Connect(function(player: Player, id: any)
 	end
 	lastBuy[player] = now
 	-- Staré menu posílá jméno vlastnosti (třeba "lopata"), to znamená nejlevnější uzel, který ji zlepší.
-	local node = StromData.BY_ID[id] or (Vylepseni.LIST[id] and StromData.cheapest(state.owned, id))
+	local node = StromData.BY_ID[id] or (Vylepseni.LIST[id] and StromData.cheapest(state.owned, id, state.ranks))
 	if not node then
 		return
 	elseif state.status == "loading" then
 		powerEvent:FireClient(player, "Refused", node.id, "Loading your save, one moment")
 		return
-	elseif state.owned[node.id] then
-		return
-	elseif not StromData.isOpen(state.owned, node) then
-		powerEvent:FireClient(player, "Refused", node.id, "Buy the one next to it first")
-		return
-	elseif (player:GetAttribute("Uroven") or 1) < node.level then
-		powerEvent:FireClient(player, "Refused", node.id, `Unlocks at level {node.level}`)
-		return
-	elseif StromData.workOn(state.owned, node, state.prace[node.branch or ""] or 0) < node.work then
-		powerEvent:FireClient(player, "Refused", node.id, `Job first: {StromData.workText(node)}`)
-		return
-	elseif pointsOf(player, state) < node.price then
-		powerEvent:FireClient(player, "Refused", node.id, "Level up to get more points")
+	end
+	-- Odemčený a nekoupený stupeň: koupit za mince (stejně jako stavby v RoomEvent "buy").
+	local open = StromData.unlockedRank(state.owned, state.ranks, state.unlocked, node.id)
+	if open > StromData.rankOf(state.owned, state.ranks, node.id) then
+		local stats = player:FindFirstChild("leaderstats")
+		local money = stats and stats:FindFirstChild("Money") :: IntValue?
+		local price = StromData.coinPrice(node, open)
+		if not money or money.Value < price then
+			powerEvent:FireClient(player, "Refused", node.id, "Not enough coins")
+			return
+		end
+		money.Value -= price
+		state.unlocked[node.id] = nil
+		if open == 1 then
+			state.owned[node.id] = true
+		else
+			state.ranks[node.id] = open
+		end
+		publish(player, state)
+		state.saveAt = math.min(state.saveAt, now + SAVE_AFTER_BUY)
 		return
 	end
-	state.owned[node.id] = true
+	-- Jinak další stupeň odemknout bodem (přání majitele: vylepšovat častěji). Práce už nic neblokuje.
+	local rank = StromData.nextRank(state.owned, state.ranks, node)
+	if not rank then
+		if not state.owned[node.id] then
+			powerEvent:FireClient(player, "Refused", node.id, "Buy the one next to it first")
+		end
+		return
+	elseif (player:GetAttribute("Uroven") or 1) < StromData.levelFor(node, rank) then
+		powerEvent:FireClient(player, "Refused", node.id, `Unlocks at level {StromData.levelFor(node, rank)}`)
+		return
+	elseif pointsOf(player, state) < node.price then
+		powerEvent:FireClient(player, "Refused", node.id, "Level up or finish build steps to get points")
+		return
+	end
+	state.unlocked[node.id] = rank -- účinek až po koupi za mince
 	publish(player, state)
 	state.saveAt = math.min(state.saveAt, now + SAVE_AFTER_BUY)
 end)
@@ -346,6 +386,38 @@ ReplicatedStorage:WaitForChild("RoomEvent").OnServerEvent:Connect(function(playe
 	table.insert(state.stavby, id)
 	player:SetAttribute("Stavby", table.concat(state.stavby, ","))
 	state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
+end)
+
+-- Body za kroky staveb ------------------------------------------------------------------------
+-- Když Site.Step během kola poroste (krok je hotový), dostane každý, kdo právě staví, bod navíc. Poslední krok končí fází Show.
+-- KopaniServer se nemění, stačí hlídat jeho atributy.
+local site = workspace:WaitForChild("Site")
+local WORK_PHASES = { Dig = true, Build = true, Water = true }
+local function stageDone()
+	for player, state in states do
+		if player.Parent == Players and player:GetAttribute("VLobby") ~= true and player:GetAttribute("NaZakladne") ~= true then
+			state.etapy += 1
+			state.saveAt = math.min(state.saveAt, os.clock() + SAVE_AFTER_BUY)
+			player:SetAttribute("Etapy", state.etapy)
+			player:SetAttribute("Pointy", pointsOf(player, state))
+		end
+	end
+end
+local lastStep = site:GetAttribute("Step") or 0
+site:GetAttributeChangedSignal("Step"):Connect(function()
+	local step = site:GetAttribute("Step") or 0
+	if step > lastStep and lastStep >= 1 and WORK_PHASES[site:GetAttribute("Phase") or ""] then
+		stageDone()
+	end
+	lastStep = step
+end)
+local lastPhase = site:GetAttribute("Phase")
+site:GetAttributeChangedSignal("Phase"):Connect(function()
+	local phase = site:GetAttribute("Phase")
+	if phase == "Show" and WORK_PHASES[lastPhase or ""] then
+		stageDone() -- poslední krok stavby
+	end
+	lastPhase = phase
 end)
 
 Players.PlayerAdded:Connect(onPlayerAdded)

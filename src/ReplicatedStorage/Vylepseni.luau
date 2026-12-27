@@ -32,21 +32,25 @@ for id, def in Vylepseni.LIST do
 	table.sort(def.prices)
 end
 
--- Stejný strom se počítá jen jednou, hodnoty se čtou i každý snímek.
-type Tree = { owned: { [string]: boolean }, values: { [string]: number } }
+-- Stejný strom se počítá jen jednou, hodnoty se čtou i každý snímek. Klíč = "Strom" + "StromRanky" (stupně II a III) + "StromOdemceno" (odemčené, nekoupené).
+type Tree = { owned: { [string]: boolean }, ranks: { [string]: number }, unlocked: { [string]: number }, values: { [string]: number } }
 local cache: { [string]: Tree } = {}
 local cached = 0
 local function treeOf(player: Player): Tree
 	local text = player:GetAttribute("Strom") or ""
-	local tree = cache[text]
+	local rankText = player:GetAttribute("StromRanky") or ""
+	local unlockText = player:GetAttribute("StromOdemceno") or ""
+	local key = text .. "|" .. rankText .. "|" .. unlockText
+	local tree = cache[key]
 	if not tree then
 		if cached > 200 then
 			table.clear(cache)
 			cached = 0
 		end
 		local owned = StromData.decode(text)
-		tree = { owned = owned, values = StromData.sum(owned) }
-		cache[text] = tree
+		local ranks = StromData.decodeRanks(rankText)
+		tree = { owned = owned, ranks = ranks, unlocked = StromData.decodeUnlocked(unlockText), values = StromData.sum(owned, ranks) }
+		cache[key] = tree
 		cached += 1
 	end
 	return tree
@@ -61,35 +65,127 @@ function Vylepseni.value(player: Player, id: string): number
 	return treeOf(player).values[id]
 end
 
--- Kolik uzlů pro danou vlastnost už hráč má.
+-- Stupně II a III. Tabulka je společná, nesmí se měnit.
+function Vylepseni.ranks(player: Player): { [string]: number }
+	return treeOf(player).ranks
+end
+
+-- Stupeň uzlu: 0 = nemá, 1..node.maxRank.
+function Vylepseni.rank(player: Player, nodeId: string): number
+	local tree = treeOf(player)
+	return StromData.rankOf(tree.owned, tree.ranks, nodeId)
+end
+
+-- Kolik stupňů pro danou vlastnost už hráč má (tečky v menu, atributy Up_<id>).
 function Vylepseni.level(player: Player, id: string): number
+	local tree = treeOf(player)
 	local count = 0
-	for owned in treeOf(player).owned do
+	for owned in tree.owned do
 		local node = StromData.BY_ID[owned]
-		if node and node.effects[id] then
-			count += 1
+		if node then
+			for rank = 1, StromData.rankOf(tree.owned, tree.ranks, owned) do
+				if (node.rankEffects[rank] or node.effects)[id] then
+					count += 1
+				end
+			end
 		end
 	end
 	return count
 end
 
--- Cena nejlevnějšího uzlu, který jde pro tuhle vlastnost hned koupit, nebo nil.
+-- Cena nejlevnějšího uzlu (nebo stupně), který jde pro tuhle vlastnost hned koupit, nebo nil.
 function Vylepseni.nextPrice(player: Player, id: string): number?
-	local node = StromData.cheapest(treeOf(player).owned, id)
+	local tree = treeOf(player)
+	local node = StromData.cheapest(tree.owned, id, tree.ranks)
 	return if node then node.price else nil
 end
 
--- Kolik z práce pro uzel má hráč hotovo.
+-- Kolik z práce pro uzel má hráč hotovo. Práce už nákup neblokuje, jen se počítá.
 function Vylepseni.workOn(player: Player, node: any): number
 	return StromData.workOn(treeOf(player).owned, node, player:GetAttribute("Prace_" .. (node.branch or "")) or 0)
 end
 
--- Jde uzel hned koupit?
-function Vylepseni.canBuy(player: Player, node: any): boolean
-	return node.price <= (player:GetAttribute("Pointy") or 0)
-		and node.level <= (player:GetAttribute("Uroven") or 1)
-		and StromData.isOpen(treeOf(player).owned, node)
-		and Vylepseni.workOn(player, node) >= node.work
+-- Který stupeň uzlu by hráč koupil teď (nil = už má všechny, nebo uzel není na řadě) a od kterého levelu.
+function Vylepseni.nextRank(player: Player, node: any): (number?, number)
+	local tree = treeOf(player)
+	local rank = StromData.nextRank(tree.owned, tree.ranks, node)
+	return rank, if rank then StromData.levelFor(node, rank) else 0
+end
+
+-- Nejvyšší odemčený stupeň uzlu (0 = nic). Když je vyšší než Vylepseni.rank, čeká na koupi za mince.
+function Vylepseni.unlocked(player: Player, nodeId: string): number
+	local tree = treeOf(player)
+	return StromData.unlockedRank(tree.owned, tree.ranks, tree.unlocked, nodeId)
+end
+
+-- Cena další akce v mincích, když je další stupeň odemčený a nekoupený. Jinak nil (další akce je odemčení bodem, nebo nic).
+function Vylepseni.coinPrice(player: Player, nodeId: string): number?
+	local node = StromData.BY_ID[nodeId]
+	local tree = treeOf(player)
+	if not node then
+		return nil
+	end
+	local bought = StromData.rankOf(tree.owned, tree.ranks, nodeId)
+	local open = StromData.unlockedRank(tree.owned, tree.ranks, tree.unlocked, nodeId)
+	return if open > bought then StromData.coinPrice(node, open) else nil
+end
+
+-- Peníze hráče (leaderstats Money, vidí je server i klient).
+function Vylepseni.money(player: Player): number
+	local stats = player:FindFirstChild("leaderstats")
+	local money = stats and stats:FindFirstChild("Money")
+	return if money and money:IsA("ValueBase") then (money :: any).Value else 0
+end
+
+-- Jde s uzlem hned něco udělat? Druhá hodnota říká co, nebo proč ne:
+-- "unlock" (odemknout bodem), "buy" (odemčený stupeň koupit za mince), "coins" (odemčeno, chybí mince),
+-- "max" (má všechny stupně), "locked" (nejdřív soused), "level", "poor" (chybí body na odemčení).
+function Vylepseni.canBuy(player: Player, node: any): (boolean, string)
+	local price = Vylepseni.coinPrice(player, node.id)
+	if price then
+		if Vylepseni.money(player) < price then
+			return false, "coins"
+		end
+		return true, "buy"
+	end
+	local rank, level = Vylepseni.nextRank(player, node)
+	if not rank then
+		return false, if treeOf(player).owned[node.id] then "max" else "locked"
+	elseif level > (player:GetAttribute("Uroven") or 1) then
+		return false, "level"
+	elseif node.price > (player:GetAttribute("Pointy") or 0) then
+		return false, "poor"
+	end
+	return true, "unlock"
+end
+
+-- Co udělá nákup dalšího stupně uzlu: { { stat, name, before, after, show, beforeText, afterText } }. Prázdné, když už není co koupit.
+-- show = funkce vlastnosti (číslo -> text pro hráče). Pořadí je stabilní (podle jména vlastnosti).
+function Vylepseni.preview(player: Player, nodeId: string): { { stat: string, name: string, before: number, after: number, show: (number) -> string, beforeText: string, afterText: string } }
+	local node = StromData.BY_ID[nodeId]
+	local tree = treeOf(player)
+	local rank = node and StromData.nextRank(tree.owned, tree.ranks, node)
+	local list = {}
+	if not node or not rank then
+		return list
+	end
+	local owned, ranks = table.clone(tree.owned), table.clone(tree.ranks)
+	owned[nodeId] = true
+	if rank >= 2 then
+		ranks[nodeId] = rank
+	end
+	local after = StromData.sum(owned, ranks)
+	for stat in node.rankEffects[rank] or node.effects do
+		local def = StromData.STATS[stat]
+		if def then
+			local before = tree.values[stat]
+			table.insert(list, { stat = stat, name = def.name, before = before, after = after[stat], show = def.show, beforeText = def.show(before), afterText = def.show(after[stat]) })
+		end
+	end
+	table.sort(list, function(a, b)
+		return a.stat < b.stat
+	end)
+	return list
 end
 
 function Vylepseni.workSpeed(player: Player): number

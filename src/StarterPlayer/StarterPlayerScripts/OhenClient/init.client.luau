@@ -1,12 +1,16 @@
--- Zapálení ohně: pochodeň přijede k ohni, dřevo začne doutnat, vzplane a pak praská, dokud oheň stojí.
+-- Zapálení ohně: hráč, který dílek položil, vezme pochodeň do ruky, natáhne se k ohni, dřevo začne doutnat, vzplane a pak praská, dokud oheň stojí.
+-- Trvá to 3 vteřiny a hráč při tom nic jiného nedělá (takeHands). Ostatní vidí stejný pohyb na jeho postavě (modul Postavicka).
 -- Reaguje na dílek "Kus" s atributem Druh == "pochoden" v Site.Building (vyrábí KopaniServer), nic na serveru nemění.
 -- Po dobu zapalování má hráč atribut Zapaluje, KonecClient na něj čeká s letem dronu.
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local StarterPlayer = game:GetService("StarterPlayer")
 local TweenService = game:GetService("TweenService")
 
-local LIFT, REACH, TOUCH, FLARE, DONE = 0.4, 1.1, 1.3, 2.5, 4 -- vteřiny: pochodeň v ruce, u ohně, začne doutnat, vzplane, hotovo
+-- Vteřiny: pochodeň je v ruce, u ohně, začne doutnat, vzplane, pochodeň jde dolů, hráč má zase volné ruce, hotovo.
+local TAKE, REACH, TOUCH, FLARE, BACK, FREE, DONE = 0.45, 1.25, 1.4, 2.3, 2.5, 3, 3.8
 local SCALE = 1.45 -- o kolik je pochodeň větší než ta nesená, ať je vidět
 local MAX_CRACKLES = 5 -- víc praskajících ohňů najednou by byl jen šum
 local CRACKLE = { "rbxassetid://9112780193", "rbxassetid://9112780462" } -- Fireplace Constant Burning Flame, Pro Sound Effects
@@ -142,106 +146,146 @@ local function makeTorch(): (Model, BasePart)
 	return model, tip
 end
 
--- Kdo v poslední chvíli nesl pochodeň, ten zapaluje.
-local carriedAt: { [Player]: number } = {}
-local function watchCarry(other: Player)
-	local had = other:GetAttribute("Carry") == "pochoden"
-	other:GetAttributeChangedSignal("Carry"):Connect(function()
-		if had then
-			carriedAt[other] = os.clock()
-		end
-		had = other:GetAttribute("Carry") == "pochoden"
-	end)
+-- Kdo dílek položil, ten zapaluje (atribut Kdo dává KopaniServer). Bez něj oheň jen vzplane.
+local function lighter(part: BasePart): Player?
+	local id = part:GetAttribute("Kdo")
+	return if typeof(id) == "number" then Players:GetPlayerByUserId(id) else nil
 end
-Players.PlayerAdded:Connect(watchCarry)
-Players.PlayerRemoving:Connect(function(other)
-	carriedAt[other] = nil
+
+-- Vlastní hráč při zapalování nic jiného nedělá: nechodí, neskáče, nepokládá. Platí pro klávesnici, dotyk i ovladač.
+-- Atribut DrziPochoden čte KopaniClient (akce, nástroje a ruce v pohledu).
+local freeHands: (() -> ())? = nil
+local function takeHands(): () -> ()
+	if freeHands then
+		freeHands()
+	end
+	local stopped: { InputContext } = {}
+	local inputs = ReplicatedStorage:FindFirstChild("Inputs")
+	local playerScripts = player:FindFirstChild("PlayerScripts")
+	for _, context in {
+		inputs and inputs:FindFirstChild("PlayContext"),
+		StarterPlayer:FindFirstChild("CharacterContext", true) or (playerScripts and playerScripts:FindFirstChild("CharacterContext", true)),
+	} :: { any } do
+		if context and context:IsA("InputContext") and context.Enabled then
+			context.Enabled = false
+			table.insert(stopped, context)
+		end
+	end
+	player:SetAttribute("DrziPochoden", true)
+	local released = false
+	local function release()
+		if released then
+			return
+		end
+		released, freeHands = true, nil
+		for _, context in stopped do
+			context.Enabled = true
+		end
+		player:SetAttribute("DrziPochoden", nil)
+	end
+	freeHands = release
+	task.delay(FREE + 1.5, release) -- pojistka: ať se stane cokoliv, ovládání se vrátí
+	return release
+end
+player.CharacterAdded:Connect(function()
+	if freeHands then
+		freeHands()
+	end
 end)
-for _, other in Players:GetPlayers() do
-	watchCarry(other)
-end
 
--- Nejbližší hráč u ohně, přednost má ten s pochodní.
-local function nearest(at: Vector3): Player?
-	local best, distance = nil, 24
-	for _, other in Players:GetPlayers() do
-		local root = other.Character and other.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
-		local d = if root then (root.Position - at).Magnitude else math.huge
-		if d < 24 and (other:GetAttribute("Carry") == "pochoden" or os.clock() - (carriedAt[other] or -9) < 1.5) then
-			d -= 100
-		end
-		if d < distance then
-			best, distance = other, d
-		end
-	end
-	return best
-end
-local function hand(who: Player?, foot: Vector3): CFrame
-	if who == player then
-		local camera = workspace.CurrentCamera.CFrame
-		local from = (camera * CFrame.new(1.15, -0.75, -2.9)).Position
-		return CFrame.lookAt(from, from + camera.LookVector * 0.5 - camera.RightVector * 0.15 + Vector3.new(0, 0.85, 0))
-	end
-	local character = who and who.Character
-	local arm = character and (character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")) :: BasePart?
-	local from = if arm then arm.Position else foot + Vector3.new(3, 3, 3)
-	return CFrame.lookAt(from, foot + Vector3.new(0, 3, 0))
-end
-
--- Ruka z první osoby, která pochodeň drží: kopie pravé ruky z KopaniClient natažená od ramene k pochodni.
-type Arm = { palm: BasePart, sleeve: BasePart, model: Model }
-local function rightHand(): Model?
-	local camera = workspace.CurrentCamera
-	for _, model in camera:GetChildren() do
-		local first = model.Name == "PohledRuka" and model:FindFirstChildWhichIsA("BasePart")
-		if first and camera.CFrame:PointToObjectSpace(first.Position).X > 0 then
-			return model :: Model
-		end
-	end
-	return nil
-end
-local function showHand(shown: boolean)
-	local model = rightHand()
-	for _, part in if model then model:GetDescendants() else {} do
-		if part:IsA("BasePart") then
-			part.LocalTransparencyModifier = if shown then 0 else 1
-		end
-	end
-end
-local function makeArm(): Arm?
-	local real = rightHand()
-	local parts = if real then real:GetChildren() else {}
-	local skin, cloth = parts[1], parts[2]
-	if not skin or not cloth or not skin:IsA("BasePart") or not cloth:IsA("BasePart") then
-		return nil
-	end
+-- Paže z první osoby, stejná jako v KopaniClient (arm). Střed je uprostřed předloktí, prsty míří dopředu (-Z).
+local SLEEVE = Color3.fromRGB(70, 98, 148)
+type Arm = { model: Model, parts: { [BasePart]: CFrame } }
+local function makeArm(): Arm
+	local colors = player.Character and player.Character:FindFirstChildOfClass("BodyColors")
+	local skin = if colors then colors.RightArmColor3 else Color3.fromRGB(240, 190, 140)
 	local model = Instance.new("Model")
 	model.Name = "RukaSPochodni"
-	local palm, sleeve = skin:Clone(), cloth:Clone()
-	palm.Size, sleeve.Size = Vector3.new(0.6, 0.6, 1.3), Vector3.new(0.7, 0.7, 1.5)
-	for _, part in { palm, sleeve } do
+	local parts: { [BasePart]: CFrame } = {}
+	local function add(size: Vector3, at: CFrame, color: Color3)
+		local part = Instance.new("Part")
 		part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = true, false, false, false, false
-		part.LocalTransparencyModifier = 0
+		part.Size, part.Color, part.Material = size, color, Enum.Material.SmoothPlastic
 		part.Parent = model
+		parts[part] = at
 	end
+	local thick = 0.55
+	add(Vector3.new(thick, thick, 1.45), CFrame.new(0, 0, -0.375), skin)
+	add(Vector3.new(thick * 1.14, thick * 1.14, 3.4), CFrame.new(0, 0, 2), SLEEVE)
+	add(Vector3.new(thick * 1.22, thick * 1.22, 0.16), CFrame.new(0, 0, 0.34), SLEEVE:Lerp(Color3.new(1, 1, 1), 0.25))
+	add(Vector3.new(thick * 0.34, thick * 0.38, thick * 0.75), CFrame.new(-thick * 0.62, thick * 0.1, -0.68), skin) -- palec
 	model.Parent = folder
-	return { palm = palm, sleeve = sleeve, model = model }
+	return { model = model, parts = parts }
 end
-local function poseArm(arm: Arm, torch: CFrame)
-	local grip = (torch * CFrame.new(0, 0, 0.62 * SCALE)).Position
-	local shoulder = (workspace.CurrentCamera.CFrame * CFrame.new(2.5, -2.1, 0.3)).Position
-	local length = (grip - shoulder).Magnitude
-	local line = CFrame.lookAt(shoulder, grip)
-	arm.palm.CFrame = line * CFrame.new(0, 0, -(length + 0.2 - 0.65))
-	local cuff = math.max(0.3, length - 1)
-	arm.sleeve.Size = Vector3.new(0.7, 0.7, cuff)
-	arm.sleeve.CFrame = line * CFrame.new(0, 0, -cuff / 2)
+
+local GRIP = 0.62 * SCALE -- rukojeť na ose Z modelu
+local TIP = GRIP + SCALE -- od dlaně ke konci plamene
+-- Pochodeň a paže v pohledu z první osoby: vyjede zdola, podrží ji před sebou, natáhne se k ohni a zase ji stáhne dolů.
+local function ownPose(arm: Arm, camera: CFrame, target: Vector3, taken: number, way: number, poke: number): CFrame
+	local shoulder = camera * Vector3.new(1, -0.8, -1.2)
+	local ahead = if (target - shoulder).Magnitude > 0.1 then (target - shoulder).Unit else camera.LookVector
+	local reached = shoulder + ahead * (math.clamp((target - shoulder).Magnitude - TIP, -0.3, 2.3) + math.abs(poke) * 0.05)
+	local held = camera * Vector3.new(0.95, -0.8, -2.1)
+	local low = camera * Vector3.new(0.9, -3.4, -1.7)
+	local at = low:Lerp(held, taken):Lerp(reached, way)
+	local function along(direction: Vector3): CFrame
+		return CFrame.lookAlong(at, direction, camera.RightVector:Cross(direction))
+	end
+	local up = along(camera.LookVector * 0.35 - camera.RightVector * 0.12 + camera.UpVector)
+	local grip = up:Lerp(along(ahead), way) * CFrame.Angles(math.rad(poke), math.rad(poke), 0)
+	local elbow = camera * Vector3.new(1.75, -2.3, 0.6)
+	local frame = CFrame.lookAt(at - (at - elbow).Unit * 0.85, at)
+	for part, offset in arm.parts do
+		part.CFrame = frame * offset
+	end
+	return grip * CFrame.new(0, 0, -GRIP)
+end
+
+-- O kolik se pohled nakloní k ohni (nebo o kousek couvne, když je oheň těsně před očima), aby kamera neprošla zdí.
+local function leanFor(eye: Vector3, target: Vector3, character: Model): Vector3
+	if GuiService.ReducedMotionEnabled then
+		return Vector3.zero
+	end
+	local way = target - eye
+	local want = math.clamp(way.Magnitude - TIP - 2.2, -1, 1.4)
+	if math.abs(want) < 0.05 then
+		return Vector3.zero
+	end
+	local params = RaycastParams.new()
+	params.FilterType, params.FilterDescendantsInstances = Enum.RaycastFilterType.Exclude, { character, folder }
+	local ahead = way.Unit * math.sign(want)
+	local wall = workspace:Raycast(eye, ahead * (math.abs(want) + 0.8), params)
+	return ahead * (if wall then math.clamp(wall.Distance - 0.8, 0, math.abs(want)) else math.abs(want))
+end
+
+-- Kam ruka nedosáhne, tam z pochodně přeletí žhavá jiskra.
+local function ember(from: Vector3, target: Vector3, t: number, part: BasePart?): BasePart
+	local dot = part
+	if not dot then
+		local new = Instance.new("Part")
+		new.Name, new.Shape, new.Size = "Jiskra", Enum.PartType.Ball, Vector3.one * 0.22
+		new.Material, new.Color = Enum.Material.Neon, Color3.fromRGB(255, 170, 60)
+		new.Anchored, new.CanCollide, new.CanQuery, new.CanTouch, new.CastShadow = true, false, false, false, false
+		local lamp = Instance.new("PointLight")
+		lamp.Color, lamp.Range, lamp.Brightness = Color3.fromRGB(255, 160, 70), 8, 1.4
+		lamp.Parent = new
+		local tail = sparksOn(new, 0.7)
+		tail.Speed, tail.Rate, tail.Enabled = NumberRange.new(0.2, 1), 60, true
+		new.Parent = folder
+		dot = new
+	end
+	local high = math.min(2, (target - from).Magnitude * 0.15)
+	;(dot :: BasePart).Position = from:Lerp(target, t) + Vector3.new(0, 4 * high * t * (1 - t), 0)
+	return dot :: BasePart
 end
 
 local burning = 0
+local busy: { [Player]: boolean } = {} -- kdo zrovna zapaluje, další jeho oheň počká
 local function light(part: BasePart)
+	burning += 1
+	player:SetAttribute("Zapaluje", true)
 	local flame = part:WaitForChild("ohen", 3) :: BasePart?
-	local source = part:WaitForChild("Svetlo", 1)
+	part:WaitForChild("Svetlo", 1)
 	local lamp = part:FindFirstChildWhichIsA("PointLight", true)
 	local fire = part:FindFirstChildWhichIsA("Fire", true)
 	local size = if flame then flame.Size else part.Size
@@ -270,71 +314,145 @@ local function light(part: BasePart)
 		fire.Enabled = false
 	end
 
-	local who = nearest(foot.Position)
-	local torch, tip = makeTorch()
-	local start = hand(who, foot.Position)
-	local root = who and who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	local side = ((if root then root.Position else start.Position) - foot.Position) * Vector3.new(1, 0, 1)
-	side = if side.Magnitude > 0.1 then side.Unit else Vector3.xAxis
-	-- Špička míří šikmo dolů do dřeva zprava od hráče, aby pochodeň nezakrývala ruka.
-	local right = (-side):Cross(Vector3.yAxis)
-	local target = foot.Position + (side * 0.15 + right * 0.2) * size.X + Vector3.new(0, 0.4, 0)
-	local slope = CFrame.lookAt(target + side * 0.9 + right * 2 + Vector3.new(0, 1.35, 0), target).Rotation
-	local aim = slope + target - slope.LookVector * SCALE
-	torch:PivotTo(start)
-	torch.Parent = folder
-	local mine = who == player
-	local arm = if mine then makeArm() else nil
-
-	burning += 1
-	player:SetAttribute("Zapaluje", true)
-	local clock, stage = 0, 0
-	local function poking(): number
-		return if clock > REACH and clock < FLARE then math.sin((clock - REACH) * 9) else 0
+	local who = lighter(part)
+	local waited = os.clock()
+	while who and busy[who] and os.clock() - waited < DONE * 2 do
+		task.wait()
 	end
 	local body = who and who.Character
-	local relax = if body then Postavicka.start(body, foot.Position, function()
-		return smooth((clock - LIFT * 0.5) / (REACH - LIFT * 0.5)) * (1 - smooth((clock - FLARE) / 0.7))
-	end, function()
-		return poking() * 4
-	end) else nil
-	crackle(spot, size.Y * 0.8, FLARE)
+	local root = body and body:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = body and body:FindFirstChildOfClass("Humanoid")
+	local mine = who == player
+	local from = if root then root.Position else Vector3.zero
+	-- Zapaluje jen ten, kdo u ohně opravdu je. Když umře, odejde nebo ho kolo přenese jinam, ruka i ovládání se hned vrátí.
+	local function here(): boolean
+		return who ~= nil and body ~= nil and root ~= nil and humanoid ~= nil and who.Parent == Players and who.Character == body and root:IsDescendantOf(workspace)
+			and humanoid.Health > 0 and (root.Position - from).Magnitude < 20 and not who:GetAttribute("VLobby") and not who:GetAttribute("NaZakladne")
+			and workspace.Site:GetAttribute("Phase") ~= "Choose"
+	end
+
+	local target = foot.Position + Vector3.new(0, math.min(0.4, size.Y * 0.3), 0)
+	local clock, stage = 0, 0
+	local touch, jump = TOUCH, false
+	local torch: Model?, tip: BasePart?, arm: Arm?, dot: BasePart? = nil, nil, nil, nil
+	local relax: (() -> ())?, release: (() -> ())? = nil, nil
+	local look: CFrame? = nil
+	local lean = Vector3.zero
+	local function taken(): number
+		return smooth(clock / TAKE) * (1 - smooth((clock - BACK) / (FREE - BACK)))
+	end
+	local function way(): number
+		return smooth((clock - TAKE) / (REACH - TAKE)) * (1 - smooth((clock - FLARE - 0.1) / 0.4))
+	end
+	local function poking(): number
+		return if clock > REACH and clock < FLARE then math.sin((clock - REACH) * 9) * math.min(1, (clock - REACH) * 4) else 0
+	end
+	-- Pustí pochodeň a vrátí pohled i ovládání. Volá se vždycky, i po chybě.
+	local function finish()
+		if mine and torch then
+			RunService:UnbindFromRenderStep("ZapalovaniPohled")
+		end
+		if torch then
+			torch:Destroy()
+			torch, tip = nil, nil
+			if who then
+				busy[who] = nil
+			end
+		end
+		if arm then
+			arm.model:Destroy()
+			arm = nil
+		end
+		if relax then
+			relax()
+			relax = nil
+		end
+		if release then
+			release()
+			release = nil
+		end
+	end
+
 	local ok, problem = pcall(function()
+		if here() and who and body then
+			busy[who] = true
+			local model, top = makeTorch()
+			torch, tip = model, top
+			model.Parent = folder
+			relax = Postavicka.start(body, target, mine, function()
+				return taken(), way(), poking() * 4
+			end)
+			if mine then
+				release = takeHands()
+				-- konec rukojeti by v pohledu trčel ze hřbetu ruky, zkrátí se těsně za dlaň
+				local stick = model:FindFirstChild("tyc")
+				if stick and stick:IsA("BasePart") then
+					local cut = 1.1 * SCALE - GRIP - 0.15
+					stick.Size -= Vector3.new(cut, 0, 0)
+					stick.CFrame += Vector3.new(0, 0, -cut / 2)
+				end
+				local made = makeArm()
+				arm = made
+				look = workspace.CurrentCamera.CFrame.Rotation
+				lean = leanFor(workspace.CurrentCamera.CFrame.Position, target, body)
+				-- Až po KopaniClient (Camera + 1), který pohybuje pohledem při chůzi.
+				RunService:BindToRenderStep("ZapalovaniPohled", Enum.RenderPriority.Camera.Value + 2, function(delta)
+					local camera = workspace.CurrentCamera
+					if humanoid then
+						humanoid:Move(Vector3.zero)
+						humanoid.Jump = false
+					end
+					if camera.CameraType == Enum.CameraType.Custom and look then
+						-- pohled se sám stočí na oheň, tím se k němu otočí i postava
+						local away = target - camera.CFrame.Position
+						if away.Magnitude > 0.5 and math.abs(away.Unit.Y) < 0.97 then
+							look = look:Lerp(CFrame.lookAlong(Vector3.zero, away).Rotation, 1 - math.exp(-delta * 6))
+						end
+						camera.CFrame = CFrame.new(camera.CFrame.Position + lean * way()) * look
+					end
+					if model.Parent then
+						model:PivotTo(ownPose(made, camera.CFrame, target, taken(), way(), poking()))
+					end
+				end)
+			else
+				local held = Postavicka.torch(body, target, 0, GRIP)
+				model:PivotTo(held or CFrame.new(from))
+			end
+		else
+			clock = touch -- nikdo tu není: rovnou začne doutnat
+		end
+		crackle(spot, size.Y * 0.8, FLARE)
+
 		while clock < DONE and part.Parent do
 			clock += RunService.RenderStepped:Wait()
-			if torch.Parent then
-				local held = if body and not mine then Postavicka.torch(body, target, smooth((clock - LIFT) / (REACH - LIFT)) * (1 - smooth((clock - FLARE) / 0.5)), 0.62 * SCALE) else nil
+			if torch and not here() then
+				finish()
+				clock = math.max(clock, touch)
+			end
+			if torch and body and not mine then
+				-- pochodeň drží v ruce postavička toho, kdo zapaluje
+				local held = Postavicka.torch(body, target, way(), GRIP)
 				if held then
-					-- kamarád: pochodeň drží v ruce jeho postavička
-					torch:PivotTo(held)
-					if clock > FLARE + 0.7 then
-						torch:Destroy()
-					end
-				elseif clock < FLARE then
-					-- vyjede zdola do ruky, pak k ohni a tam trochu šťouchá do dřeva
-					local rise = (1 - smooth(clock / LIFT)) * 1.6
-					local poke = if clock > REACH then math.sin((clock - REACH) * 9) * 0.06 else 0
-					local way = smooth((clock - LIFT) / (REACH - LIFT))
-					torch:PivotTo((hand(who, foot.Position) - Vector3.new(0, if mine then rise else 0, 0)):Lerp(aim, way) * CFrame.new(poke, 0, -math.abs(poke)))
-				else
-					-- plamen vyšlehne, pochodeň ucukne zpátky do ruky a zmizí
-					local back = (clock - FLARE) / 0.5
-					local down = if mine then Vector3.new(0, 2.4 * smooth(back), 0) else Vector3.zero
-					torch:PivotTo(aim:Lerp(hand(who, foot.Position), smooth(back)) - down)
-					if back >= 1 then
-						torch:Destroy()
-					end
-				end
-				if arm then
-					showHand(false)
-					poseArm(arm, torch:GetPivot())
-					if not torch.Parent then
-						arm.model:Destroy()
-						showHand(true)
-					end
+					torch:PivotTo(held * CFrame.new(0, 0, -math.abs(poking()) * 0.05))
 				end
 			end
-			if stage == 0 and clock > TOUCH then
+			if torch and clock > FREE then
+				finish()
+			end
+			if not jump and tip and clock > REACH then
+				-- pochodeň už je natažená: buď se dřeva dotkne, nebo na něj z ní přeletí jiskra
+				jump = true
+				if (tip.Position - target).Magnitude > 1.1 then
+					touch = REACH + 0.5
+				end
+			end
+			if touch > TOUCH and tip and clock < touch then
+				dot = ember(tip.Position, target, math.clamp((clock - REACH) / 0.5, 0, 1), dot)
+			elseif dot then
+				dot:Destroy()
+				dot = nil
+			end
+			if stage == 0 and clock > touch then
 				stage = 1
 				smoke.Enabled, sparks.Enabled = true, true
 				sparks:Emit(5)
@@ -361,8 +479,8 @@ local function light(part: BasePart)
 			end
 
 			local grown, glow = 0, 0
-			if clock > TOUCH then
-				local start2 = smooth((clock - TOUCH) / (FLARE - TOUCH))
+			if clock > touch then
+				local start2 = smooth((clock - touch) / (FLARE - touch))
 				grown, glow = 0.04 + 0.2 * start2, (0.1 + 0.25 * start2) * (0.8 + 0.2 * math.noise(clock * 14, 0.5))
 			end
 			if clock > FLARE then
@@ -382,13 +500,9 @@ local function light(part: BasePart)
 			end
 		end
 	end)
-	torch:Destroy()
-	if relax then
-		relax()
-	end
-	if arm then
-		arm.model:Destroy()
-		showHand(true)
+	finish()
+	if dot then
+		dot:Destroy()
 	end
 	if not ok then
 		warn("OhenClient:", problem)

@@ -30,6 +30,13 @@ function Klikani.add(part: BasePart, kind: string, reach: number, run: Run, cent
 	CollectionService:AddTag(part, "Klik")
 end
 
+-- Věc už nejde kliknout (třeba zatlučený kolík), díl ale zůstává.
+function Klikani.remove(part: BasePart)
+	uses[part] = nil
+	CollectionService:RemoveTag(part, "Klik")
+	part:SetAttribute("Klik", nil)
+end
+
 event.OnServerEvent:Connect(function(player: Player, part: any, what: any)
 	local use = if typeof(part) == "Instance" then uses[part :: BasePart] else nil
 	local now = os.clock()

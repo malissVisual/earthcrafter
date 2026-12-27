@@ -39,7 +39,8 @@ local PAGES = {
 	{ id = "Spin", title = "LUCKY SPIN", icon = "spin", key = "R", side = "right", top = Color3.fromRGB(255, 222, 92), bottom = Color3.fromRGB(255, 140, 30) },
 	{ id = "Odmeny", title = "REWARDS", icon = "odmeny", key = "K", side = "right", top = Color3.fromRGB(255, 142, 158), bottom = Color3.fromRGB(222, 48, 78), tab = Color3.fromRGB(246, 98, 116) },
 	{ id = "Skiny", title = "MY SKINS", icon = "lopata_diamantova", key = "J", side = "right", top = Color3.fromRGB(206, 160, 255), bottom = Color3.fromRGB(122, 66, 206), tab = Color3.fromRGB(172, 122, 240) },
-	{ id = "Obchod", title = "UPGRADE TREE", icon = "obchod", key = "B", side = "right", top = Color3.fromRGB(164, 236, 104), bottom = Color3.fromRGB(56, 162, 62), tab = Color3.fromRGB(104, 196, 84) },
+	{ id = "Obchod", title = "UPGRADES", icon = "obchod", key = "B", side = "right", top = Color3.fromRGB(164, 236, 104), bottom = Color3.fromRGB(56, 162, 62), tab = Color3.fromRGB(104, 196, 84) },
+	{ id = "Kody", title = "CODES", icon = "kody", key = "M", side = "right", top = Color3.fromRGB(255, 226, 110), bottom = Color3.fromRGB(236, 148, 36), tab = Color3.fromRGB(246, 190, 74) }, -- ikonka po straně jen v lobby
 	{ id = "Nastaveni", title = "SETTINGS", icon = "nastaveni", key = "P", side = "right", top = Color3.fromRGB(176, 200, 226), bottom = Color3.fromRGB(84, 108, 146), tab = Color3.fromRGB(132, 160, 196) },
 	{ id = "Urovne", title = "LEVELS", key = "L" }, -- bez ikonky po straně, otevírá se ukazatelem XP
 	{ id = "SkinShop", title = "SKIN SHOP" }, -- bez ikonky i záložky, otevírá se jen u stánku SHOP v lobby
@@ -91,18 +92,33 @@ local function playSound(name: string)
 	end
 end
 
--- Hudba: skladby z MenuData.MUSIC jedna za druhou
+-- Hudba: skladby z MenuData.MUSIC v náhodném pořadí. Než se některá zopakuje, zazní všechny, a nikdy nehraje stejná dvakrát za sebou.
 local tracks: { AudioPlayer } = {}
-for index, id in MenuData.MUSIC do
-	tracks[index] = newSound(id, 0)
-	tracks[index].Name = "Hudba" .. index
-	tracks[index].Ended:Connect(function()
-		local following = tracks[index % #MenuData.MUSIC + 1]
-		following.TimePosition = 0
-		following:Play()
-	end)
+do
+	local random = Random.new()
+	local queue: { number } = {}
+	local current = 0
+	local function playNext()
+		if #queue == 0 then
+			for index in tracks do
+				table.insert(queue, index)
+			end
+			random:Shuffle(queue)
+			if #queue > 1 and queue[#queue] == current then
+				queue[1], queue[#queue] = queue[#queue], queue[1]
+			end
+		end
+		current = table.remove(queue) :: number
+		tracks[current].TimePosition = 0
+		tracks[current]:Play()
+	end
+	for index, id in MenuData.MUSIC do
+		tracks[index] = newSound(id, 0)
+		tracks[index].Name = "Hudba" .. index
+		tracks[index].Ended:Connect(playNext)
+	end
+	playNext()
 end
-tracks[1]:Play()
 
 -- Stavební kousky ------------------------------------------------------------------
 local function tween(instance: Instance, time: number, style: Enum.EasingStyle, goal: { [string]: any })
@@ -331,6 +347,15 @@ local cursorFree = false -- myš uvolněná, dokud se drží Ctrl, aby šlo na i
 local function openMenu(id: string?)
 	local wasOpen = window.Visible
 	openPage = if openPage == id then nil else id
+	gui:SetAttribute("Stranka", openPage) -- čte UpgradeMenuClient
+	-- Stránku Obchod kreslí UpgradeMenuClient ve vlastním okně (menu UPGRADES). Tohle okno zůstane „otevřené“
+	-- (myš, kopání, schované ikonky), jen není vidět nic z něj.
+	local upgrades = openPage == "Obchod"
+	for _, child in window:GetChildren() do
+		if child:IsA("GuiObject") and not pages[child.Name] then
+			child.Visible = not upgrades
+		end
+	end
 	window.Visible = openPage ~= nil
 	cursorFree = false
 	playSound("click")
@@ -340,13 +365,13 @@ local function openMenu(id: string?)
 	end
 	message.Text = ""
 	for _, page in PAGES do
-		pages[page.id].Visible = page.id == openPage
+		pages[page.id].Visible = page.id == openPage and not upgrades
 		tabButtons[page.id].BackgroundColor3 = if page.id == openPage then page.tab or ORANGE else CREAM
 		if page.id == openPage then
 			titleText.Text = page.title
 		end
 	end
-	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
+	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not upgrades then
 		-- Až po KopaniClient, který na stejné tlačítko nastavuje svůj výběr.
 		task.defer(function()
 			GuiService.SelectedObject = if openPage == "SkinShop" then closeButton elseif openPage then tabButtons[openPage] else nil
@@ -356,7 +381,15 @@ end
 closeButton.Activated:Connect(function()
 	openMenu(nil)
 end)
+-- Když okno zavře někdo jiný (křížek v UpgradeMenuClient), stránka se zapomene, ať další B okno zase otevře.
+window:GetPropertyChangedSignal("Visible"):Connect(function()
+	if not window.Visible and openPage then
+		openPage = nil
+		gui:SetAttribute("Stranka", nil)
+	end
+end)
 
+local TAB_STEP = 438 / (#PAGES - (if MenuData.SPIN_ON then 1 else 2)) -- záložky vyplní lištu, Skin Shop a vypnutý Spin ji nemají
 for index, page in PAGES do
 	local content = Instance.new("Frame")
 	content.Name = page.id
@@ -366,7 +399,7 @@ for index, page in PAGES do
 	content.Visible = false
 	content.Parent = window
 	pages[page.id] = content
-	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - (if MenuData.SPIN_ON then 1 else 2)) * 87), UDim2.fromOffset(68, 78), CREAM, 1, "")
+	local tab = button(tabs, UDim2.fromOffset(8, 8 + (index - (if MenuData.SPIN_ON then 1 else 2)) * TAB_STEP), UDim2.fromOffset(68, TAB_STEP - 9), CREAM, 1, "")
 	tab.Visible = page.id ~= "SkinShop" and (page.id ~= "Spin" or MenuData.SPIN_ON)
 	if page.icon then
 		addIcon(tab, page.icon, 0.8)
@@ -428,10 +461,10 @@ for index, page in PAGES do
 	local press = Instance.new("UIScale")
 	press.Parent = inner
 
-	-- Kámen, při výběru se obarví podle stránky.
-	local STONE = Color3.fromRGB(104, 108, 113)
-	local back = box(inner, UDim2.fromOffset(13, 5), UDim2.fromOffset(90, 86), STONE, 0, 19)
-	Zem.slab(back)
+	-- Dřevěná destička (přání majitele), při výběru se obarví podle stránky.
+	local WOOD = Zem.WOOD
+	local back = box(inner, UDim2.fromOffset(13, 5), UDim2.fromOffset(90, 86), WOOD, 0, 19)
+	Zem.wood(back)
 	local highlight = page.top:Lerp(page.bottom, 0.5)
 
 	local holder = Instance.new("Frame")
@@ -481,7 +514,7 @@ for index, page in PAGES do
 	local over = false
 	local function hover(on: boolean)
 		over = on
-		tween(back, 0.15, Enum.EasingStyle.Quad, { BackgroundColor3 = if on then highlight else STONE })
+		tween(back, 0.15, Enum.EasingStyle.Quad, { BackgroundColor3 = if on then highlight else WOOD })
 		if on then
 			playSound("hover")
 			tween(press, 0.25, Enum.EasingStyle.Back, { Scale = 1.07 })
@@ -617,7 +650,7 @@ local levelTrack = box(levelBox, UDim2.fromOffset(80, 10), UDim2.fromOffset(438,
 local levelFill = box(levelTrack, UDim2.new(), UDim2.fromScale(0, 1), BLUE, 0, 14)
 local levelText = label(levelTrack, UDim2.new(), UDim2.fromScale(1, 1), 18, WHITE, "", 2)
 levelText.ZIndex = 2
-label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Place {Vylepseni.PIECE_PARTS} parts +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish[1]} to {MenuData.XP.finish[5]} XP`)
+label(levelBox, UDim2.fromOffset(80, 44), UDim2.fromOffset(438, 22), 16, BROWN, `Dig +{MenuData.XP.dig} XP   ·   Build +{MenuData.XP.piece} XP   ·   Finish a build +{MenuData.XP.finish[1]} to {MenuData.XP.finish[5]} XP`)
 local levelList = Instance.new("ScrollingFrame")
 levelList.Position = UDim2.fromOffset(0, 82)
 levelList.Size = UDim2.fromOffset(536, 278)
@@ -628,8 +661,9 @@ levelList.BackgroundTransparency = 1
 levelList.BorderSizePixel = 0
 levelList.Parent = pages.Urovne
 
-local function rewardText(reward): string
-	return `+${reward.money}  ·  +{StromData.POINTS_PER_LEVEL} skill point` .. (if reward.spins > 0 then `  ·  +{reward.spins} spin` else "")
+local function rewardText(reward, levels: number?): string
+	local points = StromData.POINTS_PER_LEVEL * (levels or 1)
+	return `+${reward.money}  ·  +{points} skill point{if points == 1 then "" else "s"}` .. (if reward.spins > 0 then `  ·  +{reward.spins} spin` else "")
 end
 -- Co se na levelu odemkne: lopata a nová řada ve stromu vylepšení.
 local function unlockText(level: number, reward): string?
@@ -692,16 +726,23 @@ local function showBanners()
 		return
 	end
 	banner.Visible = true
+	task.wait() -- víc levelů najednou (třeba z kódu) přijde do fronty celé a ukáže se jedním oznámením
 	while #bannerQueue > 0 do
 		while playerGui:FindFirstChild("Oblet") do -- při závěrečném letu by ho nikdo neviděl
 			bannerScale.Scale = 0.01
 			task.wait(0.2)
 		end
-		local level = table.remove(bannerQueue, 1) :: number
-		local reward = MenuData.levelReward(level)
-		bannerLevel.Text = tostring(level)
-		bannerUnlock.Text = unlockText(level, reward) or "Spend it in the UPGRADE TREE"
-		bannerReward.Text = rewardText(reward)
+		local count, sum, unlocked = #bannerQueue, { money = 0, spins = 0 }, nil
+		for _, level in bannerQueue do
+			local reward = MenuData.levelReward(level)
+			sum.money += reward.money
+			sum.spins += reward.spins
+			unlocked = unlockText(level, reward) or unlocked
+		end
+		bannerLevel.Text = tostring(bannerQueue[count])
+		table.clear(bannerQueue)
+		bannerUnlock.Text = unlocked or "Spend it in UPGRADES"
+		bannerReward.Text = rewardText(sum, count)
 		playSound("level")
 		bannerScale.Scale = 0.4
 		tween(bannerScale, 0.4, Enum.EasingStyle.Back, { Scale = xpScale.Scale })
@@ -1013,6 +1054,60 @@ for index, id in Vylepseni.ORDER do
 	shopRows[id] = { buy = buy, dots = dots }
 end
 
+-- Stránka: kódy ----------------------------------------------------------------------------------------------
+-- Kódy a odměny zná jen server (ServerScriptService.Kody).
+do
+	local page = pages.Kody
+	local card = box(page, UDim2.fromOffset(2, 2), UDim2.fromOffset(532, 144), SAND, 0, 12)
+	Zem.slab(card)
+	local holder = Instance.new("Frame")
+	holder.Position, holder.Size = UDim2.fromOffset(18, 10), UDim2.fromOffset(124, 124)
+	holder.BackgroundTransparency = 1
+	holder.Parent = card
+	addIcon(holder, "kody", 1)
+	left(label(card, UDim2.fromOffset(164, 34), UDim2.fromOffset(350, 36), 30, DARK, "GOT A CODE?"))
+	left(label(card, UDim2.fromOffset(164, 74), UDim2.fromOffset(350, 26), 18, BROWN, "Type it below and get free rewards."))
+
+	local field = box(page, UDim2.fromOffset(6, 166), UDim2.fromOffset(524, 72), Color3.fromRGB(30, 18, 11), 0, 14)
+	local input = Instance.new("TextBox")
+	input.Name = "Kod"
+	input.Size = UDim2.fromScale(1, 1)
+	input.BackgroundTransparency = 1
+	input.FontFace = FONT
+	input.TextSize = 34
+	input.TextColor3 = GOLD
+	input.PlaceholderText = "ENTER CODE"
+	input.PlaceholderColor3 = GREY
+	input.Text = ""
+	input.ClearTextOnFocus = false
+	input.Parent = field
+	input:GetPropertyChangedSignal("Text"):Connect(function()
+		local wanted = input.Text:upper():sub(1, 20)
+		if input.Text ~= wanted then
+			input.Text = wanted
+		end
+	end)
+
+	local redeem = button(page, UDim2.fromOffset(128, 264), UDim2.fromOffset(280, 62), GREEN, 28, "REDEEM")
+	local function send()
+		local result = ask("code", input.Text)
+		if not result or result.text == "" then
+			return
+		end
+		say(result.text, result.ok)
+		if result.ok then
+			input.Text = ""
+			playSound("win")
+		end
+	end
+	redeem.Activated:Connect(send)
+	input.FocusLost:Connect(function(enter)
+		if enter then
+			send()
+		end
+	end)
+end
+
 -- Stránka: nastavení ----------------------------------------------------------------------------------------------
 local settingRows: { [string]: () -> () } = {} -- překreslí řádek
 local function slider(line: Frame, id: string, def: any): () -> ()
@@ -1191,14 +1286,19 @@ task.spawn(function()
 end)
 
 -- Klávesy ----------------------------------------------------------------------------------------------------------------
+-- Když hráč píše kód, písmena nesmí přepínat stránky.
 shopAction.Pressed:Connect(function()
-	openMenu("Obchod")
+	if not UserInputService:GetFocusedTextBox() then
+		openMenu("Obchod")
+	end
 end)
 for _, page in PAGES do
 	local action = menuContext:FindFirstChild(page.id)
 	if action and (page.id ~= "Spin" or MenuData.SPIN_ON) then
 		action.Pressed:Connect(function()
-			openMenu(page.id)
+			if not UserInputService:GetFocusedTextBox() then
+				openMenu(page.id)
+			end
 		end)
 	end
 end
@@ -1212,15 +1312,17 @@ end)
 local function placeSides(touch: boolean, fit: number, wanted: number, size: Vector2, inLobby: boolean)
 	local right = sides.right
 	local taskScale = math.min(math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted, math.max(0.01, (size.X - 32) / 610))
-	local room = math.max(1, size.Y - 50 - 172 * fit * wanted) -- dole je batoh a nástroj v ruce
+	local room = math.max(1, size.Y - 50 - (if inLobby then 16 else 172 * fit * wanted)) -- na stavbě je dole batoh a nástroj v ruce
+	local count = (if MenuData.SPIN_ON then 5 else 4) + (if inLobby then 1 else 0) -- CODES je jen v lobby
+	right.Kody.Visible = inLobby
 	right.UIListLayout.FillDirection = if touch then Enum.FillDirection.Horizontal else Enum.FillDirection.Vertical
 	right.AutomaticSize = if touch then Enum.AutomaticSize.XY else Enum.AutomaticSize.Y
 	right.Size = UDim2.fromOffset(if touch then 0 else 116, 0)
 	right.AnchorPoint = Vector2.new(1, if touch then 0 else 0.5)
 	right.Position = if touch then UDim2.new(1, -8, 0, 6) else UDim2.new(1, -14, 0, 50 + room / 2)
 	for _, scale in sideScales do
-		scale.Scale = if touch then math.max(0.01, math.min(fit * wanted * 0.88, (size.X - 32 - (if inLobby then 0 else 284 * taskScale)) / 520))
-			else math.min(fit * wanted * 0.92, room / 540) -- čtyři tlačítka po 122 a mezery mají 512 (se Spinem je jich pět: 642)
+		scale.Scale = if touch then math.max(0.01, math.min(fit * wanted * 0.88, (size.X - 32 - (if inLobby then 0 else 284 * taskScale)) / (24 + 124 * count)))
+			else math.min(fit * wanted * 0.92, room / (20 + 130 * count)) -- tlačítko má 122 a mezera 8
 	end
 end
 
@@ -1263,7 +1365,7 @@ local function refresh()
 	end
 	moneyScale.Scale = if touch then math.max(0.01, math.min(fit * wanted, (size.X - 28) / 480)) else fit * wanted
 	moneyButton.AnchorPoint = if touch then Vector2.new(0, 0) else Vector2.new(0, 1)
-	moneyButton.Position = if touch then UDim2.new(0, 14, 0, if inLobby then (if size.X < 1020 * fit * wanted + 36 then 14 + 116 * fit * wanted else 4) else 18 + 86 * math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted) else UDim2.new(0, 14, 1, -14)
+	moneyButton.Position = if touch then UDim2.new(0, 14, 0, if inLobby then (if size.X < 1130 * fit * wanted + 36 then 14 + 116 * fit * wanted else 4) else 18 + 86 * math.clamp(math.min(size.X / 1150, size.Y / 620), 0.6, 1.25) * wanted) else UDim2.new(0, 14, 1, -14)
 	windowScale.Scale = math.min(1.6 * wanted, size.X / 690, size.Y / 560) -- 560 = okno a tráva nad ním
 	-- XP je nad penězi, na mobilu vedle nich.
 	local zoom = moneyScale.Scale
@@ -1322,8 +1424,8 @@ local function refresh()
 	for _, draw in settingRows do
 		draw()
 	end
-	for _, audio in tracks do
-		audio.Volume = setting("hudba") / 100 * MenuData.MUSIC_VOLUME
+	for index, audio in tracks do
+		audio.Volume = setting("hudba") / 100 * MenuData.MUSIC_VOLUME * (MenuData.MUSIC_GAIN[index] or 1)
 	end
 	local fov = MenuData.FOV
 	-- Během stavby šířku pohledu nastavuje KopaniClient (přidává k ní běh), na základně BehClient.

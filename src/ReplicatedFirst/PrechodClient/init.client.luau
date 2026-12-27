@@ -15,9 +15,11 @@ local SCENE_LEAD = 1.3 -- o tolik dřív začne plácnutí, ať na něj po start
 local SCENE_MAX = 3.2 -- když se čeká na jiný server, scéna se dál neprotahuje
 local PREPARE = 2.5 -- o tolik dřív se připraví scéna s plácnutím, ať to při ní neškubne
 local WAIT_FOR_MOVE = 6 -- nejdéle takhle dlouho se čeká na přesun, pak přechod zmizí
+local WAIT_FOR_SERVER = 15 -- start z lobby = přesun na soukromý server, ten trvá déle. Když se nepovede, StartAt zmizí a závěs se otevře hned.
 local AFTER_MOVE = 0.8 -- po přesunu ještě chvilku zakryto, ať se stihne načíst okolí
 local JUMP = 150 -- posun o tolik studů za snímek je přesun
 local JOIN_MIN, JOIN_MAX = 1.8, 15
+local FILM_WAIT = 6 -- nejdéle tolik vteřin se při načítání čeká na stavbu pro uvítání
 local LOBBY_X = 290 -- stejná hranice jako v KopaniClient
 local CLAP = "rbxassetid://9114763105"
 
@@ -25,7 +27,7 @@ local player = Players.LocalPlayer
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local TIPS = {
 	"TIP: Hold SHIFT to sprint. Heavy loads slow you down.",
-	"TIP: Every level gives you a skill point for the Upgrade Tree.",
+	"TIP: Points unlock upgrades, coins buy them. Open UPGRADES from the icons.",
 	"TIP: Build together, it goes much faster!",
 }
 
@@ -49,21 +51,35 @@ gui.ScreenInsets = Enum.ScreenInsets.None
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 -- Načítání při připojení
-local loading = make("CanvasGroup", gui, { Name = "Nacitani", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 10 })
-make("UIGradient", loading, { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(58, 44, 38), Color3.fromRGB(26, 20, 18)) })
-local function line(value: string, y: number, height: number, color: Color3): TextLabel
-	return make("TextLabel", loading, {
+-- Nahoře nebe a název hry, pod trávou hlína (obrázek zem_okno, stejný jako okna v Menu.Zem) a na ní text.
+-- Pozor: UIGradient přímo na CanvasGroup obarví i všechno uvnitř (text byl hnědý na hnědém), proto má barvy až vnitřní rámeček.
+local SOIL, OUTLINE = Color3.fromRGB(78, 57, 47), Color3.fromRGB(38, 25, 18)
+local loading = make("CanvasGroup", gui, { Name = "Nacitani", Size = UDim2.fromScale(1, 1), BackgroundColor3 = SOIL, ZIndex = 10 })
+local sky = make("Frame", loading, { Size = UDim2.fromScale(1, 0.32), BackgroundColor3 = Color3.new(1, 1, 1) })
+make("UIGradient", sky, { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(84, 170, 232), Color3.fromRGB(196, 230, 248)) })
+make("Frame", loading, { Position = UDim2.fromScale(0, 0.27), Size = UDim2.fromScale(1, 0.05), BackgroundColor3 = Color3.fromRGB(98, 150, 48) }) -- tráva, než se stáhne obrázek
+local ground = make("ImageLabel", loading, { Name = "Zem", Image = "rbxassetid://120376588195198", BackgroundTransparency = 1, Position = UDim2.fromScale(-0.012, 0.235), Size = UDim2.fromScale(1.024, 0.785) })
+local function line(value: string, y: number, height: number, color: Color3, stroke: number): TextLabel
+	local label = make("TextLabel", loading, {
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, y), Size = UDim2.fromScale(0.86, height),
-		BackgroundTransparency = 1, FontFace = FONT, TextScaled = true, TextColor3 = color, Text = value,
+		BackgroundTransparency = 1, FontFace = FONT, TextScaled = true, TextColor3 = color, Text = value, ZIndex = 2,
 	})
+	make("UIStroke", label, { Thickness = stroke, Color = OUTLINE })
+	return label
 end
-local headline = line("GETTING THE SITE READY...", 0.44, 0.08, Color3.fromRGB(255, 208, 60))
-line(TIPS[math.random(if UserInputService.KeyboardEnabled then 1 else 2, #TIPS)], 0.61, 0.036, Color3.fromRGB(235, 222, 204))
-local bar = make("Frame", loading, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.53), Size = UDim2.fromScale(0.34, 0.022), BackgroundColor3 = Color3.fromRGB(16, 12, 11) })
+line("EarthCrafter", 0.135, 0.15, Color3.new(1, 1, 1), 4)
+local headline = line("GETTING THE SITE READY...", 0.5, 0.08, Color3.fromRGB(255, 214, 84), 3)
+line(TIPS[math.random(if UserInputService.KeyboardEnabled then 1 else 2, #TIPS)], 0.75, 0.042, Color3.fromRGB(255, 246, 228), 2)
+local bar = make("Frame", loading, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.62), Size = UDim2.fromScale(0.42, 0.04), BackgroundColor3 = OUTLINE, ZIndex = 2 })
 make("UICorner", bar, { CornerRadius = UDim.new(1, 0) })
-local fill = make("Frame", bar, { Size = UDim2.fromScale(0.05, 1), BackgroundColor3 = Color3.fromRGB(255, 196, 40) })
+make("UIStroke", bar, { Thickness = 3, Color = Color3.fromRGB(240, 222, 190) })
+local fill = make("Frame", bar, { Size = UDim2.fromScale(0.05, 1), BackgroundColor3 = Color3.new(1, 1, 1) })
 make("UICorner", fill, { CornerRadius = UDim.new(1, 0) })
+make("UIGradient", fill, { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(166, 226, 82), Color3.fromRGB(92, 170, 44)) })
 gui.Parent = player:WaitForChild("PlayerGui")
+task.spawn(function()
+	ContentProvider:PreloadAsync({ ground })
+end)
 ReplicatedFirst:RemoveDefaultLoadingScreen()
 
 local Placnuti = require(script:WaitForChild("Placnuti")) :: any
@@ -130,11 +146,26 @@ task.spawn(function()
 	if not game:IsLoaded() then
 		game.Loaded:Wait()
 	end
+	local film: any, filmStart: number? = nil, nil
 	repeat
 		task.wait(0.1)
 		local character = player.Character
 		local spawned = character and character:FindFirstChild("HumanoidRootPart") and player:GetAttribute("MenuNacteno")
-	until (spawned and player:GetAttribute("Pripojeni") and os.clock() - joinStart > JOIN_MIN) or os.clock() - joinStart > JOIN_MAX
+		-- Na uvítání se už při načítání chystá stavba. Čeká se na ni jen chvilku.
+		if player:GetAttribute("Pripojeni") == "nove" and not GuiService.ReducedMotionEnabled and not filmStart then
+			filmStart = os.clock()
+			task.spawn(function()
+				local ok, made = pcall(Dron.prepare)
+				if ok then
+					film = made
+				else
+					warn("Dron:", made)
+					filmStart = -math.huge
+				end
+			end)
+		end
+		local filmReady = not filmStart or film ~= nil or os.clock() - filmStart > FILM_WAIT
+	until (spawned and filmReady and player:GetAttribute("Pripojeni") and os.clock() - joinStart > JOIN_MIN) or os.clock() - joinStart > JOIN_MAX
 	ready = true
 	task.wait(0.35)
 	-- Let dronem jen po zapnutí hry (přání majitele). Přesun mezi servery (na stavbu, zpátky do lobby) má jen načítání.
@@ -142,10 +173,10 @@ task.spawn(function()
 		task.delay(0.1, function()
 			joining = false -- odteď se načítání rozplývá a pod ním už letí dron
 		end)
-		local ok, problem = pcall(Dron.play, make, gui)
+		local ok, problem = pcall(Dron.play, make, gui, film)
 		if not ok then
 			warn("Dron:", problem)
-			RunService:UnbindFromRenderStep("DronUvitani")
+			Dron.stop()
 			workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
 		end
 	end
@@ -231,7 +262,7 @@ local function watchStart(root: BasePart?)
 	local moves = phase == "Choose" or (phase == "Show" and root ~= nil and root.Position.X < LOBBY_X)
 	if moves and left < (if scene then SCENE_LEAD else LEAD) then
 		startSeen, startPhase, started = endsAt, phase, endsAt
-		holdUntil = os.clock() + WAIT_FOR_MOVE
+		holdUntil = os.clock() + (if phase == "Choose" then WAIT_FOR_SERVER else WAIT_FOR_MOVE)
 		if phase == "Choose" and scene then
 			sceneTime, sceneEnd = 0, SCENE_MAX
 			zaves.setText("LET'S BUILD!")
