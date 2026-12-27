@@ -2522,6 +2522,9 @@ function KopaniApi.kolo.krok(admin: Player): string
 	local phase = site:GetAttribute("Phase")
 	if phase == "Dig" then
 		remaining = 0
+		if site:GetAttribute("DigStage") == "Grass" then
+			KopaniApi.Sekani.clear() -- tráva je hned celá posekaná
+		end
 		return "Dig step finished"
 	elseif phase == "Water" then
 		poured = math.huge

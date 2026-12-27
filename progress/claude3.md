@@ -6,6 +6,7 @@ Doing now: testing in game: pool water, torch lighting, repaired builds
 - Changed: KopaniServer, KopaniClient, HudClient, TutorialClient, TravaClient, BatohClient, Stavby (TOOLS.kosa), README_FOR_CLAUDE. New: Sekani, PorostClient, KopejTadyClient
 - Studio: yes. Only in Studio: model ReplicatedStorage.Nastroje.kosa.
 - Not tested in Play. In Edit only: scripts compile, grass can be cut to the end in all 30 builds.
+- KopaniServer here already holds the round controls of the admin panel (KopaniApi.kolo, not my work); AdminServer and the newer Koliky are exported by their author.
 - Watch out: during the grass Phase is already "Dig" but DigStage is "Grass" and there are no cells yet.
 
 ## 2026-12-27 Builds checked and repaired, water, torch, loading screen
