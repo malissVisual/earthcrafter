@@ -241,7 +241,7 @@ for index, way in { -1, 1 } do
 end
 
 -- Karty -------------------------------------------------------------------------------------------
-type Card = { button: TextButton, stroke: UIStroke, choose: TextLabel, photo: ImageLabel, lock: Frame }
+type Card = { button: TextButton, stroke: UIStroke, choose: TextLabel, photo: ImageLabel, lock: Frame, stamp: TextLabel }
 local cards: { [string]: Card } = {}
 local images = {}
 for index, id in Stavby.ORDER do
@@ -294,6 +294,16 @@ for index, id in Stavby.ORDER do
 	chip.BackgroundTransparency, chip.BackgroundColor3 = 0, PLATE
 	round(chip, 10, 1)
 
+	-- razítko na stavbě, kterou hráč už někdy dokončil
+	local stamp = write(card, UDim2.fromOffset(CARD_WIDTH - 88, 42), UDim2.fromOffset(120, 40), 25, HEAVY, WHITE, Enum.TextXAlignment.Center)
+	stamp.Name = "Razitko"
+	stamp.AnchorPoint = Vector2.new(0.5, 0.5)
+	stamp.Rotation = 7
+	stamp.BackgroundTransparency, stamp.BackgroundColor3 = 0, Color3.fromRGB(46, 138, 40)
+	stamp.Visible = false
+	round(stamp, 8, 3, CREAM)
+	shadow(stamp, 1.5)
+
 	write(card, UDim2.fromOffset(16, 244), UDim2.new(1, -32, 0, 32), 27, HEAVY, OUTLINE).Text = def.name
 	local info = write(card, UDim2.fromOffset(16, 275), UDim2.new(1, -32, 0, 24), 17, MEDIUM, INK)
 	info.Text = def.info
@@ -314,7 +324,7 @@ for index, id in Stavby.ORDER do
 	card.Activated:Connect(function()
 		picked = id
 	end)
-	cards[id] = { button = card, stroke = stroke, choose = choose, photo = photo, lock = lock }
+	cards[id] = { button = card, stroke = stroke, choose = choose, photo = photo, lock = lock, stamp = stamp }
 end
 -- Tři průhledné mřížky stačí i při posunu mezi dvěma dvojicemi plánů.
 local grids = {}
@@ -636,6 +646,17 @@ local function refreshPanel(now: State)
 	sideButton.Visible = side
 end
 
+-- Kolikrát hráč stavbu dokončil (atribut Hotovo, počítá a ukládá StromServer).
+local function timesBuilt(id: string): number
+	for _, entry in string.split(player:GetAttribute("Hotovo") or "", ",") do
+		local name, count = entry:match("^(.+):(%d+)$")
+		if name == id then
+			return tonumber(count) or 0
+		end
+	end
+	return 0
+end
+
 local lastStars: number? = nil
 local lastCards = "" -- podle čeho se karty naposledy vybarvily
 local lastRoom: Instance?, lastState = nil, ""
@@ -688,12 +709,15 @@ while true do
 			end
 			lastStars = stars
 		end
-		local look = `{picked}|{coins}|{level}|{player:GetAttribute("Stavby")}`
+		local look = `{picked}|{coins}|{level}|{player:GetAttribute("Stavby")}|{player:GetAttribute("Hotovo")}`
 		if lastCards ~= look then
 			for id, card in cards do
 				local mine, open, price = picked == id, Stavby.isUnlocked(player, id), Stavby.LIST[id].price
 				local enough = level >= Stavby.LIST[id].level
 				card.lock.Visible = not open
+				local built = timesBuilt(id)
+				card.stamp.Visible = built > 0
+				card.stamp.Text = if built > 1 then `BUILT x{built}` else "BUILT"
 				card.photo.ImageColor3 = if open then WHITE else Color3.fromRGB(110, 104, 98)
 				card.choose.Text = if not open then (if enough then dollars(price) else `LEVEL {Stavby.LIST[id].level}   •   {dollars(price)}`) elseif mine then "SELECTED" else "SELECT"
 				card.choose.BackgroundColor3 = if mine then GOLD elseif open then TEAL elseif enough and coins >= price then GREEN else GREY

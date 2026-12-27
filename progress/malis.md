@@ -1,6 +1,12 @@
 # malis
 Doing now: nothing
 
+## 2026-12-27 BUILT stamp in the build picker
+- Done: a build the player has already finished has a green stamp BUILT (BUILT x2, x3...) on its card. Finished builds are counted for everybody who worked and saved in Strom_v1 as data.hotovo. Older finishes are not known, counting starts now.
+- Changed: StromServer, SilyServer, VyberClient, README_FOR_CLAUDE (point 37)
+- Studio: yes
+- Not tested / next: compiles, not played yet. Finish a build, check the stamp, rejoin and check it again.
+
 ## 2026-12-27 Scripts exported from Studio
 - Done: src/ is the same as Studio again (117 scripts compared). Adds what was only in Studio: the campfire tutorial, prices + levels + finish rewards of builds, and the skin shop from claude3/skin-shop.
 - Changed: Stavby, MenuData, MenuServer, MenuClient, StromServer, SilyServer, VyberClient, KonecClient, TutorialClient (new), TutorialServer (new), README_FOR_CLAUDE + the 7 skin shop scripts

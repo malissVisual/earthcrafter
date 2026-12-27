@@ -142,5 +142,7 @@
 	   work + finish reward (SilyServer, full to everybody who worked) + level cash is just enough for the next build when playing alone, crews have more money but are
 	   held by the level. Nobody has to repeat a build. XP for work is shared by the crew (MenuServer), XP for finishing goes by stars. The numbers were simulated:
 	   when you change PRICES, XP or the pay for work, count them again.
+	37. BUILT stamp (owner's wish): a build the player has already finished has a green stamp on its card in VyberClient ("BUILT", "BUILT x3"). SilyServer reports it
+	   for everybody who worked (KopaniApi.finished), StromServer counts and saves it (data.hotovo, attribute Hotovo = "id:count,..."). Counted since 2026-12-27.
 ]]
 return {}
