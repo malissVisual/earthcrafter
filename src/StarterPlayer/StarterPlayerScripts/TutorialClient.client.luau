@@ -24,8 +24,8 @@ local START_LIMIT = 8 -- když se do té doby stavba nespustí, okno se vrátí
 
 -- Kreslení (stejné barvy a písmo jako HudClient a VyberClient) --------------------------------
 local WHITE, GOLD = Color3.new(1, 1, 1), Color3.fromRGB(255, 220, 102)
-local OUTLINE, PLATE = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24)
-local GREEN, GREY = Color3.fromRGB(91, 190, 48), Color3.fromRGB(77, 91, 93)
+local OUTLINE = Color3.fromRGB(52, 29, 17)
+local GREEN, GREY = Color3.fromRGB(118, 184, 58), Color3.fromRGB(122, 124, 126)
 local FAMILY = "rbxasset://fonts/families/BuilderSans.json"
 local HEAVY, MEDIUM = Font.new(FAMILY, Enum.FontWeight.ExtraBold), Font.new(FAMILY, Enum.FontWeight.Medium)
 
@@ -36,19 +36,7 @@ gui.DisplayOrder = 6
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = playerGui
 
-local function round(item: GuiObject, radius: number, border: number)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, radius)
-	corner.Parent = item
-	local stroke = Instance.new("UIStroke")
-	stroke.Thickness, stroke.Color, stroke.ApplyStrokeMode = border, OUTLINE, Enum.ApplyStrokeMode.Border
-	stroke.Parent = item
-end
-local function shade(item: GuiObject, light: Color3, dark: Color3)
-	local gradient = Instance.new("UIGradient")
-	gradient.Rotation, gradient.Color = 90, ColorSequence.new(light, dark)
-	gradient.Parent = item
-end
+local Zem = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Zem")) :: any -- společný vzhled oken a tlačítek
 local function write(parent: Instance, position: UDim2, size: UDim2, textSize: number, font: Font, color: Color3, align: Enum.TextXAlignment): TextLabel
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
@@ -62,11 +50,10 @@ local function write(parent: Instance, position: UDim2, size: UDim2, textSize: n
 	stroke.Parent = label
 	return label
 end
-local function board(parent: Instance, size: UDim2): (Frame, UIScale)
+local function board(parent: Instance, size: UDim2, kind: string): (Frame, UIScale)
 	local frame = Instance.new("Frame")
 	frame.Size, frame.BackgroundColor3, frame.BorderSizePixel = size, WHITE, 0
-	round(frame, 14, 2)
-	shade(frame, Color3.fromRGB(146, 83, 41), PLATE)
+	Zem.earth(frame, kind)
 	frame.Visible = false
 	frame.Parent = parent
 	local scale = Instance.new("UIScale")
@@ -76,7 +63,7 @@ end
 local LEFT, CENTER = Enum.TextXAlignment.Left, Enum.TextXAlignment.Center
 
 -- Okno po prvním zapnutí ------------------------------------------------------------------------
-local window, windowScale = board(gui, UDim2.fromOffset(540, 262))
+local window, windowScale = board(gui, UDim2.fromOffset(540, 262), "stred")
 window.Name = "Okno"
 window.AnchorPoint, window.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
 window.Active = true
@@ -91,15 +78,14 @@ local function button(x: UDim, width: number, color: Color3, text: string, size:
 	new.BackgroundColor3 = color
 	new.FontFace, new.TextSize, new.TextColor3, new.Text = HEAVY, size, WHITE, text
 	new.Parent = window
-	round(new, 12, 2)
-	shade(new, WHITE, Color3.fromRGB(190, 180, 170))
+	Zem.slab(new)
 	return new
 end
 local startButton = button(UDim.new(0, 28), 320, GREEN, "START TUTORIAL", 27)
 local skipButton = button(UDim.new(1, -174), 146, GREY, "SKIP", 22)
 
 -- Karta s lekcí --------------------------------------------------------------------------------------
-local card, cardScale = board(gui, UDim2.fromOffset(500, 104))
+local card, cardScale = board(gui, UDim2.fromOffset(500, 114), "panel")
 card.Name = "Lekce"
 card.AnchorPoint = Vector2.new(0.5, 0)
 local cardTitle = write(card, UDim2.fromOffset(18, 8), UDim2.new(1, -36, 0, 26), 21, HEAVY, GOLD, LEFT)

@@ -76,8 +76,9 @@ end
 
 -- Okno ve stylu menu: dřevěný rám a krémová deska, dole na obrazovce, aby za ním byla vidět stavba.
 local HEAVY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
-local INK, BOARD = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24) -- stejné dřevo jako úkol v HudClient
+local INK = Color3.fromRGB(52, 29, 17)
 local Obrazky = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Obrazky")) :: any
+local Zem = require(ReplicatedStorage.Menu:WaitForChild("Zem")) :: any -- společný vzhled oken a tlačítek
 
 local function plate(parent: Instance, class: string, position: UDim2, size: UDim2, color: Color3, radius: number, border: number): any
 	local new = Instance.new(class) :: any
@@ -92,12 +93,6 @@ local function plate(parent: Instance, class: string, position: UDim2, size: UDi
 	end
 	new.Parent = parent
 	return new
-end
-local function shade(item: GuiObject, bottom: number)
-	local gradient = Instance.new("UIGradient")
-	gradient.Rotation = 90
-	gradient.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(bottom, bottom, bottom))
-	gradient.Parent = item
 end
 local function words(parent: Instance, position: UDim2, size: UDim2, color: Color3, value: string, outline: number, left: boolean?): TextLabel
 	local label = Instance.new("TextLabel")
@@ -117,20 +112,22 @@ local window = plate(gui, "Frame", UDim2.fromScale(0.5, 0.96), UDim2.fromOffset(
 window.Name = "Okno"
 window.AnchorPoint = Vector2.new(0.5, 1)
 window.Visible = false
-shade(window, 0.62)
+Zem.earth(window, "stred")
 local scale = Instance.new("UIScale")
 scale.Parent = window
 local heading = words(window, UDim2.fromOffset(24, 10), UDim2.new(1, -110, 0, 36), WHITE, "WHAT'S NEXT?", 3, true)
 local closeButton = plate(window, "TextButton", UDim2.new(1, -54, 0, 9), UDim2.fromOffset(42, 38), Color3.fromRGB(214, 66, 58), 10, 3)
 closeButton.FontFace, closeButton.TextSize, closeButton.TextColor3, closeButton.Text = HEAVY, 22, WHITE, "X"
 closeButton.Modal = true -- uvolní myš zamčenou pohledem z první osoby
-local board = plate(window, "Frame", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 1, -68), BOARD, 14, 0)
+Zem.slab(closeButton)
+local board = plate(window, "Frame", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 1, -68), INK, 14, 0)
+board.BackgroundTransparency = 0.55
 
 local choices = {}
 for index, id in { "again", "lobby" } do
 	local new = plate(board, "TextButton", UDim2.new(if index == 1 then 0.25 else 0.75, if index == 1 then 4 else -4, 0, 62), UDim2.new(0.5, -28, 0, 92), if index == 1 then Color3.fromRGB(84, 168, 66) else Color3.fromRGB(164, 106, 62), 12, 3)
 	new.Name, new.Text, new.AutoButtonColor, new.AnchorPoint = id, "", false, Vector2.new(0.5, 0.5)
-	shade(new, 0.84)
+	Zem.slab(new)
 	local pop = Instance.new("UIScale")
 	pop.Parent = new
 	local function hover(on: boolean)
@@ -168,7 +165,7 @@ local openButton = plate(gui, "TextButton", UDim2.new(0.5, 0, 1, -24), UDim2.fro
 openButton.Name, openButton.Text, openButton.AutoButtonColor = "Hlasovat", "", false
 openButton.AnchorPoint = Vector2.new(0.5, 1)
 openButton.Visible = false
-shade(openButton, 0.78)
+Zem.slab(openButton)
 local openPop = Instance.new("UIScale")
 openPop.Parent = openButton
 local function openHover(on: boolean)
@@ -457,7 +454,8 @@ while true do
 		choices.again.title.Text = if lesson then "PICK A BUILD" else "PLAY AGAIN"
 		choices.again.info.Text = if lesson then "In the lobby" elseif needed == 1 then "Pick your next build" elseif myChoice == "again" then `Voted!  {votes}` else `New build  {votes}`
 		choices.lobby.info.Text = "Leave right now"
-		choices.again.stroke.Thickness = if myChoice == "again" then 3 else 1
+		choices.again.stroke.Thickness = 3
+		choices.again.stroke.Enabled = myChoice == "again" -- obrys ukazuje, že hráč hlasoval
 		choices.again.stroke.Color = if myChoice == "again" then Color3.fromRGB(255, 206, 84) else INK
 		local input = UserInputService.PreferredInput
 		openKeyText.Text = if input == Enum.PreferredInput.Touch then "!" elseif input == Enum.PreferredInput.Gamepad then "UP" else "V"

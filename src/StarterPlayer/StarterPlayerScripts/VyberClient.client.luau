@@ -13,6 +13,7 @@ local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local Stavby = require(ReplicatedStorage:WaitForChild("Stavby"))
+local Zem = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Zem")) :: any -- společný vzhled oken a tlačítek
 local roomEvent = ReplicatedStorage:WaitForChild("RoomEvent")
 local rooms = workspace:WaitForChild("Mistnosti")
 
@@ -68,9 +69,10 @@ local function showPhoto(photo: ImageLabel, id: string)
 	photo.Image = PHOTOS[id] or ""
 end
 
-local WHITE, GOLD = Color3.new(1, 1, 1), Color3.fromRGB(255, 211, 62)
-local OUTLINE, PLATE, CARD = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24), Color3.fromRGB(255, 239, 205)
-local GREEN, TEAL = Color3.fromRGB(91, 190, 48), Color3.fromRGB(28, 119, 112)
+local WHITE, GOLD = Color3.new(1, 1, 1), Color3.fromRGB(250, 192, 66)
+local OUTLINE, PLATE, CARD = Color3.fromRGB(52, 29, 17), Color3.fromRGB(65, 38, 24), Color3.fromRGB(250, 234, 204)
+local GREEN, CLAY = Color3.fromRGB(118, 184, 58), Color3.fromRGB(142, 98, 66)
+local SOIL, SAND = Color3.fromRGB(106, 72, 50), Color3.fromRGB(226, 208, 180) -- nevybraná karta a její popis
 local INK, CREAM = Color3.fromRGB(96, 59, 35), Color3.fromRGB(255, 246, 224)
 local FAMILY = "rbxasset://fonts/families/BuilderSans.json"
 local HEAVY, MEDIUM = Font.new(FAMILY, Enum.FontWeight.ExtraBold), Font.new(FAMILY, Enum.FontWeight.Medium)
@@ -96,7 +98,6 @@ local function round(instance: GuiObject, radius: number, border: number, color:
 	return stroke
 end
 
--- Prkna jsou v relativních souřadnicích, při otočení telefonu se nic nevytváří znovu.
 local function bevel(object: GuiObject)
 	local shade = Instance.new("UIGradient")
 	shade.Rotation = 90
@@ -115,34 +116,6 @@ local function detail(parent: GuiObject, position: UDim2, size: UDim2, color: Co
 	part.BackgroundColor3, part.BorderSizePixel = color, 0
 	part.Parent = parent
 	return part
-end
-
-local function timber(parent: Frame, rows: number)
-	parent.BackgroundColor3 = OUTLINE
-	local random = Random.new(31)
-	for row = 0, rows - 1 do
-		local tone = random:NextNumber(0.88, 1)
-		local board = detail(parent, UDim2.new(0, 1, row / rows, 1), UDim2.new(1, -2, 1 / rows, -2),
-			Color3.fromRGB(183 * tone, 103 * tone, 49 * tone))
-		board.ZIndex = 0
-		round(board, 10, 0)
-		bevel(board)
-		detail(board, UDim2.fromOffset(10, 1), UDim2.new(1, -20, 0, 2), CREAM).BackgroundTransparency = 0.65
-		for _ = 1, 7 do
-			local grain = detail(board, UDim2.fromScale(random:NextNumber(0.03, 0.7), random:NextNumber(0.1, 0.84)),
-				UDim2.new(random:NextNumber(0.07, 0.26), 0, 0, random:NextInteger(1, 3)), OUTLINE)
-			grain.BackgroundTransparency = 0.83
-		end
-	end
-	for _, x in { 0, 1 } do
-		for _, y in { 0, 1 } do
-			local pin = detail(parent, UDim2.new(x, if x == 0 then 12 else -12, y, if y == 0 then 12 else -12),
-				UDim2.fromOffset(11, 11), GOLD)
-			pin.AnchorPoint = Vector2.new(0.5, 0.5)
-			round(pin, 6, 1)
-			bevel(pin)
-		end
-	end
 end
 
 local function shadow(text: TextLabel | TextButton, thickness: number)
@@ -168,8 +141,7 @@ local function button(parent: Instance, position: UDim2, size: UDim2, color: Col
 	new.BackgroundColor3 = color
 	new.FontFace, new.TextSize, new.TextColor3, new.Text = HEAVY, textSize, WHITE, text
 	new.Parent = parent
-	round(new, 12, 2)
-	bevel(new)
+	Zem.slab(new)
 	if color == GOLD then
 		new.TextColor3 = OUTLINE
 	else
@@ -183,11 +155,10 @@ local window = Instance.new("Frame")
 window.Name = "Okno"
 window.AnchorPoint = Vector2.new(0.5, 0.5)
 window.Size = UDim2.fromOffset(WIDTH, HEIGHT)
-timber(window, 8)
 window.Active = true
 window.Visible = false
 window.Parent = gui
-round(window, 12, 2)
+Zem.earth(window, "okno")
 local scale = Instance.new("UIScale")
 scale.Parent = window
 
@@ -241,7 +212,7 @@ for index, way in { -1, 1 } do
 end
 
 -- Karty -------------------------------------------------------------------------------------------
-type Card = { button: TextButton, stroke: UIStroke, choose: TextLabel, photo: ImageLabel, lock: Frame, stamp: TextLabel }
+type Card = { button: TextButton, name: TextLabel, info: TextLabel, choose: TextLabel, photo: ImageLabel, lock: Frame, stamp: TextLabel }
 local cards: { [string]: Card } = {}
 local images = {}
 for index, id in Stavby.ORDER do
@@ -255,7 +226,7 @@ for index, id in Stavby.ORDER do
 	card.AutoButtonColor = false
 	card.Text = ""
 	card.Parent = list
-	local stroke = round(card, 16, 2)
+	Zem.slab(card)
 
 	local frame = Instance.new("CanvasGroup") -- ořízne přiblíženou fotku do kulatých rohů
 	frame.Position, frame.Size = UDim2.fromOffset(10, 10), UDim2.fromOffset(CARD_WIDTH - 20, 228)
@@ -304,15 +275,15 @@ for index, id in Stavby.ORDER do
 	round(stamp, 8, 3, CREAM)
 	shadow(stamp, 1.5)
 
-	write(card, UDim2.fromOffset(16, 244), UDim2.new(1, -32, 0, 32), 27, HEAVY, OUTLINE).Text = def.name
+	local name = write(card, UDim2.fromOffset(16, 244), UDim2.new(1, -32, 0, 32), 27, HEAVY, OUTLINE)
+	name.Text = def.name
 	local info = write(card, UDim2.fromOffset(16, 275), UDim2.new(1, -32, 0, 24), 17, MEDIUM, INK)
 	info.Text = def.info
 	info.TextTruncate = Enum.TextTruncate.AtEnd
 	local choose = write(card, UDim2.fromOffset(14, 308), UDim2.new(1, -28, 0, 46), 22, HEAVY, WHITE, Enum.TextXAlignment.Center)
-	choose.BackgroundTransparency, choose.BackgroundColor3 = 0, TEAL
+	choose.BackgroundTransparency, choose.BackgroundColor3 = 0, CLAY
 	choose.Text = "SELECT"
-	round(choose, 10, 1)
-	bevel(choose)
+	Zem.slab(choose)
 
 	local function zoom(on: boolean)
 		TweenService:Create(photo, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { Size = UDim2.fromScale(if on then 1.035 else 1, if on then 1.035 else 1) }):Play()
@@ -324,34 +295,8 @@ for index, id in Stavby.ORDER do
 	card.Activated:Connect(function()
 		picked = id
 	end)
-	cards[id] = { button = card, stroke = stroke, choose = choose, photo = photo, lock = lock, stamp = stamp }
+	cards[id] = { button = card, name = name, info = info, choose = choose, photo = photo, lock = lock, stamp = stamp }
 end
--- Tři průhledné mřížky stačí i při posunu mezi dvěma dvojicemi plánů.
-local grids = {}
-for i = 1, 3 do
-	local grid = Instance.new("Frame")
-	grid.BackgroundTransparency = 1
-	grid.ZIndex = 0
-	grid.Position, grid.Size = UDim2.fromOffset(0, 238), UDim2.fromOffset(CARD_WIDTH, 70)
-	for x = 20, CARD_WIDTH - 10, 24 do
-		detail(grid, UDim2.fromOffset(x, 0), UDim2.fromOffset(1, 70), INK).BackgroundTransparency = 0.92
-	end
-	for y = 12, 62, 24 do
-		detail(grid, UDim2.fromOffset(4, y), UDim2.fromOffset(CARD_WIDTH - 8, 1), INK).BackgroundTransparency = 0.92
-	end
-	grids[i] = grid
-end
-local function updateGrids()
-	local first = math.max(1, math.floor(list.CanvasPosition.X / ((CARD_WIDTH + CARD_GAP) * scale.Scale)) + 1)
-	for i, grid in grids do
-		local id = Stavby.ORDER[first + i - 1]
-		local target = if id then cards[id].button else nil
-		if grid.Parent ~= target then
-			grid.Parent = target
-		end
-	end
-end
-list:GetPropertyChangedSignal("CanvasPosition"):Connect(updateGrids)
 
 -- Hvězdy nahoře: skok na první stavbu s takovou obtížností.
 local jumps = {}
@@ -387,23 +332,22 @@ shadow(amountInfo, 1.5)
 local createButton = button(window, UDim2.new(1, -308, 0, 495), UDim2.fromOffset(280, 60), GREEN, "", 26)
 
 -- Panel party dole na obrazovce ---------------------------------------------------------------------
-local GREY = Color3.fromRGB(77, 91, 93)
+local GREY = Color3.fromRGB(122, 124, 126)
 local panel = Instance.new("Frame")
 panel.Name = "Parta"
 panel.AnchorPoint, panel.Position = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -24)
 panel.Size = UDim2.fromOffset(640, 136)
-timber(panel, 3)
 panel.Active = true
 panel.Visible = false
 panel.Parent = gui
-round(panel, 12, 2)
+Zem.earth(panel, "panel")
 local panelScale = Instance.new("UIScale")
 panelScale.Parent = panel
 local photoFrame = Instance.new("CanvasGroup")
 photoFrame.Position, photoFrame.Size = UDim2.fromOffset(12, 12), UDim2.fromOffset(168, 112)
 photoFrame.BackgroundColor3 = PLATE
 photoFrame.Parent = panel
-round(photoFrame, 14, 2, GOLD)
+round(photoFrame, 12, 0)
 local noPhoto = write(photoFrame, UDim2.new(), UDim2.fromScale(1, 1), 60, HEAVY, GOLD, Enum.TextXAlignment.Center)
 noPhoto.Text = "?"
 local titleText = write(panel, UDim2.fromOffset(196, 14), UDim2.fromOffset(244, 32), 26, HEAVY, WHITE)
@@ -417,7 +361,7 @@ peopleLimit.Parent = peopleText
 local namesText = write(panel, UDim2.fromOffset(196, 92), UDim2.fromOffset(244, 28), 17, MEDIUM, CREAM)
 namesText.TextTruncate = Enum.TextTruncate.AtEnd
 local mainButton = button(panel, UDim2.new(1, -192, 0, 14), UDim2.fromOffset(176, 60), GREEN, "START", 28)
-local sideButton = button(panel, UDim2.new(1, -192, 0, 84), UDim2.fromOffset(176, 38), TEAL, "CHANGE", 19)
+local sideButton = button(panel, UDim2.new(1, -192, 0, 84), UDim2.fromOffset(176, 38), CLAY, "CHANGE", 19)
 
 shadow(titleText, 2)
 shadow(peopleText, 1.5)
@@ -438,6 +382,7 @@ local function layoutPanel()
 	end
 	panel.Position = UDim2.new(0.5, 0, 1, -bottom)
 	panel.Size = if narrow then UDim2.fromOffset(400, 208) else UDim2.fromOffset(640, 136)
+	Zem.earth(panel, if narrow then "stred" else "panel")
 	panelScale.Scale = math.max(0.01, math.min(1.2, (size.X - 32) / panel.Size.X.Offset, size.Y / 480))
 	photoFrame.Position = UDim2.fromOffset(18, 12)
 	photoFrame.Size = UDim2.fromOffset(if narrow then 106 else 168, 112)
@@ -480,7 +425,7 @@ end
 -- Otevírání -----------------------------------------------------------------------------------------
 local isOpen = false
 local slide: Tween? = nil
-local PLACE = UDim2.fromScale(0.5, 0.5)
+local PLACE = UDim2.new(0.5, 0, 0.5, 14) -- o kousek níž, nahoře přečnívá tráva
 local function setOpen(open: boolean)
 	if open == isOpen then
 		return
@@ -535,8 +480,9 @@ local function layoutPicker()
 	compact = size.X < size.Y * 1.08
 	local first = firstVisible()
 	local w, h = if compact then 476 else WIDTH, if compact then 714 else HEIGHT
-	scale.Scale = math.max(0.01, math.min(1.25, size.X / (w + 64), (size.Y - 24) / h))
+	scale.Scale = math.max(0.01, math.min(1.25, size.X / (w + 64), (size.Y - 16) / (h + 44)))
 	window.Size = UDim2.fromOffset(w, h)
+	Zem.earth(window, if compact then "vyska" else "okno")
 	statusText.Size = UDim2.fromOffset(if compact then 372 else 490, 24)
 	for i, jump in jumps do
 		jump.Position = if compact then UDim2.fromOffset(28 + (i - 1) * 86, 88)
@@ -560,7 +506,6 @@ local function layoutPicker()
 	createButton.Size = UDim2.fromOffset(if compact then 420 else 280, 60)
 	task.defer(function()
 		list.CanvasPosition = Vector2.new((first - 1) * (CARD_WIDTH + CARD_GAP) * scale.Scale, 0)
-		updateGrids()
 	end)
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutPicker)
@@ -691,8 +636,8 @@ while true do
 		local low = locked and level < Stavby.LIST[picked :: string].level -- na tuhle stavbu ještě nemá level
 		statusText.Text = `Level {level}   •   Your money: ` .. dollars(coins) .. (if crew ~= "" then "   •   " .. crew else "")
 		amountText.Text = tostring(amount)
-		minus.BackgroundColor3 = if amount > math.max(1, now.count) then GOLD else CARD
-		plus.BackgroundColor3 = if amount < MAX_PLAYERS then GOLD else CARD
+		minus.BackgroundColor3 = if amount > math.max(1, now.count) then GOLD else GREY
+		plus.BackgroundColor3 = if amount < MAX_PLAYERS then GOLD else GREY
 		amountInfo.Text = if amount == 1 then "Solo game" else "Friends can join your circle."
 		createButton.Text = if not picked then "PICK A BUILD"
 			elseif low then `REACH LEVEL {Stavby.LIST[picked :: string].level}`
@@ -720,10 +665,12 @@ while true do
 				card.stamp.Text = if built > 1 then `BUILT x{built}` else "BUILT"
 				card.photo.ImageColor3 = if open then WHITE else Color3.fromRGB(110, 104, 98)
 				card.choose.Text = if not open then (if enough then dollars(price) else `LEVEL {Stavby.LIST[id].level}   •   {dollars(price)}`) elseif mine then "SELECTED" else "SELECT"
-				card.choose.BackgroundColor3 = if mine then GOLD elseif open then TEAL elseif enough and coins >= price then GREEN else GREY
+				card.choose.BackgroundColor3 = if mine then GOLD elseif open then CLAY elseif enough and coins >= price then GREEN else GREY
 				card.choose.TextColor3 = if mine then OUTLINE else WHITE
-				card.stroke.Color = if mine then GOLD else OUTLINE
-				card.stroke.Thickness = if mine then 5 else 2
+				-- vybraná karta je světlá, ostatní jsou z hlíny
+				card.button.BackgroundColor3 = if mine then CARD else SOIL
+				card.name.TextColor3 = if mine then OUTLINE else CREAM
+				card.info.TextColor3 = if mine then INK else SAND
 			end
 			lastCards = look
 		end

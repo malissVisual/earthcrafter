@@ -60,26 +60,14 @@ end
 -- Lišty a karta ---------------------------------------------------------------------------------
 local hudScales: { UIScale } = {}
 local hudParts: { GuiObject } = {} -- přes tyhle věci se strom netáhne
--- Plastický vzhled jako v MenuClient: nahoře světlejší, dole tmavší hrana. Jen násobí barvu, ta se dá dál měnit.
-local function gloss(frame: GuiObject, height: number, edge: number)
-	local lip = 1 - edge / height
-	new("UIGradient", {
-		Rotation = 90,
-		Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, WHITE),
-			ColorSequenceKeypoint.new(lip - 0.01, Color3.fromRGB(224, 220, 216)),
-			ColorSequenceKeypoint.new(lip, Color3.fromRGB(196, 190, 184)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(196, 190, 184)),
-		}),
-	}, frame)
-end
+local Zem = require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Zem")) :: any
 -- Bez barvy je deska tmavá a střídmá, ať nepřekřikuje strom (přání majitele: nic dětského).
 local function plate(class: string, anchor: Vector2, position: UDim2, size: Vector2, color: Color3?, radius: number): any
 	local frame = new(class, { AnchorPoint = anchor, Position = position, Size = UDim2.fromOffset(size.X, size.Y), BackgroundColor3 = color or WHITE, BorderSizePixel = 0 }, hud)
 	round(frame, UDim.new(0, radius * 0.6))
 	stroke(frame, 1.5, Color3.fromRGB(96, 84, 70))
 	if color then
-		gloss(frame, size.Y, 5)
+		Zem.slab(frame) -- barevná tlačítka jsou kamenná jako ve zbytku hry
 	else
 		new("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(50, 45, 42), Color3.fromRGB(29, 27, 28)) }, frame)
 	end
@@ -166,7 +154,7 @@ local buyButton = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Positio
 round(buyButton, UDim.new(0, 10))
 stroke(buyButton, 1.5, DARK)
 stroke(buyButton, 1, DARK).ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
-gloss(buyButton, 62, 4)
+Zem.slab(buyButton)
 local buyHint = label(card, UDim2.new(1, -170, 0, 106), UDim2.fromOffset(164, 36), 15, Color3.fromRGB(158, 148, 136), Enum.TextXAlignment.Center)
 buyHint.TextWrapped, buyHint.TextYAlignment = true, Enum.TextYAlignment.Top
 -- úkol uzlu: co a kolik odpracovat, než jde koupit

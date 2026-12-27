@@ -1,6 +1,13 @@
 # malis
 Doing now: nothing
 
+## 2026-12-27 One look for the whole UI: a cut through the earth
+- Done: windows are soil with grass on top, buttons and cards are stone slabs (our own Blender pictures). Covers the build picker, room panel, menu, skin shop, HUD bars, tutorial, end window and the buttons in the upgrade tree. Only the look changed: keys, texts, prices, rewards and saving are the same.
+- Changed: Menu/Zem (new, shared look), VyberClient, MenuClient, SkinyStranka, HudClient, KonecClient, TutorialClient, BatohClient, StromClient, README_FOR_CLAUDE (points 13, 17, 19, 31, 32, new 40), blender/ui_zem.py (new), ui/ (new pictures)
+- Studio: yes. The 7 pictures are uploaded to Roblox, ids are in Menu/Zem. The game is not published yet.
+- Checked in Play: PC, iPhone 14 landscape and portrait. Picker, menu pages, skin shop, tree card, tutorial, end window (tutorial lesson, bag and end window with made-up state).
+- Not tested / next: tablet, gamepad, two players, a whole build from start to end, LEVEL UP banner, leave window. On a phone in landscape the tutorial lesson covers the end of the XP bar.
+
 ## 2026-12-27 Upgrade tree is a real tree
 - Done: new look of the upgrade tree. A Blender picture of a night forest and a cut through the soil: BUILD, CARRY, MONEY are branches, DIG and BAG are roots. Bought branches glow, leaves and mushrooms grow with every upgrade. Dark plain plates and card. Prices, levels, jobs, links and node ids did not change.
 - Changed: StromData (positions, curve, colours), StromVzhled, StromClient, README_FOR_CLAUDE (point 18), docs/tree-check, blender/strom.py + strom_dily.py (new), strom/ (new pictures)

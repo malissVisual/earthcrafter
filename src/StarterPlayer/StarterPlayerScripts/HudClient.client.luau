@@ -96,10 +96,8 @@ local function bold(label: TextLabel)
 end
 
 local task_ = group("Ukol", Vector2.zero, UDim2.fromOffset(14, 10), UDim2.fromOffset(284, 82))
-local board = plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), WHITE, UDim.new(0, 14), 2)
-shade(board, Color3.fromRGB(146, 83, 41), PLATE)
-plate(board, UDim2.fromOffset(12, 1), UDim2.new(1, -24, 0, 2), Color3.fromRGB(223, 157, 85), UDim.new(1, 0), 0)
-plate(board, UDim2.fromOffset(12, 68), UDim2.new(1, -24, 0, 3), OUTLINE, UDim.new(1, 0), 0)
+local board = plate(task_, UDim2.fromOffset(4, 4), UDim2.fromOffset(274, 72), WHITE, UDim.new(0, 14), 0)
+;(require(ReplicatedStorage:WaitForChild("Menu"):WaitForChild("Zem")) :: any).earth(board, "deska") -- společný vzhled UI
 local taskCircle = plate(task_, UDim2.fromOffset(13, 13), UDim2.fromOffset(54, 54), WHITE, UDim.new(1, 0), 1)
 shade(taskCircle, Color3.fromRGB(255, 214, 96), Color3.fromRGB(240, 150, 44))
 local taskIcon = Instance.new("ImageLabel")

@@ -166,6 +166,8 @@ local function show(frame: ViewportFrame, model: Model, lean: number, closeUp: b
 	frame.CurrentCamera.CFrame = CFrame.new(0, height, half / math.tan(math.rad(10)) + size.Z / 2)
 end
 
+local Zem = require(script.Parent:WaitForChild("Zem")) :: any -- společný vzhled UI
+
 return function(kit: any)
 	local page: Frame = kit.page
 	local kindNow = "lopata"
@@ -201,7 +203,7 @@ return function(kit: any)
 
 	-- Vlevo velká ukázka, vpravo karty
 	local panel = kit.box(page, UDim2.fromOffset(2, 46), UDim2.fromOffset(196, 312), SAND, 2, 14)
-	kit.gloss(panel, 5)
+	Zem.slab(panel)
 	local stage = kit.box(panel, UDim2.fromOffset(8, 8), UDim2.fromOffset(180, 200), CREAM, 0, 10)
 	local big = viewport(stage, UDim2.new(), UDim2.fromOffset(180, 200))
 	local title = kit.label(panel, UDim2.fromOffset(4, 211), UDim2.fromOffset(188, 32), 20, DARK, "")
@@ -233,7 +235,8 @@ return function(kit: any)
 			local soon = table.find(Skiny.SOON, style) ~= nil
 			card.button.BackgroundColor3 = if worn then GREEN elseif mine then OWNED elseif soon then GREY else SAND
 			card.edge.Color = if kind == kindNow and style == styleNow then ORANGE else DARK
-			card.edge.Thickness = if kind == kindNow and style == styleNow then 4 else 2
+			card.edge.Thickness = 4
+			card.edge.Enabled = kind == kindNow and style == styleNow -- obrys má jen vybraná karta
 			card.tag.Text = if worn then "EQUIPPED" elseif mine then "OWNED" elseif soon then "SOON" else `{ROBUX} {priceOf(kind, style)}`
 		end
 		panel.Visible = styleNow ~= nil

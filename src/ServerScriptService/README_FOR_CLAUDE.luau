@@ -48,7 +48,7 @@
 	   needed; what is carried or lies on the ground is missing from the pile. Pools are filled by players with the
 	   bucket from the well (Workspace.Studna, attribute Voda, VodaClient).
 	13. Owner's wish: Keep white guidance text with a soft stroke and smooth fades. The task card is the exception.
-	   Its timber plate shows the percentage beside the step above a slim bar. The hint wraps between controls or moves above them on narrow desktop windows. HudClient draws
+	   Its dark earth plate shows the percentage beside the step above a slim bar. The hint wraps between controls or moves above them on narrow desktop windows. HudClient draws
 	   the task, one instruction "what to do now", the held thing and the white arrow to the next goal. IkonkyClient, NapovedaClient
 	   and InventarClient are replaced and disabled. New on-screen text should use the same style.
 	   The view (hands, run bob, landing, FOV kick) is in KopaniClient (moveView); MenuClient only publishes the attribute Fov.
@@ -71,7 +71,7 @@
 	   in "Strom_v1"), StromClient, SilyServer / SilyClient (only the FINISH BONUS). Node ids are saved, do not rename them.
 	   Icons come from ReplicatedStorage.Ikony (our own Blender icons), no emoji or store images.
 	17. Menu icons (MenuHud) show during the round too: all of them on the right edge (in the lobby too), on touch in a row at the top right. Keep that
-	   space free. The money display uses the same wood tones as the task. XP gains appear below XP on touch and above XP on desktop. Holding Left Ctrl frees the mouse during the round (no hint on screen, owner's wish). XP and levels: MenuData + MenuServer (attributes Uroven, XP).
+	   space free. Money, XP and the bag use the same dark earth plate as the task. XP gains appear below XP on touch and above XP on desktop. Holding Left Ctrl frees the mouse during the round (no hint on screen, owner's wish). XP and levels: MenuData + MenuServer (attributes Uroven, XP).
 	18. Owner's wish: EVERYTHING in the tree is paid with level points (1 per level, node.price), not coins. StromServer publishes them as
 	   the attribute Pointy; they are not saved, they are counted from the level + points won in the spin (attribute BodyNavic, saved by MenuServer). Nodes bought earlier for coins are in data.free and cost
 	   no points. Fifth branch BAG. Nodes unlock at levels 1 to 50 (level of each node in StromData). All of them cost 75 points, a level 50 player has 50, so everybody has to choose.
@@ -91,7 +91,7 @@
 	   (attribute Pripojeni from PripojeniServer: nove / stavba / lobby, owner's wish). Round start with 2+ players: worker high five on the lobby platform (Placnuti, real world
 	   and camera, client only), it ends about when the round starts. Every other long teleport: a short dark fade. The metal gate was deleted (owner's wish), do not bring it back.
 	   It only watches Site.Phase/EndsAt and character jumps, no other script has to call it.
-	   End of a build (Phase Show): KonecClient.Oblet flies a drone around Site.Building with BUILD COMPLETE!, then KonecClient opens the wooden WHAT'S NEXT? window.
+	   End of a build (Phase Show): KonecClient.Oblet flies a drone around Site.Building with BUILD COMPLETE!, then KonecClient opens the WHAT'S NEXT? window (earth look, point 40).
 	   No mouse sensitivity and no FOV in SETTINGS (owner's wish): sensitivity is Roblox's own, FOV is fixed in MenuData.FOV.
 	20. StavarServer (+ module Oblek) dresses the player's own avatar as a worker on the build site: own head, face and skin colour stay
 	   (owner's wish, OWN_HEAD in Oblek), hair and hats hide under the helmet. 6 helmet/vest colours, everyone another one. The own look comes back in the lobby and on the base. Blender meshes are in
@@ -120,8 +120,8 @@
 	30. The site is a forest clearing (owner's wish: it must blend with nature, no prepared rectangle): Terrain grass and trampled earth around the pit,
 	   LeafyGrass parts only in and right next to the pit. No roof over the workbenches, no plank floor, no fence around, no stone ring. No BUILD SITE gate on the site either (the owner did not like it). The well stands aside at
 	   (-15, -9.5). Old things are in ServerStorage.OdlozenoZeHry.StavenistePlac (also the old terrain as a TerrainRegion).
-	31. VyberClient shows one card in portrait or two in landscape. The wooden board holds paper plans.
-	   Gold marks the selected build and the difficulty of the first visible card. Green confirms the room.
+	31. VyberClient shows one card in portrait or two in landscape. The window is a cut through the earth (point 40).
+	   The selected build is the light card with a gold button, the others are brown. Gold also marks the difficulty of the first visible card. Green confirms the room.
 	   On narrow portrait screens the crew actions move below the photo and title. VyberOtevren hides the side icons and money during selection.
 	   MenuClient reserves space for the task on touch devices. Keep its task scale in sync with HudClient.
 	   LOBBY ROOMS: Workspace.Mistnosti.Pole1..5 (5 circles). First player on a circle = host, picks the build and the number of players (VyberClient),
@@ -131,7 +131,7 @@
 	   reserved server (sendCrew, onArrival), in Studio it waits in line. Voting (VoteEvent, Votes_*) is gone.
 	32. OhenClient = lighting a fire (owner's wish): the torch in the player's hand touches the wood, it smoulders, flares up and then crackles. It reacts to a "Kus" with
 	   Druh == "pochoden" in Site.Building (that branch was removed from BatohClient). While it burns up, the local player attribute Zapaluje is set and KonecClient waits with the drone.
-	   The old DONE text in HudClient is switched off, the end of a build is shown by KonecClient (window + wooden button "V WHAT'S NEXT?").
+	   The old DONE text in HudClient is switched off, the end of a build is shown by KonecClient (window + button "V WHAT'S NEXT?").
 	33. KrokyClient = footstep sounds by surface (grass, stone, sand, dirt, wood), the default Roblox running sound is muted. The table SURFACE maps materials.
 	   The lobby path stones are one big mesh that rays cannot hit, KrokyClient.Kameny is a map of them: remake it when the paths in Lobby.Priroda.cesty change.
 	34. TUTORIAL = the Campfire (owner's wish). Stavby.LIST.campfire.tutorial = true: it is not in Stavby.ORDER, cannot be bought and is open only until the
@@ -146,5 +146,10 @@
 	   when you change PRICES, XP or the pay for work, count them again.
 	37. BUILT stamp (owner's wish): a build the player has already finished has a green stamp on its card in VyberClient ("BUILT", "BUILT x3"). SilyServer reports it
 	   for everybody who worked (KopaniApi.finished), StromServer counts and saves it (data.hotovo, attribute Hotovo = "id:count,..."). Counted since 2026-12-27.
+	40. ONE LOOK FOR THE UI (owner's wish): windows are a cut through the earth with grass on top, buttons and cards are stone slabs. Everything goes through
+	   ReplicatedStorage.Menu.Zem: Zem.earth(frame, kind) = background of a window or bar, Zem.slab(item) = button or card. Do not add new frames, gradients or wood by hand.
+	   Change the colour of a slab only through BackgroundColor3. Zem.slab draws the text of a button in the child Napis, keep writing to the button's own Text.
+	   Colours: green = confirm, gold = money and selection, red = close, brown = select, grey = locked. The grass sticks out above the frame, leave about 34 px there.
+	   The pictures are made by blender/ui_zem.py (folder ui/). The upgrade tree keeps its own dark plates, only its coloured buttons are stone.
 ]]
 return {}
